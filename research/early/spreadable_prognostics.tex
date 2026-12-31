@@ -1,0 +1,650 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!55!black,
+  pdftitle={Spreadable Prognostics},
+  pdfsubject={Qualitative exchangeability and Bernoulli-polar nullity}
+}
+
+\setlist{nosep,leftmargin=2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.15em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Om}{\Omega}
+\newcommand{\B}{\mathcal B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\IB}{\mathcal I_{B}}
+\newcommand{\Imin}{\mathcal I_{\min}}
+\newcommand{\pre}{\preccurlyeq}
+\newcommand{\eqv}{\mathrel{\equiv}}
+\newcommand{\betap}{\beta_p}
+\newcommand{\symdiff}{\mathbin{\triangle}}
+
+\title{\textbf{Spreadable Prognostics}\\
+\large Qualitative exchangeability, a category obstruction, and a pasting repair}
+\author{}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a qualitative comparison relation on Borel events of an unknown binary
+sequence.  Positivity, cancellation, unique dissection, a section-to-global
+conglomerability rule, and invariance under subsequence maps are intended to
+capture the force of exchangeability without assigning numerical probabilities
+or requiring all events to be comparable.  We first show that, under
+subsequence covariance, it is enough to impose conglomerability only for the
+even-coordinate embedding.  We then distinguish two notions that are easily
+conflated: covariance of the order under a subsequence map and eventwise
+equivalence to one's subsequence pullback.  Under the former---the formula
+\(E\pre F\iff T^*E\pre T^*F\)---the hoped-for identification of the minimum
+null ideal with the events null under every Bernoulli law is false.  The
+counterexample is the preorder of inclusion modulo meager sets.  It satisfies
+all the covariant axioms (and countable pasting), while failure of asymptotic density is Bernoulli-null for
+every bias and comeager.  This also pinpoints a circularity in a proposed
+empirical-comparison proof.  Finally, we give a corrected completeness theorem:
+eventwise spreadability together with countable pasting forces exactly the
+Bernoulli-polar null ideal.  The proof combines de Finetti's representation
+with Nadkarni's compression theorem.  We close by locating the framework among
+classical exchangeability, comparative probability, conglomerability, and
+imprecise probability.
+\end{abstract}
+
+\section{The qualitative problem}
+
+Let \(H\subseteq\N\) be an unknown binary sequence and put
+\(\Om=2^{\N}=\mathcal P(\N)\), with its product topology and Borel
+\(\sigma\)-algebra \(\B\).  Instead of assigning a number to each event, we
+take as primitive a preorder \((\B,\pre)\).  The reading of
+\(E\pre F\) is that \(F\) is at least as expected as \(E\).  Write
+\[
+ E\eqv F \quad\Longleftrightarrow\quad E\pre F\text{ and }F\pre E.
+\]
+The relation may be incomplete: neither \(E\pre F\) nor \(F\pre E\) need
+hold.
+
+This project is deliberately weaker than a representation theorem.  It asks
+which comparisons, and especially which declarations of impossibility, are
+forced before a numerical probability or a total plausibility scale is
+introduced.  The benchmark family consists of the iid Bernoulli laws
+\(\{\betap:p\in[0,1]\}\).  The central object is their common null ideal
+\[
+ \IB=\{E\in\B:\betap(E)=0\text{ for every }p\in[0,1]\}.
+\]
+By de Finetti's theorem, \(\IB\) is also the polar ideal of all countably
+additive exchangeable laws on \(2^{\N}\): an event lies in \(\IB\) exactly
+when every such law gives it probability zero.
+
+The main point of this note is corrective.  A natural-looking subsequence
+covariance axiom does not force \(\IB\).  The distinction between covariance
+and eventwise invariance is mathematically substantive, not terminological.
+
+\section{Prognostics and subsequence maps}
+
+For an injection \(T:\N\to\N\), define
+\[
+ S_T(H)=T^{-1}[H],\qquad
+ T^*E=S_T^{-1}(E)=\{H:S_T(H)\in E\}.
+\]
+Thus \(S_T\) reads the coordinates of \(H\) along the ordered list
+\(T(0),T(1),\ldots\).  Notice that \(S_T\) is a continuous open surjection.
+
+Let \(e(n)=2n\).  If \(C\subseteq 2\N+1\) is an assignment of the odd
+coordinates, the even-coordinate section of \(E\) at \(C\) is
+\[
+ E_C=\{H:C\cup e[H]\in E\}.
+\]
+
+\begin{definition}[Dyadic prognostic]\label{def:prog}
+A \emph{dyadic prognostic} is a preorder \((\B,\pre)\) satisfying:
+\begin{enumerate}[label=\textup{(P\arabic*)}]
+\item \textbf{Positivity:} \(\varnothing\pre E\) for every \(E\in\B\).
+\item \textbf{Cancellation:} if \(A\cap F_0=A\cap F_1=\varnothing\), then
+\[
+ F_0\pre F_1\quad\Longleftrightarrow\quad
+ A\cup F_0\pre A\cup F_1.
+\]
+\item \textbf{Unique dissection:} if
+\(E=F_0\sqcup F_1=G_0\sqcup G_1\),
+\(F_0\eqv F_1\), and \(G_0\eqv G_1\), then \(F_0\eqv G_0\).
+\item \textbf{Dyadic conglomerability:} if \(E_C\pre F_C\) for every
+\(C\subseteq2\N+1\), then \(E\pre F\).
+\end{enumerate}
+\end{definition}
+
+All sections above are Borel.  Quantification over \(C\) is pointwise, not
+almost everywhere.  The associated null ideal is
+\[
+ \mathcal I_{\pre}=\{E:E\eqv\varnothing\}.
+\]
+Positivity and cancellation imply that this is an ideal: it is downward closed
+and closed under finite unions.  Nothing in Definition~\ref{def:prog} makes it
+a \(\sigma\)-ideal.
+
+A prognostic is \emph{subsequence covariant} if, for every injection
+\(T:\N\to\N\),
+\[
+ E\pre F\quad\Longleftrightarrow\quad T^*E\pre T^*F.
+\tag{Cov}
+\]
+We call a dyadic prognostic satisfying this condition a \emph{covariant
+prognostic}.  There is also a stronger, law-like notion of spreadability.
+
+\begin{definition}[Eventwise spreadability]
+A prognostic is \emph{eventwise spreadable} when, for every Borel event \(E\)
+and injection \(T\),
+\[
+ E\eqv T^*E.
+\tag{ES}
+\]
+\end{definition}
+
+Eventwise spreadability implies (Cov), since equivalent events can be
+substituted on either side of a preorder comparison.  The converse is false;
+Section~\ref{sec:category} gives a sharp counterexample.  Classical
+spreadability of a probability law is an eventwise equality
+\(\mu(E)=\mu(T^*E)\), usually only for increasing \(T\).  Thus (Cov) should be
+called \emph{subsequence covariance}, not invariance of the law.
+
+\subsection{Why the even-coordinate rule is enough}
+
+For an arbitrary injection \(T\), put \(R=T[\N]\).  The \(T\)-section of an
+event \(E\), with the coordinates off \(R\) fixed to \(C\subseteq\N\setminus
+R\), is
+\[
+ E_{T,C}=\{H:C\cup T[H]\in E\}.
+\]
+
+\begin{proposition}[Dyadic reduction]\label{prop:dyadic}
+Under (Cov), dyadic conglomerability implies conglomerability for every
+injection \(T\): if \(E_{T,C}\pre F_{T,C}\) for every
+\(C\subseteq\N\setminus T[\N]\), then \(E\pre F\).
+\end{proposition}
+
+\begin{proof}
+Choose an injection \(q:\N\to\N\) such that
+\[
+ q(T(n))=2n,\qquad q[\N\setminus R]\subseteq2\N+1.
+\]
+For every \(D\subseteq2\N+1\),
+\[
+ q^{-1}[D\cup e[H]]=q^{-1}[D]\cup T[H].
+\]
+Consequently the \(D\)-sections of \(q^*E\) and \(q^*F\) are precisely
+\(E_{T,q^{-1}[D]}\) and \(F_{T,q^{-1}[D]}\).  Dyadic conglomerability gives
+\(q^*E\pre q^*F\), and the reverse implication in (Cov) gives \(E\pre F\).
+\end{proof}
+
+The proof uses arbitrary injections in (Cov).  If only increasing injections
+are allowed, the conjugating map \(q\) need not be increasing.
+
+\section{The Bernoulli benchmark}
+
+For \(p\in[0,1]\), let \(\betap\) be product Bernoulli measure and set
+\[
+ E\pre_p F\quad\Longleftrightarrow\quad \betap(E)\le\betap(F),
+\]
+and
+\[
+ E\pre_B F\quad\Longleftrightarrow\quad
+ \betap(E)\le\betap(F)\text{ for every }p\in[0,1].
+\]
+
+\begin{proposition}\label{prop:bernoulli}
+Each \(\pre_p\), and their intersection \(\pre_B\), satisfies positivity,
+cancellation, unique dissection, dyadic conglomerability, eventwise
+spreadability, and countable pasting as defined in Section~\ref{sec:repair}.
+Its null ideal is \(\IB\).
+\end{proposition}
+
+\begin{proof}
+Positivity and cancellation are finite additivity.  If
+\(E=F_0\sqcup F_1\) and \(F_0\eqv_pF_1\), then
+\(\betap(F_0)=\betap(E)/2\); hence two equal dissections have equally measured
+halves.  For dyadic conglomerability, fix \(p\) and integrate the pointwise
+section inequality against the Bernoulli law on the odd coordinates.  An
+injection selects an iid Bernoulli sequence, so
+\(\betap(T^*E)=\betap(E)\).  Countable pasting is countable additivity.
+All arguments hold simultaneously for every \(p\).
+\end{proof}
+
+Let \(\pre_{\min}^{\mathrm{cov}}\) be the intersection of all covariant
+prognostics, and let \(\Imin^{\mathrm{cov}}\) be its null ideal.  Intersections
+preserve the axioms, and Proposition~\ref{prop:bernoulli} gives
+\[
+ \Imin^{\mathrm{cov}}\subseteq\IB.
+\tag{3.1}
+\]
+The hoped-for reverse inclusion fails.
+
+\section{The category prognostic}\label{sec:category}
+
+Let \(\M\) be the \(\sigma\)-ideal of meager Borel subsets of Cantor space.
+Define
+\[
+ E\pre_{\M}F\quad\Longleftrightarrow\quad E\setminus F\in\M.
+\tag{4.1}
+\]
+Thus \(E\pre_{\M}F\) says that, generically in the sense of Baire category,
+\(E\) implies \(F\).  Equivalence is equality modulo meager sets:
+\(E\eqv_{\M}F\) iff \(E\symdiff F\) is meager.
+
+\begin{theorem}[Category countermodel]\label{thm:category}
+The relation \(\pre_{\M}\) is a covariant prognostic.  It also satisfies
+countable pasting.  It is not eventwise spreadable.
+\end{theorem}
+
+\begin{proof}
+Reflexivity is immediate, and transitivity follows from
+\[
+ E\setminus G\subseteq(E\setminus F)\cup(F\setminus G).
+\]
+Positivity is immediate.  If \(A\) is disjoint from \(F_0,F_1\), then
+\[
+ (A\cup F_0)\setminus(A\cup F_1)=F_0\setminus F_1,
+\]
+which proves cancellation.
+
+Suppose \(E=F_0\sqcup F_1\) and \(F_0\eqv_{\M}F_1\).  Since the two pieces
+are disjoint,
+\(F_0\symdiff F_1=F_0\cup F_1=E\), so \(E\) is meager.  In any second
+dissection \(E=G_0\sqcup G_1\), both \(F_0\) and \(G_0\) are meager; hence
+\(F_0\eqv_{\M}G_0\).  This is unique dissection.
+
+For an injection \(T\), the map \(S_T\) is a continuous open surjection.
+For every Borel set \(A\),
+\[
+ A\text{ is meager}\quad\Longleftrightarrow\quad S_T^{-1}(A)\text{ is meager}.
+\tag{4.2}
+\]
+The forward implication follows first for nowhere dense sets from openness,
+then for meager sets.  Conversely, if a Borel \(A\) is nonmeager, it is
+comeager in some nonempty open set; its inverse image is comeager in a
+nonempty open set and therefore nonmeager.  Applying (4.2) to
+\(E\setminus F\) proves (Cov).
+
+For dyadic conglomerability, identify \(2^{\N}\) with the product of its odd
+and even coordinates.  If every section of the Borel set \(E\setminus F\) is
+meager, the Kuratowski--Ulam theorem says that \(E\setminus F\) is meager.
+Finally, countable pasting follows because \(\M\) is a \(\sigma\)-ideal.
+
+Eventwise spreadability fails already for one-coordinate cylinders.  If
+\(A_i=\{H:i\in H\}\) and a permutation exchanges \(0\) and \(1\), then the
+corresponding pullback of \(A_0\) is \(A_1\), while
+\(A_0\symdiff A_1\) is a nonempty clopen set and is not meager.
+\end{proof}
+
+Now consider failure of convergence of empirical density:
+\[
+ D=\left\{H:\frac{|H\cap n|}{n}\text{ does not converge as }n\to\infty\right\}.
+\]
+
+\begin{proposition}\label{prop:divergence}
+The event \(D\) belongs to \(\IB\) and is comeager.  Consequently
+\[
+ \Imin^{\mathrm{cov}}\subsetneq\IB.
+\]
+\end{proposition}
+
+\begin{proof}
+For each \(p\), the strong law of large numbers gives \(\betap(D)=0\).  This
+also holds at \(p=0,1\), where the sequence is constant almost surely.
+
+For \(N\in\N\), let
+\[
+ U_N^0=\bigcup_{n\ge N}\left\{H:\frac{|H\cap n|}{n}<\frac13\right\},
+ \qquad
+ U_N^1=\bigcup_{n\ge N}\left\{H:\frac{|H\cap n|}{n}>\frac23\right\}.
+\]
+Both sets are open and dense: any finite binary string can be prolonged by
+enough zeros, or enough ones, to meet the displayed inequality at a later
+stage.  Hence
+\[
+ G=\bigcap_N(U_N^0\cap U_N^1)
+\]
+is a dense \(G_\delta\), and \(G\subseteq D\).  Thus \(D\) is comeager and in
+particular is not \(\pre_{\M}\)-equivalent to \(\varnothing\).  Since
+\(\pre_{\M}\) is one of the prognostics intersected in
+\(\pre_{\min}^{\mathrm{cov}}\), \(D\notin\Imin^{\mathrm{cov}}\), whereas
+\(D\in\IB\).
+\end{proof}
+
+This counterexample explains the logical mismatch.  Covariance says that a
+comparison retains its truth after both sides are pulled back.  It does not say
+that an event and its pullback are equally expected.  In particular, (Cov) is
+not a strengthening of permutation invariance in the eventwise sense.
+
+\section{The empirical-comparison argument}
+
+Let \(c:\N^2\to\N\) be a pairing bijection and write
+\(c_i(j)=c(i,j)\).  The \(i\)-th row copy of an event \(E\) is
+\[
+ E_i=c_i^*E=\{H:c_i^{-1}[H]\in E\}.
+\]
+For events \(E,F\), define
+\[
+ A_{E,F}=\left\{H:
+ \left\{k:
+ |\{i<k:H\in E_i\}|\le |\{i<k:H\in F_i\}|
+ \right\}\text{ is finite}
+ \right\}.
+\tag{5.1}
+\]
+
+There is a correct probabilistic fact behind the proposed empirical theorem.
+
+\begin{proposition}\label{prop:randomwalk}
+If \(E\pre_BF\), then \(A_{E,F}\in\IB\).
+\end{proposition}
+
+\begin{proof}
+Under \(\betap\), let
+\(Z_i=\mathbf1_{E_i}-\mathbf1_{F_i}\).  The variables \(Z_i\) are iid,
+take values in \(\{-1,0,1\}\), and have mean
+\(\betap(E)-\betap(F)\le0\).  If the mean is negative, the strong law makes
+the partial sums negative eventually.  If the mean is zero, either
+\(Z_i=0\) almost surely or, after zero increments are deleted, the partial
+sums form a simple symmetric random walk and return to zero infinitely often.
+In every case the set of \(k\) at which the partial sum is nonpositive is
+infinite almost surely.  This is the complement of (5.1), so
+\(\betap(A_{E,F})=0\).  Since \(p\) was arbitrary, \(A_{E,F}\in\IB\).
+\end{proof}
+
+The step from Proposition~\ref{prop:randomwalk} to prognostic nullity is
+exactly the disputed theorem, not an independent lemma.  Indeed, when
+\(F=\varnothing\),
+\[
+ A_{E,\varnothing}=\bigcup_{i\in\N}E_i.
+\tag{5.2}
+\]
+If (5.2) were null for every \(E\in\IB\), then each \(E_i\) would be null by
+downward closure, and (Cov) would transfer that nullity back to \(E\).  Thus
+the empirical assertion specialized to \(F=\varnothing\) already contains the
+whole inclusion \(\IB\subseteq\Imin^{\mathrm{cov}}\).
+
+The category prognostic refutes it concretely.  Take \(E=D\).  Each row
+projection is a continuous open surjection, so every \(E_i\) is comeager.
+The union in (5.2) is therefore comeager and not prognostically null, although
+Proposition~\ref{prop:randomwalk} says it is Bernoulli-polar.  A proof that
+first labels all Bernoulli-polar events null and then applies this observation
+is circular.
+
+\section{A corrected completeness theorem}\label{sec:repair}
+
+The countermodel can be excluded by requiring eventwise spreadability.  The
+empirical argument still needs a principle that licenses countably many
+equivalences to be assembled.  The following transparent form is sufficient.
+
+\begin{definition}[Countable pasting]
+A prognostic satisfies \emph{countable pasting} if, whenever
+\((A_n)_{n\in\N}\) and \((B_n)_{n\in\N}\) are pairwise disjoint Borel
+families and \(A_n\eqv B_n\) for every \(n\),
+\[
+ \bigsqcup_n A_n\eqv\bigsqcup_n B_n.
+\tag{$\sigma$P}
+\]
+\end{definition}
+
+In particular, the null ideal of a prognostic satisfying \((\sigma\mathrm P)\)
+is a \(\sigma\)-ideal.  Let \(\pre_{\min}^{\mathrm{es},\sigma}\) denote the
+intersection of prognostics satisfying (P1)--(P4), eventwise spreadability,
+and countable pasting, and let \(\Imin^{\mathrm{es},\sigma}\) be its null
+ideal.
+
+\begin{theorem}[Bernoulli-polar completeness]\label{thm:repair}
+\[
+ \Imin^{\mathrm{es},\sigma}=\IB.
+\]
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:bernoulli} shows that \(\pre_B\) belongs to the defining
+class, so \(\Imin^{\mathrm{es},\sigma}\subseteq\IB\).
+
+For the reverse inclusion, fix \(E\in\IB\) and an arbitrary prognostic in the
+class.  Let \(\Gamma=\operatorname{Sym}_{\mathrm{fin}}(\N)\), the countable
+group of finitely supported coordinate permutations (acting on outcomes and
+events by coordinate relabeling), and let
+\[
+ X=\Gamma E=\bigcup_{g\in\Gamma}gE.
+\]
+Then \(X\) is Borel, \(\Gamma\)-invariant, and \(\betap(X)=0\) for every
+\(p\).
+
+Consider the countable Borel orbit equivalence relation generated by
+\(\Gamma\) on \(X\).  It admits no invariant Borel probability measure.  For
+if \(\nu\) were such a measure, extending \(\nu\) by zero off \(X\) would give
+an exchangeable probability on \(2^{\N}\).  De Finetti's theorem
+\cite{definetti1937,hewittsavage1955} would write
+it as \(\int\betap\,d\lambda(p)\), which gives \(X\) measure zero, contrary to
+\(\nu(X)=1\).
+
+Nadkarni's theorem \cite{nadkarni1990} now supplies a Borel compression
+\(f:X\to X\): the map is
+injective, \(f(x)\) lies in the \(\Gamma\)-orbit of \(x\), and for every orbit
+\(O\subseteq X\), \(f[O]\) is a proper subset of \(O\).  Its range is Borel by the
+Lusin--Souslin theorem.  Partition \(X\) into countably
+many Borel pieces on each of which \(f\) agrees with one element of
+\(\Gamma\).  Their images are pairwise disjoint because \(f\) is injective.
+Eventwise spreadability makes every piece equivalent to its image, and
+countable pasting gives
+\[
+ X\eqv f[X].
+\]
+Put \(C=X\setminus f[X]\).  Cancellation applied to
+\(X=f[X]\sqcup C\) shows \(C\eqv\varnothing\).  By the definition of
+compression, \(C\) meets every orbit, so
+\[
+ X=\bigcup_{g\in\Gamma}gC.
+\]
+Eventwise spreadability makes every \(gC\) null, and countable pasting (after
+disjointifying this union) makes \(X\) null.  Since \(E\subseteq X\), downward
+closure gives \(E\eqv\varnothing\).  The prognostic was arbitrary, so
+\(E\in\Imin^{\mathrm{es},\sigma}\).
+\end{proof}
+
+For this null-ideal argument, positivity, cancellation, eventwise invariance
+under finite permutations, and countable pasting suffice; unique dissection and
+conglomerability are not used.  All-injection eventwise spreadability is a
+natural uniform axiom that includes the needed permutation invariance.  Dyadic
+conglomerability remains useful for transporting
+section arguments by Proposition~\ref{prop:dyadic}, but is not what supplies
+the countable assembly in Theorem~\ref{thm:repair}.
+
+\begin{corollary}[Empirical comparison, repaired]
+In every prognostic covered by Theorem~\ref{thm:repair},
+\[
+ E\pre_BF\quad\Longrightarrow\quad A_{E,F}\eqv\varnothing.
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:randomwalk}, \(A_{E,F}\in\IB\); apply
+Theorem~\ref{thm:repair}.
+\end{proof}
+
+Eventwise spreadability without countable pasting lies between the refuted and
+the repaired formulations.  The category counterexample does not apply to it,
+but the empirical proof above does not establish its completeness: its
+specialization \(F=\varnothing\) is still the desired conclusion.  A proof for
+that intermediate axiom system would require a new argument deriving the
+needed countable assembly, or a separate representation theorem.
+
+\section{Relation to exchangeability traditions}
+
+\paragraph{de Finetti, Hewitt--Savage, and Ryll--Nardzewski.}
+For a countably additive law, exchangeability yields a mixture of iid laws
+\cite{definetti1937,hewittsavage1955}; in the binary case the extreme laws are
+the \(\betap\).  Ryll--Nardzewski showed that classical spreadability under
+increasing subsequences is equivalent to exchangeability for infinite
+sequences \cite{ryll1957}.  Those are representation theorems for already
+numerical laws.  A prognostic instead begins with a possibly partial ordinal
+relation and asks only for its forced null fragment.  Moreover, classical
+spreadability is eventwise equality of a law, whereas (Cov) is merely an
+automorphism property of the comparative structure.  The category
+counterexample shows why the classical theorem cannot be imported across that
+gap.
+
+If one quantifies over every injection rather than every increasing injection,
+one also permits reordering.  The phrase \emph{strong spreadability} or
+\emph{all-injection eventwise spreadability} avoids ambiguity.
+
+\paragraph{Comparative and qualitative probability.}
+Koopman and de Finetti treated comparative likelihood as primitive, and the
+finite representation tradition of Kraft--Pratt--Seidenberg and Scott studied
+which cancellation principles yield additive numerical representations
+\cite{koopman1940,kps1959,scott1964}.  Cox-style derivations seek a real-valued
+plausibility calculus and normally impose enough comparability and regularity
+to solve functional equations \cite{cox1946}.  Prognostics are more austere:
+they allow incomparability and do not seek a representing number.  Theorem
+\ref{thm:repair} is therefore a completeness result only for impossibility, not
+a Cox or de Finetti representation of the full preorder.
+
+\paragraph{Imprecise probability.}
+The Bernoulli order \(\pre_B\) is the robust comparison induced by the credal
+family \(\{\betap:p\in[0,1]\}\), and
+\[
+ \IB=\{E:\sup_p\betap(E)=0\}.
+\]
+This resembles exchangeable lower-prevision and desirable-gamble models
+\cite{decooman2009,decooman2012}.  Those theories retain numerical lower and
+upper expectations or cones of gambles.  The prognostic program asks how much
+of their common null structure follows from event comparisons alone.
+
+\paragraph{Conglomerability and continuity.}
+Classical conglomerability concerns conditional probabilities over a
+partition and has a delicate relation to finite versus countable additivity
+\cite{dubins1975,schervish1984}.  Dyadic conglomerability here is narrower: it is an
+ordinal, section-to-global rule for one product decomposition.  The category
+model satisfies it by Kuratowski--Ulam.  Thus even a pointwise section rule can
+coexist with a non-probabilistic notion of genericity.  The missing ingredient
+in the null-completeness argument is not another finite symmetry but a
+countable assembly principle.  Theorem~\ref{thm:repair} makes that commitment
+explicit.
+
+\section{Conclusion}
+
+The prognostic framework isolates an attractive philosophical target: recover
+the qualitative consequences of an unknown Bernoulli bias without assuming a
+numerical probability or total comparability.  Two parts of the proposed
+program survive intact.  First, all-injection subsequence covariance reduces
+general conglomerability to the even-coordinate case.  Second, the
+Bernoulli-polar ideal is the right null benchmark, equivalently the polar ideal
+of all countably additive exchangeable laws.
+
+The equality of null ideals, however, does not follow from covariance.  Baire
+category supplies a natural prognostic satisfying every stated axiom while
+declaring the Bernoulli-null divergence event generic.  The empirical theorem
+does not bridge the gap because, at \(F=\varnothing\), it is the gap.
+Replacing covariance by eventwise spreadability removes this countermodel;
+adding countable pasting yields the precise completeness theorem through
+de Finetti and Nadkarni.  This corrected formulation preserves the original
+non-numerical ambition while stating openly the continuity needed to turn
+finite qualitative symmetry into countable nullity.
+
+\scriptsize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{cox1946}
+R. T. Cox,
+``Probability, frequency and reasonable expectation,''
+\emph{American Journal of Physics} 14 (1946), 1--13.
+\href{https://doi.org/10.1119/1.1990764}{doi}
+
+\bibitem{decooman2009}
+G. de Cooman, E. Quaeghebeur, and E. Miranda,
+``Exchangeable lower previsions,''
+\emph{Bernoulli} 15 (2009), 721--735.
+\href{https://doi.org/10.3150/09-BEJ182}{doi}
+
+\bibitem{decooman2012}
+G. de Cooman and E. Quaeghebeur,
+``Exchangeability and sets of desirable gambles,''
+\emph{International Journal of Approximate Reasoning} 53 (2012), 363--395.
+\href{https://doi.org/10.1016/j.ijar.2010.12.002}{doi}
+
+\bibitem{definetti1937}
+B. de Finetti,
+``La pr\'evision: ses lois logiques, ses sources subjectives,''
+\emph{Annales de l'Institut Henri Poincar\'e} 7 (1937), 1--68.
+\href{https://www.numdam.org/item/AIHP_1937__7_1_1_0/}{Numdam}
+
+\bibitem{dubins1975}
+L. E. Dubins,
+``Finitely additive conditional probabilities, conglomerability and
+disintegrations,''
+\emph{Annals of Probability} 3 (1975), 89--99.
+\href{https://doi.org/10.1214/aop/1176996451}{doi}
+
+\bibitem{hewittsavage1955}
+E. Hewitt and L. J. Savage,
+``Symmetric measures on Cartesian products,''
+\emph{Transactions of the American Mathematical Society} 80 (1955), 470--501.
+\href{https://doi.org/10.1090/S0002-9947-1955-0076206-8}{doi}
+
+\bibitem{koopman1940}
+B. O. Koopman,
+``The axioms and algebra of intuitive probability,''
+\emph{Annals of Mathematics} 41 (1940), 269--292.
+\href{https://doi.org/10.2307/1969003}{doi}
+
+\bibitem{kps1959}
+C. H. Kraft, J. W. Pratt, and A. Seidenberg,
+``Intuitive probability on finite sets,''
+\emph{Annals of Mathematical Statistics} 30 (1959), 408--419.
+\href{https://doi.org/10.1214/aoms/1177706260}{doi}
+
+\bibitem{nadkarni1990}
+M. G. Nadkarni,
+``On the existence of a finite invariant measure,''
+\emph{Proceedings of the Indian Academy of Sciences---Mathematical Sciences}
+100 (1990), 203--220.
+\href{https://repository.ias.ac.in/25632/}{repository}
+
+\bibitem{ryll1957}
+C. Ryll-Nardzewski,
+``On stationary sequences of random variables and the de Finetti equivalence,''
+\emph{Colloquium Mathematicum} 4 (1957), 149--156.
+\href{https://doi.org/10.4064/cm-4-2-149-156}{doi}
+
+\bibitem{schervish1984}
+M. J. Schervish, T. Seidenfeld, and J. B. Kadane,
+``The extent of non-conglomerability of finitely additive probabilities,''
+\emph{Zeitschrift f\"ur Wahrscheinlichkeitstheorie und verwandte Gebiete}
+66 (1984), 205--226.
+\href{https://doi.org/10.1007/BF00531529}{doi}
+
+\bibitem{scott1964}
+D. Scott,
+``Measurement structures and linear inequalities,''
+\emph{Journal of Mathematical Psychology} 1 (1964), 233--247.
+\href{https://doi.org/10.1016/0022-2496(64)90002-1}{doi}
+
+\end{thebibliography}
+
+\end{document}

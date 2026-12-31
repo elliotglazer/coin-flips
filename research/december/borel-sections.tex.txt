@@ -1,0 +1,1325 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Axioms and the Bernoulli characterization}\label{sec:axioms}
+
+Let $\N=\{0,1,\ldots\}$ and $\Om=2^{\N}$, with its Borel
+$\sigma$-algebra $\B$. For an injection $t:\N\to\N$, write
+\[
+ \rho_t(x)=(x_{t(n)})_{n\in\N},\qquad t^*E=\rho_t^{-1}(E).
+\]
+We identify a binary sequence with the set of its coordinates equal to
+one when discussing permutation actions. The interleaving $x\oplus y$
+has even coordinates $x$ and odd coordinates $y$. For $E\in\B$, set
+\[
+ E_y=\{x:x\oplus y\in E\}.
+\]
+All these coordinate maps and sections preserve Borel measurability.
+An event is \emph{supported on} $S\subseteq\N$ if membership depends
+only on the coordinates in $S$. In particular, an even-supported event
+has the form $e^*A$, where $e(n)=2n$ and $A$ is Borel; an odd-supported
+event has the form $o^*B$, where $o(n)=2n+1$.
+
+\begin{samepage}
+\begin{definition}[Prognostic]\label{def:prognostic}
+A \emph{prognostic} is a reflexive and transitive relation $\pre$ on
+$\B$ satisfying the following six axioms. Write $E\eqv F$ if both
+$E\pre F$ and $F\pre E$, and put
+$\I_{\pre}=\{E:E\eqv\varnothing\}$. An event in $\I_{\pre}$ is
+called \emph{null}.
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=3.3em]
+\item \emph{Nontriviality.} $\Om\not\eqv\varnothing$.
+\item \emph{Positivity.} $\varnothing\pre E$ for every $E\in\B$.
+\item \emph{Cancellation.} If $D\cap E=D\cap F=\varnothing$, then
+\[
+ E\pre F\quad\Longleftrightarrow\quad D\cup E\pre D\cup F.
+\]
+\item \emph{Permutation invariance.} $E\eqv\pi^*E$ for every
+bijection $\pi:\N\to\N$.
+\item \emph{Weak independence.} If $E$ is supported on the even
+coordinates and $F$ on the odd coordinates, then
+\begin{equation}\tag{WI}\label{eq:WI}
+ E\cap F\in\I_{\pre}\quad\Longrightarrow\quad
+ E\in\I_{\pre}\ \text{or}\ F\in\I_{\pre}.
+\end{equation}
+\item \emph{Conglomerability.} If $E_y\pre F_y$ for every
+$y\in\Om$, then $E\pre F$.
+\end{enumerate}
+The family $\I_{\pre}$ is its \emph{null ideal}.
+\end{definition}
+\end{samepage}
+
+A reflexive and transitive relation satisfying only (P2)--(P4) and (P6) will be
+called a \emph{section preorder}. We use the same notation for its
+equivalence relation and null ideal.
+
+The interpretation of $E\pre F$ is that $F$ is at least as likely as
+$E$. We also write $0=\varnothing$. By positivity, $E\pre0$ is
+equivalent to nullity. It is a weak comparison, not a strict inequality.
+No strict comparison below $0$ is possible.
+Permutation invariance includes permutations with infinite support.
+The sections in (P6) are evaluated using the original relation on
+$\B$, without an additional conditional relation.
+
+Thus weak independence says that two nonnull events on the two
+coordinate halves have a nonnull intersection. The converse implication
+in~\eqref{eq:WI} follows from positivity and cancellation because
+subevents of null events are null. The axiom concerns only nullity;
+it does not prescribe a multiplication rule for probabilities.
+
+For $p\in[0,1]$, let $\beta_p$ denote the Bernoulli product law with
+bias $p$, including $\beta_0=\delta_{0^{\N}}$ and
+$\beta_1=\delta_{1^{\N}}$. Define the \emph{Bernoulli prognostic} by
+\[
+ E\pre_p F\quad\Longleftrightarrow\quad\beta_p(E)\le\beta_p(F).
+\]
+
+\begin{theorem}[Bernoulli characterization]\label{thm:main}
+The map $p\mapsto\pre_p$ is a bijection from $[0,1]$ to the
+prognostics on $(2^{\N},\B)$. Equivalently, every prognostic has a unique
+$p\in[0,1]$ such that, for all Borel events $E,F$,
+\begin{equation}\label{eq:main}
+ E\pre F\quad\Longleftrightarrow\quad\beta_p(E)\le\beta_p(F).
+\end{equation}
+If nontriviality is omitted, the only additional relation is the
+indiscriminate preorder, in which all events are equivalent.
+\end{theorem}
+
+The conclusion supplies a countably additive probability law and a total
+event order. Neither is assumed. The axioms also contain no separate
+closure rule for countable unions of null events. Countability enters
+the Borel setting and the proof, but need not be singled out in the
+order axioms.
+
+\begin{proposition}\label{prop:bernoulli-model}
+For every $p\in[0,1]$, $\pre_p$ is a prognostic.
+\end{proposition}
+\begin{proof}
+Positivity and cancellation follow from additivity. Coordinate
+permutations preserve the product law. For Borel $E$, product integration
+gives
+\[
+ \beta_p(E)=\int_{\Om}\beta_p(E_y)\,d\beta_p(y),
+\]
+so sectionwise comparisons imply (P6). If $E=e^*A$ and $F=o^*B$,
+independence of the two coordinate sequences gives
+\[
+ \beta_p(E\cap F)=\beta_p(A)\beta_p(B)
+                  =\beta_p(E)\beta_p(F).
+\]
+A product of nonnegative real numbers vanishes only if a factor does.
+This proves~\eqref{eq:WI}. Finally $\beta_p(\Om)=1>0$.
+\end{proof}
+
+The structural part of the proof represents section preorders by sets
+of biases. Section~\ref{sec:selection} then derives the main theorem
+from weak independence. Sections~\ref{sec:classification}--\ref{sec:full}
+prove the structural representation. The external inputs are the binary
+de Finetti theorem, Nadkarni's compression theorem, and a Borel matching
+construction. Their uses are stated explicitly below.
+
+\section{Weak independence selects a bias}\label{sec:selection}
+
+For an arbitrary set $P\subseteq[0,1]$, define
+\begin{equation}\label{eq:order-P}
+ E\pre_P F\quad\Longleftrightarrow\quad
+ (\forall p\in P)\ \beta_p(E)\le\beta_p(F).
+\end{equation}
+No measurability assumption on $P$ is needed. For $P=\varnothing$ this
+is the indiscriminate preorder. Write $\pre_B=\pre_{[0,1]}$ and
+\[
+ \I_B=\{E:(\forall p\in[0,1])\ \beta_p(E)=0\}.
+\]
+Let $L(x)$ be the empirical limit
+$\lim_{n\to\infty}n^{-1}\sum_{k<n}x_k$ when it exists. Its domain is
+Borel, and $L$ is Borel on that domain. For Borel $D\subseteq[0,1]$ put
+\begin{equation}\label{eq:bias-event}
+ B_D=\{x:L(x)\text{ exists and }L(x)\in D\}.
+\end{equation}
+The strong law gives $\beta_p(B_D)=\1_D(p)$. For every Borel event
+$E$, the function $p\mapsto\beta_p(E)$ is Borel, by the monotone-class
+theorem applied first to cylinders.
+
+\begin{proposition}\label{prop:benchmark}
+Every $\pre_P$ is a section preorder. Moreover,
+$B_{\{p\}}$ is null for $\pre_P$ exactly when $p\notin P$.
+\end{proposition}
+\begin{proof}
+Each single-bias order satisfies (P2)--(P4) and (P6) by
+Proposition~\ref{prop:bernoulli-model}. These four axioms are preserved
+under arbitrary intersections, including the empty intersection.
+The last assertion follows from
+$\beta_q(B_{\{p\}})=\1_{\{p\}}(q)$.
+\end{proof}
+
+\begin{theorem}[Representation of section preorders]\label{thm:set-classification}
+The assignment $P\mapsto\pre_P$ is a bijection from the subsets of
+$[0,1]$ to the section preorders on $\B$. The representing set of a
+section preorder is
+\begin{equation}\label{eq:representing-set}
+ P_{\pre}=\{p\in[0,1]:B_{\{p\}}\notin\I_{\pre}\}.
+\end{equation}
+In particular,
+\[
+ \I_{\pre}=\{E:(\forall p\in P_{\pre})\ \beta_p(E)=0\}.
+\]
+\end{theorem}
+
+We prove this theorem in Sections~\ref{sec:classification}--\ref{sec:full},
+using only (P2)--(P4) and (P6).
+
+\begin{corollary}[Reconstruction from null events]\label{cor:ideal-determines}
+For every section preorder,
+\begin{equation}\label{eq:ideal-reconstruction}
+ E\pre F\quad\Longleftrightarrow\quad
+ B_{\{p:\beta_p(E)>\beta_p(F)\}}\in\I_{\pre}.
+\end{equation}
+Thus the null ideal determines the entire relation.
+\end{corollary}
+
+\begin{proposition}[The effect of weak independence]\label{prop:WI-singleton}
+The relation $\pre_P$ satisfies~\eqref{eq:WI} if and only if $|P|\le1$.
+\end{proposition}
+\begin{proof}
+If $P$ is empty, every event is null and the implication holds.
+For a singleton, Proposition~\ref{prop:bernoulli-model} applies.
+Conversely, suppose $p,q\in P$ are distinct. Define
+\[
+ E=e^*B_{\{p\}},\qquad F=o^*B_{\{q\}}.
+\]
+These are Borel events on the required disjoint coordinate halves.
+For every $r\in[0,1]$,
+\[
+ \beta_r(E)=\1_{\{p\}}(r),\qquad
+ \beta_r(F)=\1_{\{q\}}(r),\qquad
+ \beta_r(E\cap F)=0.
+\]
+The last equality follows from independence, or from simultaneous
+almost-sure convergence of the two subsequences to $r$.
+Hence $E\cap F$ is null for $\pre_P$, whereas $E$ is nonnull at $p$
+and $F$ is nonnull at $q$. This contradicts~\eqref{eq:WI}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Represent a section preorder as $\pre_P$ by
+Theorem~\ref{thm:set-classification}. Weak independence forces $|P|\le1$
+by Proposition~\ref{prop:WI-singleton}. Nontriviality excludes
+$P=\varnothing$, so $P=\{p\}$ and~\eqref{eq:main} holds.
+Conversely, every Bernoulli order is a prognostic by
+Proposition~\ref{prop:bernoulli-model}. Formula~\eqref{eq:representing-set}
+recovers its unique bias. If nontriviality is omitted, $P=\varnothing$
+is precisely the remaining case.
+\end{proof}
+
+\begin{corollary}\label{cor:independence-totality}
+For a nontrivial section preorder, the following are equivalent:
+weak independence; total comparability; representation by a single
+Bernoulli product law. Its representing bias is the unique $p$ for which
+$B_{\{p\}}$ is nonnull. That event is conull, and
+\[
+ E\eqv\varnothing\quad\Longleftrightarrow\quad\beta_p(E)=0.
+\]
+\end{corollary}
+\begin{proof}
+The theorem proves the equivalence of weak independence and a
+single-bias representation, which gives total comparability.
+If $P$ contains distinct $p,q$, the events $B_{\{p\}}$ and
+$B_{\{q\}}$ have opposite probability comparisons at these two biases,
+so they are incomparable under $\pre_P$. Total comparability and
+nontriviality therefore force a singleton as well. The assertions about
+nullity and empirical convergence follow from the representation and
+the strong law.
+\end{proof}
+
+Weak independence is consequently enough to recover all numerical
+independence identities under the representing law. For example, events
+supported on any finite collection of disjoint coordinate sets are
+independent under that law. The axiom itself states only the two-factor
+nullity implication for the even--odd split.
+
+\section{Classification by the null ideal}\label{sec:classification}
+
+We isolate the structural input so that the reconstruction argument can be
+read independently of its Borel-combinatorial proof.
+
+\begin{theorem}[Universal comparison]\label{thm:universal}
+Every section preorder extends $\pre_B$, and its null ideal is a $\sigma$-ideal.
+\end{theorem}
+
+Theorem~\ref{thm:universal} is proved at the end of
+Section~\ref{sec:full}, using only the four axioms. In particular, events
+with the same Bernoulli probabilities at every bias are equivalent.
+Since $\beta_p(t^*E)=\beta_p(E)$, this also gives eventwise spreadability.
+The classification proof below uses these consequences but is not used
+to establish them.
+
+\subsection{Borel subevents with prescribed probabilities}
+
+\begin{lemma}\label{lem:prescribed-mass}
+Let $C\subseteq\Om$ be Borel, and let $a:(0,1)\to[0,1]$ be Borel with
+$a(p)\le\beta_p(C)$. There is a Borel $K\subseteq C$, omitting the two
+constant sequences, such that $\beta_p(K)=a(p)$ for every $0<p<1$.
+\end{lemma}
+\begin{proof}
+Fix the continuous injection
+\[
+ z(x)=\sum_{n\ge0}\frac{2x_n}{3^{n+1}},
+ \qquad h(p,t)=\beta_p(C\cap\{z\le t\}).
+\]
+Borel-kernel integration makes $h$ jointly Borel. For each interior $p$,
+the measure $\beta_p$ is atomless and $z$ is injective, so $h(p,\cdot)$
+is continuous. If $0<a(p)<\beta_p(C)$, let
+\[
+ q(p)=\inf\{r\in\mathbb Q\cap[0,1]:h(p,r)\ge a(p)\}.
+\]
+This is Borel and $h(p,q(p))=a(p)$. Set $q(p)=-1$ when $a(p)=0$,
+and $q(p)=1$ when $a(p)=\beta_p(C)>0$.
+The event
+\[
+ K=C\cap\{x:L(x)\text{ exists},\ 0<L(x)<1,\ z(x)\le q(L(x))\}
+\]
+is Borel and omits the constant sequences. Under $\beta_p$, the strong
+law gives $L=p$ almost surely, proving the assertion.
+\end{proof}
+
+\subsection{The biases on which an event can occur}
+
+For a Borel event $A$, write
+\[
+ S_A=\{p\in[0,1]:\beta_p(A)>0\}.
+\]
+This is a Borel set of biases.
+
+\begin{lemma}\label{lem:null-support}
+For every section preorder,
+\[
+ A\in\I_{\pre}\quad\Longleftrightarrow\quad B_{S_A}\in\I_{\pre}.
+\]
+\end{lemma}
+\begin{proof}
+If $A$ is null, place copies $A_n$ on countably many disjoint infinite
+coordinate sets. Spreadability makes each copy null, and
+Theorem~\ref{thm:universal} makes $U=\bigcup_n A_n$ null.
+For each fixed $p$, the copies are independent under $\beta_p$, so
+\[
+ \beta_p(U)=
+ \begin{cases}
+  1,&\beta_p(A)>0,\\
+  0,&\beta_p(A)=0.
+ \end{cases}
+\]
+Thus $U$ and $B_{S_A}$ have the same Bernoulli profile. Universal comparison
+makes them equivalent.
+
+Conversely, $\beta_p(A)\le\beta_p(B_{S_A})$ for every $p$.
+Universal comparison gives $A\pre B_{S_A}$, so nullity of the latter
+implies nullity of $A$.
+\end{proof}
+
+\begin{lemma}[Comparisons as null events]\label{lem:comparison-nullity}
+Let $e(p)=\beta_p(E)$, $f(p)=\beta_p(F)$, and
+$D=\{p:e(p)>f(p)\}$. Then
+\[
+ E\pre F\quad\Longleftrightarrow\quad B_D\in\I_{\pre}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose $E\pre F$. Define events on the even--odd decomposition by
+\[
+ A=\{x\oplus y:x\in E,\ y\in B_D\},\qquad
+ B=\{x\oplus y:x\in F,\ y\in B_D\}.
+\]
+For each fixed $y$, the two sections are either $E,F$ or both empty.
+Thus (P6) gives $A\pre B$. Independence and the strong law give
+\[
+ \beta_p(A)=e(p)\1_D(p),\qquad
+ \beta_p(B)=f(p)\1_D(p).
+\]
+On $D$ the latter is smaller. Lemma~\ref{lem:prescribed-mass} supplies
+$C\subseteq A$ with $\beta_p(C)=f(p)\1_D(p)$ at every interior bias,
+and with neither constant sequence in $C$. This equality also holds at
+$p=0,1$: there $e(p),f(p)$ are zero or one, so $f(p)\1_D(p)=0$.
+
+Universal comparison gives $C\eqv B$. Consequently $A\pre C$, and
+$C\subseteq A$ gives $C\pre A$. Cancellation makes $A\setminus C$ null.
+Its Bernoulli profile is
+\[
+ \beta_p(A\setminus C)=(e(p)-f(p))_+,
+\]
+whose positivity set is $D$. Lemma~\ref{lem:null-support} makes $B_D$ null.
+
+For the converse, suppose $B_D$ is null. Null absorption, a consequence
+of positivity and cancellation proved in Lemma~\ref{lem:calculus}, gives
+$E\setminus B_D\eqv E$ and $F\setminus B_D\eqv F$. For every $p$,
+\[
+ \beta_p(E\setminus B_D)=e(p)\1_{D^c}(p)
+ \le f(p)\1_{D^c}(p)=\beta_p(F\setminus B_D).
+\]
+Universal comparison completes the proof.
+\end{proof}
+
+\subsection{Recovering the representing set}
+
+\begin{lemma}\label{lem:bias-singletons}
+For $P_{\pre}$ defined in~\eqref{eq:representing-set} and every Borel
+$D\subseteq[0,1]$,
+\[
+ B_D\in\I_{\pre}\quad\Longleftrightarrow\quad D\cap P_{\pre}=\varnothing.
+\]
+\end{lemma}
+\begin{proof}
+If $B_D$ is null and $p\in D$, then $B_{\{p\}}\subseteq B_D$ is null.
+Hence $p\notin P_{\pre}$.
+
+Conversely, suppose $D\cap P_{\pre}=\varnothing$. Let
+\[
+ W=\{x\oplus y:L(x),L(y)\text{ exist and }L(x)=L(y)\in D\}.
+\]
+For a fixed $y$, the section $W_y$ is empty unless $L(y)$ exists and lies
+in $D$. In that case it is the null event $B_{\{L(y)\}}$.
+Axiom (P6) gives $W\pre\varnothing$, so $W$ is null.
+For every $p$, the strong law gives
+$\beta_p(W)=\1_D(p)=\beta_p(B_D)$. Universal comparison yields
+$W\eqv B_D$.
+\end{proof}
+
+This argument uses the sections of one Borel event. It does not identify
+an uncountable union of null events with a null event by a closure rule.
+
+\begin{proof}[Proof of Theorem~\ref{thm:set-classification} and
+Corollary~\ref{cor:ideal-determines}]
+For any section preorder, Lemmas~\ref{lem:comparison-nullity}
+and~\ref{lem:bias-singletons} give
+\begin{align*}
+ E\pre F
+ &\quad\Longleftrightarrow\quad
+ \{p:\beta_p(E)>\beta_p(F)\}\cap P_{\pre}=\varnothing\\
+ &\quad\Longleftrightarrow\quad E\pre_{P_{\pre}}F.
+\end{align*}
+Proposition~\ref{prop:benchmark} shows that every subset $P$ gives a
+section preorder and is recovered by~\eqref{eq:representing-set}. This proves
+existence and uniqueness. Taking $F=\varnothing$ identifies the null ideal.
+Lemma~\ref{lem:comparison-nullity} is the reconstruction formula
+\eqref{eq:ideal-reconstruction}, so the ideal determines the relation.
+\end{proof}
+
+\subsection{Consequences}
+
+Order section preorders by inclusion of their comparison relations. Their
+intersection is again a section preorder; denote it by $\pre_{\min}$ and
+its null ideal by $\I_{\min}$.
+
+\begin{corollary}\label{cor:minimum}
+The minimum section preorder and its null ideal are
+\begin{equation}\label{eq:full-main}
+ \pre_{\min}=\pre_B,\qquad \I_{\min}=\I_B.
+\end{equation}
+For any $P,Q\subseteq[0,1]$,
+\[
+ \pre_P\ \subseteq\ \pre_Q
+ \quad\Longleftrightarrow\quad Q\subseteq P.
+\]
+\end{corollary}
+\begin{proof}
+Inclusion $Q\subseteq P$ makes every comparison required at all points of
+$P$ valid at all points of $Q$. If $q\in Q\setminus P$, the event
+$B_{\{q\}}$ is null for $\pre_P$ but not for $\pre_Q$, disproving the
+inclusion $\pre_P\subseteq\pre_Q$. Take $P=[0,1]$ for the minimum statement.
+\end{proof}
+
+\begin{corollary}[Total section preorders]\label{cor:total}
+A section preorder is total if and only if its representing set has at most
+one element. It is both total and nontrivial if and only if it is the
+order induced by one Bernoulli product law.
+\end{corollary}
+\begin{proof}
+A singleton gives a numerical probability order; the empty set gives
+the indiscriminate order. If $p\ne q$ both belong to $P_{\pre}$, the
+events $B_{\{p\}}$ and $B_{\{q\}}$ are incomparable: their probabilities
+have opposite strict inequalities at $p$ and $q$.
+Here nontrivial means $\Om\not\eqv\varnothing$.
+\end{proof}
+
+Thus nontriviality is equivalent to $P_{\pre}\ne\varnothing$. Total
+comparability selects one bias. Without a totality requirement, the
+representing set can be arbitrary.
+
+\section{Finite order calculus and coordinate sections}\label{sec:calculus}
+
+\begin{lemma}\label{lem:calculus}
+Positivity and cancellation imply the following rules.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $A\subseteq B$ implies $A\pre B$.
+\item $\I_{\pre}$ is downward closed and closed under finite unions.
+\item If $N\in\I_{\pre}$, then $A\cup N\eqv A$.
+\item If $B\subseteq A$ and $A\eqv B$, then $A\setminus B\in\I_{\pre}$.
+\item If $A_1,\ldots,A_m$ are pairwise disjoint, $B_1,\ldots,B_m$ are
+pairwise disjoint, and $A_i\pre B_i$ for every $i$, then
+$\bigcup_i A_i\pre\bigcup_i B_i$. The same holds with $\eqv$ in place of
+$\pre$.
+\end{enumerate}
+In particular, a finite Borel equidecomposition by coordinate permutations
+gives equivalent events. The source and target need not be disjoint.
+\end{lemma}
+\begin{proof}
+Add $A$ to $\varnothing\pre B\setminus A$ to prove (i). Downward closure
+follows. If $N$ is null, then $N\setminus A$ is null; adding $A$ proves
+(iii). This also proves finite-union closure. Cancel $B$ to prove (iv).
+For (v), it suffices by induction to consider $A\pre B$, $C\pre D$ with
+$A\cap C=B\cap D=\varnothing$. Disjoint addition gives
+\[
+ A\cup(C\setminus B)\pre B\cup C\pre(B\setminus C)\cup D.
+\]
+The set $B\cap C$ is disjoint from both end events. Adding it proves
+$A\cup C\pre B\cup D$. Apply this in both directions for equivalences.
+\end{proof}
+
+For an injection $t$ and an assignment $z$ on $\N\setminus\ran(t)$, let
+$E_{t,z}$ be the event obtained by putting the variable sequence on $\ran(t)$
+in the order specified by $t$, and putting $z$ on the remaining coordinates.
+
+\begin{proposition}\label{prop:sections}
+For a section preorder and an injection $t$ with co-infinite range,
+\[
+ (\forall z)\ E_{t,z}\pre F_{t,z}\quad\Longrightarrow\quad E\pre F.
+\]
+For a preorder satisfying (P6) and $A\eqv q^*A$ for every injection $q$,
+the implication holds for every injection $t$.
+\end{proposition}
+\begin{proof}
+Choose an injection $q$ with $q(t(n))=2n$ and with
+$q[\N\setminus\ran(t)]$ contained in the odd coordinates. Every even
+section of $q^*E$ is a $t$-section of $E$, with the same statement for $F$.
+Apply (P6) and the equivalences $E\eqv q^*E$, $F\eqv q^*F$.
+If $\ran(t)$ is co-infinite, choose $q$ bijective, so (P4) supplies those
+equivalences.
+\end{proof}
+
+\begin{lemma}[Coordinate copies]\label{lem:local-spreadability}
+Let $\pre$ be a section preorder and let $j:\N\to\N$ be an injection with
+co-infinite range. Define
+\[
+ E\pre^j F\quad\Longleftrightarrow\quad j^*E\pre j^*F.
+\]
+Then $\pre^j$ is a section preorder and $E\eqv^j t^*E$ for every injection $t$.
+\end{lemma}
+\begin{proof}
+Positivity and cancellation pass to $\pre^j$. Any two injections with
+co-infinite ranges differ by an ambient coordinate permutation. Apply this
+to $j$ and $j\circ t$ to obtain $E\eqv^j t^*E$, which includes (P4).
+
+For (P6), suppose $j^*E_y\pre j^*F_y$ for every $y$. Choose an infinite
+set $D$ disjoint from $j[\N]$ and take sections of $j^*E,j^*F$ along
+\[
+ V=j[2\N]\cup D.
+\]
+Both $V$ and its complement are infinite. In any enumeration of $V$, the
+positions corresponding to $j[2\N]$ form a co-infinite set, because $D$ is
+unused. Each section is a co-infinite lift of some $E_y$ or the corresponding
+$F_y$. By (P4) these lifts are equivalent to $j^*E_y,j^*F_y$.
+Proposition~\ref{prop:sections} gives $j^*E\pre j^*F$.
+\end{proof}
+
+\section{An auxiliary nullity theorem}\label{sec:nullity}
+
+Throughout this section let $\pre$ be a preorder satisfying (P2), (P3),
+(P6), and the coordinate-selection property
+\begin{equation}\tag{S}\label{eq:selection}
+ E\eqv t^*E\qquad\text{for every injection }t:\N\to\N.
+\end{equation}
+Lemma~\ref{lem:local-spreadability} supplies these hypotheses on each
+co-infinite coordinate copy. We first work under these hypotheses and
+then transfer nullity to the original section preorder in
+Section~\ref{sec:null-ideal}. Write $\I$ for the null ideal.
+Fix a bijection $c:\N^2\to\N$ and write
+\[
+ x[r]=(x_{c(r,n)})_{n\in\N}
+\]
+for row $r$. Selecting or permuting rows is induced by a coordinate
+injection or permutation. A \emph{track} below is an infinite collection of
+rows with a fixed enumeration.
+
+\subsection{Automatic countable closure}
+
+\begin{proposition}\label{prop:sigma}
+Under the hypotheses of this section, $\I$ is a $\sigma$-ideal.
+\end{proposition}
+\begin{proof}
+Let $A=\bigcup_n A_n$ with each $A_n\in\I$. Disjointify to obtain
+$A=\bigsqcup_n B_n$, where $B_n\in\I$.
+Let $K$ say that some row belongs to $A$. Divide the rows into three tracks,
+and let
+\[
+ K_i=\{x:(\exists m)\ x[3m+i]\in A\},\qquad i<3.
+\]
+Property~\eqref{eq:selection} gives $K_i\eqv K$, while $K_i\subseteq K$. Hence
+$K\setminus K_i$ is null, and
+\begin{equation}\label{eq:sigma-G}
+ G:=\bigcap_{i<3}K_i\eqv K.
+\end{equation}
+On $G$ define
+\[
+ a_i=\min\{m:x[3m+i]\in A\},\qquad
+ x[3a_i+i]\in B_{b_i}.
+\]
+The second rank is unique because the $B_n$ are disjoint. Let $R_i\subseteq G$
+say that $i$ is the unique maximizer of the $a$-ranks or the unique maximizer
+of the $b$-ranks, and put $L_i=G\setminus R_i$. At most two of the $R_i$
+occur, so $G=\bigcup_{i<3}L_i$.
+
+Fix the other two tracks. If they do not each hit $A$, the $L_i$-section is
+empty. Otherwise they determine finite numbers
+\[
+ A_0=\max_{j\ne i}a_j,\qquad B_0=\max_{j\ne i}b_j.
+\]
+In the $L_i$-section, $a_i\le A_0$ and $b_i\le B_0$. The section is contained
+in the finite union of events saying that variable row $a$ belongs to $B_b$,
+where $a\le A_0$ and $b\le B_0$. These are coordinate copies of null events, hence null by~\eqref{eq:selection}.
+Every section is therefore null, and Proposition~\ref{prop:sections} makes
+$L_i$ null. Finite-union closure gives $G\in\I$, hence $K\in\I$.
+The event $\{x:x[0]\in A\}$ is contained in $K$ and equivalent to $A$.
+Thus $A\in\I$.
+\end{proof}
+
+\subsection{A finite compression argument}
+
+Let $\Gamma=\Symfin(\N)$, the countable group of finite-support coordinate
+permutations. It acts on $\Om$ by $\gamma x=\gamma[x]$ in the subset
+notation. The image $\gamma E$ is equivalent to $E$ by~\eqref{eq:selection}.
+An \emph{orbit map} is a map $f$ such that $f(x)\in\Gamma x$.
+
+\begin{lemma}[Compression defect]\label{lem:compression}
+If $X\subseteq\Om$ is invariant and Borel and $f:X\to X$ is an injective
+Borel orbit map, then $C=X\setminus f[X]$ belongs to $\I$.
+\end{lemma}
+\begin{proof}
+Extend $f$ by the identity off $X$ to an injective Borel map $h:\Om\to\Om$.
+Then $h[\Om]=\Om\setminus C$. The images are Borel by the
+Lusin--Souslin theorem. Enumerate $\Gamma=(\gamma_n)_{n\in\N}$ and let
+\[
+ d(x)=\min\{n:h(x)=\gamma_nx\}.
+\]
+This is a Borel integer-valued function.
+
+Divide the rows into six tracks. Put
+\[
+ K_i=\{x:(\exists m)\ x[6m+i]\in C\},\quad
+ K=\bigcup_{i<6}K_i,\quad G=\bigcap_{i<6}K_i.
+\]
+As in the preceding proof, $K_i\eqv K$ and $G\eqv K$.
+On $G$ define
+\[
+ a_i=\min\{m:x[6m+i]\in C\},\quad A=\max_{i<6}a_i,\quad
+ b_i=\max_{m\le A}d(x[6m+i]).
+\]
+Let $R_i\subseteq G$ say that $i$ is a unique maximizer of the $a$-ranks or
+of the $b$-ranks, and put $L_i=G\setminus R_i$. At most two $R_i$ occur.
+
+We claim that $L_i\pre R_i$. Fix all tracks except $i$. If a competing track
+does not hit $C$, the $L_i$-section is empty. Otherwise put
+$A_0=\max_{j\ne i}a_j$. On the $L_i$-section, $a_i\le A_0$, so $A=A_0$.
+The fixed tracks now determine
+\[
+ B_0=\max_{j\ne i}\max_{m\le A_0}d(x[6m+j]).
+\]
+Nonextremality of $b_i$ implies $d(x[6m+i])\le B_0$ for $m\le A_0$.
+Apply $h$ to these first $A_0+1$ variable rows, leaving all later rows alone.
+Partition the section according to the finite tuple of branch indices in
+$\{0,\ldots,B_0\}^{A_0+1}$. On each cell this operation is a fixed finite
+coordinate permutation. Its source cells are disjoint, and injectivity of
+$h$ makes their images disjoint. Every source has an early $C$-row, whereas
+no image has one. Thus the source and image cells are jointly disjoint.
+Lemma~\ref{lem:calculus}(v) makes the section equivalent to its image.
+
+Let $Q_i$ say that every competing track hits $C$, and track $i$ either
+never hits $C$ or first hits it later than every competing track. The image
+just constructed lies in the $Q_i$-section. Conglomerability along track $i$
+gives $L_i\pre Q_i$. But
+\[
+ Q_i\setminus G\subseteq K\setminus K_i\in\I,
+ \qquad Q_i\cap G\subseteq R_i.
+\]
+Null absorption and monotonicity prove
+\begin{equation}\label{eq:compression-comparison}
+ L_i\pre R_i.
+\end{equation}
+
+For $S\subseteq\{0,\ldots,5\}$ let
+\[
+ P_S=\{x\in G:\{i:x\in R_i\}=S\}.
+\]
+Only $|S|\le2$ occurs. Track permutations give $P_S\eqv P_T$ whenever
+$|S|=|T|$. Now $R_0$ consists of one singleton atom and five doubleton
+atoms. Its complement $L_0$ in $G$ contains five singleton atoms and ten
+doubleton atoms. Choose two disjoint unions $B_1,B_2\subseteq L_0$, each
+with one singleton atom and five doubleton atoms. Finite pasting gives
+\[
+ B_1\eqv R_0\eqv B_2.
+\]
+Since $B_1\subseteq L_0$, equation~\eqref{eq:compression-comparison} implies
+$B_1\eqv L_0\eqv B_2$. Cancel $B_1$ from $B_1\subseteq L_0$ to see that
+$L_0\setminus B_1$ is null. It contains $B_2\eqv L_0$, so $L_0$ is null.
+Track symmetry makes all $L_i$ null. Since at most two $R_i$ occur,
+$G=\bigcup_{i<6}L_i$ is null, as is $K\eqv G$. Finally,
+$\{x:x[0]\in C\}\subseteq K$ is equivalent to $C$, proving the lemma.
+\end{proof}
+
+\subsection{From universal nullity to compression}
+
+We use two precise external results. The binary de Finetti theorem represents
+every countably additive exchangeable Borel probability as
+\begin{equation}\label{eq:definetti}
+ \mu=\int_{[0,1]}\beta_p\,d\lambda(p)
+\end{equation}
+for a unique Borel probability $\lambda$. Nadkarni's theorem says that a
+countable Borel equivalence relation has no invariant Borel probability
+exactly when it admits a Borel injective orbit map whose range misses a
+complete section. A complete section meets every equivalence class
+\cite{deFinetti1937,Nadkarni1990,Miller2008}.
+
+\begin{theorem}[Auxiliary nullity]\label{thm:aux-null}
+A preorder satisfying (P2), (P3), (P6), and~\eqref{eq:selection} satisfies
+$\I_B\subseteq\I_{\pre}$.
+\end{theorem}
+\begin{proof}
+For $E\in\I_B$, form its invariant Borel saturation
+$X=\bigcup_{\gamma\in\Gamma}\gamma E$. Each $\beta_p(X)$ is zero.
+The orbit relation on $X$ admits no invariant Borel probability. Indeed,
+extending such a probability by zero off $X$ would produce an exchangeable
+probability $\mu$ on $\Om$ with $\mu(X)=1$. Equation~\eqref{eq:definetti}
+would instead give $\mu(X)=0$.
+
+Nadkarni's theorem supplies an injective Borel orbit map $f:X\to X$ whose
+defect $C=X\setminus f[X]$ is a complete section. Lemma~\ref{lem:compression}
+makes $C$ null. Since
+\[
+ X=\bigcup_{\gamma\in\Gamma}\gamma C,
+\]
+Proposition~\ref{prop:sigma} makes $X$, and hence $E$, null.
+\end{proof}
+
+\section{Universal Bernoulli nullity}\label{sec:null-ideal}
+
+Fix a section preorder and write $\I$ for its null ideal.
+Call an event \emph{coordinate-sparse} if it is determined by an infinite
+co-infinite set of coordinates. This includes finite-coordinate events,
+whose supports may be enlarged.
+
+\subsection{The theorem on a proper coordinate subset}
+
+\begin{lemma}\label{lem:supported}
+Every coordinate-sparse event in $\I_B$ belongs to $\I$.
+\end{lemma}
+\begin{proof}
+Fix an injection $j$ with co-infinite range. By
+Lemma~\ref{lem:local-spreadability}, the induced preorder $\pre^j$
+satisfies the hypotheses of Theorem~\ref{thm:aux-null}.
+A coordinate-sparse Borel event has the form $j^*E$ for such a $j$
+and a Borel event $E$, and their Bernoulli probabilities agree.
+If $j^*E\in\I_B$, the auxiliary theorem gives $E\eqv^j\varnothing$,
+which means $j^*E\in\I$.
+\end{proof}
+
+\subsection{Agreement of empirical biases}
+
+For an infinite $S\subseteq\N$, enumerated increasingly, let $L_S$ be
+the limiting frequency of ones on $S$, when it exists. Thus $L_{\N}=L$.
+These are partial Borel functions on Borel domains.
+
+\begin{lemma}\label{lem:bias}
+The event that $L$ does not exist is null. For each infinite co-infinite
+$S$, the event that $L$ and $L_S$ do not both exist and agree is null.
+\end{lemma}
+\begin{proof}
+If $S\cup T$ is co-infinite, the event that $L_S,L_T$ do not both exist and
+agree is coordinate-sparse and belongs to $\I_B$ by the ordinary strong
+law. Lemma~\ref{lem:supported} makes it null.
+
+Put $U=2\N$, $W=2\N+1$, $U'=4\N$, $W'=4\N+1$. Apply the preceding
+observation to $(U,U')$, $(U',W')$, and $(W',W)$. Outside a finite union of
+null events, the even and odd frequencies exist and agree. Their common
+value is the full frequency $L$.
+
+For a given co-infinite $S$, choose an infinite $R\subseteq U$ with
+$S\cup R$ co-infinite. If $U\cap S$ is infinite, take $R$ inside it.
+Otherwise split $U\setminus S$ into two infinite sets and take one.
+Apply the observation to $(U,R)$ and $(R,S)$, and combine with the
+preceding conclusion.
+\end{proof}
+
+\subsection{A sparse cover at a fixed bias}
+
+The following lemma is a biased-product form of the two-small-sets
+decomposition of Bartoszy\'nski \cite[Lemmas 1.1--1.2]{Bartoszynski1988}.
+We include its construction because the coordinate supports matter.
+
+\begin{lemma}\label{lem:sparse-cover}
+For $0<p<1$, every Borel $\beta_p$-null event is contained in the union of
+four coordinate-sparse Borel $\beta_p$-null events.
+\end{lemma}
+\begin{proof}
+Let $N$ be null. Choose $F_i\subseteq2^i$ such that
+\begin{equation}\label{eq:prefix-cover}
+ \sum_i\beta_p([F_i])<\infty,\qquad
+ N\subseteq\limsup_i[F_i],
+\end{equation}
+where $[F_i]=\{x:x\upharpoonright i\in F_i\}$. To do this, take open
+covers of $N$ with summable measures, partition each into prefix cylinders,
+and group all the resulting strings by length. Each point of $N$ occurs
+at unbounded lengths: every fixed prefix cylinder has positive probability,
+whereas the cover measures tend to zero. Subadditivity gives the sum in
+\eqref{eq:prefix-cover}.
+
+Put $a_n=\min(p,1-p)^n$, and choose positive summable $\epsilon_k$.
+Recursively choose $n_0=0$ and
+\[
+ n_k<m_k<n_{k+1},\qquad
+ a_{n_k}^{-1}\sum_{i\ge m_k}\beta_p([F_i])<\epsilon_k,\qquad
+ a_{m_k}^{-1}\sum_{i\ge n_{k+1}}\beta_p([F_i])<\epsilon_k.
+\]
+Let $J_k$ consist of the patterns on $[n_k,n_{k+1})$ compatible with an
+element of $F_i$ for some $m_k\le i<n_{k+1}$. Compatibility means agreement
+on the part of the block before $i$. Let $J'_k$ consist of the patterns on
+$[m_k,m_{k+1})$ compatible with an element of $F_i$ for some
+$n_{k+1}\le i<m_{k+1}$.
+
+Deleting the first $n$ coordinates from a prefix condition increases its
+product probability by at most $a_n^{-1}$. Indeed, each retained pattern
+has a compatible initial pattern of probability at least $a_n$.
+Subadditivity therefore bounds each block event for $J_k$ or $J'_k$ by
+$\epsilon_k$. Both limsup events are null by the first Borel--Cantelli
+lemma. They cover $N$, since the two families of ranges for $i$ partition
+all sufficiently large prefix lengths.
+
+Finally, split each limsup into hits on even-indexed blocks and hits on
+odd-indexed blocks. This gives four null events. Each is determined by
+infinitely many nonempty blocks and omits infinitely many nonempty blocks.
+They are coordinate-sparse.
+\end{proof}
+
+\begin{lemma}[Fixed-bias localization]\label{lem:localization}
+If $\beta_p(N)=0$, for any $p\in[0,1]$, then
+\[
+ N\cap\{L\text{ exists and }L=p\}\in\I.
+\]
+\end{lemma}
+\begin{proof}
+For an interior bias, cover $N$ by the four sets $M_j$ from
+Lemma~\ref{lem:sparse-cover}, supported on co-infinite sets $S_j$.
+Each event
+\[
+ M_j\cap\{L_{S_j}\text{ exists and }L_{S_j}=p\}
+\]
+is coordinate-sparse and belongs to $\I_B$. At bias $p$ this follows from
+nullity of $M_j$; at every other bias it follows from the strong law.
+Lemma~\ref{lem:supported} makes these events null. Lemma~\ref{lem:bias}
+identifies each $L_{S_j}$ with $L$ outside a null event. Finite-union closure
+proves the assertion.
+
+For $p=0$, nullity of $N$ means $0^{\N}\notin N$. Every member of
+$N\cap\{L=0\}$ therefore has a one on either the even or the odd
+coordinates. Outside a null event, both subsequences have limit zero by
+Lemma~\ref{lem:bias}. On either support, the event of limit zero and at
+least one one is universally Bernoulli-null, so Lemma~\ref{lem:supported}
+applies. The proof for $p=1$ uses a zero instead.
+\end{proof}
+
+\subsection{The global null theorem}
+
+\begin{theorem}\label{thm:universal-nullity}
+Every section preorder satisfies $\I_B\subseteq\I_{\pre}$.
+In particular, universal Bernoulli nullity implies nullity in the section preorder.
+\end{theorem}
+\begin{proof}
+Fix $E\in\I_B$. The map $(p,y)\mapsto\beta_p(E_y)$ is Borel by
+Borel-kernel integration, or directly by a monotone-class argument starting
+with cylinders. Define
+\[
+ Z=\{y:L(y)\text{ exists and }\beta_{L(y)}(E_y)>0\}.
+\]
+For each $p$, the strong law gives $L(y)=p$ almost surely under $\beta_p$,
+and Fubini gives
+\[
+ 0=\beta_p(E)=\int\beta_p(E_y)\,d\beta_p(y).
+\]
+Hence $Z\in\I_B$. Its odd-coordinate lift is null by
+Lemma~\ref{lem:supported}.
+
+Let $G$ say that the even and odd subsequences both converge to the same
+bias and that the odd subsequence is not in $Z$. Lemma~\ref{lem:bias} and
+the preceding paragraph imply $G^c\in\I$.
+Fix an arbitrary odd sequence $y$. If $L(y)$ does not exist or $y\in Z$,
+then $(E\cap G)_y$ is empty. Otherwise put $p=L(y)$. By the definition of
+$Z$, $\beta_p(E_y)=0$, and
+\[
+ (E\cap G)_y=E_y\cap\{x:L(x)\text{ exists and }L(x)=p\}.
+\]
+Lemma~\ref{lem:localization} makes this section null. Every section is
+therefore null. Conglomerability makes $E\cap G$ null, and
+$E\subseteq(E\cap G)\cup G^c$ makes $E$ null.
+This proves the theorem.
+\end{proof}
+
+Each cover in Lemma~\ref{lem:localization} proves a comparison for a fixed
+section. The global Borel event $G$ is defined directly from the kernel
+$(p,y)\mapsto\beta_p(E_y)$ and the empirical limit.
+
+\begin{corollary}\label{cor:convergence}
+In every section preorder,
+\[
+ \left\{x:\lim_{n\to\infty}\frac1n\sum_{k<n}x_k
+             \text{ does not exist}\right\}\eqv\varnothing.
+\]
+If $E\in\I_B$, the event that $E$ occurs on at least one of countably many
+fixed row subsequences is also null.
+\end{corollary}
+\begin{proof}
+The first event belongs to $\I_B$ by the strong law. For the second, each
+row event has $\beta_p$-probability zero for every $p$, so their countable
+union belongs to $\I_B$. Apply Theorem~\ref{thm:universal-nullity}.
+\end{proof}
+
+\section{Universal comparison and spreadability}\label{sec:full}
+
+We now prove the comparison assertion in Theorem~\ref{thm:universal}.
+The required implication holds under the following hypotheses.
+
+\begin{theorem}\label{thm:order-from-nullity}
+Let $\pre$ be a positive, cancellative preorder on $\B$ satisfying
+permutation invariance (P4). If $\I_B\subseteq\I_{\pre}$, then
+\[
+ E\pre_B F\quad\Longrightarrow\quad E\pre F.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:universal-nullity} supplies the nullity hypothesis for every
+section preorder. Throughout this section we use only the hypotheses of
+Theorem~\ref{thm:order-from-nullity}.
+
+\subsection{One matching for all biases}
+
+We need the following consequence of the measure-free augmenting-path
+construction of Elek and Lippner, in the form presented by Grabowski,
+M\'ath\'e, and Pikhurko \cite[Lemma 3.1 and Theorem 3.3]{GMP2022}.
+
+\begin{lemma}\label{lem:universal-matching}
+Let a countable group act Borelly on a standard Borel space. Let a finite
+symmetric set of group elements define a bipartite Borel graph between
+disjoint Borel sets $A,B$. There is a Borel matching $M$, chosen from the
+graph alone, with the following property. For every invariant Borel
+probability $\mu$ such that $0<\mu(A)=\mu(B)$ and, for some $c>0$, every
+Borel $Y$ in either part satisfies
+\begin{equation}\label{eq:bipartite-expansion}
+ \mu(N(Y))>\tfrac12\mu(A)
+ \quad\text{or}\quad
+ \mu(N(Y))\ge(1+c)\mu(Y),
+\end{equation}
+the matching $M$ covers almost every point of both parts.
+\end{lemma}
+\begin{proof}
+The cited Borel construction gives matchings $M_i$ with no augmenting path
+of length at most $2i-1$. It chooses them without reference to a measure.
+Set $M=\liminf_i M_i$. This is a Borel matching.
+For any fixed eligible $\mu$, write $U_i$ for the unmatched part of $A$.
+The estimates in the proof of the cited Theorem 3.3 give
+\[
+ \mu(U_i)\le(1+c)^{-(i-1)/2}\mu(A),\qquad
+ \mu\bigl(\pi_A(M_i\mathbin\triangle M_{i+1})\bigr)
+       \le(i+1)\mu(U_i),
+\]
+and the corresponding bounds on $B$. The sum of the change bounds is finite,
+while the unmatched measure tends to zero. Almost every vertex therefore
+has an eventual match in $M$.
+The same argument applies separately to every eligible measure, with
+the same $M_i$ and $M$. No intersection of uncountably many conull sets is
+required.
+\end{proof}
+
+\begin{lemma}\label{lem:uniform-expansion}
+There is a finite symmetric family $Q$ of coordinate permutations, containing
+the identity, such that for every $0<p<1$ and every Borel $Y\subseteq\Om$,
+\begin{equation}\label{eq:uniform-expansion}
+ \beta_p(QY)\ge\min\{8\beta_p(Y),15/16\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Identify the coordinate set with the free group $\mathbb F_2=\langle a,b\rangle$
+and use the action by left translation. For $0<p<1$, the functions
+\[
+ \varphi_S(x)=\prod_{g\in S}\frac{x_g-p}{\sqrt{p(1-p)}},
+ \qquad \varnothing\ne S\subseteq\mathbb F_2\text{ finite},
+\]
+form an orthonormal basis of $L^2_0(\beta_p)$. Adding the constant function
+gives a basis of $L^2(\beta_p)$. A group element stabilizing a finite
+nonempty $S$ has finite order, so it is the identity. Consequently the
+action on $L^2_0(\beta_p)$ is an orthogonal sum of regular representations.
+
+The average $M$ of the four operators associated with $a,a^{-1},b,b^{-1}$
+has norm at most $\rho=\sqrt3/2$ on this space. One direct proof of the
+regular-representation bound orients the four-regular tree toward an end.
+Each vertex has one parent and three children. Summing
+$2|uv|\le |u|^2/\sqrt3+\sqrt3|v|^2$ over parent--child edges bounds the
+adjacency operator by $2\sqrt3$, and its average by $\rho$.
+
+Choose $n=20$, so $\rho^{2n}=(3/4)^{20}\le1/256$, and let $Q$ consist of
+the words of length at most $n$. If $u=\beta_p(Y)>0$, then $M^n\1_Y$ has
+integral $u$, support in $QY$, and squared norm at most
+$u^2+\rho^{2n}u(1-u)$. Cauchy--Schwarz gives
+\[
+ \beta_p(QY)\ge\frac{u}{u+\rho^{2n}(1-u)}.
+\]
+For $u\le1/16$, the denominator is at most $17/256<1/8$.
+For $u\ge1/16$, the fraction is at least $256/271>15/16$.
+The case $u=0$ is immediate.
+\end{proof}
+
+\subsection{A symmetric selector}
+
+The prescribed-mass construction in Lemma~\ref{lem:prescribed-mass}
+provides a selector that bisects the two events simultaneously.
+
+Let $\sigma$ exchange coordinates $2n$ and $2n+1$ for every $n$, and put
+$D=\{x:\sigma x\ne x\}$. For every interior $p$, $\beta_p(D)=1$: the
+probability that the first $n$ coordinate pairs all agree is
+$(p^2+(1-p)^2)^n$, which tends to zero.
+
+\begin{lemma}[Symmetric bisection]\label{lem:symmetric-bisection}
+For any Borel $E,F$, there are Borel sets $R_0,R_1$ partitioning $D$ with
+$\sigma R_0=R_1$ and, for every $0<p<1$ and $i=0,1$,
+\[
+ \beta_p(R_i)=\frac12,\qquad
+ \beta_p(E\cap R_i)=\frac{\beta_p(E)}2,\qquad
+ \beta_p(F\cap R_i)=\frac{\beta_p(F)}2.
+\]
+\end{lemma}
+\begin{proof}
+The Borel set $V=\{x:x<_{\mathrm{lex}}\sigma x\}$ contains exactly one
+point of each two-point orbit in $D$. Partition $V$ into the sixteen
+cells $V_{\alpha}$ specified by
+\[
+ (\1_E(x),\1_F(x),\1_E(\sigma x),\1_F(\sigma x))=\alpha.
+\]
+Apply Lemma~\ref{lem:prescribed-mass} to choose $K_{\alpha}\subseteq
+V_{\alpha}$ with $\beta_p(K_{\alpha})=\beta_p(V_{\alpha})/2$ for every
+interior $p$. Put $K=\bigcup_{\alpha}K_{\alpha}$ and define
+\[
+ R_0=K\cup\sigma(V\setminus K),\qquad
+ R_1=(V\setminus K)\cup\sigma K.
+\]
+These sets partition $D$ and are exchanged by $\sigma$. If the first and
+third bits of $\alpha$ are $a,c$, that cell contributes
+$(a+c)\beta_p(V_{\alpha})/2$ to $\beta_p(E\cap R_0)$. Summing gives
+$\beta_p(E\cap D)/2=\beta_p(E)/2$. The calculation for $F$ is identical.
+The remaining identities follow by taking complements within $D$.
+\end{proof}
+
+\subsection{Finite covering and matching}
+
+\begin{lemma}\label{lem:two-cover}
+Suppose Borel $A,B$ omit both constant sequences and, for every $0<p<1$,
+\[
+ \beta_p(A)=\beta_p(B)=m_p\ge\frac12,\qquad
+ \beta_p(A\cup\sigma A)=\beta_p(B\cup\sigma B)=1.
+\]
+Then $A\eqv B$.
+\end{lemma}
+\begin{proof}
+Put $T=\{1,\sigma\}$. Take $Q$ from Lemma~\ref{lem:uniform-expansion}
+and let $W=TQ\cup QT$, a finite symmetric family. Form the bipartite graph
+between $A$ and $B$ with edges $x\mapsto wx$ for $w\in W$.
+
+The two parts may overlap in $\Om$. For the matching theorem regard them
+as the disjoint labelled copies $A\times\{0\}$ and $B\times\{1\}$.
+The maps $(x,i)\mapsto(wx,1-i)$ preserve $\beta_p$ times the uniform
+measure on $\{0,1\}$. Thus Lemma~\ref{lem:universal-matching} applies on
+this standard Borel space. The labels are used only for that theorem;
+the resulting pieces are events in the original space.
+
+Fix an interior $p$, write $\mu=\beta_p$, and let $Y$ be a Borel subset of
+one part, with $u=\mu(Y)$. Denote the other part by $C$. Since $TC$ is
+conull and $|T|=2$,
+\[
+ \mu(N(Y))\ge\mu(TQY\cap C)\ge\frac12\mu(QY).
+\]
+For the second inequality, intersect $QY$ with $C$ and $\sigma C$,
+which cover it modulo a null set, and move the latter intersection by
+$\sigma$ into $C$. If $\mu(QY)\ge8u$, we obtain $\mu(N(Y))\ge4u$.
+Otherwise Lemma~\ref{lem:uniform-expansion} gives $\mu(QY)\ge15/16$, so
+\[
+ \mu(N(Y))\ge\mu(QY\cap C)\ge m_p-\frac1{16}>\frac{m_p}{2}.
+\]
+Thus the graph satisfies~\eqref{eq:bipartite-expansion} with $c=1$ for
+every interior bias. Passing to labelled copies scales all the measures
+by $1/2$ and leaves this condition unchanged.
+
+Apply Lemma~\ref{lem:universal-matching} once. Both unmatched sets are
+Borel and null under every interior bias. They omit the constant
+sequences, so they belong to $\I_B$. Partition the matched part of $A$
+by the first $w\in W$ realizing its match. The corresponding images
+partition the matched part of $B$. Permutation invariance and
+Lemma~\ref{lem:calculus}(v) give equivalence of the matched parts.
+Null absorption yields $A\eqv B$.
+\end{proof}
+
+\subsection{Equal Bernoulli profiles and spreadability}
+
+\begin{proposition}\label{prop:equal-profiles}
+If $\beta_p(E)=\beta_p(F)$ for every $p\in[0,1]$, then $E\eqv F$.
+\end{proposition}
+\begin{proof}
+The two constant sequences belong to $E$ and $F$ in exactly the same way.
+Remove their common subset of these sequences and restore it by
+cancellation at the end. We may assume that $E,F$ omit both constants.
+
+Choose $R_0,R_1$ by Lemma~\ref{lem:symmetric-bisection}. For $i=0,1$ put
+\[
+ A_i=R_{1-i}\cup(R_i\cap E),\qquad
+ B_i=R_{1-i}\cup(R_i\cap F).
+\]
+For every interior $p$ their common measure is
+\[
+ \beta_p(A_i)=\beta_p(B_i)=\frac{1+\beta_p(E)}2\ge\frac12.
+\]
+Each set contains $R_{1-i}$, so its union with its $\sigma$-image
+contains $D$ and is conull. Lemma~\ref{lem:two-cover} gives $A_i\eqv B_i$.
+Cancel the common disjoint part $R_{1-i}$ to obtain
+\[
+ R_i\cap E\eqv R_i\cap F,\qquad i=0,1.
+\]
+Finite pasting gives $E\cap D\eqv F\cap D$. The omitted parts are
+universally null: $D$ is conull at interior biases and $E,F$ omit the
+endpoint atoms. Absorb these parts, then restore the common constants.
+\end{proof}
+
+\begin{lemma}[Spreadability]\label{lem:spreadability}
+Every section preorder satisfies
+\[
+ E\eqv t^*E
+ \qquad\text{for every Borel event }E
+ \text{ and every injection }t:\N\to\N.
+\]
+Consequently $E\pre F$ if and only if $t^*E\pre t^*F$.
+\end{lemma}
+\begin{proof}
+Theorem~\ref{thm:universal-nullity} supplies the nullity hypothesis used in this
+section. An injective selection of independent Bernoulli$(p)$ coordinates
+has the same product law, so $\beta_p(t^*E)=\beta_p(E)$ for every $p$.
+Proposition~\ref{prop:equal-profiles} gives $E\eqv t^*E$. Transitivity
+gives the assertion about comparisons.
+\end{proof}
+
+\subsection{Reducing dominance to equality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order-from-nullity}]
+Suppose $e(p):=\beta_p(E)\le\beta_p(F)$ for every $p$. The function $e$
+is Borel by Borel-kernel integration. Lemma~\ref{lem:prescribed-mass}
+gives a Borel $K\subseteq F$, omitting the constant sequences, with
+$\beta_p(K)=e(p)$ for every interior $p$. Put
+\[
+ G=K\cup\bigl(E\cap\{0^{\N},1^{\N}\}\bigr).
+\]
+The endpoint inequalities ensure that the added constant sequences
+belong to $F$, so $G\subseteq F$. The events $G,E$ have the same
+Bernoulli profile, including at $p=0,1$. Hence
+\[
+ E\eqv G\pre F
+\]
+by Proposition~\ref{prop:equal-profiles} and monotonicity.
+
+This completes the proof of Theorem~\ref{thm:order-from-nullity}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+Theorem~\ref{thm:universal-nullity} supplies the nullity hypothesis of
+Theorem~\ref{thm:order-from-nullity}, so every section preorder extends $\pre_B$.
+Lemma~\ref{lem:spreadability} gives the coordinate-selection property
+\eqref{eq:selection}. Proposition~\ref{prop:sigma} therefore makes the
+null ideal of every section preorder a $\sigma$-ideal. None of these arguments
+uses the classification in Section~\ref{sec:classification}.
+\end{proof}
+
+
+\section{What the hypotheses exclude}\label{sec:scope}
+
+\subsection{Several biases and intersections}
+
+For distinct $p,q$, the section preorder $\pre_{\{p,q\}}$ satisfies all
+four base axioms and is nontrivial. Proposition~\ref{prop:WI-singleton}
+gives explicit events violating weak independence. Thus the new axiom
+excludes a genuine class of models allowed by the other hypotheses.
+It also means that the class of prognostics is not closed under
+intersections. The intersection of $\pre_p$ and $\pre_q$ is
+$\pre_{\{p,q\}}$, which fails~\eqref{eq:WI}.
+The minimum section preorder in Corollary~\ref{cor:minimum} is therefore
+not a prognostic in the refined terminology. Distinct Bernoulli
+prognostics are incomparable under inclusion of their comparison
+relations, so the refined class has no least member.
+
+\subsection{Finite-coordinate weak independence is insufficient}
+
+\begin{proposition}\label{prop:finitary-insufficient}
+Let $\varnothing\ne P\subseteq(0,1)$. The order $\pre_P$ satisfies
+weak independence whenever both events depend on only finitely many
+coordinates, even if $P$ has more than one member.
+\end{proposition}
+\begin{proof}
+Every nonempty finite-coordinate event has positive probability at
+every bias in $(0,1)$. Such an event is null for $\pre_P$ exactly when
+it is empty. Nonempty events on disjoint coordinate sets can be
+realized simultaneously. Thus if $E\cap F$ is null, one of $E,F$ is
+empty and hence null.
+\end{proof}
+
+The empirical-limit events in the proof of
+Proposition~\ref{prop:WI-singleton} depend on infinitely many coordinates.
+They distinguish biases that no finite-coordinate nullity test can
+distinguish. This is why the theorem states weak independence for Borel
+events rather than only for finite observations.
+
+\subsection{Exchangeability does not imply conglomerability}
+
+An exchangeable numerical law need not induce a section preorder.
+For example, let
+\[
+ \mu=\tfrac12\delta_{0^{\N}}+\tfrac12\delta_{1^{\N}},\qquad
+ A=\{x:x_0=x_1\},\qquad B=\{x:x_0=1\}.
+\]
+For every odd sequence $y$, the sections are
+$A_y=\{x:x_0=y_0\}$ and $B_y=\{x:x_0=1\}$. Both have
+$\mu$-probability $1/2$. Conglomerability in both directions
+would imply $A\eqv B$, but $\mu(A)=1$ and $\mu(B)=1/2$.
+
+The de Finetti representation starts with a countably additive
+exchangeable law and represents it by a mixing probability on biases.
+Theorem~\ref{thm:set-classification} starts with a section preorder and
+represents it by a set of biases, using unanimous comparisons.
+Theorem~\ref{thm:main} then selects a single bias. In (P6), substituting
+an odd sequence into an event leaves the comparison rule for the even
+sequence unchanged. Conditioning an exchangeable mixture can change
+its distribution of biases, so it is a different operation.
+
+\subsection{Weak independence does not replace conglomerability}
+
+The following example also satisfies total comparability. It shows that
+weak independence and symmetry alone do not give the theorem, even when
+one allows Borel rearrangements within finite-permutation orbits.
+
+\begin{proposition}\label{prop:ultrafilter}
+There is a nontrivial total preorder on $\B$ satisfying positivity,
+cancellation, permutation invariance, and weak independence that is not
+induced by any Bernoulli law and fails conglomerability.
+It is invariant under every Borel bijection between events that sends
+each sequence to a finite coordinate permutation of itself.
+\end{proposition}
+\begin{proof}
+Choose pairwise distinct $p_n\in(0,1)$ and a free ultrafilter
+$\mathcal U$ on $\N$. Define
+\[
+ E\pre_{\mathcal U}F\quad\Longleftrightarrow\quad
+ \{n:\beta_{p_n}(E)\le\beta_{p_n}(F)\}\in\mathcal U.
+\]
+Reflexivity, transitivity, positivity, cancellation, and permutation
+invariance follow pointwise and from the filter properties. Totality
+follows because an ultrafilter contains one side of every partition
+into a set and its complement. Nontriviality follows since
+$\beta_{p_n}(\Om)>0$ for every $n$.
+
+An event $E$ is null exactly when
+$Z_E=\{n:\beta_{p_n}(E)=0\}$ belongs to $\mathcal U$.
+For $E,F$ on the even and odd coordinates, respectively,
+$Z_{E\cap F}=Z_E\cup Z_F$ by Bernoulli independence.
+An ultrafilter contains a finite union only if it contains one of the
+sets, proving weak independence.
+
+For every $p\in[0,1]$, at most one $p_n$ equals $p$. Consequently
+$B_{\{p\}}$ is null for $\pre_{\mathcal U}$, whereas it has
+$\beta_p$-probability one. No Bernoulli law induces this order.
+To see the failure of (P6) directly, let
+\[
+ W=\{x\oplus y:L(x),L(y)\text{ exist and }L(x)=L(y)\}.
+\]
+Every section $W_y$ is empty or some $B_{\{p\}}$, hence null.
+But $\beta_{p_n}(W)=1$ for every $n$, so $W\eqv_{\mathcal U}\Om$.
+Conglomerability would incorrectly make $W$ null.
+
+Finally, a Borel orbit bijection preserves each $\beta_{p_n}$.
+Indeed, partition its domain by the first finite permutation in a
+fixed enumeration that implements the map. The pieces and their
+images are Borel and disjoint; countable additivity and permutation
+invariance give equal measures. The defining comparisons under
+$\mathcal U$ are therefore preserved as well.
+\end{proof}
+
+This example uses no numerical representation assumption for the
+preorder. Its null ideal is not a $\sigma$-ideal: each $B_{\{p_n\}}$
+is null, but $B_{\{p_n:n\in\N\}}$ is conull. The section axiom in
+the characterization theorem excludes precisely this example, without
+adding an explicit countable-union axiom.

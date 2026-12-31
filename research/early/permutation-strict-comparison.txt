@@ -1,0 +1,163 @@
+Permutation prognostics: sparse envelopes and strict comparison
+26 October 2026
+
+Status
+These intermediate arguments prove additional consequences of the
+permutation axioms. Full equality, including arbitrary equal-profile
+events, is now proved by a different argument in
+permutation-full-equality.txt. The arguments below are not needed by
+that proof and have not been incorporated into the manuscript.
+
+Notation and established inputs
+Omega=2^N, beta_p is the iid Bernoulli(p) law, L is the empirical limit
+where it exists, and L_S is the empirical limit on an enumerated infinite
+coordinate set S. A permutation prognostic Q has positivity, cancellation,
+eventwise invariance under all coordinate bijections, and dyadic
+conglomerability. We use the following established results from v2:
+
+(N) Every universally Bernoulli-null Borel event is Q-null.
+(L) On a common co-infinite coordinate support, Bernoulli dominance implies Q.
+(C) L and L_S agree and exist outside a universally Bernoulli-null event.
+
+We also use the controlled-permutation lemma proved in
+permutation-order-investigation.txt: a Borel permutation of a variable
+coordinate block, chosen from the fixed complementary block, preserves
+every event's Q-equivalence class.
+
+1. Borel bias-dependent permutations preserve Q-equivalence
+
+Let p -> pi_p be a Borel map from [0,1] to Sym(N). Define
+T(H)=rho_{pi_{L(H)}}(H), assigning an arbitrary default to L when undefined.
+Then T^(-1)E is Q-equivalent to E for every Borel E. No global bijectivity
+of the displayed default extension T is needed.
+
+Factorization detail. Fix N=A disjoint-union B disjoint-union C, each block
+infinite. Every permutation pi is a product of two involutions, with the
+involutions chosen Borelly from pi. On each pi-orbit, choose its least
+coordinate a. Write orbit coordinates as pi^k(a), using k in Z for an
+infinite orbit and k modulo the cycle length for a finite orbit. The maps
+pi^k(a) -> pi^(-k)(a) and pi^k(a) -> pi^(1-k)(a) are involutions whose
+product is pi. The definitions do not depend on the representative k on
+a finite cycle, and are Borel by countable searches over integer k.
+
+Split the disjoint transpositions of each involution into three classes:
+  class AB: all transpositions inside A union B;
+  class AC: transpositions between A and C, and those inside C;
+  class BC: transpositions between B and C.
+These classes partition all its transpositions. Their products each fix
+one of the three blocks pointwise. Thus pi_p has a Borel factorization
+into six permutations, each fixing one fixed infinite block pointwise.
+Order the factors to respect the convention for rho-composition.
+
+For a factor fixing, say, C, use L_C(H), not L(H), as its parameter.
+This defines a controlled coordinate permutation on A union B, hence a
+Q-preserving Borel bijection. It preserves each beta_p, since conditioned
+on C the other coordinates still have product law beta_p. For beta_p-a.e.
+H, all L_C values and L values encountered in the finite composition
+equal p. The composition consequently agrees with T beta_p-a.e., for
+every p. The disagreement set is Borel and universally null. Input (N)
+therefore transfers its Q-invariance to T.
+
+2. Sparse envelope lemma at a fixed bias
+
+Fix 0<p<1, epsilon>0, and Borel E_1,...,E_r. There is an infinite
+co-infinite S and S-measurable Borel A_i,B_i such that
+  A_i subset E_i subset B_i modulo beta_p-null sets,
+  beta_p(B_i minus A_i) < epsilon for all i.
+
+Proof. Let tau_n flip bit n, and put
+  I_n^i(p)=beta_p(E_i symmetric-difference tau_n^(-1)E_i).
+Write R=max(p/(1-p),(1-p)/p). Each I_n^i(p) tends to zero. Indeed, an
+indicator can be approximated in L1(beta_p) by a cylinder indicator g;
+when g ignores bit n, its discrepancy after tau_n is zero and the error
+is at most (1+R) times the original L1 approximation error.
+
+Choose omitted coordinates n_1<n_2<... with gaps at least two and
+  sum_i I_{n_k}^i(p) < epsilon * 2^(-k-1) * (1+R)^(-(k-1)).
+Put J={n_k:k>=1} and S=N minus J. For a finite F subset J write tau_F for
+the simultaneous flips. Let G be the event that, for every i and every
+finite F subset J, membership in E_i is unchanged by tau_F.
+
+If membership changes for some F, along its increasing flip path there
+is a first edge at some n_k. Taking the union over all prior flip subsets
+H subset {n_1,...,n_{k-1}}, quasi-invariance gives
+  beta_p(G^c)
+    <= sum_k (1+R)^(k-1) * sum_i I_{n_k}^i(p)
+    < epsilon.
+Here a flip of |H| coordinates has Radon-Nikodym ratio bounded by R^|H|,
+and sum_H R^|H|=(1+R)^(k-1).
+
+Both G and G intersect E_i are invariant under all finite flips in J.
+Condition on S. Kolmogorov's zero-one law on J says that their conditional
+probabilities are zero or one. On almost every S-fibre on which G has
+conditional probability one, the conditional probability alpha_i of E_i
+is consequently zero or one. Define A_i={alpha_i=1} and B_i={alpha_i>0},
+as events on S. Their sandwich errors have beta_p measure zero, and their
+gap lies in the set of S-fibres where G has conditional probability zero.
+This proves the bounds. Borel kernel integration makes A_i,B_i Borel.
+
+3. Uniform Borel version after bias-dependent relabeling
+
+Given Borel E_1,...,E_r and a strictly positive Borel epsilon(p) on (0,1),
+there is one Borel bias-dependent coordinate relabeling T and events
+A_i,B_i supported on the even coordinates such that
+  A_i subset T^(-1)E_i subset B_i modulo universal Bernoulli nullity,
+  beta_p(B_i minus A_i) < epsilon(p) for 0<p<1,
+and the envelopes agree with E_i at both endpoint laws.
+
+Proof details for measurability. The influences I_n^i(p) are Borel kernel
+integrals. Choose n_k(p) to be the least admissible coordinate in the
+previous proof, with n_k>=n_{k-1}+2. This is a Borel N-valued choice at
+each stage, since the admissible set is nonempty for every interior p.
+The enumerations n_k(p) of J_p and s_k(p) of its complement are Borel.
+Choose pi_p with pi_p(n_k(p)) the k-th odd coordinate and pi_p(s_k(p))
+the k-th even coordinate. Then E_i(rho_{pi_p}H) has its sparse envelopes
+on the fixed even support.
+
+For an even sequence x let
+  alpha_i(p,x)=integral 1_{E_i}(rho_{pi_p}(x plus y)) d beta_p(y).
+This is jointly Borel in (p,x). On an even sequence whose limit p exists
+in (0,1), define the lower envelope by alpha_i(p,x)=1 and the upper by
+alpha_i(p,x)>0. At limit zero or one, use the truth value of E_i at the
+corresponding constant full sequence. Use any fixed default when the
+even limit fails to exist. These are Borel, even-supported events.
+
+Under beta_p the full and even limits equal p almost surely. The fixed-p
+lemma therefore proves both the universal-null sandwich and the desired
+probability gaps. Section 1 proves T^(-1)E_i Q-equivalent to E_i.
+
+4. Strict-profile comparison theorem
+
+If beta_p(E)<beta_p(F) for every 0<p<1, and beta_p(E)<=beta_p(F) at
+p=0,1, then E <=_Q F in every permutation prognostic.
+
+Proof. Write e(p)=beta_p(E), f(p)=beta_p(F), and apply Section 3 to E,F
+with epsilon(p)=(f(p)-e(p))/3. Let B_E be the upper envelope of E and
+A_F the lower envelope of F. For every interior p,
+  beta_p(B_E) <= e(p)+epsilon(p)
+                  < f(p)-epsilon(p) <= beta_p(A_F).
+The endpoint inequalities hold because the envelopes are exact there.
+The two envelopes have a common co-infinite support, so input (L) gives
+B_E <=_Q A_F. The universal-null sandwich and Section 1 give
+  E ~ T^(-1)E <= B_E <= A_F <= T^(-1)F ~ F.
+
+5. Fixed-bias corollary, with a shorter proof
+
+If beta_p(E)<beta_p(F), then
+  E intersect {L=p} <=_Q F intersect {L=p}.
+For 0<p<1, choose simultaneous fixed-p sparse envelopes from Section 2
+with epsilon less than one third of the probability gap. Intersect both
+envelopes with {L_S=p}. Their profiles vanish at all other biases, so
+input (L) compares the upper E envelope with the lower F envelope.
+The sandwich errors become universally null after intersection with
+{L=p}; use (C) to replace L_S by L. Endpoints follow directly from (N).
+
+Remaining issue
+Sections 4 and 5 do not compare equal-profile events that differ on a
+set of positive Bernoulli measure. In particular, arbitrarily accurate
+envelopes cannot be replaced by a limiting comparison without proving
+an additional consequence of the axioms. No continuity or countable
+pasting of nonnull comparisons has been assumed in the above arguments.
+
+These new lemmas should be audited before any manuscript incorporation.
+The manuscript itself has not been edited.

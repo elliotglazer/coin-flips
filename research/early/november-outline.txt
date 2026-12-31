@@ -1,0 +1,57 @@
+Prognostics in the November 2, 2026 context note
+
+Edited mathematical extract. The scope here is the earlier Borel version of the problem. Weak independence and nontriviality were added later.
+
+Current mathematical formulation in the prior project
+
+The objects are preorders on all Borel events in binary sequence space.
+The current axioms are positivity, cancellation by a common disjoint event,
+eventwise invariance under every coordinate permutation, and dyadic
+conglomerability. The last axiom says that E_y <= F_y for every fixed odd
+subsequence y implies E <= F, where sections are evaluated using the same
+original preorder. This is stronger than ordinary exchangeability.
+
+Unique dissection is not an axiom of the current manuscript. Spreadability
+under all injective coordinate selections is derived, not assumed.
+
+The manuscript states the classification
+
+    E <=_P F iff beta_p(E) <= beta_p(F) for every p in P,
+
+with one unique arbitrary subset P of [0,1] for each prognostic. No
+measurability of P is required. If B_D denotes the event that empirical
+frequency converges to an element of the Borel set D, then
+
+    P = {p : B_{ {p} } is not null},
+    E <= F iff B_{ {p : beta_p(E) > beta_p(F)} } is null.
+
+Thus the null ideal determines the whole order. The minimum order is
+unanimity over every Bernoulli bias, and the minimum null ideal consists
+of the events null under every Bernoulli product law. The nontrivial total
+orders correspond to single biases. The current convergence corollary
+makes FAILURE of empirical-frequency convergence null.
+
+Proof methods
+
+1. Three tracks establish countable closure of nullity from finite order
+   rules and sectionwise reasoning. For a disjoint union A of null B_n,
+   each track has a first row hitting A and an index of the B_n hit there.
+   At most two tracks can uniquely maximize either of these two ranks.
+   On a nonextremal track, fixing the other tracks bounds both ranks by
+   finite numbers. Its section then lies in a finite union of null events.
+
+2. Six tracks eliminate the defect of an injective Borel orbit map.
+   Two ranks bound the first defect hit and the branch indices needed to
+   implement finitely many orbit moves. The finite track count produces
+   two disjoint equivalent copies inside a purportedly equivalent event,
+   and cancellation forces nullity. The dependence of the branch cutoff
+   on the first-hit cutoff is handled after fixing the competing tracks.
+
+3. De Finetti and Nadkarni convert universal Bernoulli nullity into an orbit
+   compression problem. A sparse-cover argument transfers nullity from
+   proper coordinate subsets to arbitrary Borel events.
+
+4. A Borel matching, chosen independently of the bias, gives equivalence
+   of events with identical Bernoulli profiles. Symmetric bisection and
+   cancellation handle overlaps. Repeated trials and conglomerability
+   then reconstruct the representing set of biases from nullity.

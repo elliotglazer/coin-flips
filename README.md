@@ -1,15 +1,30 @@
 # Borel prognostics and Bernoulli probability
 
-[21-page manuscript](borel-prognostics.pdf) · [TeX](borel-prognostics.tex) · [Project scope](PROJECT.md)
+[Read the paper](borel-prognostics.pdf) · [TeX](borel-prognostics.tex) · [Lean theorems](BorelPrognostics/Prognostics/Borel/Characterization.lean) · [Verification](RELEASE.md) · [Research notes](RESEARCH.md)
 
-The manuscript proves that section preorders on codable Borel events are unanimous comparisons over unique sets of Bernoulli biases. Weak independence and nontriviality together select one bias.
+For a sequence of binary trials, which qualitative comparisons between events determine a unique probability law?
 
-## Lean project
+**Theorem 1.2.** On the codable Borel events of $2^{\mathbb N}$, a preorder satisfying the six axioms in Definition 1.1 is exactly comparison by a unique Bernoulli product law. The axioms imply total comparability.
 
-- [Original archive](BorelPrognostics.zip) and [build instructions](BorelPrognostics/README.md)
-- [Definitions](BorelPrognostics/Prognostics/Borel/Basic.lean), [main theorems](BorelPrognostics/Prognostics/Borel/Characterization.lean) and [sample use](BorelPrognostics/Example.lean)
-- [Source audit commands](BorelPrognostics/AuditBorel.lean) and [original check record](BorelPrognostics/Verification.txt)
+**Theorem 1.3.** Drop weak independence and nontriviality. Each remaining order takes the form
 
-This is the original Lean release for the earlier Borel theorem. It uses ordinary Mathlib measurable sets and classical choice. The choice-free claim about codable events in the supplied manuscript is a separate proof obligation.
+$$
+ E\preceq F\quad\Longleftrightarrow\quad
+ \forall p\in P\ \ \beta_p(E)\le\beta_p(F)
+$$
 
-**Private intake.** The attached PDF and the TeX rebuild agree in extracted text and all 21 page images. The original 103 Lean project files have been checked against the ZIP and its internal checksums. The Protocol A audit is in progress.
+for a unique $P\subseteq[0,1]$. To recover $P$, test which singleton limiting-frequency events are nonnull. The empty parameter set gives the relation accepting every comparison.
+
+## Reading the proof
+
+- [Scope and hypotheses](PROJECT.md) and [argument by claim](verification/ARGUMENT.md)
+- [External theorems and applications](verification/SOURCES.md) and [a direct compression proof for §5](verification/ORBIT.md)
+- [Objections and resolutions](FINDINGS.md) and [reproduction commands](verification/COMPUTATIONS.md)
+
+## Lean companion
+
+The [original ZIP](BorelPrognostics.zip) and its [unpacked project](BorelPrognostics/README.md) contain the classical Borel classification in Lean 4.30.0. Start with the [definitions](BorelPrognostics/Prognostics/Borel/Basic.lean), [example](BorelPrognostics/Example.lean) and [statement audit](verification/lean/README.md).
+
+The formal development uses classical choice. The paper's ZF argument works with specified codes. Corollary 8.8 uses countable choice for sets of reals to obtain ordinary countable additivity. These distinctions matter when comparing the paper and the formalization.
+
+**Private working edition.** The paper, source and Lean archive are preserved unchanged. The proof ledger and historical handoff are available. The fresh Lean build is in progress. No release tag has been assigned.

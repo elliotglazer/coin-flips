@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Weak independence selects a Bernoulli bias}
+\author{Prognostic analysis}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the event order obtained by intersecting the probability
+comparisons of a set of Bernoulli laws. Weak independence on the even
+and odd coordinates holds exactly when the set of biases has at most
+one element. Nontriviality then selects a unique law. A dyadic frequency
+test gives the separating events, including at the two endpoint biases.
+\end{abstract}
+
+Work in ZF on $\Omega=\{0,1\}^{\mathbb N}$, with $\mathbb N$ starting at
+zero. Use events given by Borel codes. Take as data, for each
+$r\in[0,1]$, a normalized countably additive probability $\beta_r$ on
+these events with the independent Bernoulli$(r)$ finite coordinate laws.
+Assume that pulling a coded event back to the even or odd subsequence
+preserves its probability and that events on the two halves are
+independent under each $\beta_r$. These are the product-law properties
+used below. All the countable operations in the proof have specified
+sequences of codes.
+
+For any set $P\subseteq[0,1]$, let $E\preceq_P F$ mean that
+$\beta_r(E)\leq\beta_r(F)$ for every $r\in P$. An event is \emph{null}
+if it compares below $\varnothing$. Weak independence says that if
+$E$ is supported on the even coordinates, $F$ on the odd coordinates,
+and $E\cap F$ is null, then at least one of $E,F$ is null. A coordinate
+set supports an event if agreement on it determines membership.
+The order is nontrivial if $\Omega$ does not compare below
+$\varnothing$.
+
+\begin{lemma}\label{lem:frequency}
+For each $a\in[0,1]$ there is a coded Borel event $C_a$ with
+$\beta_r(C_a)=\mathbf{1}_{\{a\}}(r)$ for every $r\in[0,1]$.
+\end{lemma}
+\begin{proof}
+Let $U_k=2^{-k}\sum_{i<2^k}x_i$, and let $C_a$ be the event
+$U_k\to a$. For each integer $m\geq1$ the event $|U_k-a|>1/m$ is a
+specified finite union of cylinders. Taking the event on which, for
+each $m$, eventually $|U_k-a|\leq1/m$ gives a code for $C_a$.
+Under $\beta_r$ the expectation of $U_k$ is $r$. Expanding the
+centered square, the off-diagonal terms have expectation zero by finite
+independence, and each diagonal term contributes $r(1-r)$. Hence
+\[
+ \mathbb E_r (U_k-r)^2=2^{-k}r(1-r).
+\]
+On $|U_k-r|>1/m$ the square is greater than $1/m^2$.
+Countable subadditivity therefore bounds the probability of any
+such deviation at some $k\geq K$ by $m^2r(1-r)2^{1-K}$.
+Let $K$ increase. Infinitely many deviations have probability zero
+for each $m$. Their union over the positive integers is null, so
+$\beta_r(C_r)=1$. Distinct limits give disjoint events $C_a,C_r$.
+The same calculation applies when $r$ is $0$ or $1$.
+\end{proof}
+
+\begin{theorem}\label{thm:selection}
+The order $\preceq_P$ satisfies weak independence if and only if
+$P$ has at most one element. It satisfies both weak independence and
+nontriviality if and only if $P$ is a singleton. Its unique bias is
+determined by the order.
+\end{theorem}
+\begin{proof}
+If $P$ is empty, every event is null and the order is trivial.
+For $P=\{r\}$, independence on the two halves gives
+$\beta_r(E\cap F)=\beta_r(E)\beta_r(F)$. If this is zero, one factor
+vanishes. Normalization gives nontriviality.
+
+Suppose $p,q\in P$ are distinct. Pull $C_p$ back along the projection
+to the even coordinates to get $E$, and pull $C_q$ back to the odd
+coordinates to get $F$. The lemma and the marginal laws give
+$\beta_r(E)=\mathbf{1}_{\{p\}}(r)$ and
+$\beta_r(F)=\mathbf{1}_{\{q\}}(r)$. At each $r$, at least one event
+has probability zero, so their intersection has probability zero.
+Yet $E$ has probability one at $p$ and $F$ has probability one at
+$q$. This violates weak independence. Finally, $C_a$ is nonnull for
+$\preceq_P$ exactly when $a\in P$. In particular two different biases
+cannot induce the same nontrivial single-bias order.
+\end{proof}
+
+The hypothesis giving the order as $\preceq_P$ is essential to the
+scope of this argument. The representation of an arbitrary prognostic
+by such a $P$ is a separate theorem in \emph{Prognostic analysis}.
+\end{document}

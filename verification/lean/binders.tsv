@@ -1,0 +1,166 @@
+anchor	binder	name	bin	type_or_meaning	tex_lines
+L17	explicit	r	SOURCE	Ranking restricted to Borel comparisons	66-115
+L17.refl	field	refl	SOURCE	reflexivity	77-81
+L17.refl	implicit	E	TYPING	Event	77-81
+L17.refl	arrow	hE	SOURCE	MeasurableSet E	77-81
+L17.trans	field	trans	SOURCE	transitivity	77-81
+L17.trans	implicit	E	TYPING	Event	77-81
+L17.trans	implicit	F	TYPING	Event	77-81
+L17.trans	implicit	G	TYPING	Event	77-81
+L17.trans	arrow	hE	SOURCE	MeasurableSet E	77-81
+L17.trans	arrow	hF	SOURCE	MeasurableSet F	77-81
+L17.trans	arrow	hG	SOURCE	MeasurableSet G	77-81
+L17.trans	arrow	hEF	SOURCE	r E F	77-81
+L17.trans	arrow	hFG	SOURCE	r F G	77-81
+L17.pos	field	pos	SOURCE	positivity	84
+L17.pos	implicit	E	TYPING	Event	84
+L17.pos	arrow	hE	SOURCE	MeasurableSet E	84
+L17.cancel	field	cancel	SOURCE	cancellation	85-88
+L17.cancel	implicit	D	TYPING	Event	85-88
+L17.cancel	implicit	E	TYPING	Event	85-88
+L17.cancel	implicit	F	TYPING	Event	85-88
+L17.cancel	arrow	hD	SOURCE	MeasurableSet D	85-88
+L17.cancel	arrow	hE	SOURCE	MeasurableSet E	85-88
+L17.cancel	arrow	hF	SOURCE	MeasurableSet F	85-88
+L17.cancel	arrow	hDE	SOURCE	Disjoint D E	85-88
+L17.cancel	arrow	hDF	SOURCE	Disjoint D F	85-88
+L17.perm	field	perm	SOURCE	eventwise tie	89-90
+L17.perm	explicit	σ	SOURCE	Equiv.Perm ℕ	89-90
+L17.perm	implicit	E	TYPING	Event	89-90
+L17.perm	arrow	hE	SOURCE	MeasurableSet E	89-90
+L17.cong	field	cong	SOURCE	conglomerability	97-100
+L17.cong	implicit	E	TYPING	Event	97-100
+L17.cong	implicit	F	TYPING	Event	97-100
+L17.cong	arrow	hE	SOURCE	MeasurableSet E	97-100
+L17.cong	arrow	hF	SOURCE	MeasurableSet F	97-100
+L17.cong	arrow	sections	SOURCE	∀ y : Board, r (sect E y) (sect F y)	97-100
+L17.cong	universal	y	TYPING	Board, one fixed odd input	97-100
+L18	explicit	r	SOURCE	Ranking restricted to Borel comparisons	91-96
+L18	field	wi	SOURCE	two-half test	91-96
+L18	implicit	E	TYPING	Event	91-96
+L18	implicit	F	TYPING	Event	91-96
+L18	arrow	hE	SOURCE	MeasurableSet E	91-96
+L18	arrow	hF	SOURCE	MeasurableSet F	91-96
+L18	arrow	productNull	SOURCE	r ((even ⁻¹' E) ∩ (odd ⁻¹' F)) ∅	91-96
+L19	explicit	r	SOURCE	Ranking restricted to Borel comparisons	76-115
+L19	parent	toSectionOrder	SOURCE	expand L17 fields	76-115
+L19	field	nontrivial	SOURCE	¬ r Set.univ ∅	76-115
+L19	field	wi	SOURCE	expand L18	76-115
+L31	explicit	r	SOURCE	Ranking restricted to Borel comparisons	91-96
+L31.support	implicit	E	TYPING	Event	91-96
+L31.support	implicit	F	TYPING	Event	91-96
+L31.support	arrow	hE	SOURCE	MeasurableSet E	91-96
+L31.support	arrow	hF	SOURCE	MeasurableSet F	91-96
+L31.support	arrow	hSE	SOURCE	Supported evens E	91-96
+L31.support	arrow	hSF	SOURCE	Supported odds F	91-96
+L31.support	arrow	h0	SOURCE	r (E ∩ F) ∅	91-96
+L14	explicit	s	TYPING	Set ℕ	73-74
+L14	explicit	E	TYPING	Event	73-74
+L14	strict implicit	x	TYPING	Board	73-74
+L14	strict implicit	y	TYPING	Board	73-74
+L14	arrow	h	SOURCE	Set.EqOn x y s	73-74
+L22	explicit	r	SOURCE	Ranking restricted to Borel comparisons	131-151
+L22	explicit	P	TYPING	Set Bias	131-151
+L22	implicit	E	TYPING	Event	131-151
+L22	implicit	F	TYPING	Event	131-151
+L22	arrow	hE	SOURCE	MeasurableSet E	131-151
+L22	arrow	hF	SOURCE	MeasurableSet F	131-151
+L22	universal	p	TYPING	Bias	131-151
+L22	arrow	hp	SOURCE	p ∈ P	131-151
+L23	explicit	r	SOURCE	Ranking restricted to Borel comparisons	1135-1144
+L23	implicit	E	TYPING	Event	1135-1144
+L23	implicit	F	TYPING	Event	1135-1144
+L23	arrow	hE	SOURCE	MeasurableSet E	1135-1144
+L23	arrow	hF	SOURCE	MeasurableSet F	1135-1144
+L23	arrow	hEF	SOURCE	∀ p : Bias, bern p E ≤ bern p F	1135-1144
+L23	universal	p	TYPING	Bias	1135-1144
+L24	explicit	r	SOURCE	Ranking restricted to Borel comparisons	770-801
+L24	implicit	E	TYPING	Event	770-801
+L24	arrow	hE	SOURCE	MeasurableSet E	770-801
+L24	arrow	hE0	SOURCE	∀ p : Bias, bern p E = 0	770-801
+L24	universal	p	TYPING	Bias	770-801
+L40	explicit	r	SOURCE	Ranking restricted to Borel comparisons	144-152
+L40.rhs	unique witness	P	SOURCE	arbitrary Set Bias, expands L22	144-152
+L41	explicit	r	SOURCE	Ranking restricted to Borel comparisons	122-129
+L41.rhs	unique witness	p	SOURCE	Bias	122-129
+L41.rhs	implicit	E	TYPING	Event	122-129
+L41.rhs	implicit	F	TYPING	Event	122-129
+L41.rhs	arrow	hE	SOURCE	MeasurableSet E	122-129
+L41.rhs	arrow	hF	SOURCE	MeasurableSet F	122-129
+L53	implicit	r	SOURCE	Ranking restricted to Borel comparisons	144-152
+L53.rhs	unique witness	P	SOURCE	arbitrary Set Bias, expands L22	144-152
+L54	implicit	r	SOURCE	Ranking restricted to Borel comparisons	122-129
+L54.rhs	unique witness	p	SOURCE	Bias	122-129
+L54.rhs	implicit	E	TYPING	Event	122-129
+L54.rhs	implicit	F	TYPING	Event	122-129
+L54.rhs	arrow	hE	SOURCE	MeasurableSet E	122-129
+L54.rhs	arrow	hF	SOURCE	MeasurableSet F	122-129
+L39	implicit	r	SOURCE	Ranking restricted to Borel comparisons	1135-1144
+L39	explicit	hr	SOURCE	SectionOrder r	1135-1144
+L42	implicit	r	SOURCE	Ranking restricted to Borel comparisons	1313-1345
+L42	explicit	hr	SOURCE	SectionOrder r	1313-1345
+L43	implicit	r	SOURCE	Ranking restricted to Borel comparisons	1347-1365
+L43	explicit	hr	SOURCE	Prognostic r	1347-1365
+L51	implicit	r	SOURCE	Ranking restricted to Borel comparisons	770-801
+L51	explicit	hr	SOURCE	SectionOrder r	770-801
+L52	implicit	r	SOURCE	Ranking restricted to Borel comparisons	1135-1144
+L52	explicit	hr	SOURCE	SectionOrder r	1135-1144
+L42.full	implicit	E	TYPING	Event	1313-1345
+L42.full	implicit	F	TYPING	Event	1313-1345
+L42.full	arrow	hE	SOURCE	MeasurableSet E	1313-1345
+L42.full	arrow	hF	SOURCE	MeasurableSet F	1313-1345
+L42.single	unique witness	p	SOURCE	Bias, singleton expands L22	1313-1345
+L43.rhs	witness	p	SOURCE	Bias, singleton expands L22	1347-1365
+L43.rhs	universal	q	TYPING	Bias	1347-1365
+L43.rhs	implicit	E	TYPING	Event	1347-1365
+L43.rhs	arrow	hE	SOURCE	MeasurableSet E	1347-1365
+L49	explicit	p	TYPING	Bias	122-129
+L49	explicit	E	TYPING	BorelEvent	122-129
+L49	explicit	F	TYPING	BorelEvent	122-129
+L50	explicit	r	SOURCE	BorelPrognostic, expands L45 and L19	122-129
+L50	explicit	E	TYPING	BorelEvent	122-129
+L50	explicit	F	TYPING	BorelEvent	122-129
+L35	explicit	P	TYPING	Set Bias	144-151
+L36	implicit	P	TYPING	Set Bias	1277-1293
+L36	implicit	Q	TYPING	Set Bias	1277-1293
+L05	explicit	p	TYPING	Bias	117-120
+L06	explicit	p	TYPING	Bias	117-120
+L07	explicit	p	TYPING	Bias	117-120
+L08	explicit	p	TYPING	Bias	117-120
+L20	explicit	p	TYPING	Bias	117-120
+L27	explicit	p	TYPING	Bias	137-142
+L46	explicit	p	TYPING	Bias	122-129
+L09	explicit	t	TYPING	ℕ → ℕ	66-81
+L09	explicit	x	TYPING	Board	66-81
+L10	explicit	x	TYPING	Board	66-81
+L11	explicit	x	TYPING	Board	66-81
+L12	explicit	x	TYPING	Board	66-81
+L12	explicit	y	TYPING	Board	66-81
+L13	explicit	E	TYPING	Event	66-81
+L13	explicit	y	TYPING	Board	66-81
+L15	explicit	r	SOURCE	Ranking restricted to Borel comparisons	66-81
+L15	explicit	E	TYPING	Event	66-81
+L16	explicit	r	SOURCE	Ranking restricted to Borel comparisons	66-81
+L16	explicit	E	TYPING	Event	66-81
+L16	explicit	F	TYPING	Event	66-81
+L21	explicit	P	TYPING	Set Bias	131-136
+L25	explicit	b	TYPING	Bool	137-142
+L26	explicit	x	TYPING	Board	137-142
+L26	explicit	n	TYPING	ℕ	137-142
+L28	explicit	D	TYPING	Set Bias	137-142
+L30	explicit	r	SOURCE	Ranking restricted to Borel comparisons	66-74
+L30	explicit	E	TYPING	BorelEvent	66-74
+L30	explicit	F	TYPING	BorelEvent	66-74
+L32	carrier	R	TYPING	BorelEvent → BorelEvent → Prop	108-115
+L32	witness	s	SOURCE	Ranking with L17 and onBorel s = R	108-115
+L33	explicit	P	TYPING	Set Bias	131-136
+L34	explicit	R	SOURCE	BorelSectionOrder, expands L32	144-151
+L45	carrier	R	TYPING	BorelEvent → BorelEvent → Prop	76-115
+L45	witness	r	SOURCE	Ranking with L19 and onBorel r = R	76-115
+L29	carrier	E	TYPING	Event	66-74
+L29	proof	property	SOURCE	MeasurableSet E	66-74
+L47.injective	implicit	p	TYPING	Bias	122-129
+L47.injective	implicit	q	TYPING	Bias	122-129
+L47.injective	arrow	heq	SOURCE	bernoulliPrognostic p = bernoulliPrognostic q	122-129
+L47.surjective	universal	r	SOURCE	BorelPrognostic	122-129
+L47.surjective	witness	p	SOURCE	Bias	122-129

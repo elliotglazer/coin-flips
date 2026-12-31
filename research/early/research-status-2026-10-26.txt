@@ -1,0 +1,60 @@
+Research status, 26 October 2026
+
+Subsequent full-equality result
+The remaining permutation-only full-preorder question is resolved in
+work/permutation-full-equality.txt. It proves
+  perm_min = spr_min = Bernoulli dominance.
+The new ingredients are finite additivity of comparisons derived from
+cancellation, and a Borel symmetric selector that simultaneously bisects
+the two events under every interior Bernoulli law. These allow the
+existing uniform matching argument to work without subsequence copies.
+The result is checked in the final audit in that note. The manuscript
+prognostics_v2.tex has not been edited to include this new result.
+
+Earlier status, retained below for the two preceding results
+
+The two extensions left open by the earlier manuscript now have proofs in
+separate research notes. The earlier outputs have not been overwritten.
+
+1. work/full-preorder/main.tex
+   For positivity, cancellation, eventwise spreadability under all injections,
+   and dyadic conglomerability, the entire minimum preorder equals pointwise
+   Bernoulli dominance. The proof uses the earlier universal-nullity theorem,
+   a uniform free-group expansion bound, and the measure-independent Borel
+   matching construction of Elek-Lippner and Lyons-Nazarov as presented in
+   Grabowski-Mathe-Pikhurko, Lemma 3.1 and Theorem 3.3.
+
+   Checks performed:
+   - The same finite coordinate graph expands for every 0 < p < 1.
+   - The Borel matching is chosen before the measure, not separately for p.
+   - Both unmatched Borel sets omit the constant sequences, so their nullity
+     also holds at p = 0 and p = 1.
+   - The finite equidecomposition has cross-disjoint source/target pieces.
+   - Removing the two independent selectors uses only cancellation, finite
+     pasting on disjoint supports, spreadability, and universal nullity.
+   - Bernoulli dominance reduces to equal profiles by a Borel thinning of a
+     subsequence copy of the larger event.
+
+2. work/permutation-nullity/main.tex
+   With eventwise invariance under all bijections instead of spreadability,
+   positivity, cancellation and dyadic conglomerability still force exactly
+   the Bernoulli universal null ideal in the minimum preorder.
+
+   Checks performed:
+   - The preorder induced on any co-infinite support satisfies the spreadable
+     axioms; unused coordinates are retained when checking conglomerability.
+   - Global convergence and agreement with any fixed co-infinite subsequence
+     follow using finitely many supported null events.
+   - For fixed 0 < p < 1, the biased-product small-set argument gives four
+     co-infinite-supported beta_p-null supersets covering a null set.
+   - Fixed-bias localization handles p = 0 and p = 1 separately.
+   - The bad-section set is Borel and universally null by kernel measurability,
+     the ordinary strong law, and Fubini.
+   - The final sectionwise argument needs no measurable selection of covers
+     and no countable union of prognostically null events.
+
+Both TeX notes compiled successfully in the desktop LaTeX editor.
+
+Scope: the second result concerns the null ideal of the permutation-only
+theory. Equality of its full preorder with the Bernoulli preorder, or derivation
+of eventwise spreadability from that theory, is not claimed here.

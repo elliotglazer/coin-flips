@@ -1,0 +1,250 @@
+Full equality of the permutation and spreadable minimum preorders
+26 October 2026
+
+Theorem
+Let Omega=2^N, and let Q be a preorder on its Borel events satisfying
+positivity, cancellation by a common disjoint event, and eventwise
+invariance under every coordinate permutation. Suppose every Borel event
+null under every Bernoulli product measure beta_p is Q-null. Then
+
+    beta_p(E) <= beta_p(F) for every p in [0,1]  implies  E <=_Q F.
+
+The established permutation-nullity theorem supplies the nullity
+hypothesis for every permutation prognostic. Consequently
+
+    perm_min = spr_min = Bernoulli dominance.
+
+In particular every permutation prognostic is eventwise spreadable.
+Only its minimum is asserted to equal Bernoulli dominance; individual
+prognostics may contain additional comparisons.
+
+Dependencies
+1. The permutation-nullity theorem in outputs/prognostics_v2.tex.
+2. The uniform free-group expansion lemma proved in that manuscript.
+3. The measure-independent Borel matching construction of Elek-Lippner,
+   with the expansion estimates of Lyons-Nazarov, as presented in
+   Grabowski-Mathe-Pikhurko, Lemma 3.1 and Theorem 3.3:
+   https://eprints.lancs.ac.uk/id/eprint/149903/1/current.pdf
+
+The argument below does not use the earlier sparse-envelope or strict-
+comparison notes. The open manuscript has not been changed.
+
+1. Finite additivity of comparisons
+
+If A <=_Q B and C <=_Q D, with A disjoint C and B disjoint D, then
+
+    A union C <=_Q B union D.
+
+Proof. Put X=B intersect C, C'=C minus B, and B'=B minus C.
+Add C' to the first comparison and B' to the second. These additions
+are disjoint from both sides, so cancellation gives
+
+    A union C' <=_Q B union C' = B union C
+                  = B' union C <=_Q B' union D.
+
+The set X is disjoint from both end events: it is contained in C and B,
+whereas A is disjoint C, D is disjoint B, and B',C' omit X. Adding X
+gives the assertion. Induction gives the finite version. Apply it in
+both directions to obtain finite additivity of equivalences.
+
+Thus any finite Borel equidecomposition by coordinate permutations
+gives Q-equivalence. Source pieces must be mutually disjoint, and target
+pieces must be mutually disjoint. No disjointness between the whole
+source and whole target is required.
+
+2. Simultaneous Borel halving
+
+For every Borel C omitting the two constant sequences there is a Borel
+K subset C such that
+
+    beta_p(K) = beta_p(C)/2   for every p in [0,1].
+
+Let z:Omega->[0,1] be the continuous injection
+z(x)=sum_{n>=0} 2*x_n/3^(n+1). Put
+
+    h(p,t)=beta_p(C intersect {z<=t}),   m(p)=beta_p(C).
+
+The function h is jointly Borel by Borel kernel integration. For every
+0<p<1, beta_p is atomless and z is injective, so t->h(p,t) is continuous.
+If m(p)>0, let q(p) be the infimum of the rational t in [0,1] such that
+h(p,t)>=m(p)/2, including t=1. If m(p)=0, put q(p)=0. This is a Borel
+function, and h(p,q(p))=m(p)/2 for every interior p. Set q(0)=q(1)=0.
+
+Let L(x) be the empirical limit where it exists, with any Borel default
+elsewhere. Define K=C intersect {z(x)<=q(L(x))}. Under beta_p, L=p
+almost surely, so the required equality holds for interior p. It holds
+at the endpoints because C omits the two atoms.
+
+This is an ordinary measure-theoretic construction of a Borel witness.
+It makes no assumption about numerical representation of Q.
+
+3. A symmetric selector bisecting the events
+
+Fix Borel events E,F. Let sigma exchange coordinates 2n and 2n+1 for
+every n, and put D={x:sigma(x)!=x}. For every interior p, beta_p(D)=1,
+since the probability that all coordinate pairs agree is zero.
+D omits both constant sequences.
+
+Choose the Borel transversal V={x:x<lex sigma(x)} of the two-point
+orbits in D. Partition V into the sixteen Borel cells V_a recording
+the four bits
+
+    (1_E(x), 1_F(x), 1_E(sigma(x)), 1_F(sigma(x))).
+
+By Section 2 choose K_a subset V_a with half its beta_p measure for
+every p, and put K=union_a K_a. Define
+
+    R_0=K union sigma(V minus K),
+    R_1=sigma(R_0)=(V minus K) union sigma(K).
+
+These Borel events partition D exactly, and sigma exchanges them.
+For every interior p,
+
+    beta_p(R_i)=1/2,
+    beta_p(E intersect R_i)=beta_p(E)/2,
+    beta_p(F intersect R_i)=beta_p(F)/2,       i=0,1.
+
+For example, a cell on which the E-bits at x and sigma(x) are a,c
+contributes (a+c)*beta_p(V_a)/2 to beta_p(E intersect R_0).
+Summing gives half of beta_p(E intersect D), hence half of beta_p(E).
+The calculation for F is identical; the other selector follows by
+subtracting from D. No invariance of E or F under sigma is used.
+
+4. One finite matching works for all biases
+
+Suppose Borel A,B omit the constant sequences, have the same beta_p
+measure m_p>=1/2 for every interior p, and
+
+    beta_p(A union sigma(A))=beta_p(B union sigma(B))=1.
+
+Then A and B are Q-equivalent.
+
+Let T={identity,sigma}. The manuscript's uniform expansion lemma gives
+one finite symmetric family Q_0 of coordinate permutations, containing
+the identity, such that
+
+    beta_p(Q_0 Y)>=min(8*beta_p(Y),15/16)
+
+for every Borel Y and every interior p. For completeness, identify the
+coordinates with the free group on two generators. On L2_0(beta_p) its
+four-generator averaging operator has norm at most sqrt(3)/2. Take all
+words of length at most 20 and apply Cauchy-Schwarz to the averaged
+indicator. The squared contraction is (3/4)^20<=1/256. This gives the
+displayed expansion uniformly in p.
+
+Set W=T Q_0 union Q_0 T, a finite symmetric family. Use the bipartite
+graph with left vertex set A and right vertex set B, and edges from
+x to w(x), w in W. If A and B overlap, regard them as labelled copies
+A x {0}, B x {1}. This is a graph on Omega x {0,1}; the transformations
+(x,i)->(w(x),1-i) preserve beta_p times the uniform measure on {0,1}.
+This use of labelled copies is only in the ordinary matching theorem.
+No extension of the prognostic to that space is assumed.
+
+Fix p, put mu=beta_p, take Y in one part, and let C be the other part.
+Since T C is conull and T has two elements,
+
+    mu(N(Y)) >= mu(T Q_0 Y intersect C) >= mu(Q_0 Y)/2.
+
+If mu(Q_0 Y)>=8*mu(Y), this is at least 4*mu(Y). Otherwise uniform
+expansion gives mu(Q_0 Y)>=15/16, whence
+
+    mu(N(Y)) >= mu(Q_0 Y intersect C) >= m_p-1/16 > m_p/2.
+
+Thus the graph satisfies the bipartite expansion hypothesis with c=1
+for every interior bias. Labelling the copies scales all the displayed
+measures by 1/2 and does not change that hypothesis.
+
+Apply the fixed Borel augmenting-path construction once to this graph.
+Its liminf matching M is Borel and is almost everywhere perfect for
+each eligible measure. This simultaneous conclusion follows because
+the construction does not choose a measure: for each p separately,
+the expansion estimates make the unmatched measure tend to zero and
+the measures of successive changes summable. It does not require an
+uncountable intersection of conull sets.
+
+The unmatched subsets of A,B are therefore universally Bernoulli-null,
+including at the endpoints because A,B omit the constant sequences.
+Partition the matched part of A by the first w in W realizing its
+match. The images under those finitely many w partition the matched
+part of B. Permutation invariance and Section 1 give equivalence of
+the matched parts. Null absorption gives A equivalent to B.
+
+5. Equal profiles imply equivalence
+
+Assume beta_p(E)=beta_p(F) for every p. At the two constant sequences
+their membership agrees. Remove this common subset of the constants
+from both events; it will be restored by cancellation. Continue to
+write E,F for the resulting events, which omit both constants.
+
+Construct R_0,R_1 as in Section 3. For i=0,1, put
+
+    A_i=R_(1-i) union (R_i intersect E),
+    B_i=R_(1-i) union (R_i intersect F).
+
+These sets omit the constant sequences, and at every interior p their
+common measure is (1+beta_p(E))/2, hence at least 1/2. Each contains
+R_(1-i), so its union with its sigma-image contains D and is conull.
+Section 4 proves A_i equivalent to B_i. Cancel the common disjoint
+padding R_(1-i), obtaining
+
+    R_i intersect E equivalent to R_i intersect F,  i=0,1.
+
+Finite additivity gives E intersect D equivalent to F intersect D.
+The missing parts E minus D and F minus D are universally null: D is
+conull at interior biases, and E,F omit both endpoint atoms. Absorb
+these null parts and restore the common constant-sequence subset.
+This proves E equivalent to F.
+
+6. Dominance implies comparison
+
+Let e(p)=beta_p(E)<=f(p)=beta_p(F). For interior p the restricted measure
+beta_p|F is atomless. Using the same injection z and quantile argument
+as in Section 2, choose a Borel q(p) such that
+
+    beta_p(F intersect {z<=q(p)})=e(p).
+
+For e(p)=0 use q(p)=-1; for e(p)=f(p)>0 use q(p)=1. In the remaining
+case 0<e(p)<f(p), continuity of the cumulative distribution supplies
+the desired quantile, chosen as an infimum over rational thresholds.
+
+Define G, away from the two constant sequences, by
+
+    x in G iff x in F, 0<L(x)<1, and z(x)<=q(L(x)).
+
+At the constant sequence with value j in {0,1}, include it in G exactly
+when it is in E. This keeps G subset F because e(j)<=f(j). Thus G is
+Borel, G subset F, and beta_p(G)=e(p) for every p. Section 5 yields
+E equivalent to G, and monotonicity yields G <=_Q F. This proves the
+theorem.
+
+7. Application to the axioms and audit
+
+Every permutation prognostic nullifies I_B by the established
+permutation-nullity theorem, so the theorem proves Bernoulli dominance
+is contained in every such prognostic. Bernoulli dominance itself is a
+permutation prognostic. Hence perm_min is exactly Bernoulli dominance.
+The spreadable minimum has the same value.
+
+For any injection t and any E, beta_p(t*E)=beta_p(E) at every p. Section
+5 therefore proves E equivalent to t*E in every permutation prognostic.
+Thus positivity, cancellation, all-permutation invariance, and dyadic
+conglomerability imply eventwise spreadability.
+
+Checks performed in this note:
+- Every use of finite addition has disjointness checked separately on
+  its two sides; no cross-disjointness or extra cancellation axiom is used.
+- The Borel halving sets are single witnesses working for all biases,
+  obtained from an empirical-limit parameter and atomless kernels.
+- The selector swaps exactly, but need not preserve E or F; the proof
+  applies the matching argument twice instead of assuming preservation.
+- The matching may be formed on overlapping events via labelled copies;
+  its qualitative conclusion uses only events on the original Omega.
+- All unmatched and omitted events are checked at p=0,1 as well as
+  interior p before null absorption is invoked.
+- Full spreadability and the full spreadable-preorder theorem are not
+  used in Sections 1-6. The imported permutation-nullity theorem was
+  proved independently of the present full-order result.
+- No limit of qualitative comparisons, countable pasting, or numerical
+  representation of the prognostic is invoked.
+
+This resolves the full-equality question left open by prognostics_v2.

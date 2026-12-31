@@ -1,0 +1,597 @@
+from docx import Document
+from docx.enum.section import WD_SECTION
+from docx.enum.style import WD_STYLE_TYPE
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_LINE_SPACING
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt, RGBColor
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
+from pathlib import Path
+
+
+OUT = Path(r"bernoulli_nullity_from_qualitative_spreadability.docx")
+
+BLUE = RGBColor(46, 116, 181)
+DARK_BLUE = RGBColor(31, 77, 120)
+NAVY = RGBColor(32, 55, 72)
+MUTED = RGBColor(92, 100, 109)
+LIGHT_RULE = "D7DBE2"
+INK = RGBColor(20, 28, 36)
+
+
+def set_cell_margins(cell, top=80, start=120, bottom=80, end=120):
+    tc = cell._tc
+    tcPr = tc.get_or_add_tcPr()
+    tcMar = tcPr.first_child_found_in("w:tcMar")
+    if tcMar is None:
+        tcMar = OxmlElement("w:tcMar")
+        tcPr.append(tcMar)
+    for m, v in (("top", top), ("start", start), ("bottom", bottom), ("end", end)):
+        node = tcMar.find(qn(f"w:{m}"))
+        if node is None:
+            node = OxmlElement(f"w:{m}")
+            tcMar.append(node)
+        node.set(qn("w:w"), str(v))
+        node.set(qn("w:type"), "dxa")
+
+
+def set_run_font(run, name="Calibri", size=11, color=INK, bold=None, italic=None):
+    run.font.name = name
+    run._element.get_or_add_rPr().rFonts.set(qn("w:ascii"), name)
+    run._element.get_or_add_rPr().rFonts.set(qn("w:hAnsi"), name)
+    run._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), name)
+    if size is not None:
+        run.font.size = Pt(size)
+    if color is not None:
+        run.font.color.rgb = color
+    if bold is not None:
+        run.bold = bold
+    if italic is not None:
+        run.italic = italic
+
+
+def set_repeat_table_header(row):
+    trPr = row._tr.get_or_add_trPr()
+    tblHeader = OxmlElement("w:tblHeader")
+    tblHeader.set(qn("w:val"), "true")
+    trPr.append(tblHeader)
+
+
+def add_page_field(paragraph):
+    run = paragraph.add_run()
+    fld_char1 = OxmlElement("w:fldChar")
+    fld_char1.set(qn("w:fldCharType"), "begin")
+    instr_text = OxmlElement("w:instrText")
+    instr_text.set(qn("xml:space"), "preserve")
+    instr_text.text = " PAGE "
+    fld_char2 = OxmlElement("w:fldChar")
+    fld_char2.set(qn("w:fldCharType"), "end")
+    run._r.append(fld_char1)
+    run._r.append(instr_text)
+    run._r.append(fld_char2)
+    set_run_font(run, size=9, color=MUTED)
+
+
+def paragraph_bottom_border(paragraph, color=LIGHT_RULE, size="6", space="4"):
+    p = paragraph._p
+    pPr = p.get_or_add_pPr()
+    pBdr = pPr.find(qn("w:pBdr"))
+    if pBdr is None:
+        pBdr = OxmlElement("w:pBdr")
+        pPr.append(pBdr)
+    bottom = OxmlElement("w:bottom")
+    bottom.set(qn("w:val"), "single")
+    bottom.set(qn("w:sz"), size)
+    bottom.set(qn("w:space"), space)
+    bottom.set(qn("w:color"), color)
+    pBdr.append(bottom)
+
+
+def add_hyperlink(paragraph, text, url, color="2E74B5"):
+    part = paragraph.part
+    r_id = part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), r_id)
+    new_run = OxmlElement("w:r")
+    rPr = OxmlElement("w:rPr")
+    rFonts = OxmlElement("w:rFonts")
+    rFonts.set(qn("w:ascii"), "Calibri")
+    rFonts.set(qn("w:hAnsi"), "Calibri")
+    color_el = OxmlElement("w:color")
+    color_el.set(qn("w:val"), color)
+    underline = OxmlElement("w:u")
+    underline.set(qn("w:val"), "single")
+    rPr.extend([rFonts, color_el, underline])
+    new_run.append(rPr)
+    text_el = OxmlElement("w:t")
+    text_el.text = text
+    new_run.append(text_el)
+    hyperlink.append(new_run)
+    paragraph._p.append(hyperlink)
+    return hyperlink
+
+
+def set_style_font(style, name, size, color=INK, bold=None, italic=None):
+    style.font.name = name
+    style._element.get_or_add_rPr().rFonts.set(qn("w:ascii"), name)
+    style._element.get_or_add_rPr().rFonts.set(qn("w:hAnsi"), name)
+    style._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), name)
+    style.font.size = Pt(size)
+    style.font.color.rgb = color
+    if bold is not None:
+        style.font.bold = bold
+    if italic is not None:
+        style.font.italic = italic
+
+
+def add_notation_text(paragraph, text, *, bold=None, italic=None, font=None, size=None, color=None):
+    """Add text while turning lightweight _{...}/_x and ^{...}/^x notation into Word runs."""
+    text = text.replace("∖", "\\")
+
+    def styled_run(content, sub=False, sup=False):
+        if not content:
+            return
+        run = paragraph.add_run(content)
+        if bold is not None:
+            run.bold = bold
+        if italic is not None:
+            run.italic = italic
+        if font is not None or size is not None or color is not None:
+            set_run_font(
+                run,
+                name=font or "Calibri",
+                size=size or 11,
+                color=color or INK,
+                bold=bold,
+                italic=italic,
+            )
+        run.font.subscript = sub
+        run.font.superscript = sup
+
+    ordinary = []
+
+    def flush():
+        if ordinary:
+            styled_run("".join(ordinary))
+            ordinary.clear()
+
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch not in "_^" or i + 1 >= len(text):
+            ordinary.append(ch)
+            i += 1
+            continue
+
+        flush()
+        is_sub = ch == "_"
+        i += 1
+        if text[i] == "{":
+            depth = 1
+            i += 1
+            start = i
+            while i < len(text) and depth:
+                if text[i] == "{":
+                    depth += 1
+                elif text[i] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                i += 1
+            atom = text[start:i]
+            i += 1 if i < len(text) else 0
+        else:
+            start = i
+            if text[i].isalnum():
+                while i < len(text) and text[i].isalnum():
+                    i += 1
+            else:
+                i += 1
+            atom = text[start:i]
+        styled_run(atom, sub=is_sub, sup=not is_sub)
+
+    flush()
+
+
+def configure_styles(doc):
+    styles = doc.styles
+
+    normal = styles["Normal"]
+    set_style_font(normal, "Calibri", 11, INK)
+    normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    normal.paragraph_format.space_before = Pt(0)
+    normal.paragraph_format.space_after = Pt(8)
+    normal.paragraph_format.line_spacing = 1.333
+    normal.paragraph_format.widow_control = True
+
+    h1 = styles["Heading 1"]
+    set_style_font(h1, "Calibri", 16, BLUE, bold=True)
+    h1.paragraph_format.space_before = Pt(18)
+    h1.paragraph_format.space_after = Pt(10)
+    h1.paragraph_format.line_spacing = 1.0
+    h1.paragraph_format.keep_with_next = True
+
+    h2 = styles["Heading 2"]
+    set_style_font(h2, "Calibri", 13, BLUE, bold=True)
+    h2.paragraph_format.space_before = Pt(12)
+    h2.paragraph_format.space_after = Pt(6)
+    h2.paragraph_format.line_spacing = 1.0
+    h2.paragraph_format.keep_with_next = True
+
+    h3 = styles["Heading 3"]
+    set_style_font(h3, "Calibri", 12, DARK_BLUE, bold=True)
+    h3.paragraph_format.space_before = Pt(8)
+    h3.paragraph_format.space_after = Pt(4)
+    h3.paragraph_format.line_spacing = 1.0
+    h3.paragraph_format.keep_with_next = True
+
+    for name, size, color, bold, italic in [
+        ("Abstract Text", 10.5, INK, False, False),
+        ("Theorem Text", 10.8, INK, False, False),
+        ("Proof Text", 10.8, INK, False, False),
+        ("Display Math", 11.2, INK, False, False),
+        ("Reference", 9.4, INK, False, False),
+        ("Small Note", 9.2, MUTED, False, False),
+    ]:
+        if name not in styles:
+            styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+        st = styles[name]
+        set_style_font(st, "Cambria Math" if name == "Display Math" else "Calibri", size, color, bold, italic)
+
+    abstract = styles["Abstract Text"]
+    abstract.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    abstract.paragraph_format.left_indent = Inches(0.35)
+    abstract.paragraph_format.right_indent = Inches(0.35)
+    abstract.paragraph_format.space_after = Pt(6)
+    abstract.paragraph_format.line_spacing = 1.2
+
+    theorem = styles["Theorem Text"]
+    theorem.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    theorem.paragraph_format.left_indent = Inches(0.18)
+    theorem.paragraph_format.right_indent = Inches(0.18)
+    theorem.paragraph_format.space_before = Pt(5)
+    theorem.paragraph_format.space_after = Pt(6)
+    theorem.paragraph_format.line_spacing = 1.22
+    theorem.paragraph_format.keep_together = True
+
+    proof = styles["Proof Text"]
+    proof.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    proof.paragraph_format.space_before = Pt(0)
+    proof.paragraph_format.space_after = Pt(7)
+    proof.paragraph_format.line_spacing = 1.25
+
+    display = styles["Display Math"]
+    display.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    display.paragraph_format.space_before = Pt(4)
+    display.paragraph_format.space_after = Pt(8)
+    display.paragraph_format.line_spacing = 1.05
+    display.paragraph_format.keep_together = True
+
+    ref = styles["Reference"]
+    ref.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    ref.paragraph_format.left_indent = Inches(0.25)
+    ref.paragraph_format.first_line_indent = Inches(-0.25)
+    ref.paragraph_format.space_after = Pt(5)
+    ref.paragraph_format.line_spacing = 1.08
+
+    note = styles["Small Note"]
+    note.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    note.paragraph_format.space_after = Pt(4)
+    note.paragraph_format.line_spacing = 1.1
+
+
+def add_body(doc, text, style="Normal", first_indent=True):
+    p = doc.add_paragraph(style=style)
+    if first_indent and style in ("Normal", "Proof Text"):
+        p.paragraph_format.first_line_indent = Inches(0.22)
+    add_notation_text(p, text)
+    return p
+
+
+def add_rich(doc, pieces, style="Normal", first_indent=True):
+    p = doc.add_paragraph(style=style)
+    if first_indent and style in ("Normal", "Proof Text"):
+        p.paragraph_format.first_line_indent = Inches(0.22)
+    for piece in pieces:
+        if isinstance(piece, str):
+            add_notation_text(p, piece)
+        else:
+            text = piece.get("text", "")
+            add_notation_text(
+                p,
+                text,
+                bold=piece.get("bold"),
+                italic=piece.get("italic"),
+                font=piece.get("font"),
+                size=piece.get("size", 11),
+                color=piece.get("color", INK),
+            )
+    return p
+
+
+def add_display(doc, text):
+    p = doc.add_paragraph(style="Display Math")
+    add_notation_text(p, text, font="Cambria Math", size=11.2, color=INK)
+    return p
+
+
+def add_theorem(doc, label, title, text):
+    p = doc.add_paragraph(style="Theorem Text")
+    p.paragraph_format.keep_with_next = True
+    r = p.add_run(label)
+    r.bold = True
+    if title:
+        r2 = p.add_run(f" ({title}). ")
+        r2.bold = True
+    else:
+        p.add_run(". ")
+    add_notation_text(p, text)
+    return p
+
+
+def add_proof(doc, text, end=False):
+    p = doc.add_paragraph(style="Proof Text")
+    p.paragraph_format.first_line_indent = Inches(0)
+    if text.startswith("Proof."):
+        r = p.add_run("Proof. ")
+        r.italic = True
+        add_notation_text(p, text[len("Proof."):].lstrip())
+    else:
+        p.paragraph_format.first_line_indent = Inches(0.22)
+        add_notation_text(p, text)
+    if end:
+        p.add_run("  □")
+    return p
+
+
+def add_reference(doc, text, link_text=None, url=None):
+    p = doc.add_paragraph(style="Reference")
+    p.add_run(text)
+    if link_text and url:
+        p.add_run(" ")
+        add_hyperlink(p, link_text, url)
+    return p
+
+
+doc = Document()
+section = doc.sections[0]
+section.page_width = Inches(8.5)
+section.page_height = Inches(11)
+section.top_margin = Inches(1.0)
+section.bottom_margin = Inches(1.0)
+section.left_margin = Inches(1.0)
+section.right_margin = Inches(1.0)
+section.header_distance = Inches(0.492)
+section.footer_distance = Inches(0.492)
+
+configure_styles(doc)
+
+# Quiet running furniture from the editorial-cover pattern.
+header = section.header
+hp = header.paragraphs[0]
+hp.alignment = WD_ALIGN_PARAGRAPH.LEFT
+hp.paragraph_format.space_after = Pt(2)
+left = hp.add_run("BERNOULLI NULLITY FROM QUALITATIVE SPREADABILITY")
+set_run_font(left, size=8.4, color=MUTED, bold=True)
+hp.add_run(" " * 18)
+right = hp.add_run("THE MINIMAL PROGNOSTIC IDEAL")
+set_run_font(right, size=8.4, color=MUTED)
+paragraph_bottom_border(hp)
+
+footer = section.footer
+fp = footer.paragraphs[0]
+fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+fp.paragraph_format.space_before = Pt(2)
+fr = fp.add_run("July 2026   ·   ")
+set_run_font(fr, size=9, color=MUTED)
+add_page_field(fp)
+
+# Compact academic editorial cover (named override of the editorial-cover spacing).
+sp = doc.add_paragraph()
+sp.paragraph_format.space_after = Pt(34)
+
+kicker = doc.add_paragraph()
+kicker.alignment = WD_ALIGN_PARAGRAPH.CENTER
+kicker.paragraph_format.space_after = Pt(14)
+kr = kicker.add_run("RESEARCH PAPER")
+set_run_font(kr, size=9.5, color=BLUE, bold=True)
+
+title = doc.add_paragraph()
+title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+title.paragraph_format.space_after = Pt(7)
+tr = title.add_run("Bernoulli Nullity from\nQualitative Spreadability")
+set_run_font(tr, size=27, color=NAVY, bold=True)
+
+subtitle = doc.add_paragraph()
+subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
+subtitle.paragraph_format.space_after = Pt(18)
+sr = subtitle.add_run("The Minimal Prognostic Ideal")
+set_run_font(sr, size=15, color=DARK_BLUE, italic=True)
+
+datep = doc.add_paragraph()
+datep.alignment = WD_ALIGN_PARAGRAPH.CENTER
+datep.paragraph_format.space_after = Pt(26)
+dr = datep.add_run("July 2026")
+set_run_font(dr, size=10.5, color=MUTED)
+
+ah = doc.add_paragraph()
+ah.alignment = WD_ALIGN_PARAGRAPH.CENTER
+ah.paragraph_format.space_before = Pt(0)
+ah.paragraph_format.space_after = Pt(7)
+ar = ah.add_run("ABSTRACT")
+set_run_font(ar, size=9.5, color=BLUE, bold=True)
+
+abstract_text = (
+    "A prognostic is a possibly incomplete qualitative preorder on the Borel events of an unknown binary sequence. "
+    "We assume only positivity, cancellation, eventwise spreadability under injections, and a section-to-global conglomerability rule for the even coordinates. "
+    "For p in [0,1], let β_p be Bernoulli product measure, and let I_B consist of the events that are β_p-null for every p. "
+    "The main result is that the null ideal common to all prognostics is exactly I_B. The proof is qualitative. First, three interlaced arrays show that every prognostic null ideal is automatically a σ-ideal. Second, a six-track extremal argument converts a Borel orbit compression into a null complete section. De Finetti’s representation and Nadkarni’s compression theorem then identify the common null ideal. No numerical probability, total comparability, unique-dissection principle, or countable-pasting axiom is assumed."
+)
+ap = doc.add_paragraph(style="Abstract Text")
+add_notation_text(ap, abstract_text)
+
+kp = doc.add_paragraph(style="Small Note")
+kp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+kp.paragraph_format.space_after = Pt(16)
+rr = kp.add_run("Keywords: ")
+rr.bold = True
+kp.add_run("exchangeability; spreadability; qualitative probability; Bernoulli mixtures; null ideals; conglomerability; Borel compression")
+
+doc.add_heading("1. The question", level=1)
+
+add_body(doc, "Let Ω = 2^ω be Cantor space, identified with the set of all subsets of ω, and let B be its Borel σ-algebra. An element H of Ω is an unknown binary sequence. Instead of assigning H a probability law, we compare events by a preorder ≼. The reading of E ≼ F is that F is at least as expected as E. Write E ≡ F when both E ≼ F and F ≼ E. The preorder need not be total.")
+
+add_body(doc, "For p ∈ [0,1], let β_p be the law of an iid Bernoulli(p) sequence. The Bernoulli order and its common null ideal are")
+add_display(doc, "E ≼_B F  ⇔  β_p(E) ≤ β_p(F) for every p ∈ [0,1],")
+add_display(doc, "I_B = {E ∈ B : β_p(E) = 0 for every p ∈ [0,1]}.")
+
+add_body(doc, "The object of the paper is the minimum qualitative notion of impossibility forced by the axioms below. If I_≼ = {E : E ≡ ∅} is the null ideal of a prognostic, define")
+add_display(doc, "I_min = ⋂{I_≼ : ≼ is a prognostic}.")
+add_body(doc, "The theorem is I_min = I_B. It is deliberately weaker than a representation theorem for the whole preorder. It says that the four qualitative axioms determine exactly which Borel events must be impossible, while leaving non-null comparisons free to remain incomplete or non-numerical.")
+
+doc.add_heading("2. Prognostics", level=1)
+
+add_body(doc, "For an injection T: ω → ω, let ρ_T(H) = T⁻¹[H], so that ρ_T reads H along the coordinates T(0), T(1), … . For an event E put T*E = ρ_T⁻¹(E). Let e(n) = 2n. If C ⊂ 2ω + 1 fixes the odd coordinates, define the even-coordinate section")
+add_display(doc, "E_C = {H ∈ Ω : C ∪ e[H] ∈ E}.")
+
+add_theorem(doc, "Definition 2.1", "Prognostic", "A prognostic is a preorder (B, ≼) satisfying the following four conditions.")
+
+axioms = [
+    ("Positivity.", " ∅ ≼ E for every Borel event E."),
+    ("Cancellation.", " If A is disjoint from F₀ and F₁, then F₀ ≼ F₁ if and only if A ∪ F₀ ≼ A ∪ F₁."),
+    ("Eventwise spreadability.", " For every injection T and event E, one has E ≡ T*E."),
+    ("Dyadic conglomerability.", " If E_C ≼ F_C for every assignment C of the odd coordinates, then E ≼ F."),
+]
+for idx, (lead, rest) in enumerate(axioms, 1):
+    p = doc.add_paragraph(style="Theorem Text")
+    p.paragraph_format.left_indent = Inches(0.38)
+    p.paragraph_format.first_line_indent = Inches(-0.20)
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(4)
+    r = p.add_run(f"{idx}. {lead}")
+    r.bold = True
+    add_notation_text(p, rest)
+
+add_body(doc, "These axioms immediately give monotonicity: if A ⊂ B, then A ≼ B. Indeed, write B = A ⊔ (B ∖ A), apply positivity to the remainder, and cancel A. They also show that I_≼ is downward closed and closed under finite unions.")
+
+add_theorem(doc, "Lemma 2.2", "Finite disjoint pasting", "Suppose A₁,…,A_m,B₁,…,B_m are pairwise disjoint and A_j ≡ B_j for every j. Then ⋃_j A_j ≡ ⋃_j B_j.")
+add_proof(doc, "Proof. Replace A₁ by B₁, then A₂ by B₂, and so on. At each replacement the common union of all untouched pieces is disjoint from both events being compared, so cancellation applies.", end=True)
+
+doc.add_heading("2.1. Dyadic conglomerability is enough", level=2)
+
+add_body(doc, "For an arbitrary injection T and C ⊂ ω ∖ ran(T), write")
+add_display(doc, "E_{T,C} = {H : C ∪ T[H] ∈ E}.")
+
+add_theorem(doc, "Lemma 2.3", "Full conglomerability", "If E_{T,C} ≼ F_{T,C} for every C ⊂ ω ∖ ran(T), then E ≼ F.")
+add_proof(doc, "Proof. Choose an injection q: ω → ω with q(T(n)) = 2n and q[ω ∖ ran(T)] ⊂ 2ω + 1. The even-coordinate sections of q*E and q*F are T-sections of E and F, so dyadic conglomerability gives q*E ≼ q*F. Eventwise spreadability gives E ≡ q*E and F ≡ q*F, and transitivity finishes the proof.", end=True)
+
+add_body(doc, "We will use Lemma 2.3 to conglomerate along one track of a countable array while all other tracks are held fixed.")
+
+doc.add_heading("3. Null ideals are automatically σ-ideals", level=1)
+
+add_body(doc, "Fix a pairing bijection c: ω × ω → ω. For H ∈ Ω, its r-th row is the sequence H[r] defined by H[r](m) = H(c(r,m)). Any injection or permutation of rows is induced by an injection or permutation of the underlying coordinates, so eventwise spreadability applies to row events.")
+
+add_theorem(doc, "Proposition 3.1", "Countable closure", "For every prognostic, I_≼ is a σ-ideal.")
+
+add_proof(doc, "Proof. Let A = ⋃_n A_n with each A_n null. Disjointify the family by setting B_n = A_n ∖ ⋃_{m<n} A_m. Each B_n is null and A = ⊔_n B_n.")
+add_proof(doc, "Let K be the event that some row belongs to A. Split the rows into three tracks and let K_i be the event that some row numbered 3m+i belongs to A. A row injection identifies K with K_i, hence K_i ≡ K. Since K_i ⊂ K, cancellation shows that K ∖ K_i is null. Therefore")
+add_display(doc, "G = K₀ ∩ K₁ ∩ K₂  ≡  K.")
+add_proof(doc, "On G, let a_i be the first position m at which row 3m+i lies in A, and let b_i be the unique n for which that row lies in B_n. Let R_i be the event that i is the unique maximizer of the three a-ranks or the unique maximizer of the three b-ranks, and put L_i = G ∖ R_i. At each point of G, at most one track uniquely maximizes a and at most one uniquely maximizes b. Thus G = L₀ ∪ L₁ ∪ L₂.")
+add_proof(doc, "Fix all coordinates outside track i. If the resulting section of L_i is nonempty, the other two tracks determine finite bounds A₀ and B₀. Nonextremality forces a_i ≤ A₀ and b_i ≤ B₀. Hence the section is contained in the finite union")
+add_display(doc, "⋃_{a≤A₀, b≤B₀} {H : the a-th row of track i lies in B_b}.")
+add_proof(doc, "Every event in this union is null by spreadability, so the section is null. Full conglomerability makes L_i null. The finite union G is null, hence K is null. Finally, the event that row 0 lies in A is equivalent to A and is a subset of K. Therefore A is null.", end=True)
+
+add_body(doc, "Countable pasting has not been assumed. Proposition 3.1 derives precisely the countable closure needed later, using only first-hit ranks, finite unions, spreadability, and conglomerability.")
+
+doc.add_heading("4. Compression defects are null", level=1)
+
+add_body(doc, "Let Γ = Sym_fin(ω), the countable group of finitely supported permutations of the coordinates of Ω. A Borel set X is Γ-invariant when γX = X for every γ ∈ Γ. An orbit compression of X is a Borel injection f: X → X such that f(x) lies in the Γ-orbit of x and the defect C = X ∖ f[X] meets every Γ-orbit in X. The image f[X] is Borel by the Lusin–Souslin theorem.")
+
+add_theorem(doc, "Proposition 4.1", "Six-track compression lemma", "In every prognostic, the defect C of a Borel orbit compression is null.")
+
+add_proof(doc, "Proof. Extend f to h: Ω → Ω by putting h = f on X and h(x) = x off X. Then h is injective and ran(h) = Ω ∖ C. Enumerate Γ as (γ_n)_n and define the Borel branch index")
+add_display(doc, "d(x) = min{n : h(x) = γ_n x}.")
+add_proof(doc, "Use the row coding from Section 3 and split the rows into six tracks. Let K_i say that track i contains a C-row, let K = ⋃_{i<6} K_i, and let G = ⋂_{i<6} K_i. Each K_i is a spreadable copy of K and is contained in K, so K ∖ K_i is null. Consequently G ≡ K.")
+add_proof(doc, "On G, let a_i be the first C-row in track i and put A = max_{i<6} a_i. Define a second rank by")
+add_display(doc, "b_i = max_{m≤A} d(H[6m+i]).")
+add_proof(doc, "Let R_i be the event that i is the unique maximizer of the a-ranks or the unique maximizer of the b-ranks, and let L_i = G ∖ R_i. Every point belongs to at most two of the six R_i.")
+
+doc.add_heading("4.1. The section comparison", level=2)
+
+add_proof(doc, "Fix every coordinate outside track i. If the L_i-section is nonempty, the other tracks determine A₀ = max_{j≠i} a_j. Since i is not the unique a-maximizer, a_i ≤ A₀ and therefore A = A₀. The other tracks now determine B₀ = max_{j≠i} b_j. Since i is not the unique b-maximizer, d(H[6m+i]) ≤ B₀ for every m ≤ A₀.")
+add_proof(doc, "Apply h to the first A₀+1 rows of track i and leave its later rows fixed. On the present section there are only finitely many possible branch tuples, because every branch index is at most B₀. On each branch cell the map is one fixed finite coordinate permutation. The branch cells are disjoint, their images are disjoint because h is injective, and every image is disjoint from the source region described below. Eventwise spreadability, finite disjoint pasting, and cancellation therefore make the L_i-section equivalent to its image.")
+add_proof(doc, "Let W_i = ⋂_{j≠i} K_j, and define Q_i to be the part of W_i on which track i either has no C-row or has its first C-row strictly later than every competing track. Because ran(h) avoids C, the image just constructed has no C-row through A₀; it lies in Q_i. Thus every section satisfies L_i ≼ Q_i, and full conglomerability gives L_i ≼ Q_i.")
+add_proof(doc, "Now Q_i ∖ G is contained in K ∖ K_i and is null. Inside G, every point of Q_i has i as the unique a-maximizer, so Q_i ∩ G ⊂ R_i. Monotonicity and cancellation yield")
+add_display(doc, "L_i ≼ Q_i ≼ R_i.     (4.1)")
+
+doc.add_heading("4.2. Six tracks versus two ranks", level=2)
+
+add_proof(doc, "For S ⊂ {0,…,5}, let P_S be the atom of G on which {i : H ∈ R_i} = S. Only atoms with |S| ≤ 2 occur. Track permutations show that P_S ≡ P_T whenever |S| = |T|.")
+add_proof(doc, "The event R₀ consists of one singleton atom P_{ {0} } and five doubleton atoms P_{ {0,j} }. The event L₀ contains five singleton atoms not involving 0 and ten doubleton atoms not involving 0. Hence the target supply is large enough for two disjoint copies: assign P_{ {0} } to two distinct singleton atoms, and biject the ten pairs (copy number, P_{ {0,j} }) with the ten doubleton atoms avoiding 0. Each assignment is implemented atom by atom by a track permutation. Finite disjoint pasting gives disjoint B₁,B₂ ⊂ L₀ with")
+add_display(doc, "B₁ ≡ R₀ ≡ B₂.")
+add_proof(doc, "Thus R₀ ≼ L₀. Together with (4.1), this gives L₀ ≡ R₀, so both B₁ and B₂ are equivalent to L₀. Since they are disjoint subevents of L₀, cancellation forces L₀ to be null: cancel B₁ from the comparison L₀ ≡ B₁, obtaining L₀ ∖ B₁ ≡ ∅; this remainder contains B₂ ≡ L₀.")
+add_proof(doc, "Track symmetry makes every L_i null. Since each point of G lies in at least four L_i, the finite union G = ⋃_{i<6} L_i is null. Hence K is null. A fixed-row occurrence of C is a spreadable copy of C and is contained in K, so C is null.", end=True)
+
+add_body(doc, "The proof uses six tracks for a sharp finite reason: two ranks create at most two unique maxima; among six tracks, the atoms avoiding a specified track provide two disjoint symmetric copies of the atoms selecting it. Every pasting step is finite and cross-disjoint.")
+
+doc.add_heading("5. The minimal ideal", level=1)
+
+add_theorem(doc, "Theorem 5.1", "Bernoulli-polar completeness", "For prognostics satisfying positivity, cancellation, eventwise spreadability, and dyadic conglomerability,")
+add_display(doc, "I_min = I_B.")
+
+add_proof(doc, "Proof. First, ≼_B is itself a prognostic. Positivity and cancellation follow from finite additivity. An injected subsequence of an iid Bernoulli(p) sequence is again iid Bernoulli(p), giving eventwise spreadability. Finally, if every even-coordinate section of E is below the corresponding section of F for every p, integration against the Bernoulli(p) law on the odd coordinates gives β_p(E) ≤ β_p(F). Hence I_min ⊂ I_B.")
+add_proof(doc, "For the reverse inclusion, fix E ∈ I_B and an arbitrary prognostic. Let")
+add_display(doc, "X = ΓE = ⋃_{γ∈Γ} γE.")
+add_proof(doc, "The set X is Borel, Γ-invariant, and β_p(X) = 0 for every p. The orbit equivalence relation Γ ↷ X supports no invariant Borel probability. Indeed, extend such a probability by zero to Ω. It becomes an exchangeable probability on 2^ω, so de Finetti’s theorem represents it as a mixture ∫β_p dλ(p). That mixture gives X measure zero, contradicting that it is a probability concentrated on X.")
+add_proof(doc, "Nadkarni’s theorem now supplies a Borel orbit compression f: X → X whose defect C = X ∖ f[X] meets every Γ-orbit. Proposition 4.1 makes C null. Since C is a complete section,")
+add_display(doc, "X = ⋃_{γ∈Γ} γC.")
+add_proof(doc, "Every γC is null by spreadability, and Proposition 3.1 makes their countable union X null. Since E ⊂ X, E is null. The prognostic was arbitrary, so E ∈ I_min.", end=True)
+
+add_theorem(doc, "Corollary 5.2", "Exchangeable interpretation", "I_B is also the polar ideal of all countably additive exchangeable probability laws on 2^ω. Thus an event is null in every prognostic exactly when every exchangeable law assigns it probability zero.")
+add_proof(doc, "Proof. De Finetti’s theorem writes every exchangeable binary law as a mixture of the β_p. A Borel event has zero measure under every such mixture exactly when it is β_p-null for every p.", end=True)
+
+add_body(doc, "Theorem 5.1 concerns only nullity. It does not assert that the minimum preorder agrees with ≼_B on arbitrary non-null comparisons. That stronger representation problem remains separate.")
+
+doc.add_heading("6. Relation to standard exchangeability", level=1)
+
+doc.add_heading("6.1. de Finetti and Hewitt–Savage", level=2)
+add_body(doc, "Classical exchangeability begins with a countably additive probability law invariant under finite permutations and concludes that the law is a mixture of iid laws. In the binary case, the extreme laws are exactly β_p. The present theorem starts one level earlier: the primitive object is a partial comparison of events, not a measure. Its conclusion is correspondingly narrower. It recovers the common null ideal of the de Finetti simplex, not a numerical law and not a latent bias assigned to the unknown sequence. The parameter p enters only as an external family of separating benchmark states.")
+
+doc.add_heading("6.2. Spreadability", level=2)
+add_body(doc, "Ryll-Nardzewski’s theorem identifies probabilistic spreadability under increasing subsequences with exchangeability for infinite sequences. Eventwise spreadability is an ordinal analogue: every event is equivalent to its pullback along a subsequence map. This paper assumes all injections, not only increasing ones, because the proof freely reorders rows and tracks. The role of conglomerability is also qualitative: a comparison holding in every fixed complementary section holds globally. Together these principles recover countable null consequences without assuming countable additivity at the outset.")
+
+doc.add_heading("6.3. Finite exchangeability and exchangeable arrays", level=2)
+add_body(doc, "Finite exchangeability behaves differently. Diaconis and Freedman compare a finite exchangeable law with a nearby iid mixture and obtain quantitative approximation bounds; an exact mixture representation generally requires infinite extendibility. Theorem 5.1 is intrinsically infinite and exact, but only at the level of null events. Its row arrays are a proof device for amplifying qualitative symmetry. They are not an Aldous–Hoover representation of higher-order exchangeable structures.")
+
+doc.add_heading("6.4. Comparative probability", level=2)
+add_body(doc, "The comparative-probability tradition asks when an ordering of events admits an additive numerical representation. Results in the line of Kraft–Pratt–Seidenberg, Scott, Savage, and Cox typically impose substantial cancellation, richness, continuity, or comparability conditions. Prognostics retain incomparability and impose no Archimedean scale. The conclusion I_min = I_B is therefore a null-level completeness theorem: qualitative symmetry and sectionwise coherence determine impossibility even when they do not determine relative likelihood more generally.")
+
+doc.add_heading("6.5. Descriptive dynamics", level=2)
+add_body(doc, "The nonstandard bridge is Nadkarni’s theorem. Classical exchangeability says that invariant probabilities are Bernoulli mixtures. Nadkarni says that when a countable Borel orbit relation has no invariant probability, it is Borel-compressible. Proposition 4.1 translates that compression into prognostic nullity. The three ingredients therefore divide cleanly: de Finetti identifies the invariant states, Nadkarni detects their absence, and the prognostic axioms turn the resulting compression into a qualitative declaration of impossibility.")
+
+doc.add_heading("7. Conclusion", level=1)
+add_body(doc, "Four axioms suffice to identify the unavoidable null events of an exchangeable binary sequence. Positivity and cancellation provide finite qualitative additivity. Eventwise spreadability supplies the symmetries of subsequences, rows, and tracks. Conglomerability converts uniform section comparisons into global ones. From these, countable closure of the null ideal is derived rather than assumed. The six-track compression lemma then completes the passage from the absence of an exchangeable probability to qualitative nullity. The result is exact:")
+add_display(doc, "I_min = {E : β_p(E) = 0 for every p ∈ [0,1]}.")
+add_body(doc, "This establishes a precise part of the exchangeability thesis without presupposing either numerical probabilities or a total ordering of events: every prognostic agrees with every Bernoulli model about impossibility, even when it need not agree about anything more.")
+
+doc.add_heading("References", level=1)
+
+add_reference(doc, "Aldous, D. J. (1985). Exchangeability and related topics. In École d’Été de Probabilités de Saint-Flour XIII—1983, Lecture Notes in Mathematics 1117, 1–198. Springer.", "doi:10.1007/BFb0099421", "https://doi.org/10.1007/BFb0099421")
+add_reference(doc, "Cox, R. T. (1946). Probability, frequency and reasonable expectation. American Journal of Physics 14, 1–13.", "doi:10.1119/1.1990764", "https://doi.org/10.1119/1.1990764")
+add_reference(doc, "de Finetti, B. (1937). La prévision: ses lois logiques, ses sources subjectives. Annales de l’Institut Henri Poincaré 7, 1–68.", "Numdam", "https://www.numdam.org/item/AIHP_1937__7_1_1_0/")
+add_reference(doc, "Diaconis, P., and Freedman, D. (1980). Finite exchangeable sequences. Annals of Probability 8, 745–764.", "doi:10.1214/aop/1176994663", "https://doi.org/10.1214/aop/1176994663")
+add_reference(doc, "Hewitt, E., and Savage, L. J. (1955). Symmetric measures on Cartesian products. Transactions of the American Mathematical Society 80, 470–501.", "doi:10.1090/S0002-9947-1955-0076206-8", "https://doi.org/10.1090/S0002-9947-1955-0076206-8")
+add_reference(doc, "Kraft, C. H., Pratt, J. W., and Seidenberg, A. (1959). Intuitive probability on finite sets. Annals of Mathematical Statistics 30, 408–419.", "doi:10.1214/aoms/1177706260", "https://doi.org/10.1214/aoms/1177706260")
+add_reference(doc, "Nadkarni, M. G. (1990). On the existence of a finite invariant measure. Proceedings of the Indian Academy of Sciences—Mathematical Sciences 100, 203–220.", "IAS repository", "https://repository.ias.ac.in/25632/")
+add_reference(doc, "Ryll-Nardzewski, C. (1957). On stationary sequences of random variables and the de Finetti’s equivalence. Colloquium Mathematicum 4, 149–156.", "EuDML", "https://eudml.org/doc/210023")
+
+# Core properties and metadata.
+props = doc.core_properties
+props.title = "Bernoulli Nullity from Qualitative Spreadability"
+props.subject = "The minimal prognostic ideal and qualitative exchangeability"
+props.keywords = "exchangeability, spreadability, qualitative probability, Bernoulli nullity, conglomerability, Nadkarni compression"
+props.comments = "Uses the narrative_proposal design preset with a compact academic editorial-cover override."
+
+OUT.parent.mkdir(parents=True, exist_ok=True)
+doc.save(OUT)
+print(str(OUT))

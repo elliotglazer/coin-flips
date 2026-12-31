@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\pre}{\preccurlyeq}
+\newcommand{\eqv}{\equiv}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Om}{\Omega}
+\title{The full minimum prognostic is the Bernoulli preorder}
+\author{}
+\date{Research note, 26 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the four spreadable prognostic axioms determine the full minimum preorder, not only its null ideal. The proof uses the established universal-nullity theorem and a measure-independent Borel matching construction. Two fair auxiliary selectors turn arbitrary equal-law events into disjoint events that finitely cover the space under coordinate permutations. A free-group action on the coordinates gives a uniform expansion estimate for every nondegenerate Bernoulli law. One Borel matching then gives a finite equidecomposition outside a universally null set. Cancellation removes the auxiliary selectors.
+\end{abstract}
+
+\section{Statement and input}
+Let $\Om=2^{\N}$ with its Borel sigma-algebra. Write $\beta_p$ for Bernoulli product measure and
+\[
+ E\pre_B F\iff (\forall p\in[0,1])\ \beta_p(E)\le\beta_p(F).
+\]
+A spreadable prognostic is a preorder satisfying positivity, cancellation by a common disjoint event, eventwise invariance under every injective coordinate selection, and dyadic conglomerability. We use the already proved theorem
+\[
+ \I_B:=\{N:(\forall p)\ \beta_p(N)=0\}\subseteq\I_{\pre}.
+ \tag{1}
+\]
+Its proof is the null-ideal theorem in the existing manuscript \texttt{bernoulli\_nullity\_from\_qualitative\_spreadability.tex}. The extension below needs no further use of conglomerability.
+
+\begin{theorem}\label{thm:main}
+For every spreadable prognostic, $E\pre_B F$ implies $E\pre F$. Consequently
+\[
+ \boxed{\pre_{\min}=\pre_B.}
+\]
+More generally, positivity, cancellation, eventwise spreadability and (1) suffice for the implication.
+\end{theorem}
+
+We use monotonicity, null absorption, and finite pasting on disjoint supports, all consequences of positivity and cancellation. In the latter rule, $A_i,B_i\subseteq V_i$, the $V_i$ are pairwise disjoint, and $A_i\eqv B_i$ imply $\bigcup_i A_i\eqv\bigcup_i B_i$. We also use finite cross-disjoint pasting: if all source pieces and all target pieces together are disjoint, equivalence of corresponding pieces gives equivalence of their unions. No countable-pasting rule is used.
+
+\section{A matching construction independent of the measure}
+Here is the form of the measurable matching theorem that we need.
+
+\begin{lemma}[Universal use of the Borel matching algorithm]\label{lem:matching}
+Let $A,B$ be disjoint Borel subsets of a standard Borel space with a Borel action of a countable group. Let a finite symmetric set of group elements define a bipartite graph between $A$ and $B$. There is a Borel matching $M$, chosen from the graph alone, with the following property. For every invariant Borel probability $\mu$ such that $\mu(A)=\mu(B)>0$ and, for some $c>0$, every Borel $Y$ in either part satisfies
+\[
+ \mu(N(Y))>\tfrac12\mu(A)
+ \quad\text{or}\quad
+ \mu(N(Y))\ge(1+c)\mu(Y),                 \tag{2}
+\]
+$M$ matches almost every vertex in both parts.
+\end{lemma}
+\begin{proof}
+Use the measure-free sequence of Borel matchings $M_i$ in the Elek--Lippner augmenting-path construction, and set $M=\liminf_i M_i$. This is precisely the construction in Lemma 3.1 and Theorem 3.3 of Grabowski--Mathe--Pikhurko \cite{GMP}, presenting the Lyons--Nazarov matching argument. All choices in $M_i$, including Borel colorings and enumerations of path types, precede any choice of measure. For each measure satisfying (2), that proof bounds the measure of unmatched vertices in $M_i$ exponentially in $i$, and the measure of vertices whose match changes between $M_i$ and $M_{i+1}$ by $(i+1)$ times the unmatched measure. The resulting summable bound proves that the fixed Borel matching $M$ is almost everywhere perfect for that measure. Apply the same argument separately to every eligible $\mu$; no intersection of uncountably many conull sets is taken.
+\end{proof}
+
+\begin{lemma}[A common expanding coordinate action]\label{lem:expansion}
+There is a finite symmetric set $Q$ of coordinate permutations, containing the identity, such that, for every $0<p<1$ and every Borel $Y\subseteq\Om$,
+\[
+ \beta_p(QY)\ge\min\{8\beta_p(Y),15/16\}.       \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+Identify the coordinate set with the free group $\F_2=\langle a,b\rangle$ and use its regular shift action. On $L^2(\beta_p)$ the centered product functions indexed by finite nonempty subsets of $\F_2$ form an orthonormal basis. The stabilizer of any such subset under left translation is trivial: an element stabilizing a finite nonempty set has finite order, and $\F_2$ is torsion-free. Hence $L^2_0(\beta_p)$ is an orthogonal sum of regular representations of $\F_2$.
+
+The averaging operator over $a,a^{-1},b,b^{-1}$ therefore has norm at most $\rho=\sqrt3/2$ on $L^2_0(\beta_p)$, independently of $p$. For the needed tree-operator bound, orient the four-regular tree toward an end, so each vertex has one parent and three children. Apply $2|uv|\le |u|^2/\sqrt3+\sqrt3|v|^2$ to each parent--child edge and sum. The adjacency operator has norm at most $2\sqrt3$, giving the stated bound after division by four. Choose $n$ with $\rho^{2n}\le1/256$ (for example $n=20$), and let $Q$ contain all words of length at most $n$.
+
+For $u=\beta_p(Y)>0$, the function $M^n\mathbf1_Y$ has integral $u$, support in $QY$, and squared norm at most $u^2+\rho^{2n}u(1-u)$. Cauchy--Schwarz gives
+\[
+ \beta_p(QY)\ge\frac{u}{u+\rho^{2n}(1-u)}.
+\]
+If $u\le1/16$, the denominator is at most $17/256<1/8$, giving the bound $8u$. If $u\ge1/16$, the displayed fraction is at least $256/271>15/16$. This proves (3), with the case $u=0$ immediate.
+\end{proof}
+
+\section{Equal Bernoulli profiles force equivalence}
+\begin{proposition}\label{prop:equality}
+If $\beta_p(E)=\beta_p(F)$ for every $p\in[0,1]$, then $E\eqv F$ in every preorder covered by Theorem~\ref{thm:main}.
+\end{proposition}
+\begin{proof}
+The two constant sequences belong to $E$ and $F$ in exactly the same way. Remove their common contribution and add it back by cancellation at the end. Thus assume that neither event contains a constant sequence.
+
+Partition the coordinate set into five infinite sets. Use one for an independent subsequence copy $E',F'$ of $E,F$. Use two more for sequences $r_0,r_1$, and the remaining two for sequences $s_0,s_1$. Define
+\[
+ R_0=\{r_0<_{\rm lex}r_1\},\quad R_1=\{r_1<_{\rm lex}r_0\},
+ \qquad
+ S_0=\{s_0<_{\rm lex}s_1\},\quad S_1=\{s_1<_{\rm lex}s_0\}.
+\]
+Let $\tau_R,\tau_S$ swap the corresponding pairs of coordinate sets, respecting their enumerations. They commute, fix $E',F'$, and exchange the two $R$-events and two $S$-events respectively. For $0<p<1$, independent Bernoulli sequences are almost surely distinct, so each selector is fair and the two selectors are independent of each other and of the source subsequence.
+
+Put
+\[
+ P=R_0\cup(R_1\cap E'),\qquad
+ Q_0=R_0\cup(R_1\cap F'),
+\]
+\[
+ A=S_0\cap P,\qquad B=S_1\cap Q_0.
+\]
+The sets $A,B$ are disjoint, and for every $0<p<1$ their common measure is
+\[
+ m_p=\frac{1+\beta_p(E)}4\in[1/4,1/2].        \tag{4}
+\]
+Let $T=\{1,\tau_R,\tau_S,\tau_R\tau_S\}$. Since $A$ contains $S_0\cap R_0$ and $B$ contains $S_1\cap R_0$, both $TA$ and $TB$ are conull for every $0<p<1$.
+
+Take $Q$ from Lemma~\ref{lem:expansion} and let $W=TQ\cup QT$, a finite symmetric set. Form the bipartite graph between $A,B$ in which $x,y$ are adjacent when $y=wx$ for some $w\in W$. This graph is Borel and has finite degree.
+
+We verify (2) uniformly. Fix $p$, let $\mu=\beta_p$, and take $Y$ in one part, with $u=\mu(Y)$. Denote the other part by $C$, so $\mu(C)=m_p$ and $TC$ is conull. If $\mu(QY)\ge8u$, then
+\[
+ \mu(N(Y))\ge\mu(TQY\cap C)\ge\tfrac14\mu(QY)\ge2u.
+\]
+The middle inequality follows by covering $QY$, modulo a null set, by its intersections with the four translates of $C$. In the other alternative of (3),
+\[
+ \mu(N(Y))\ge\mu(QY\cap C)
+ \ge m_p-1/16\ge3m_p/4>m_p/2.
+\]
+Thus (2) holds with $c=1$ for every $0<p<1$.
+
+Apply Lemma~\ref{lem:matching} once to this graph. The unmatched subsets of $A$ and $B$ are Borel and null for every interior bias. They also omit the constant sequences, as do $A,B$, so they belong to $\I_B$. The matching is a Borel bijection between the matched parts and uses only the finitely many coordinate permutations in $W$. Partition the matched part of $A$ by the first element of $W$ realizing the match. Its pieces and their images are jointly disjoint, since $A\cap B=\varnothing$. Permutation invariance and finite cross-disjoint pasting give equivalence of the matched parts. By (1) and null absorption,
+\[
+ A\eqv B.                                             \tag{5}
+\]
+
+It remains to remove the padding. Apply $\tau_S$ to $B$ in (5), obtaining $S_0\cap P\eqv S_0\cap Q_0$. Applying $\tau_S$ to this equivalence gives its $S_1$ analogue. Finite pasting on the disjoint supports $S_0,S_1$ gives
+\[
+ (S_0\cup S_1)\cap P\eqv(S_0\cup S_1)\cap Q_0.
+\]
+The omitted portions of $P,Q_0$ are universally null, hence $P\eqv Q_0$. Cancel the common disjoint part $R_0$ to get $R_1\cap E'\eqv R_1\cap F'$. Swap the $r$-sequences and paste once more to obtain
+\[
+ (R_0\cup R_1)\cap E'\eqv(R_0\cup R_1)\cap F'.
+\]
+The omitted portions are universally null: ties have probability zero at interior biases, and $E',F'$ have probability zero at the endpoints. Therefore $E'\eqv F'$. Eventwise spreadability now gives $E\eqv F$. Restore the common constant-sequence contribution to finish.
+\end{proof}
+
+\section{From equality to dominance}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $e(p):=\beta_p(E)\le f(p):=\beta_p(F)$ for every $p$. These are Borel functions of $p$. On disjoint infinite coordinate sets, take a source sequence $x$, an auxiliary sequence for estimating its common bias $L$, and auxiliary bits producing a variable $U$ that is uniform on $[0,1]$ under every $0<p<1$ and independent of $x,L$. One explicit construction is to split the last sequence into disjoint pairs, discard equal pairs, interpret $01,10$ as fair bits, and use the resulting infinite binary expansion. Put $U=0$ when the procedure produces only finitely many bits. Under the endpoint laws this convention gives $U=0$.
+
+Define $q(p)=e(p)/f(p)$ when $f(p)>0$, and $q(p)=0$ otherwise. Extend $q(L)$ arbitrarily when $L$ does not exist, and put
+\[
+ G=\{x\in F\}\cap\{U<q(L)\}.
+\]
+This is a Borel subevent of the source copy $F'$. For $0<p<1$, independence and the strong law give $\beta_p(G)=f(p)q(p)=e(p)$. At $p=0,1$, the values $e(p),f(p)$ are zero or one, $q(p)$ is zero or one, and the convention $U=0$ gives the same identity. Thus $G$ and $E$ have the same Bernoulli profile. Proposition~\ref{prop:equality} gives $E\eqv G$, and monotonicity and spreadability give
+\[
+ E\eqv G\pre F'\eqv F.
+\]
+The opposite inclusion $\pre_{\min}\subseteq\pre_B$ follows because $\pre_B$ itself satisfies all four prognostic axioms.
+\end{proof}
+
+\section{Audit of the scope}
+The proof uses all coordinate bijections, including those representing a free-group shift. Invariance only under finite-support permutations would not supply this action. The Borel matching is chosen once, before selecting $p$. Its exceptional sets are therefore single Borel events null for every $p$, to which (1) applies. Countable limiting operations occur in the external Borel construction and in ordinary probability estimates, not as an assumed pasting principle for the prognostic.
+
+Together with the companion note \texttt{../permutation-nullity/main.tex}, the conclusions are:
+\begin{enumerate}
+\item for the four spreadable axioms, the full minimum preorder is $\pre_B$;
+\item with spreadability replaced by eventwise invariance under all bijections, the minimum null ideal is still $\I_B$.
+\end{enumerate}
+The second statement does not assert equality of the full minimum permutation-only preorder, or derive eventwise spreadability from permutation invariance.
+
+\begin{thebibliography}{9}
+\bibitem{GMP}
+L.~Grabowski, A.~Mathe and O.~Pikhurko, \emph{Measurable equidecompositions for group actions with an expansion property}, Journal of the European Mathematical Society, DOI: \href{https://doi.org/10.4171/JEMS/1189}{10.4171/JEMS/1189}. The measure-independent matching construction is Lemma 3.1 and Theorem 3.3 of the author manuscript, \url{https://eprints.lancs.ac.uk/id/eprint/149903/1/current.pdf}.
+\bibitem{LN}
+R.~Lyons and F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European Journal of Combinatorics 32 (2011), 1115--1125. \url{https://doi.org/10.1016/j.ejc.2011.03.008}.
+\end{thebibliography}
+\end{document}

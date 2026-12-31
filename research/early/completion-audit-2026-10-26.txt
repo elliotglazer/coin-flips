@@ -1,0 +1,65 @@
+Completion audit: full-preorder and permutation-only questions
+26 October 2026
+
+Scope checked against the research discussion:
+  (A) Does the full minimum preorder under the four spreadable axioms equal
+      pointwise Bernoulli dominance?
+  (B) Does replacing eventwise spreadability by eventwise invariance under all
+      bijections preserve the minimum null ideal?
+
+Answers:
+  (A) Yes: prec_min_spr = prec_B.
+  (B) Yes: I_min_perm = I_B.
+
+Sources inspected for this audit:
+  outputs/bernoulli_nullity_from_qualitative_spreadability.tex, the automatic
+  sigma-closure, six-track compression, and main null-ideal proofs;
+  work/full-preorder/main.tex, in full;
+  work/permutation-nullity/main.tex, in full;
+  the previously checked measure-independent construction in the downloaded
+  Grabowski-Mathe-Pikhurko paper, Lemma 3.1 and Theorem 3.3.
+
+Full-preorder checks:
+  The proof uses the earlier null-ideal theorem, not its desired extension.
+  On each Bernoulli L2_0 space the free-group shift decomposes as an orthogonal
+  sum of regular representations; finite nonempty coordinate subsets have
+  trivial translation stabilizers. The tree norm bound is uniform in p.
+  The explicit n = 20 spectral bound and both numerical expansion estimates
+  were checked with exact integer arithmetic.
+  Padding gives disjoint sets of equal measure in [1/4,1/2]. Four coordinate
+  permutations cover the space modulo null sets for every interior bias.
+  The same finite graph satisfies bipartite expansion for every interior p.
+  The Borel matching algorithm and its liminf matching do not depend on p.
+  Unmatched sets are single Borel sets null for every p, including endpoints.
+  Finite equidecomposition uses jointly disjoint source and target pieces.
+  Removing the selectors uses finite disjoint-support pasting, cancellation,
+  and null absorption only. Equal endpoint atoms are removed and restored.
+  The Borel thinning construction reduces arbitrary dominance to equal
+  profiles, with p = 0 and p = 1 checked separately.
+
+Permutation-only checks:
+  The induced preorder on a co-infinite coordinate copy has spreadability.
+  Its conglomerability proof retains an infinite set of unused coordinates.
+  Global convergence and comparison of a fixed subsequence's limit require
+  only finitely many supported universally null exceptions.
+  The biased-product small-set construction covers a null set by four
+  co-infinite-supported null events. Prefix-projection costs are bounded by
+  min(p,1-p)^(-n); summable tails absorb these costs.
+  Fixed-bias localization uses those four covers only after p is fixed.
+  Endpoint localization uses the presence of a one or zero in one of two
+  subsequences, not a symmetry exchanging zero and one.
+  The bad-section set is Borel and universally null by kernel measurability
+  and ordinary Fubini. Its supported lift is already known to be null.
+  Every section of the remaining event is null by fixed-bias localization.
+  One application of dyadic conglomerability completes the proof.
+  No uniform selection of covers and no countable pasting are assumed.
+
+Minor exposition correction to apply when TeX editing is safe:
+  In work/full-preorder/main.tex, the centered products indexed by nonempty
+  finite coordinate sets are a basis of L2_0, not of the whole L2 space.
+  Adding the constant function gives the basis of L2. The next sentence and
+  the proof already use L2_0, so this is not a change to the argument.
+
+Remaining statement not included in these two questions:
+  Equality of the entire minimum permutation-only preorder with prec_B is
+  not asserted. Nor is derivability of eventwise spreadability asserted.

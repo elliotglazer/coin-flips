@@ -1,0 +1,838 @@
+{
+  "edition": "v1.0.0",
+  "statement_convention": "Classical Lean / Mathlib Borel events on the countable binary cube",
+  "target": "borel-prognostics.tex",
+  "source_sha256": "c1b7b20c2b3e4a3a1d80c8250b211d1d4f60ad6c29085825853c0e4ad9433506",
+  "input_release": "dec6eabc6c0957007829085147e3ecc49484bb9e",
+  "source_archive": "BorelPrognostics.zip",
+  "source_commit": "07d67339c0e4601ef35cef5a06451d22f65e6686",
+  "source_path": "research/study-2026-12-29/outputs/BorelPrognostics.zip",
+  "source_git_blob": "9e52e2b4b5d29fe2b566dce6d38487ce8b12271e",
+  "archive_sha256": "6f17a2e14812b73ed70be08f1ebe326885d6b0c18630e65849363de7627a6683",
+  "archive_manifest_sha256": "b758c7dab2d05958d70955ce4bc4404448f8de02f05177e0931c05e5494f745f",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "lean_commit": "d024af099ca4bf2c86f649261ebf59565dc8c622",
+  "packages": {
+    "mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+    "plausible": "a456461b368b71d2accd95234832cd9c174b5437",
+    "LeanSearchClient": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+    "importGraph": "515cf9d0c00ece5e661f6de4326a53dedc1e8ea1",
+    "proofwidgets": "a84b3e2475d5c5ab979567b1ad8aea21b764bcf8",
+    "aesop": "558915ae105bfd8074e22d597613d1961822adc2",
+    "Qq": "a6e6c34c4ef182f83b219a3a5a385f51f44bdc4c",
+    "batteries": "32dc18cde3684679f3c003de608743b57498c56f",
+    "Cli": "6b907cf12b2e445ccb7c24bc208ef04a1f39e84c"
+  },
+  "entries": [
+    {
+      "id": "L01",
+      "kind": "abbrev",
+      "export": "Prognostics.Borel.Board",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        8,
+        8
+      ],
+      "sha256": "640f55c9365052f5bb443d371feb27249577608a32d6393c5da4bd2910e076a9",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L02",
+      "kind": "abbrev",
+      "export": "Prognostics.Borel.Event",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        9,
+        9
+      ],
+      "sha256": "d5267bbda03de42e463f4cf2bbe7a17e093c5996602444d0d3671b2cf14eec94",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L03",
+      "kind": "abbrev",
+      "export": "Prognostics.Borel.Ranking",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        10,
+        10
+      ],
+      "sha256": "f72939940240d81960680d5ee095f99bf4ef37a613f60a43c98310414e536d1a",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L04",
+      "kind": "abbrev",
+      "export": "Prognostics.Borel.Bias",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        11,
+        11
+      ],
+      "sha256": "e5e9045df7ce15391ba0ed20468b7efc9ad3167610005a7233117dea6387851e",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L05",
+      "kind": "def",
+      "export": "Prognostics.Borel.coin",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        13,
+        14
+      ],
+      "sha256": "b8f630387e147c46b2f1480e6cf874fff6359f199411d0f6f2f5e9fe65a51a8e",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L06",
+      "kind": "instance",
+      "export": "Prognostics.Borel.coin_isProbabilityMeasure",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        16,
+        20
+      ],
+      "sha256": "d0b19d6c4571b4af88ba7b0995dcf0337b8ff76d72d95b11d2a21a98f73ad33b",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L07",
+      "kind": "def",
+      "export": "Prognostics.Borel.bern",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        22,
+        22
+      ],
+      "sha256": "f5bcbef3a1daa777ead177e5438ad105249b9d0f2f8360aa53f2e28d0b4da4ca",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L08",
+      "kind": "instance",
+      "export": "Prognostics.Borel.bern_isProbabilityMeasure",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        23,
+        25
+      ],
+      "sha256": "37486f56b927e18c32c86a9b54c9ab9a332937688dadc4bb4cf42a59ffe67775",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L09",
+      "kind": "def",
+      "export": "Prognostics.Borel.rho",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        27,
+        27
+      ],
+      "sha256": "3071b53226e14bfae1f5a6ec14944d6769060a6bb7fecb9aa8ac4f9ba37e6679",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L10",
+      "kind": "def",
+      "export": "Prognostics.Borel.even",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        28,
+        28
+      ],
+      "sha256": "bab099c7c2134f4050eea7a7a2d9ccbf14d4ead4e114afa864f0ef0021716f24",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L11",
+      "kind": "def",
+      "export": "Prognostics.Borel.odd",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        29,
+        29
+      ],
+      "sha256": "70ab482fe6f325a20ad920fae266dca169ff6013697c2e5b741b2e4e66c3ec5a",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L12",
+      "kind": "def",
+      "export": "Prognostics.Borel.interleave",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        30,
+        31
+      ],
+      "sha256": "066c671b41ea637352c1ff8ea97190d72b66ec2bf2141b6da03d96d73e6a5601",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L13",
+      "kind": "def",
+      "export": "Prognostics.Borel.sect",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        32,
+        32
+      ],
+      "sha256": "3f2540ca9a2f93f23a18ae4b7e178b55c908d840c68639cf1181f7cd260c2cdf",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L14",
+      "kind": "def",
+      "export": "Prognostics.Borel.Supported",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        34,
+        35
+      ],
+      "sha256": "1926afffcc3cdf9c5e3b439849456ce2587b94cd9e05c228b9cd5f1233f2cbb6",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L15",
+      "kind": "def",
+      "export": "Prognostics.Borel.Null",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        36,
+        36
+      ],
+      "sha256": "c07f9a1d3269899a307902e3bf007c10570ffcbe14723d83f6dea57a5965240b",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L16",
+      "kind": "def",
+      "export": "Prognostics.Borel.Tied",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        37,
+        37
+      ],
+      "sha256": "f21482f878d08e1a37b07d17945ffbb790b2a5b8c99e4589bbcfe0a091dc3178",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L17",
+      "kind": "structure",
+      "export": "Prognostics.Borel.SectionOrder",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        39,
+        48
+      ],
+      "sha256": "e87ba8a6acf0bbcc67fee53b6be9e36ee92082a07efbf177d6d2d0d00da872d4",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L18",
+      "kind": "def",
+      "export": "Prognostics.Borel.WeakIndependence",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        50,
+        53
+      ],
+      "sha256": "729191d5d85d4d8e7e277499980bd0cc8853084c32b635b46c734a2aa475ee5a",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L19",
+      "kind": "structure",
+      "export": "Prognostics.Borel.Prognostic",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        55,
+        57
+      ],
+      "sha256": "0ab9b4f23f369cc9863a0e4a2a994c99268d7b75cacdbc2ba4bf43eb8bd048f5",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L20",
+      "kind": "def",
+      "export": "Prognostics.Borel.bernOrder",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        59,
+        59
+      ],
+      "sha256": "cf702d1e02736f059e20f0a6b799b602a626dcb35b512acc54a64ef67cd0fe43",
+      "tex_lines": [
+        66,
+        121
+      ]
+    },
+    {
+      "id": "L21",
+      "kind": "def",
+      "export": "Prognostics.Borel.profileOrder",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        60,
+        60
+      ],
+      "sha256": "1e6be8de20388e5343e5a08c1d6f36b430dc78a651226d904e76392271e35d25",
+      "tex_lines": [
+        131,
+        136
+      ]
+    },
+    {
+      "id": "L22",
+      "kind": "def",
+      "export": "Prognostics.Borel.Represents",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        61,
+        62
+      ],
+      "sha256": "d32d10245d086bf5bb5195f7596ae5d159c5130a85b5d1c54c9c1cbe52938864",
+      "tex_lines": [
+        131,
+        151
+      ]
+    },
+    {
+      "id": "L23",
+      "kind": "def",
+      "export": "Prognostics.Borel.UniversalComparison",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        63,
+        64
+      ],
+      "sha256": "fc14a7f40977bdd5e029b5e8195ea288e1362129156f2c35d1d3e4cb96bb3dbd",
+      "tex_lines": [
+        1135,
+        1144
+      ]
+    },
+    {
+      "id": "L24",
+      "kind": "def",
+      "export": "Prognostics.Borel.UniversalNullity",
+      "file": "BorelPrognostics/Prognostics/Borel/Basic.lean",
+      "lines": [
+        65,
+        66
+      ],
+      "sha256": "6639f9318fba8c1fa02fe38524c5f632a9261a0a283253e187db829ef79ea839",
+      "tex_lines": [
+        770,
+        801
+      ]
+    },
+    {
+      "id": "L25",
+      "kind": "def",
+      "export": "Prognostics.Borel.headValue",
+      "file": "BorelPrognostics/Prognostics/Borel/Frequency.lean",
+      "lines": [
+        22,
+        22
+      ],
+      "sha256": "d4f402886b015b4a2be8bc953a63d9ad3c61212bd6d915f2922e4baf6d13bc63",
+      "tex_lines": [
+        137,
+        142
+      ]
+    },
+    {
+      "id": "L26",
+      "kind": "def",
+      "export": "Prognostics.Borel.frequency",
+      "file": "BorelPrognostics/Prognostics/Borel/Frequency.lean",
+      "lines": [
+        27,
+        28
+      ],
+      "sha256": "b5e9b5087dcf60bca6d3d30501f7806550df114f9a91360d4d238ae71faf09ca",
+      "tex_lines": [
+        137,
+        142
+      ]
+    },
+    {
+      "id": "L27",
+      "kind": "def",
+      "export": "Prognostics.Borel.frequencySet",
+      "file": "BorelPrognostics/Prognostics/Borel/Frequency.lean",
+      "lines": [
+        47,
+        48
+      ],
+      "sha256": "f5496b36a2080cc7117b874d0937456d6c5fef69f84d9e67a85423ba4a6f76e3",
+      "tex_lines": [
+        137,
+        142
+      ]
+    },
+    {
+      "id": "L28",
+      "kind": "def",
+      "export": "Prognostics.Borel.biasEvent",
+      "file": "BorelPrognostics/Prognostics/Borel/Frequency.lean",
+      "lines": [
+        115,
+        115
+      ],
+      "sha256": "0c73fae802695fd3194cbafbd192eb9a2d423480963f738eeeed809934a41d09",
+      "tex_lines": [
+        137,
+        142
+      ]
+    },
+    {
+      "id": "L29",
+      "kind": "abbrev",
+      "export": "Prognostics.Borel.BorelEvent",
+      "file": "BorelPrognostics/Prognostics/Borel/Selection.lean",
+      "lines": [
+        21,
+        21
+      ],
+      "sha256": "d0fc00bd90f92d7a398bff4b63cda372d787c87ebd062c7c43b62c3f96a8a99e",
+      "tex_lines": [
+        66,
+        74
+      ]
+    },
+    {
+      "id": "L30",
+      "kind": "def",
+      "export": "Prognostics.Borel.onBorel",
+      "file": "BorelPrognostics/Prognostics/Borel/Selection.lean",
+      "lines": [
+        24,
+        24
+      ],
+      "sha256": "c48a83ddc84bc823367079593ea6e494dee39198882c756ab5d55fe223d199a9",
+      "tex_lines": [
+        66,
+        74
+      ]
+    },
+    {
+      "id": "L31",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.weakIndependence_iff_supported",
+      "file": "BorelPrognostics/Prognostics/Borel/SelectionSupport.lean",
+      "lines": [
+        13,
+        26
+      ],
+      "sha256": "eb5066066eefc046d56e0f07230b55535cda31aaf48130acba3a20db88924f03",
+      "tex_lines": [
+        91,
+        96
+      ]
+    },
+    {
+      "id": "L32",
+      "kind": "abbrev",
+      "export": "Prognostics.Borel.BorelSectionOrder",
+      "file": "BorelPrognostics/Prognostics/Borel/RepresentationReconstruction.lean",
+      "lines": [
+        65,
+        66
+      ],
+      "sha256": "e03c0687abb9fba5ec6a2c8f7129518ee46cc44cc040b46279eb20b8fe2bba73",
+      "tex_lines": [
+        108,
+        115
+      ]
+    },
+    {
+      "id": "L33",
+      "kind": "def",
+      "export": "Prognostics.Borel.profileSection",
+      "file": "BorelPrognostics/Prognostics/Borel/RepresentationReconstruction.lean",
+      "lines": [
+        69,
+        71
+      ],
+      "sha256": "b0accf2277c85d08a6fd29f392a9dc35a4d28ed6e011c8890743aa1b38715cd3",
+      "tex_lines": [
+        131,
+        136
+      ]
+    },
+    {
+      "id": "L34",
+      "kind": "def",
+      "export": "Prognostics.Borel.recoverBiases",
+      "file": "BorelPrognostics/Prognostics/Borel/RepresentationReconstruction.lean",
+      "lines": [
+        74,
+        75
+      ],
+      "sha256": "6a2eb67369a7836e758addcdf23a362ca527368aa6b781514e439ed4fb62b8c0",
+      "tex_lines": [
+        144,
+        151
+      ]
+    },
+    {
+      "id": "L35",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.recoverBiases_profileSection",
+      "file": "BorelPrognostics/Prognostics/Borel/RepresentationReconstruction.lean",
+      "lines": [
+        77,
+        78
+      ],
+      "sha256": "b40196cb7d04ca5d53f926309ca4fc85c216ad163bf6830978c63ecca7e82c7b",
+      "tex_lines": [
+        144,
+        151
+      ]
+    },
+    {
+      "id": "L36",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.profileSection_le_iff",
+      "file": "BorelPrognostics/Prognostics/Borel/RepresentationReconstruction.lean",
+      "lines": [
+        80,
+        88
+      ],
+      "sha256": "45cff7632200b473f13188481a67e8fbf6967f9731c5d2fd1908226f58488e4e",
+      "tex_lines": [
+        1277,
+        1293
+      ]
+    },
+    {
+      "id": "L37",
+      "kind": "def",
+      "export": "Prognostics.Borel.sectionOrderAntiIso",
+      "file": "BorelPrognostics/Prognostics/Borel/RepresentationReconstruction.lean",
+      "lines": [
+        92,
+        102
+      ],
+      "sha256": "981569c63a0d677271d9ea6b65cca334e1b9c5629cfab5223dcd71ec349345f7",
+      "tex_lines": [
+        144,
+        151
+      ]
+    },
+    {
+      "id": "L38",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.board_measurableSpace_eq_borel",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        22,
+        24
+      ],
+      "sha256": "67e7f140568fb8ffdb7f109f056bab873f74b8fa5fbad748b3187f54846ac06e",
+      "tex_lines": [
+        66,
+        74
+      ]
+    },
+    {
+      "id": "L39",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.bernoulli_dominance",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        28,
+        30
+      ],
+      "sha256": "b2883ae01558c6637bd79f7f1648801218a7afc80cee57b8942068db27cb66d5",
+      "tex_lines": [
+        1135,
+        1144
+      ]
+    },
+    {
+      "id": "L40",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.sectionOrder_iff",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        32,
+        37
+      ],
+      "sha256": "71c52db6e917d3e1989a9078545f7aae7a2641d11cb473324298b26e639dbef2",
+      "tex_lines": [
+        144,
+        152
+      ]
+    },
+    {
+      "id": "L41",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.prognostic_iff",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        40,
+        50
+      ],
+      "sha256": "2281b9849ce4f9dbbecf5c1dddd64bcaa4550857ca6f449f8f0424a6f6584bd4",
+      "tex_lines": [
+        122,
+        129
+      ]
+    },
+    {
+      "id": "L42",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.without_nontriviality",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        53,
+        57
+      ],
+      "sha256": "2270fe2f20d07f31fbc32c3b0473616c9320a44b5a74ea9061da6dd2b1aebf86",
+      "tex_lines": [
+        1313,
+        1345
+      ]
+    },
+    {
+      "id": "L43",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.empirical_identification",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        59,
+        64
+      ],
+      "sha256": "c418134b32ba78febe4c81d44bd05df254334406e7b5f2d1df164a6bc4f23c39",
+      "tex_lines": [
+        1347,
+        1365
+      ]
+    },
+    {
+      "id": "L44",
+      "kind": "def",
+      "export": "Prognostics.Borel.sectionPreorders",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        66,
+        67
+      ],
+      "sha256": "4f6948eb2aa540c5af424fa9fa7f9ac71978c65d9b127e770923e7281dcd7acd",
+      "tex_lines": [
+        144,
+        152
+      ]
+    },
+    {
+      "id": "L45",
+      "kind": "abbrev",
+      "export": "Prognostics.Borel.BorelPrognostic",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        70,
+        71
+      ],
+      "sha256": "a2af988d6196d216960c04dd4aae68f1fe89f13ffc4f2be8edc17247d511a67c",
+      "tex_lines": [
+        76,
+        115
+      ]
+    },
+    {
+      "id": "L46",
+      "kind": "def",
+      "export": "Prognostics.Borel.bernoulliPrognostic",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        73,
+        74
+      ],
+      "sha256": "4c97608e913081ce3fac622e6362d581396af97a465d8057035aef0c5220a85b",
+      "tex_lines": [
+        117,
+        129
+      ]
+    },
+    {
+      "id": "L47",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.bernoulli_bijective",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        76,
+        84
+      ],
+      "sha256": "c8aba12c7461334b5fc2956c1a16eb36b209daf53f65aa21354b3e779e6b593b",
+      "tex_lines": [
+        122,
+        129
+      ]
+    },
+    {
+      "id": "L48",
+      "kind": "def",
+      "export": "Prognostics.Borel.bernoulliEquiv",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        87,
+        88
+      ],
+      "sha256": "d166b6645e7375e44d0714b0f375627f4e9697a2b94859d7bbb99557b7f84c30",
+      "tex_lines": [
+        122,
+        129
+      ]
+    },
+    {
+      "id": "L49",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.bernoulliEquiv_apply",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        90,
+        91
+      ],
+      "sha256": "d7c535a396f8366f1b162e70f5b7599c6f392977bcf2af44d4e4415908c0c80d",
+      "tex_lines": [
+        122,
+        129
+      ]
+    },
+    {
+      "id": "L50",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.bernoulliEquiv_inverse",
+      "file": "BorelPrognostics/Prognostics/Borel/Characterization.lean",
+      "lines": [
+        93,
+        95
+      ],
+      "sha256": "fe46e2aceba31df0f667d4958989fcf38ea41d36649e38ef98fa2c27c856d399",
+      "tex_lines": [
+        122,
+        129
+      ]
+    },
+    {
+      "id": "L51",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.ViaExchangeability.universal_nullity",
+      "file": "BorelPrognostics/Prognostics/Borel/MassRoute.lean",
+      "lines": [
+        19,
+        20
+      ],
+      "sha256": "00659e81ee85f8dce840484f41f7320afc432ec2a001baba0ec1338cb34fc88d",
+      "tex_lines": [
+        770,
+        801
+      ]
+    },
+    {
+      "id": "L52",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.ViaExchangeability.universal_comparison",
+      "file": "BorelPrognostics/Prognostics/Borel/MassRoute.lean",
+      "lines": [
+        22,
+        23
+      ],
+      "sha256": "32e40a25cf860b3c64b85efbbe797e874302947602c156a1f609d9dbab78077e",
+      "tex_lines": [
+        1135,
+        1144
+      ]
+    },
+    {
+      "id": "L53",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.ViaExchangeability.sectionOrder_iff",
+      "file": "BorelPrognostics/Prognostics/Borel/MassRoute.lean",
+      "lines": [
+        27,
+        32
+      ],
+      "sha256": "17d9f3dd81f6b057a8930384c025cc61cf58b228011828ac5b6e6c9a7ed0d192",
+      "tex_lines": [
+        144,
+        152
+      ]
+    },
+    {
+      "id": "L54",
+      "kind": "theorem",
+      "export": "Prognostics.Borel.ViaExchangeability.prognostic_iff",
+      "file": "BorelPrognostics/Prognostics/Borel/MassRoute.lean",
+      "lines": [
+        35,
+        46
+      ],
+      "sha256": "a38445eb26c55bf5a39d8184f96ef4e3cedfe650fe70f95bd315bf976b768ab4",
+      "tex_lines": [
+        122,
+        129
+      ]
+    }
+  ]
+}

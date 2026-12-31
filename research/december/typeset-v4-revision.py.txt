@@ -1,0 +1,484 @@
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'outputs/prognostics-weak-independence-2026-12-01'
+OUT.mkdir(parents=True, exist_ok=True)
+old = (ROOT / 'history/prognostics_v4.tex').read_text(encoding='utf-8-sig')
+
+front = r'''\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Prognostic analysis},
+ pdfsubject={Qualitative exchangeability, conglomerability, and null events}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Om}{\Omega}
+\newcommand{\pre}{\preccurlyeq}
+\newcommand{\eqv}{\equiv}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Symfin}{\operatorname{Sym}_{\mathrm{fin}}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Pow}{\mathcal P}
+\title{Prognostic analysis}
+\author{}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A prognostic is a preorder on the Borel events of an infinite binary
+sequence satisfying nontriviality, positivity, cancellation by a common
+disjoint event, invariance under all coordinate permutations, weak
+independence, and conglomerability. Weak independence requires that an
+intersection of an even-coordinate event and an odd-coordinate event
+be null only if one of the events is null. We prove that prognostics are
+exactly the orders induced by Bernoulli product laws, with a unique bias
+$p\in[0,1]$. Total comparability and countable closure of the null ideal
+follow from the axioms. The proof proceeds through a representation by
+sets of Bernoulli biases, with weak independence and nontriviality
+selecting a singleton. We give the structural representation proof and
+counterexamples explaining the roles of conglomerability, nontriviality,
+and the full Borel event algebra.
+\end{abstract}
+
+\section{Axioms and the Bernoulli characterization}\label{sec:axioms}
+
+Let $\N=\{0,1,\ldots\}$ and $\Om=2^{\N}$, with its Borel
+$\sigma$-algebra $\B$. For an injection $t:\N\to\N$, write
+\[
+ \rho_t(x)=(x_{t(n)})_{n\in\N},\qquad t^*E=\rho_t^{-1}(E).
+\]
+We identify a binary sequence with the set of its coordinates equal to
+one when discussing permutation actions. The interleaving $x\oplus y$
+has even coordinates $x$ and odd coordinates $y$. For $E\in\B$, set
+\[
+ E_y=\{x:x\oplus y\in E\}.
+\]
+All these coordinate maps and sections preserve Borel measurability.
+An event is \emph{supported on} $S\subseteq\N$ if membership depends
+only on the coordinates in $S$. In particular, an even-supported event
+has the form $e^*A$, where $e(n)=2n$ and $A$ is Borel; an odd-supported
+event has the form $o^*B$, where $o(n)=2n+1$.
+
+\begin{definition}[Prognostic]\label{def:prognostic}
+A \emph{prognostic} is a reflexive and transitive relation $\pre$ on
+$\B$ satisfying the following six axioms. Write $E\eqv F$ if both
+$E\pre F$ and $F\pre E$, and put
+$\I_{\pre}=\{E:E\eqv\varnothing\}$. An event in $\I_{\pre}$ is
+called \emph{null}.
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=3.3em]
+\item \emph{Positivity.} $\varnothing\pre E$ for every $E\in\B$.
+\item \emph{Cancellation.} If $D\cap E=D\cap F=\varnothing$, then
+\[
+ E\pre F\quad\Longleftrightarrow\quad D\cup E\pre D\cup F.
+\]
+\item \emph{Permutation invariance.} $E\eqv\pi^*E$ for every
+bijection $\pi:\N\to\N$.
+\item \emph{Dyadic conglomerability.} If $E_y\pre F_y$ for every
+$y\in\Om$, then $E\pre F$.
+\item \emph{Weak independence.} If $E$ is supported on the even
+coordinates and $F$ on the odd coordinates, then
+\begin{equation}\tag{WI}\label{eq:WI}
+ E\cap F\in\I_{\pre}\quad\Longrightarrow\quad
+ E\in\I_{\pre}\ \text{or}\ F\in\I_{\pre}.
+\end{equation}
+\item \emph{Nontriviality.} $\Om\not\eqv\varnothing$.
+\end{enumerate}
+The family $\I_{\pre}$ is its \emph{null ideal}.
+\end{definition}
+
+A reflexive and transitive relation satisfying only (P1)--(P4) will be
+called a \emph{section preorder}. We use the same notation for its
+equivalence relation and null ideal.
+
+The interpretation of $E\pre F$ is that $F$ is at least as likely as
+$E$. We also write $0=\varnothing$. By positivity, $E\pre0$ is
+equivalent to nullity. It is a weak comparison, not a strict inequality.
+No strict comparison below $0$ is possible.
+Permutation invariance includes permutations with infinite support.
+The sections in (P4) are evaluated using the original relation on
+$\B$, without an additional conditional relation.
+
+Thus weak independence says that two nonnull events on the two
+coordinate halves have a nonnull intersection. The converse implication
+in~\eqref{eq:WI} follows from positivity and cancellation because
+subevents of null events are null. The axiom concerns only nullity;
+it does not prescribe a multiplication rule for probabilities.
+
+For $p\in[0,1]$, let $\beta_p$ denote the Bernoulli product law with
+bias $p$, including $\beta_0=\delta_{0^{\N}}$ and
+$\beta_1=\delta_{1^{\N}}$. Define the \emph{Bernoulli prognostic} by
+\[
+ E\pre_p F\quad\Longleftrightarrow\quad\beta_p(E)\le\beta_p(F).
+\]
+
+\begin{theorem}[Bernoulli characterization]\label{thm:main}
+The map $p\mapsto\pre_p$ is a bijection from $[0,1]$ to the
+prognostics on $(2^{\N},\B)$. Equivalently, every prognostic has a unique
+$p\in[0,1]$ such that, for all Borel events $E,F$,
+\begin{equation}\label{eq:main}
+ E\pre F\quad\Longleftrightarrow\quad\beta_p(E)\le\beta_p(F).
+\end{equation}
+If nontriviality is omitted, the only additional relation is the
+indiscriminate preorder, in which all events are equivalent.
+\end{theorem}
+
+The conclusion supplies a countably additive probability law and a total
+event order. Neither is assumed. The axioms also contain no separate
+closure rule for countable unions of null events. Countability enters
+the Borel setting and the proof, but need not be singled out in the
+order axioms.
+
+\begin{proposition}\label{prop:bernoulli-model}
+For every $p\in[0,1]$, $\pre_p$ is a prognostic.
+\end{proposition}
+\begin{proof}
+Positivity and cancellation follow from additivity. Coordinate
+permutations preserve the product law. For Borel $E$, product integration
+gives
+\[
+ \beta_p(E)=\int_{\Om}\beta_p(E_y)\,d\beta_p(y),
+\]
+so sectionwise comparisons imply (P4). If $E=e^*A$ and $F=o^*B$,
+independence of the two coordinate sequences gives
+\[
+ \beta_p(E\cap F)=\beta_p(A)\beta_p(B)
+                  =\beta_p(E)\beta_p(F).
+\]
+A product of nonnegative real numbers vanishes only if a factor does.
+This proves~\eqref{eq:WI}. Finally $\beta_p(\Om)=1>0$.
+\end{proof}
+
+The structural part of the proof represents section preorders by sets
+of biases. Section~\ref{sec:selection} then derives the main theorem
+from weak independence. Sections~\ref{sec:classification}--\ref{sec:full}
+prove the structural representation. The external inputs are the binary
+de Finetti theorem, Nadkarni's compression theorem, and a Borel matching
+construction. Their uses are stated explicitly below.
+
+\section{Weak independence selects a bias}\label{sec:selection}
+
+For an arbitrary set $P\subseteq[0,1]$, define
+\begin{equation}\label{eq:order-P}
+ E\pre_P F\quad\Longleftrightarrow\quad
+ (\forall p\in P)\ \beta_p(E)\le\beta_p(F).
+\end{equation}
+No measurability assumption on $P$ is needed. For $P=\varnothing$ this
+is the indiscriminate preorder. Write $\pre_B=\pre_{[0,1]}$ and
+\[
+ \I_B=\{E:(\forall p\in[0,1])\ \beta_p(E)=0\}.
+\]
+Let $L(x)$ be the empirical limit
+$\lim_{n\to\infty}n^{-1}\sum_{k<n}x_k$ when it exists. Its domain is
+Borel, and $L$ is Borel on that domain. For Borel $D\subseteq[0,1]$ put
+\begin{equation}\label{eq:bias-event}
+ B_D=\{x:L(x)\text{ exists and }L(x)\in D\}.
+\end{equation}
+The strong law gives $\beta_p(B_D)=\1_D(p)$. For every Borel event
+$E$, the function $p\mapsto\beta_p(E)$ is Borel, by the monotone-class
+theorem applied first to cylinders.
+
+\begin{proposition}\label{prop:benchmark}
+Every $\pre_P$ is a section preorder. Moreover,
+$B_{\{p\}}$ is null for $\pre_P$ exactly when $p\notin P$.
+\end{proposition}
+\begin{proof}
+Each single-bias order satisfies (P1)--(P4) by
+Proposition~\ref{prop:bernoulli-model}. These four axioms are preserved
+under arbitrary intersections, including the empty intersection.
+The last assertion follows from
+$\beta_q(B_{\{p\}})=\1_{\{p\}}(q)$.
+\end{proof}
+
+\begin{theorem}[Representation of section preorders]\label{thm:set-classification}
+The assignment $P\mapsto\pre_P$ is a bijection from the subsets of
+$[0,1]$ to the section preorders on $\B$. The representing set of a
+section preorder is
+\begin{equation}\label{eq:representing-set}
+ P_{\pre}=\{p\in[0,1]:B_{\{p\}}\notin\I_{\pre}\}.
+\end{equation}
+In particular,
+\[
+ \I_{\pre}=\{E:(\forall p\in P_{\pre})\ \beta_p(E)=0\}.
+\]
+\end{theorem}
+
+We prove this theorem in Sections~\ref{sec:classification}--\ref{sec:full},
+using only (P1)--(P4).
+
+\begin{corollary}[Reconstruction from null events]\label{cor:ideal-determines}
+For every section preorder,
+\begin{equation}\label{eq:ideal-reconstruction}
+ E\pre F\quad\Longleftrightarrow\quad
+ B_{\{p:\beta_p(E)>\beta_p(F)\}}\in\I_{\pre}.
+\end{equation}
+Thus the null ideal determines the entire relation.
+\end{corollary}
+
+\begin{proposition}[The effect of weak independence]\label{prop:WI-singleton}
+The relation $\pre_P$ satisfies~\eqref{eq:WI} if and only if $|P|\le1$.
+\end{proposition}
+\begin{proof}
+If $P$ is empty, every event is null and the implication holds.
+For a singleton, Proposition~\ref{prop:bernoulli-model} applies.
+Conversely, suppose $p,q\in P$ are distinct. Define
+\[
+ E=e^*B_{\{p\}},\qquad F=o^*B_{\{q\}}.
+\]
+These are Borel events on the required disjoint coordinate halves.
+For every $r\in[0,1]$,
+\[
+ \beta_r(E)=\1_{\{p\}}(r),\qquad
+ \beta_r(F)=\1_{\{q\}}(r),\qquad
+ \beta_r(E\cap F)=0.
+\]
+The last equality follows from independence, or from simultaneous
+almost-sure convergence of the two subsequences to $r$.
+Hence $E\cap F$ is null for $\pre_P$, whereas $E$ is nonnull at $p$
+and $F$ is nonnull at $q$. This contradicts~\eqref{eq:WI}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Represent a section preorder as $\pre_P$ by
+Theorem~\ref{thm:set-classification}. Weak independence forces $|P|\le1$
+by Proposition~\ref{prop:WI-singleton}. Nontriviality excludes
+$P=\varnothing$, so $P=\{p\}$ and~\eqref{eq:main} holds.
+Conversely, every Bernoulli order is a prognostic by
+Proposition~\ref{prop:bernoulli-model}. Formula~\eqref{eq:representing-set}
+recovers its unique bias. If nontriviality is omitted, $P=\varnothing$
+is precisely the remaining case.
+\end{proof}
+
+\begin{corollary}\label{cor:independence-totality}
+For a nontrivial section preorder, the following are equivalent:
+weak independence; total comparability; representation by a single
+Bernoulli product law. Its representing bias is the unique $p$ for which
+$B_{\{p\}}$ is nonnull. That event is conull, and
+\[
+ E\eqv\varnothing\quad\Longleftrightarrow\quad\beta_p(E)=0.
+\]
+\end{corollary}
+\begin{proof}
+The theorem proves the equivalence of weak independence and a
+single-bias representation, which gives total comparability.
+If $P$ contains distinct $p,q$, the events $B_{\{p\}}$ and
+$B_{\{q\}}$ have opposite probability comparisons at these two biases,
+so they are incomparable under $\pre_P$. Total comparability and
+nontriviality therefore force a singleton as well. The assertions about
+nullity and empirical convergence follow from the representation and
+the strong law.
+\end{proof}
+
+Weak independence is consequently enough to recover all numerical
+independence identities under the representing law. For example, events
+supported on any finite collection of disjoint coordinate sets are
+independent under that law. The axiom itself states only the two-factor
+nullity implication for the even--odd split.
+
+'''
+
+start = old.index(r'\section{Classification by the null ideal}')
+end = old.index(r'\section{Comparison with other approaches to exchangeability}')
+core = old[start:end]
+core = re.sub(r'\bprognostics\b', 'section preorders', core)
+core = re.sub(r'\bprognostic\b', 'section preorder', core)
+core = core.replace(r'\ref{thm:main}', r'\ref{thm:set-classification}')
+core = core.replace('prognostic nullity', 'nullity in the section preorder')
+core = core.replace('section preorder nullity', 'nullity in the section preorder')
+core = core.replace('Total section preorders', 'Total section preorders')
+core = core.replace(r'\cite{deFinetti1937,Nadkarni1990,KechrisWolman2026}',
+                    r'\cite{deFinetti1937,Nadkarni1990,Miller2008}')
+# A zero-measure neighborhood satisfies the multiplicative alternative
+# non-strictly, so the displayed expansion lower bounds remain unchanged.
+
+tail = r'''
+\section{What the hypotheses exclude}\label{sec:scope}
+
+\subsection{Several biases and intersections}
+
+For distinct $p,q$, the section preorder $\pre_{\{p,q\}}$ satisfies all
+four base axioms and is nontrivial. Proposition~\ref{prop:WI-singleton}
+gives explicit events violating weak independence. Thus the new axiom
+excludes a genuine class of models allowed by the other hypotheses.
+It also means that the class of prognostics is not closed under
+intersections. The intersection of $\pre_p$ and $\pre_q$ is
+$\pre_{\{p,q\}}$, which fails~\eqref{eq:WI}.
+The minimum section preorder in Corollary~\ref{cor:minimum} is therefore
+not a prognostic in the refined terminology. Distinct Bernoulli
+prognostics are incomparable under inclusion of their comparison
+relations, so the refined class has no least member.
+
+\subsection{Finite-coordinate weak independence is insufficient}
+
+\begin{proposition}\label{prop:finitary-insufficient}
+Let $\varnothing\ne P\subseteq(0,1)$. The order $\pre_P$ satisfies
+weak independence whenever both events depend on only finitely many
+coordinates, even if $P$ has more than one member.
+\end{proposition}
+\begin{proof}
+Every nonempty finite-coordinate event has positive probability at
+every bias in $(0,1)$. Such an event is null for $\pre_P$ exactly when
+it is empty. Nonempty events on disjoint coordinate sets can be
+realized simultaneously. Thus if $E\cap F$ is null, one of $E,F$ is
+empty and hence null.
+\end{proof}
+
+The empirical-limit events in the proof of
+Proposition~\ref{prop:WI-singleton} depend on infinitely many coordinates.
+They distinguish biases that no finite-coordinate nullity test can
+distinguish. This is why the theorem states weak independence for Borel
+events rather than only for finite observations.
+
+\subsection{Exchangeability does not imply conglomerability}
+
+An exchangeable numerical law need not induce a section preorder.
+For example, let
+\[
+ \mu=\tfrac12\delta_{0^{\N}}+\tfrac12\delta_{1^{\N}},\qquad
+ A=\{x:x_0=x_1\},\qquad B=\{x:x_0=1\}.
+\]
+For every odd sequence $y$, the sections are
+$A_y=\{x:x_0=y_0\}$ and $B_y=\{x:x_0=1\}$. Both have
+$\mu$-probability $1/2$. Dyadic conglomerability in both directions
+would imply $A\eqv B$, but $\mu(A)=1$ and $\mu(B)=1/2$.
+
+The de Finetti representation starts with a countably additive
+exchangeable law and represents it by a mixing probability on biases.
+Theorem~\ref{thm:set-classification} starts with a section preorder and
+represents it by a set of biases, using unanimous comparisons.
+Theorem~\ref{thm:main} then selects a single bias. In (P4), substituting
+an odd sequence into an event leaves the comparison rule for the even
+sequence unchanged. Conditioning an exchangeable mixture can change
+its distribution of biases, so it is a different operation.
+
+\subsection{Weak independence does not replace conglomerability}
+
+The following example also satisfies total comparability. It shows that
+weak independence and symmetry alone do not give the theorem, even when
+one allows Borel rearrangements within finite-permutation orbits.
+
+\begin{proposition}\label{prop:ultrafilter}
+There is a nontrivial total preorder on $\B$ satisfying positivity,
+cancellation, permutation invariance, and weak independence that is not
+induced by any Bernoulli law and fails dyadic conglomerability.
+It is invariant under every Borel bijection between events that sends
+each sequence to a finite coordinate permutation of itself.
+\end{proposition}
+\begin{proof}
+Choose pairwise distinct $p_n\in(0,1)$ and a free ultrafilter
+$\mathcal U$ on $\N$. Define
+\[
+ E\pre_{\mathcal U}F\quad\Longleftrightarrow\quad
+ \{n:\beta_{p_n}(E)\le\beta_{p_n}(F)\}\in\mathcal U.
+\]
+Reflexivity, transitivity, positivity, cancellation, and permutation
+invariance follow pointwise and from the filter properties. Totality
+follows because an ultrafilter contains one side of every partition
+into a set and its complement. Nontriviality follows since
+$\beta_{p_n}(\Om)>0$ for every $n$.
+
+An event $E$ is null exactly when
+$Z_E=\{n:\beta_{p_n}(E)=0\}$ belongs to $\mathcal U$.
+For $E,F$ on the even and odd coordinates, respectively,
+$Z_{E\cap F}=Z_E\cup Z_F$ by Bernoulli independence.
+An ultrafilter contains a finite union only if it contains one of the
+sets, proving weak independence.
+
+For every $p\in[0,1]$, at most one $p_n$ equals $p$. Consequently
+$B_{\{p\}}$ is null for $\pre_{\mathcal U}$, whereas it has
+$\beta_p$-probability one. No Bernoulli law induces this order.
+To see the failure of (P4) directly, let
+\[
+ W=\{x\oplus y:L(x),L(y)\text{ exist and }L(x)=L(y)\}.
+\]
+Every section $W_y$ is empty or some $B_{\{p\}}$, hence null.
+But $\beta_{p_n}(W)=1$ for every $n$, so $W\eqv_{\mathcal U}\Om$.
+Dyadic conglomerability would incorrectly make $W$ null.
+
+Finally, a Borel orbit bijection preserves each $\beta_{p_n}$.
+Indeed, partition its domain by the first finite permutation in a
+fixed enumeration that implements the map. The pieces and their
+images are Borel and disjoint; countable additivity and permutation
+invariance give equal measures. The defining comparisons under
+$\mathcal U$ are therefore preserved as well.
+\end{proof}
+
+This example uses no numerical representation assumption for the
+preorder. Its null ideal is not a $\sigma$-ideal: each $B_{\{p_n\}}$
+is null, but $B_{\{p_n:n\in\N\}}$ is conull. The section axiom in
+the characterization theorem excludes precisely this example, without
+adding an explicit countable-union axiom.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bartoszynski1988}
+T.~Bartoszy\'nski,
+On covering of real line by null sets,
+\emph{Pacific Journal of Mathematics} \textbf{131} (1988), 1--12.
+\url{https://msp.org/pjm/1988/131-1/pjm-v131-n1-p01-s.pdf}.
+
+\bibitem{deFinetti1937}
+B.~de Finetti,
+La pr\'evision: ses lois logiques, ses sources subjectives,
+\emph{Annales de l'Institut Henri Poincar\'e} \textbf{7} (1937), 1--68.
+\url{https://www.numdam.org/item/AIHP_1937__7_1_1_0/}.
+
+\bibitem{GMP2022}
+\L{}.~Grabowski, A.~M\'ath\'e, and O.~Pikhurko,
+Measurable equidecompositions for group actions with an expansion property,
+\emph{Journal of the European Mathematical Society} \textbf{24} (2022),
+4277--4326.
+\href{https://doi.org/10.4171/JEMS/1189}{doi:10.4171/JEMS/1189}.
+\href{https://eprints.lancs.ac.uk/id/eprint/149903/1/current.pdf}{Author manuscript}.
+
+\bibitem{Miller2008}
+B.~D. Miller,
+The existence of measures of a given cocycle, II: Probability measures,
+\emph{Ergodic Theory and Dynamical Systems} \textbf{28} (2008), 1615--1633.
+\href{https://glimmeffros.github.io/publications/invariantmeasurestwo.pdf}{Author manuscript}.
+
+\bibitem{Nadkarni1990}
+M.~G. Nadkarni,
+On the existence of a finite invariant measure,
+\emph{Proceedings of the Indian Academy of Sciences, Mathematical Sciences}
+\textbf{100} (1990), 203--220.
+\url{https://repository.ias.ac.in/25632/}.
+
+\end{thebibliography}
+\end{document}
+'''
+
+tex = front + core + tail
+# Present all six axioms in the requested order, while translating the
+# original proof's axiom numbers without changing its hypotheses.
+enum_start = tex.index(r'\begin{enumerate}', tex.index(r'\label{def:prognostic}'))
+items_start = tex.index(r'\item ', enum_start)
+enum_end = tex.index(r'\end{enumerate}', items_start)
+items = re.findall(r'\\item .*?(?=\\item |\Z)', tex[items_start:enum_end], re.S)
+assert len(items) == 6
+tex = tex[:items_start] + ''.join(items[i] for i in (5, 0, 1, 2, 4, 3)) + tex[enum_end:]
+tex = tex.replace('Dyadic conglomerability', 'Conglomerability')
+tex = tex.replace('dyadic conglomerability', 'conglomerability')
+tex = tex.replace('(P1)--(P4)', 'BASE_AXIOMS_PLACEHOLDER')
+number_map = {'1': '2', '2': '3', '3': '4', '4': '6', '5': '5', '6': '1'}
+tex = re.sub(r'\(P([1-6])\)', lambda m: '(P' + number_map[m[1]] + ')', tex)
+tex = tex.replace('BASE_AXIOMS_PLACEHOLDER', '(P2)--(P4) and (P6)')
+path = OUT / 'prognostics.tex'
+path.write_text(tex, encoding='utf-8', newline='\n')
+print(path)
+print(f'{len(tex.splitlines())} lines; {len(tex.encode("utf-8"))} bytes')

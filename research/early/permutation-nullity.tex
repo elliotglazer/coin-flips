@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\pre}{\preccurlyeq}
+\newcommand{\eqv}{\equiv}
+\newcommand{\I}{\mathcal I}
+\title{Permutation invariance suffices for Bernoulli nullity}
+\author{}
+\date{Research note, 26 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assuming the established null-ideal theorem for eventwise spreadable prognostics, we prove the same theorem with eventwise invariance under bijections only. Dyadic conglomerability still suffices. The extra ingredient is a finite coordinate-sparse cover of a null set for one fixed Bernoulli law. Conditioning on the bias then avoids any need for a uniform choice of these covers.
+\end{abstract}
+\section{Framework and the input theorem}
+Let $\Omega=2^{\N}$, with its Borel sigma-algebra. For an injection $t:\N\to\N$, let $t^*A=\{x:(x_{t(n)})_{n\in\N}\in A\}$. A permutation prognostic is a preorder on Borel events satisfying positivity, cancellation by a common disjoint event, eventwise invariance $A\eqv\pi^*A$ for every bijection $\pi$, and the following rule. Write $A_y=\{x:x\mathbin\oplus y\in A\}$, where $\oplus$ places $x$ on the even and $y$ on the odd coordinates. If $A_y\pre B_y$ for every $y\in\Omega$, then $A\pre B$.
+
+Write $\I=\{A:A\eqv\varnothing\}$. Positivity and cancellation imply monotonicity, finite-union closure and downward closure of $\I$, and absorption of null events. We do not assume countable closure. Let $\beta_p$ be Bernoulli product measure, and let
+\[
+\I_B=\{A:\beta_p(A)=0\text{ for every }p\in[0,1]\}.
+\]
+We use the previously established theorem that positivity, cancellation, eventwise invariance under all injections, and dyadic conglomerability imply $\I_B\subseteq\I$. Its proof is in \texttt{bernoulli\_nullity\_from\_qualitative\_spreadability.tex}, Theorem 6.1; it derives null sigma-closure and a compression-defect lemma before applying de Finetti and Nadkarni. The argument below does not assume the permutation version of that theorem.
+
+\begin{theorem}\label{thm:main}
+Every permutation prognostic has $\I_B\subseteq\I$. Consequently the minimum permutation prognostic has null ideal exactly $\I_B$.
+\end{theorem}
+
+\section{The supported null theorem}
+Call an event coordinate-sparse if it is determined by an infinite co-infinite set of coordinates. Finite-coordinate events also qualify by enlarging their support.
+
+\begin{lemma}\label{lem:local}
+If $A$ is coordinate-sparse and belongs to $\I_B$, then $A\in\I$.
+\end{lemma}
+\begin{proof}
+First, permutation invariance transports dyadic conglomerability to the sections along any injection with co-infinite range: use a permutation taking its enumerated range to the even coordinates and its complement to the odd coordinates.
+
+Fix an injection $j$ with co-infinite range, and define
+\[
+ E\pre^j F\quad\Longleftrightarrow\quad j^*E\pre j^*F.
+\]
+Positivity and cancellation pass to this preorder. Any two injections with co-infinite ranges differ by a permutation of the ambient coordinates. Since both $j$ and $j\circ t$ have co-infinite range, $E\eqv^j t^*E$ for every injection $t$.
+
+We check dyadic conglomerability for $\pre^j$. Suppose $j^*E_y\pre j^*F_y$ for every $y$. Choose an infinite set $D$ disjoint from $j[\N]$, and take sections of $j^*E,j^*F$ along
+\[
+ V=j[2\N]\cup D.
+\]
+The set $V$ and its complement are infinite. In an enumeration of $V$, the coordinates $j[2\N]$ occupy a co-infinite set. Thus each section is a co-infinite lift of some $E_y$, or of the corresponding $F_y$, with the coordinates in $D$ unused. By permutation invariance those lifts are equivalent to $j^*E_y,j^*F_y$. Conglomerability along $V$ proves $j^*E\pre j^*F$. Hence $\pre^j$ satisfies all the spreadable axioms.
+
+The input theorem applies to $\pre^j$. Therefore $E\in\I_B$ implies $j^*E\in\I$. Express the event in the statement as such a lift; its Bernoulli probabilities equal those of the underlying event.
+\end{proof}
+
+\section{Coherence of empirical bias}
+For an infinite set $S\subseteq\N$, always enumerated increasingly, let $L_S(x)$ be the limiting frequency of ones on $S$ when it exists. Write $L=L_{\N}$.
+
+\begin{lemma}\label{lem:bias}
+The event that $L$ fails to exist is null. For every infinite co-infinite $S$, the event that $L$ and $L_S$ do not both exist and agree is null.
+\end{lemma}
+\begin{proof}
+Whenever $S\cup T$ is co-infinite, the event that $L_S,L_T$ do not both exist and agree is coordinate-sparse and belongs to $\I_B$, by the ordinary strong law under each $\beta_p$. Lemma~\ref{lem:local} makes it null.
+
+Let $U=2\N$, $W=2\N+1$, $U'=4\N$ and $W'=4\N+1$. Apply this observation to $(U,U')$, $(U',W')$ and $(W',W)$. Outside a finite union of null events, the even and odd frequencies exist and agree. Their common value is the full-sequence frequency $L$.
+
+Now fix $S$. Choose an infinite $R\subseteq U$ such that $S\cup R$ is co-infinite. Such an $R$ exists: if $U\cap S$ is infinite use an infinite subset of it; otherwise split the infinite set $U\setminus S$ into two infinite parts and use one part. The observation applies to $(U,R)$ and $(R,S)$. Combine the resulting equalities with the preceding conclusion. Only finite unions of null events have been used.
+\end{proof}
+
+\section{A finite cover for one fixed product law}
+\begin{lemma}\label{lem:cover}
+Fix $0<p<1$. Every Borel $\beta_p$-null set $N$ is contained in the union of four coordinate-sparse Borel $\beta_p$-null sets.
+\end{lemma}
+\begin{proof}
+This is the biased-product version of the two-small-sets decomposition of Bartoszynski, followed by splitting each sequence of blocks into its even and odd blocks. We give the construction to specify the needed variant.
+
+Choose sets $F_i\subseteq 2^i$ such that, with $[F_i]=\{x:x\upharpoonright i\in F_i\}$,
+\[
+ \sum_i\beta_p([F_i])<\infty,
+ \qquad N\subseteq\limsup_i[F_i].
+\]
+For completeness, take open covers $O_m\supseteq N$ of summable measures, partition each $O_m$ into prefix cylinders, and group the strings by length. Each point of $N$ lies in cylinders of unbounded lengths, since every prefix cylinder has positive measure whereas $\beta_p(O_m)\to0$.
+
+Put $a_n=\min(p,1-p)^n$, and fix positive summable $\epsilon_k$. Recursively choose
+\[
+ n_k<m_k<n_{k+1},\quad n_0=0,
+\]
+so that
+\[
+ a_{n_k}^{-1}\sum_{i\ge m_k}\beta_p([F_i])<\epsilon_k,
+ \qquad
+ a_{m_k}^{-1}\sum_{i\ge n_{k+1}}\beta_p([F_i])<\epsilon_k.
+\]
+On the block $[n_k,n_{k+1})$, let $J_k$ consist of patterns compatible with some $F_i$ for $m_k\le i<n_{k+1}$. On $[m_k,m_{k+1})$, let $J'_k$ consist of patterns compatible with some $F_i$ for $n_{k+1}\le i<m_{k+1}$. Here compatibility only concerns the overlap of the block with the length-$i$ prefix.
+
+Projecting a prefix event past its first $n$ coordinates increases its product probability by at most the factor $a_n^{-1}$. Thus the block probabilities of $J_k,J'_k$ are each at most $\epsilon_k$. Their two limsup events are null and cover $N$: every sufficiently large prefix length lies in one of the two indicated ranges, and infinitely many prefix hits give infinitely many block hits in at least one family.
+
+Split each limsup into hits on even-indexed and odd-indexed blocks. This gives four null events. Each uses infinitely many nonempty blocks and omits infinitely many nonempty blocks, so each is coordinate-sparse.
+\end{proof}
+
+\begin{lemma}[Fixed-bias localization]\label{lem:fixed}
+For every $p\in[0,1]$ and every Borel $N$ with $\beta_p(N)=0$,
+\[
+ N\cap\{L\text{ exists and }L=p\}\in\I.
+\]
+\end{lemma}
+\begin{proof}
+Suppose first that $0<p<1$. Choose the four sets $M_j$ in Lemma~\ref{lem:cover}, with co-infinite supports $S_j$. The event
+\[
+ M_j\cap\{L_{S_j}\text{ exists and }L_{S_j}=p\}
+\]
+is coordinate-sparse and universally Bernoulli-null. At bias $p$ this follows from $\beta_p(M_j)=0$; at every other bias it follows from the strong law. Lemma~\ref{lem:local} makes it null. By Lemma~\ref{lem:bias}, on $\{L=p\}$ each $L_{S_j}$ equals $p$ outside a null event. The four sets therefore cover $N\cap\{L=p\}$ modulo a finite union of null events.
+
+For $p=0$, nullity of $N$ means that the all-zero sequence is not in $N$. A member of $N\cap\{L=0\}$ has a one on either the even or the odd coordinates. By Lemma~\ref{lem:bias}, each of these two subsequences has limiting frequency zero outside a null event. On either support, the event ``frequency zero and at least one one'' is universally Bernoulli-null and coordinate-sparse. Apply Lemma~\ref{lem:local}. The case $p=1$ is the same argument with zeros and ones exchanged; no complement-invariance axiom is used.
+\end{proof}
+
+\section{Condition on one half}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $E\in\I_B$, and retain the notation $E_y$ for its even-coordinate section. The map
+\[
+ (p,y)\longmapsto\beta_p(E_y)
+\]
+is Borel, by the standard Borel-kernel integration theorem. Define the Borel set
+\[
+ Z=\{y:L(y)\text{ exists and }\beta_{L(y)}(E_y)>0\}.
+\]
+For each $p$, the strong law says $L(y)=p$ for $\beta_p$-almost every $y$, and Fubini gives
+\[
+ 0=\beta_p(E)=\int\beta_p(E_y)\,d\beta_p(y).
+\]
+Hence $\beta_p(Z)=0$ for every $p$. Its odd-coordinate lift is null by Lemma~\ref{lem:local}.
+
+Let $G$ be the event that the even and odd subsequences both converge to the same bias and that the odd subsequence does not belong to $Z$. Lemma~\ref{lem:bias} and the preceding paragraph show that $G^c\in\I$.
+
+Fix an arbitrary odd subsequence $y$. If $L(y)$ does not exist or $y\in Z$, then $(E\cap G)_y=\varnothing$. Otherwise set $p=L(y)$. By the definition of $Z$, $\beta_p(E_y)=0$, and
+\[
+ (E\cap G)_y=E_y\cap\{x:L(x)\text{ exists and }L(x)=p\}.
+\]
+Lemma~\ref{lem:fixed} makes this section null. Every section is therefore null, and dyadic conglomerability gives $E\cap G\in\I$. Since $G^c\in\I$, finite-union closure gives $E\in\I$.
+
+Finally, the robust Bernoulli preorder is a permutation prognostic: its sectionwise comparisons integrate separately under each product law. Thus its null ideal supplies the opposite inclusion for the minimum preorder.
+\end{proof}
+
+\begin{remark}[No uniform cover and no countable pasting]
+The covers in Lemma~\ref{lem:fixed} may depend arbitrarily on $p$ and $N$. No selection of them enters the global event $G$. They are used only to prove a comparison for each fixed section. This is why no measurable uniformization of covers and no countable-pasting principle is needed. All unions of prognostically null events in this argument are finite.
+\end{remark}
+
+\begin{remark}[Scope]
+This proves the permutation-only null-ideal statement. It does not prove that permutation invariance implies eventwise spreadability, and it does not identify the full minimum preorder. The full-preorder question remains separate.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Bartoszynski1988}
+T.~Bartoszynski, On covering of real line by null sets, \emph{Pacific Journal of Mathematics} 131 (1988), 1--12, Lemmas 1.1--1.2. \url{https://msp.org/pjm/1988/131-1/pjm-v131-n1-p01-s.pdf}.
+\bibitem{BartoszynskiShelah2018}
+T.~Bartoszynski and S.~Shelah, A note on small sets of reals, \emph{C. R. Acad. Sci. Paris, Ser. I} 356 (2018), 1053--1061, Theorem 6. \url{https://doi.org/10.1016/j.crma.2018.11.003}.
+\end{thebibliography}
+\end{document}

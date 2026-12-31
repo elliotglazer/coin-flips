@@ -1,0 +1,31 @@
+import Prognostics.Borel.MatchingStep
+import Prognostics.Borel.LawProduct
+open MeasureTheory Filter Set Prognostics.Borel Prognostics.Borel.Matching
+open scoped ENNReal
+#print Partial.pull
+#check MeasurePreserving.ae
+#check Measure.QuasiMeasurePreserving.ae
+#check measurePreserving_rho
+#check Filter.eventually_all_finite
+#check Filter.eventually_all
+#check ae_all_iff
+#check ae_ball_iff
+#check ENNReal.tsum_eq_iSup_nat
+#check ENNReal.ofReal_sum_of_nonneg
+#check ENNReal.toReal_le_of_le_ofReal
+#check ENNReal.ofReal_toReal
+#check ENNReal.toReal_mono
+#check ENNReal.toReal_ofReal
+#check measureReal_def
+#check measureReal_sdiff
+#check measureReal_diff
+#check Finset.sum_range_sub
+#check Nat.mul_add_mod
+#check Nat.mul_add_mod_self_left
+#check Nat.add_mul_mod_self_left
+#check Nat.le_mul_of_pos_left
+#check Nat.le_mul_of_pos_right
+#check ae_iff
+#check measure_ne_top
+#check pow_le_pow_right₀
+#check Nat.mod_lt

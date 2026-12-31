@@ -1,0 +1,1272 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Bernoulli comparison from qualitative exchangeability},
+  pdfsubject={Event preorders, permutation invariance, and Bernoulli comparison}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Om}{\Omega}
+\newcommand{\pre}{\preccurlyeq}
+\newcommand{\eqv}{\equiv}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Symfin}{\operatorname{Sym}_{\mathrm{fin}}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Pow}{\mathcal P}
+\title{Bernoulli comparison from qualitative exchangeability}
+\author{}
+\date{26 October 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study possibly incomplete preorders of Borel events in an infinite binary
+sequence. The axioms are positivity, cancellation by a common disjoint event,
+invariance under all coordinate permutations, and qualitative
+conglomerability for the even--odd coordinate split. We prove that their
+minimum preorder is exactly unanimous comparison under all Bernoulli product
+laws. Invariance under arbitrary subsequence selection follows as a lemma.
+The proof first identifies the universal null events using finite symmetry
+arguments, the de Finetti and Nadkarni theorems, and sparse coordinate
+covers. A Borel symmetric selector and a single matching that works for
+every nondegenerate bias then give the full comparison theorem. We compare
+this result with classical and imprecise-probability representation theorems,
+and distinguish the conglomerability axiom from ordinary exchangeability.
+\end{abstract}
+
+\section{The axioms and the results}\label{sec:axioms}
+
+Let $\N=\{0,1,\ldots\}$ and let $\Om=2^{\N}$ carry its Borel
+$\sigma$-algebra $\B$. An event is a member of $\B$. We identify a sequence
+with its set of coordinates equal to one. For an injection $t:\N\to\N$, put
+\[
+ \rho_t(x)=(x_{t(n)})_{n\in\N},\qquad t^*E=\rho_t^{-1}(E).
+\]
+Thus $t^*E$ says that $E$ holds on the subsequence selected by $t$.
+For $x,y\in\Om$, write $x\oplus y$ for the sequence with even coordinates
+$x$ and odd coordinates $y$, and define
+\[
+ E_y=\{x:x\oplus y\in E\}.
+\]
+Every section $E_y$ is Borel.
+
+\begin{definition}\label{def:prognostic}
+A \emph{prognostic} is a preorder $\pre$ on $\B$. Its associated
+equivalence relation is $E\eqv F$ if $E\pre F$ and $F\pre E$. It satisfies:
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=3.3em]
+\item \emph{Positivity.} $\varnothing\pre E$ for every event $E$.
+\item \emph{Cancellation.} If $D\cap E=D\cap F=\varnothing$, then
+\[
+ E\pre F\quad\Longleftrightarrow\quad D\cup E\pre D\cup F.
+\]
+\item \emph{Permutation invariance.} $E\eqv\pi^*E$ for every bijection
+$\pi:\N\to\N$.
+\item \emph{Dyadic conglomerability.} If $E_y\pre F_y$ for every
+$y\in\Om$, then $E\pre F$.
+\end{enumerate}
+Axiom (P3) includes permutations with infinite support.
+\end{definition}
+
+The reading of $E\pre F$ is that $F$ is at least as likely as $E$.
+No comparison is required between arbitrary events. Eventwise equivalence
+in (P3) also preserves comparisons: transitivity gives
+$E\pre F$ if and only if $\pi^*E\pre\pi^*F$.
+We will derive \emph{eventwise spreadability}, the identity $E\eqv t^*E$
+for every injection $t$, in Lemma~\ref{lem:spreadability}. Here spreadability
+includes all injections, not just increasing ones. Section~\ref{sec:comparisons}
+compares this conclusion with the usual probabilistic terminology.
+
+Write
+\[
+ \I_{\pre}=\{E:E\eqv\varnothing\}.
+\]
+Let $\pre_{\min}$ be the intersection of all prognostics. The axioms are
+preserved by intersection, so this is itself a prognostic and is contained
+in every other one. Its null ideal $\I_{\min}$ is the intersection of their
+null ideals.
+
+Let $\beta_p$ denote the product law of independent Bernoulli$(p)$
+coordinates, and set
+\[
+ E\pre_B F\quad\Longleftrightarrow\quad
+ (\forall p\in[0,1])\ \beta_p(E)\le\beta_p(F),
+ \qquad
+ \I_B=\{E:(\forall p\in[0,1])\ \beta_p(E)=0\}.
+\]
+
+\begin{proposition}\label{prop:benchmark}
+The preorder $\pre_B$ is a prognostic. The same holds for the
+preorder obtained from any single $\beta_p$.
+\end{proposition}
+\begin{proof}
+Positivity and cancellation follow from finite additivity. An injective
+selection of independent Bernoulli$(p)$ coordinates has the same product
+law. Finally, independence of the even and odd sequences gives
+\[
+ \beta_p(E)=\int_{\Om}\beta_p(E_y)\,d\beta_p(y).
+\]
+Sectionwise inequalities integrate separately for each $p$.
+\end{proof}
+
+\begin{theorem}[Main results]\label{thm:main}
+On the Borel events of $2^{\N}$,
+\begin{equation}\label{eq:full-main}
+ \pre_{\min}=\pre_B.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:null-main}
+ \I_{\min}=\I_B.
+\end{equation}
+\end{theorem}
+
+Every prognostic therefore extends $\pre_B$. Particular
+prognostics, such as the fixed-bias preorders, make further comparisons.
+The minimum itself is incomplete: the events $\{x_0=0\}$ and $\{x_0=1\}$
+are incomparable under $\pre_B$.
+
+Section~\ref{sec:calculus} proves the finite order rules and a
+coordinate-copy lemma. Section~\ref{sec:nullity} uses the latter to establish
+an auxiliary nullity theorem, which Section~\ref{sec:null-ideal} transfers
+to all events. Section~\ref{sec:full} derives the full comparison theorem
+and eventwise spreadability. Section~\ref{sec:general} identifies the same
+minimum relation by unanimity over exchangeable laws.
+
+\subsection{What conglomerability assumes}
+
+Axiom (P4) is a substantive assumption beyond exchangeability. In a
+section, the fixed odd coordinates
+are substituted into the event, and the resulting event on the even
+coordinates is evaluated by the \emph{same} preorder. This is not a
+definition of Bayesian conditioning.
+
+\begin{example}\label{ex:mixture}
+An exchangeable probability need not induce a prognostic. Let
+\[
+ \mu=\tfrac12\delta_{0^{\N}}+\tfrac12\delta_{1^{\N}},\qquad
+ A=\{x:x_0=x_1\},\qquad B=\{x:x_0=1\}.
+\]
+For every fixed odd sequence $y$, the sections are
+$A_y=\{x:x_0=y_0\}$ and $B_y=\{x:x_0=1\}$, each of $\mu$-probability
+$1/2$. Applying (P4) in both directions would give $A\eqv B$. Yet
+$\mu(A)=1$ and $\mu(B)=1/2$.
+\end{example}
+
+Under an exchangeable mixture, observing one subsequence can change the
+mixing distribution for another. Axiom (P4) does not use that updated
+distribution. Proposition~\ref{prop:benchmark} shows why the axiom is valid
+for each fixed product law, and for unanimity over all such laws.
+
+\section{Finite order calculus and coordinate sections}\label{sec:calculus}
+
+\begin{lemma}\label{lem:calculus}
+Positivity and cancellation imply the following rules.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $A\subseteq B$ implies $A\pre B$.
+\item $\I_{\pre}$ is downward closed and closed under finite unions.
+\item If $N\in\I_{\pre}$, then $A\cup N\eqv A$.
+\item If $B\subseteq A$ and $A\eqv B$, then $A\setminus B\in\I_{\pre}$.
+\item If $A_1,\ldots,A_m$ are pairwise disjoint, $B_1,\ldots,B_m$ are
+pairwise disjoint, and $A_i\pre B_i$ for every $i$, then
+$\bigcup_i A_i\pre\bigcup_i B_i$. The same holds with $\eqv$ in place of
+$\pre$.
+\end{enumerate}
+In particular, a finite Borel equidecomposition by coordinate permutations
+gives equivalent events. The source and target need not be disjoint.
+\end{lemma}
+\begin{proof}
+Add $A$ to $\varnothing\pre B\setminus A$ to prove (i). Downward closure
+follows. If $N$ is null, then $N\setminus A$ is null; adding $A$ proves
+(iii). This also proves finite-union closure. Cancel $B$ to prove (iv).
+For (v), it suffices by induction to consider $A\pre B$, $C\pre D$ with
+$A\cap C=B\cap D=\varnothing$. Disjoint addition gives
+\[
+ A\cup(C\setminus B)\pre B\cup C\pre(B\setminus C)\cup D.
+\]
+The set $B\cap C$ is disjoint from both end events. Adding it proves
+$A\cup C\pre B\cup D$. Apply this in both directions for equivalences.
+\end{proof}
+
+For an injection $t$ and an assignment $z$ on $\N\setminus\ran(t)$, let
+$E_{t,z}$ be the event obtained by putting the variable sequence on $\ran(t)$
+in the order specified by $t$, and putting $z$ on the remaining coordinates.
+
+\begin{proposition}\label{prop:sections}
+For a prognostic and an injection $t$ with co-infinite range,
+\[
+ (\forall z)\ E_{t,z}\pre F_{t,z}\quad\Longrightarrow\quad E\pre F.
+\]
+For a preorder satisfying (P4) and $A\eqv q^*A$ for every injection $q$,
+the implication holds for every injection $t$.
+\end{proposition}
+\begin{proof}
+Choose an injection $q$ with $q(t(n))=2n$ and with
+$q[\N\setminus\ran(t)]$ contained in the odd coordinates. Every even
+section of $q^*E$ is a $t$-section of $E$, with the same statement for $F$.
+Apply (P4) and the equivalences $E\eqv q^*E$, $F\eqv q^*F$.
+If $\ran(t)$ is co-infinite, choose $q$ bijective, so (P3) supplies those
+equivalences.
+\end{proof}
+
+\begin{lemma}[Coordinate copies]\label{lem:local-spreadability}
+Let $\pre$ be a prognostic and let $j:\N\to\N$ be an injection with
+co-infinite range. Define
+\[
+ E\pre^j F\quad\Longleftrightarrow\quad j^*E\pre j^*F.
+\]
+Then $\pre^j$ is a prognostic and $E\eqv^j t^*E$ for every injection $t$.
+\end{lemma}
+\begin{proof}
+Positivity and cancellation pass to $\pre^j$. Any two injections with
+co-infinite ranges differ by an ambient coordinate permutation. Apply this
+to $j$ and $j\circ t$ to obtain $E\eqv^j t^*E$, which includes (P3).
+
+For (P4), suppose $j^*E_y\pre j^*F_y$ for every $y$. Choose an infinite
+set $D$ disjoint from $j[\N]$ and take sections of $j^*E,j^*F$ along
+\[
+ V=j[2\N]\cup D.
+\]
+Both $V$ and its complement are infinite. In any enumeration of $V$, the
+positions corresponding to $j[2\N]$ form a co-infinite set, because $D$ is
+unused. Each section is a co-infinite lift of some $E_y$ or the corresponding
+$F_y$. By (P3) these lifts are equivalent to $j^*E_y,j^*F_y$.
+Proposition~\ref{prop:sections} gives $j^*E\pre j^*F$.
+\end{proof}
+
+\section{An auxiliary nullity theorem}\label{sec:nullity}
+
+Throughout this section let $\pre$ be a preorder satisfying (P1), (P2),
+(P4), and the coordinate-selection property
+\begin{equation}\tag{S}\label{eq:selection}
+ E\eqv t^*E\qquad\text{for every injection }t:\N\to\N.
+\end{equation}
+Lemma~\ref{lem:local-spreadability} supplies these hypotheses on each
+co-infinite coordinate copy. We first work under these hypotheses and
+then transfer nullity to the original prognostic in
+Section~\ref{sec:null-ideal}. Write $\I$ for the null ideal.
+Fix a bijection $c:\N^2\to\N$ and write
+\[
+ x[r]=(x_{c(r,n)})_{n\in\N}
+\]
+for row $r$. Selecting or permuting rows is induced by a coordinate
+injection or permutation. A \emph{track} below is an infinite collection of
+rows with a fixed enumeration.
+
+\subsection{Automatic countable closure}
+
+\begin{proposition}\label{prop:sigma}
+Under the hypotheses of this section, $\I$ is a $\sigma$-ideal.
+\end{proposition}
+\begin{proof}
+Let $A=\bigcup_n A_n$ with each $A_n\in\I$. Disjointify to obtain
+$A=\bigsqcup_n B_n$, where $B_n\in\I$.
+Let $K$ say that some row belongs to $A$. Divide the rows into three tracks,
+and let
+\[
+ K_i=\{x:(\exists m)\ x[3m+i]\in A\},\qquad i<3.
+\]
+Property~\eqref{eq:selection} gives $K_i\eqv K$, while $K_i\subseteq K$. Hence
+$K\setminus K_i$ is null, and
+\begin{equation}\label{eq:sigma-G}
+ G:=\bigcap_{i<3}K_i\eqv K.
+\end{equation}
+On $G$ define
+\[
+ a_i=\min\{m:x[3m+i]\in A\},\qquad
+ x[3a_i+i]\in B_{b_i}.
+\]
+The second rank is unique because the $B_n$ are disjoint. Let $R_i\subseteq G$
+say that $i$ is the unique maximizer of the $a$-ranks or the unique maximizer
+of the $b$-ranks, and put $L_i=G\setminus R_i$. At most two of the $R_i$
+occur, so $G=\bigcup_{i<3}L_i$.
+
+Fix the other two tracks. If they do not each hit $A$, the $L_i$-section is
+empty. Otherwise they determine finite numbers
+\[
+ A_0=\max_{j\ne i}a_j,\qquad B_0=\max_{j\ne i}b_j.
+\]
+In the $L_i$-section, $a_i\le A_0$ and $b_i\le B_0$. The section is contained
+in the finite union of events saying that variable row $a$ belongs to $B_b$,
+where $a\le A_0$ and $b\le B_0$. These are coordinate copies of null events, hence null by~\eqref{eq:selection}.
+Every section is therefore null, and Proposition~\ref{prop:sections} makes
+$L_i$ null. Finite-union closure gives $G\in\I$, hence $K\in\I$.
+The event $\{x:x[0]\in A\}$ is contained in $K$ and equivalent to $A$.
+Thus $A\in\I$.
+\end{proof}
+
+\subsection{A finite compression argument}
+
+Let $\Gamma=\Symfin(\N)$, the countable group of finite-support coordinate
+permutations. It acts on $\Om$ by $\gamma x=\gamma[x]$ in the subset
+notation. The image $\gamma E$ is equivalent to $E$ by~\eqref{eq:selection}.
+An \emph{orbit map} is a map $f$ such that $f(x)\in\Gamma x$.
+
+\begin{lemma}[Compression defect]\label{lem:compression}
+If $X\subseteq\Om$ is invariant and Borel and $f:X\to X$ is an injective
+Borel orbit map, then $C=X\setminus f[X]$ belongs to $\I$.
+\end{lemma}
+\begin{proof}
+Extend $f$ by the identity off $X$ to an injective Borel map $h:\Om\to\Om$.
+Then $h[\Om]=\Om\setminus C$. The images are Borel by the
+Lusin--Souslin theorem. Enumerate $\Gamma=(\gamma_n)_{n\in\N}$ and let
+\[
+ d(x)=\min\{n:h(x)=\gamma_nx\}.
+\]
+This is a Borel integer-valued function.
+
+Divide the rows into six tracks. Put
+\[
+ K_i=\{x:(\exists m)\ x[6m+i]\in C\},\quad
+ K=\bigcup_{i<6}K_i,\quad G=\bigcap_{i<6}K_i.
+\]
+As in the preceding proof, $K_i\eqv K$ and $G\eqv K$.
+On $G$ define
+\[
+ a_i=\min\{m:x[6m+i]\in C\},\quad A=\max_{i<6}a_i,\quad
+ b_i=\max_{m\le A}d(x[6m+i]).
+\]
+Let $R_i\subseteq G$ say that $i$ is a unique maximizer of the $a$-ranks or
+of the $b$-ranks, and put $L_i=G\setminus R_i$. At most two $R_i$ occur.
+
+We claim that $L_i\pre R_i$. Fix all tracks except $i$. If a competing track
+does not hit $C$, the $L_i$-section is empty. Otherwise put
+$A_0=\max_{j\ne i}a_j$. On the $L_i$-section, $a_i\le A_0$, so $A=A_0$.
+The fixed tracks now determine
+\[
+ B_0=\max_{j\ne i}\max_{m\le A_0}d(x[6m+j]).
+\]
+Nonextremality of $b_i$ implies $d(x[6m+i])\le B_0$ for $m\le A_0$.
+Apply $h$ to these first $A_0+1$ variable rows, leaving all later rows alone.
+Partition the section according to the finite tuple of branch indices in
+$\{0,\ldots,B_0\}^{A_0+1}$. On each cell this operation is a fixed finite
+coordinate permutation. Its source cells are disjoint, and injectivity of
+$h$ makes their images disjoint. Every source has an early $C$-row, whereas
+no image has one. Thus the source and image cells are jointly disjoint.
+Lemma~\ref{lem:calculus}(v) makes the section equivalent to its image.
+
+Let $Q_i$ say that every competing track hits $C$, and track $i$ either
+never hits $C$ or first hits it later than every competing track. The image
+just constructed lies in the $Q_i$-section. Conglomerability along track $i$
+gives $L_i\pre Q_i$. But
+\[
+ Q_i\setminus G\subseteq K\setminus K_i\in\I,
+ \qquad Q_i\cap G\subseteq R_i.
+\]
+Null absorption and monotonicity prove
+\begin{equation}\label{eq:compression-comparison}
+ L_i\pre R_i.
+\end{equation}
+
+For $S\subseteq\{0,\ldots,5\}$ let
+\[
+ P_S=\{x\in G:\{i:x\in R_i\}=S\}.
+\]
+Only $|S|\le2$ occurs. Track permutations give $P_S\eqv P_T$ whenever
+$|S|=|T|$. Now $R_0$ consists of one singleton atom and five doubleton
+atoms. Its complement $L_0$ in $G$ contains five singleton atoms and ten
+doubleton atoms. Choose two disjoint unions $B_1,B_2\subseteq L_0$, each
+with one singleton atom and five doubleton atoms. Finite pasting gives
+\[
+ B_1\eqv R_0\eqv B_2.
+\]
+Since $B_1\subseteq L_0$, equation~\eqref{eq:compression-comparison} implies
+$B_1\eqv L_0\eqv B_2$. Cancel $B_1$ from $B_1\subseteq L_0$ to see that
+$L_0\setminus B_1$ is null. It contains $B_2\eqv L_0$, so $L_0$ is null.
+Track symmetry makes all $L_i$ null. Since at most two $R_i$ occur,
+$G=\bigcup_{i<6}L_i$ is null, as is $K\eqv G$. Finally,
+$\{x:x[0]\in C\}\subseteq K$ is equivalent to $C$, proving the lemma.
+\end{proof}
+
+\subsection{From universal nullity to compression}
+
+We use two precise external results. The binary de Finetti theorem represents
+every countably additive exchangeable Borel probability as
+\begin{equation}\label{eq:definetti}
+ \mu=\int_{[0,1]}\beta_p\,d\lambda(p)
+\end{equation}
+for a unique Borel probability $\lambda$. Nadkarni's theorem says that a
+countable Borel equivalence relation has no invariant Borel probability
+exactly when it admits a Borel injective orbit map whose range misses a
+complete section. A complete section meets every equivalence class
+\cite{deFinetti1937,Nadkarni1990,KechrisWolman2026}.
+
+\begin{theorem}[Auxiliary nullity]\label{thm:aux-null}
+A preorder satisfying (P1), (P2), (P4), and~\eqref{eq:selection} satisfies
+$\I_B\subseteq\I_{\pre}$.
+\end{theorem}
+\begin{proof}
+For $E\in\I_B$, form its invariant Borel saturation
+$X=\bigcup_{\gamma\in\Gamma}\gamma E$. Each $\beta_p(X)$ is zero.
+The orbit relation on $X$ admits no invariant Borel probability. Indeed,
+extending such a probability by zero off $X$ would produce an exchangeable
+probability $\mu$ on $\Om$ with $\mu(X)=1$. Equation~\eqref{eq:definetti}
+would instead give $\mu(X)=0$.
+
+Nadkarni's theorem supplies an injective Borel orbit map $f:X\to X$ whose
+defect $C=X\setminus f[X]$ is a complete section. Lemma~\ref{lem:compression}
+makes $C$ null. Since
+\[
+ X=\bigcup_{\gamma\in\Gamma}\gamma C,
+\]
+Proposition~\ref{prop:sigma} makes $X$, and hence $E$, null.
+\end{proof}
+
+\subsection{The auxiliary theorem on other alphabets}
+
+\begin{proposition}\label{prop:general-alphabet}
+Let $S$ be a nonempty standard Borel space. A preorder on $\B(S^{\N})$
+satisfying (P1), (P2), (P4), and the coordinate-selection property
+\eqref{eq:selection} makes every event in
+\[
+ \I_{\mathrm{prod}}(S)
+ =\{E\in\B(S^{\N}):\nu^{\otimes\N}(E)=0
+                         \text{ for every }\nu\in\mathsf P(S)\}
+\]
+null. This ideal is the intersection of the null ideals of all preorders
+satisfying those hypotheses.
+\end{proposition}
+\begin{proof}
+The proofs of Proposition~\ref{prop:sigma} and Lemma~\ref{lem:compression}
+use only coordinate selection, coordinate permutation, Borel sections,
+and integer-valued ranks. They apply unchanged on $S^{\N}$.
+Saturate a universally product-null event under $\Symfin(\N)$.
+The standard Borel form of de Finetti's theorem represents every
+exchangeable Borel probability on $S^{\N}$ as a mixture of
+$\nu^{\otimes\N}$, so the saturation supports no invariant probability.
+Apply Nadkarni's theorem, the compression lemma, and countable null closure
+as in Theorem~\ref{thm:aux-null}. Conversely, each product-law preorder
+satisfies the stated hypotheses, giving the assertion about the intersection.
+\end{proof}
+
+\section{Universal Bernoulli nullity}\label{sec:null-ideal}
+
+Fix a prognostic and write $\I$ for its null ideal.
+Call an event \emph{coordinate-sparse} if it is determined by an infinite
+co-infinite set of coordinates. This includes finite-coordinate events,
+whose supports may be enlarged.
+
+\subsection{The theorem on a proper coordinate subset}
+
+\begin{lemma}\label{lem:supported}
+Every coordinate-sparse event in $\I_B$ belongs to $\I$.
+\end{lemma}
+\begin{proof}
+Fix an injection $j$ with co-infinite range. By
+Lemma~\ref{lem:local-spreadability}, the induced preorder $\pre^j$
+satisfies the hypotheses of Theorem~\ref{thm:aux-null}.
+A coordinate-sparse Borel event has the form $j^*E$ for such a $j$
+and a Borel event $E$, and their Bernoulli probabilities agree.
+If $j^*E\in\I_B$, the auxiliary theorem gives $E\eqv^j\varnothing$,
+which means $j^*E\in\I$.
+\end{proof}
+
+\subsection{Agreement of empirical biases}
+
+For an infinite $S\subseteq\N$, enumerated increasingly, let $L_S$ be
+the limiting frequency of ones on $S$, when it exists. Write $L=L_{\N}$.
+These are partial Borel functions on Borel domains.
+
+\begin{lemma}\label{lem:bias}
+The event that $L$ does not exist is null. For each infinite co-infinite
+$S$, the event that $L$ and $L_S$ do not both exist and agree is null.
+\end{lemma}
+\begin{proof}
+If $S\cup T$ is co-infinite, the event that $L_S,L_T$ do not both exist and
+agree is coordinate-sparse and belongs to $\I_B$ by the ordinary strong
+law. Lemma~\ref{lem:supported} makes it null.
+
+Put $U=2\N$, $W=2\N+1$, $U'=4\N$, $W'=4\N+1$. Apply the preceding
+observation to $(U,U')$, $(U',W')$, and $(W',W)$. Outside a finite union of
+null events, the even and odd frequencies exist and agree. Their common
+value is the full frequency $L$.
+
+For a given co-infinite $S$, choose an infinite $R\subseteq U$ with
+$S\cup R$ co-infinite. If $U\cap S$ is infinite, take $R$ inside it.
+Otherwise split $U\setminus S$ into two infinite sets and take one.
+Apply the observation to $(U,R)$ and $(R,S)$, and combine with the
+preceding conclusion.
+\end{proof}
+
+\subsection{A sparse cover at a fixed bias}
+
+The following lemma is a biased-product form of the two-small-sets
+decomposition of Bartoszy\'nski \cite[Lemmas 1.1--1.2]{Bartoszynski1988}.
+We include its construction because the coordinate supports matter.
+
+\begin{lemma}\label{lem:sparse-cover}
+For $0<p<1$, every Borel $\beta_p$-null event is contained in the union of
+four coordinate-sparse Borel $\beta_p$-null events.
+\end{lemma}
+\begin{proof}
+Let $N$ be null. Choose $F_i\subseteq2^i$ such that
+\begin{equation}\label{eq:prefix-cover}
+ \sum_i\beta_p([F_i])<\infty,\qquad
+ N\subseteq\limsup_i[F_i],
+\end{equation}
+where $[F_i]=\{x:x\upharpoonright i\in F_i\}$. To do this, take open
+covers of $N$ with summable measures, partition each into prefix cylinders,
+and group all the resulting strings by length. Each point of $N$ occurs
+at unbounded lengths: every fixed prefix cylinder has positive probability,
+whereas the cover measures tend to zero. Subadditivity gives the sum in
+\eqref{eq:prefix-cover}.
+
+Put $a_n=\min(p,1-p)^n$, and choose positive summable $\epsilon_k$.
+Recursively choose $n_0=0$ and
+\[
+ n_k<m_k<n_{k+1},\qquad
+ a_{n_k}^{-1}\sum_{i\ge m_k}\beta_p([F_i])<\epsilon_k,\qquad
+ a_{m_k}^{-1}\sum_{i\ge n_{k+1}}\beta_p([F_i])<\epsilon_k.
+\]
+Let $J_k$ consist of the patterns on $[n_k,n_{k+1})$ compatible with an
+element of $F_i$ for some $m_k\le i<n_{k+1}$. Compatibility means agreement
+on the part of the block before $i$. Let $J'_k$ consist of the patterns on
+$[m_k,m_{k+1})$ compatible with an element of $F_i$ for some
+$n_{k+1}\le i<m_{k+1}$.
+
+Deleting the first $n$ coordinates from a prefix condition increases its
+product probability by at most $a_n^{-1}$. Indeed, each retained pattern
+has a compatible initial pattern of probability at least $a_n$.
+Subadditivity therefore bounds each block event for $J_k$ or $J'_k$ by
+$\epsilon_k$. Both limsup events are null by the first Borel--Cantelli
+lemma. They cover $N$, since the two families of ranges for $i$ partition
+all sufficiently large prefix lengths.
+
+Finally, split each limsup into hits on even-indexed blocks and hits on
+odd-indexed blocks. This gives four null events. Each is determined by
+infinitely many nonempty blocks and omits infinitely many nonempty blocks.
+They are coordinate-sparse.
+\end{proof}
+
+\begin{lemma}[Fixed-bias localization]\label{lem:localization}
+If $\beta_p(N)=0$, for any $p\in[0,1]$, then
+\[
+ N\cap\{L\text{ exists and }L=p\}\in\I.
+\]
+\end{lemma}
+\begin{proof}
+For an interior bias, cover $N$ by the four sets $M_j$ from
+Lemma~\ref{lem:sparse-cover}, supported on co-infinite sets $S_j$.
+Each event
+\[
+ M_j\cap\{L_{S_j}\text{ exists and }L_{S_j}=p\}
+\]
+is coordinate-sparse and belongs to $\I_B$. At bias $p$ this follows from
+nullity of $M_j$; at every other bias it follows from the strong law.
+Lemma~\ref{lem:supported} makes these events null. Lemma~\ref{lem:bias}
+identifies each $L_{S_j}$ with $L$ outside a null event. Finite-union closure
+proves the assertion.
+
+For $p=0$, nullity of $N$ means $0^{\N}\notin N$. Every member of
+$N\cap\{L=0\}$ therefore has a one on either the even or the odd
+coordinates. Outside a null event, both subsequences have limit zero by
+Lemma~\ref{lem:bias}. On either support, the event of limit zero and at
+least one one is universally Bernoulli-null, so Lemma~\ref{lem:supported}
+applies. The proof for $p=1$ uses a zero instead.
+\end{proof}
+
+\subsection{The global null theorem}
+
+\begin{theorem}\label{thm:perm-null}
+Every prognostic satisfies $\I_B\subseteq\I_{\pre}$.
+Consequently $\I_{\min}=\I_B$.
+\end{theorem}
+\begin{proof}
+Fix $E\in\I_B$. The map $(p,y)\mapsto\beta_p(E_y)$ is Borel by
+Borel-kernel integration, or directly by a monotone-class argument starting
+with cylinders. Define
+\[
+ Z=\{y:L(y)\text{ exists and }\beta_{L(y)}(E_y)>0\}.
+\]
+For each $p$, the strong law gives $L(y)=p$ almost surely under $\beta_p$,
+and Fubini gives
+\[
+ 0=\beta_p(E)=\int\beta_p(E_y)\,d\beta_p(y).
+\]
+Hence $Z\in\I_B$. Its odd-coordinate lift is null by
+Lemma~\ref{lem:supported}.
+
+Let $G$ say that the even and odd subsequences both converge to the same
+bias and that the odd subsequence is not in $Z$. Lemma~\ref{lem:bias} and
+the preceding paragraph imply $G^c\in\I$.
+Fix an arbitrary odd sequence $y$. If $L(y)$ does not exist or $y\in Z$,
+then $(E\cap G)_y$ is empty. Otherwise put $p=L(y)$. By the definition of
+$Z$, $\beta_p(E_y)=0$, and
+\[
+ (E\cap G)_y=E_y\cap\{x:L(x)\text{ exists and }L(x)=p\}.
+\]
+Lemma~\ref{lem:localization} makes this section null. Every section is
+therefore null. Dyadic conglomerability makes $E\cap G$ null, and
+$E\subseteq(E\cap G)\cup G^c$ makes $E$ null.
+Proposition~\ref{prop:benchmark} supplies the reverse inclusion for the
+minimum. This proves equation~\eqref{eq:null-main}.
+\end{proof}
+
+Each cover in Lemma~\ref{lem:localization} proves a comparison for a fixed
+section. The global Borel event $G$ is defined directly from the kernel
+$(p,y)\mapsto\beta_p(E_y)$ and the empirical limit.
+
+\begin{corollary}\label{cor:convergence}
+In every prognostic,
+\[
+ \left\{x:\lim_{n\to\infty}\frac1n\sum_{k<n}x_k
+             \text{ does not exist}\right\}\eqv\varnothing.
+\]
+If $E\in\I_B$, the event that $E$ occurs on at least one of countably many
+fixed row subsequences is also null.
+\end{corollary}
+\begin{proof}
+The first event belongs to $\I_B$ by the strong law. For the second, each
+row event has $\beta_p$-probability zero for every $p$, so their countable
+union belongs to $\I_B$. Apply Theorem~\ref{thm:perm-null}.
+\end{proof}
+
+\section{The full minimum preorder}\label{sec:full}
+
+The following theorem converts universal nullity into all Bernoulli
+comparisons.
+
+\begin{theorem}\label{thm:order-from-nullity}
+Let $\pre$ be a positive, cancellative preorder on $\B$ satisfying
+permutation invariance (P3). If $\I_B\subseteq\I_{\pre}$, then
+\[
+ E\pre_B F\quad\Longrightarrow\quad E\pre F.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:perm-null} supplies the nullity hypothesis for every
+prognostic. Throughout this section we use only the hypotheses of
+Theorem~\ref{thm:order-from-nullity}.
+
+\subsection{One matching for all biases}
+
+We need the following consequence of the measure-free augmenting-path
+construction of Elek and Lippner, in the form presented by Grabowski,
+M\'ath\'e, and Pikhurko \cite[Lemma 3.1 and Theorem 3.3]{GMP2022}.
+
+\begin{lemma}\label{lem:universal-matching}
+Let a countable group act Borelly on a standard Borel space. Let a finite
+symmetric set of group elements define a bipartite Borel graph between
+disjoint Borel sets $A,B$. There is a Borel matching $M$, chosen from the
+graph alone, with the following property. For every invariant Borel
+probability $\mu$ such that $0<\mu(A)=\mu(B)$ and, for some $c>0$, every
+Borel $Y$ in either part satisfies
+\begin{equation}\label{eq:bipartite-expansion}
+ \mu(N(Y))>\tfrac12\mu(A)
+ \quad\text{or}\quad
+ \mu(N(Y))\ge(1+c)\mu(Y),
+\end{equation}
+the matching $M$ covers almost every point of both parts.
+\end{lemma}
+\begin{proof}
+The cited Borel construction gives matchings $M_i$ with no augmenting path
+of length at most $2i-1$. It chooses them without reference to a measure.
+Set $M=\liminf_i M_i$. This is a Borel matching.
+For any fixed eligible $\mu$, write $U_i$ for the unmatched part of $A$.
+The estimates in the proof of the cited Theorem 3.3 give
+\[
+ \mu(U_i)\le(1+c)^{-(i-1)/2}\mu(A),\qquad
+ \mu\bigl(\pi_A(M_i\mathbin\triangle M_{i+1})\bigr)
+       \le(i+1)\mu(U_i),
+\]
+and the corresponding bounds on $B$. The sum of the change bounds is finite,
+while the unmatched measure tends to zero. Almost every vertex therefore
+has an eventual match in $M$.
+The same argument applies separately to every eligible measure, with
+the same $M_i$ and $M$. No intersection of uncountably many conull sets is
+required.
+\end{proof}
+
+\begin{lemma}\label{lem:uniform-expansion}
+There is a finite symmetric family $Q$ of coordinate permutations, containing
+the identity, such that for every $0<p<1$ and every Borel $Y\subseteq\Om$,
+\begin{equation}\label{eq:uniform-expansion}
+ \beta_p(QY)\ge\min\{8\beta_p(Y),15/16\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Identify the coordinate set with the free group $\mathbb F_2=\langle a,b\rangle$
+and use the action by left translation. For $0<p<1$, the functions
+\[
+ \varphi_S(x)=\prod_{g\in S}\frac{x_g-p}{\sqrt{p(1-p)}},
+ \qquad \varnothing\ne S\subseteq\mathbb F_2\text{ finite},
+\]
+form an orthonormal basis of $L^2_0(\beta_p)$. Adding the constant function
+gives a basis of $L^2(\beta_p)$. A group element stabilizing a finite
+nonempty $S$ has finite order, so it is the identity. Consequently the
+action on $L^2_0(\beta_p)$ is an orthogonal sum of regular representations.
+
+The average $M$ of the four operators associated with $a,a^{-1},b,b^{-1}$
+has norm at most $\rho=\sqrt3/2$ on this space. One direct proof of the
+regular-representation bound orients the four-regular tree toward an end.
+Each vertex has one parent and three children. Summing
+$2|uv|\le |u|^2/\sqrt3+\sqrt3|v|^2$ over parent--child edges bounds the
+adjacency operator by $2\sqrt3$, and its average by $\rho$.
+
+Choose $n=20$, so $\rho^{2n}=(3/4)^{20}\le1/256$, and let $Q$ consist of
+the words of length at most $n$. If $u=\beta_p(Y)>0$, then $M^n\1_Y$ has
+integral $u$, support in $QY$, and squared norm at most
+$u^2+\rho^{2n}u(1-u)$. Cauchy--Schwarz gives
+\[
+ \beta_p(QY)\ge\frac{u}{u+\rho^{2n}(1-u)}.
+\]
+For $u\le1/16$, the denominator is at most $17/256<1/8$.
+For $u\ge1/16$, the fraction is at least $256/271>15/16$.
+The case $u=0$ is immediate.
+\end{proof}
+
+\subsection{Borel selectors with prescribed masses}
+
+\begin{lemma}\label{lem:prescribed-mass}
+Let $C\subseteq\Om$ be Borel, and let $a:(0,1)\to[0,1]$ be Borel with
+$a(p)\le\beta_p(C)$. There is a Borel $K\subseteq C$, omitting the two
+constant sequences, such that $\beta_p(K)=a(p)$ for every $0<p<1$.
+\end{lemma}
+\begin{proof}
+Fix the continuous injection
+\[
+ z(x)=\sum_{n\ge0}\frac{2x_n}{3^{n+1}},
+ \qquad h(p,t)=\beta_p(C\cap\{z\le t\}).
+\]
+Borel-kernel integration makes $h$ jointly Borel. For each interior $p$,
+the measure $\beta_p$ is atomless and $z$ is injective, so $h(p,\cdot)$
+is continuous. If $0<a(p)<\beta_p(C)$, let
+\[
+ q(p)=\inf\{r\in\mathbb Q\cap[0,1]:h(p,r)\ge a(p)\}.
+\]
+This is Borel and $h(p,q(p))=a(p)$. Set $q(p)=-1$ when $a(p)=0$,
+and $q(p)=1$ when $a(p)=\beta_p(C)>0$.
+The event
+\[
+ K=C\cap\{x:L(x)\text{ exists},\ 0<L(x)<1,\ z(x)\le q(L(x))\}
+\]
+is Borel and omits the constant sequences. Under $\beta_p$, the strong
+law gives $L=p$ almost surely, proving the assertion.
+\end{proof}
+
+Let $\sigma$ exchange coordinates $2n$ and $2n+1$ for every $n$, and put
+$D=\{x:\sigma x\ne x\}$. For every interior $p$, $\beta_p(D)=1$: the
+probability that the first $n$ coordinate pairs all agree is
+$(p^2+(1-p)^2)^n$, which tends to zero.
+
+\begin{lemma}[Symmetric bisection]\label{lem:symmetric-bisection}
+For any Borel $E,F$, there are Borel sets $R_0,R_1$ partitioning $D$ with
+$\sigma R_0=R_1$ and, for every $0<p<1$ and $i=0,1$,
+\[
+ \beta_p(R_i)=\frac12,\qquad
+ \beta_p(E\cap R_i)=\frac{\beta_p(E)}2,\qquad
+ \beta_p(F\cap R_i)=\frac{\beta_p(F)}2.
+\]
+\end{lemma}
+\begin{proof}
+The Borel set $V=\{x:x<_{\mathrm{lex}}\sigma x\}$ contains exactly one
+point of each two-point orbit in $D$. Partition $V$ into the sixteen
+cells $V_{\alpha}$ specified by
+\[
+ (\1_E(x),\1_F(x),\1_E(\sigma x),\1_F(\sigma x))=\alpha.
+\]
+Apply Lemma~\ref{lem:prescribed-mass} to choose $K_{\alpha}\subseteq
+V_{\alpha}$ with $\beta_p(K_{\alpha})=\beta_p(V_{\alpha})/2$ for every
+interior $p$. Put $K=\bigcup_{\alpha}K_{\alpha}$ and define
+\[
+ R_0=K\cup\sigma(V\setminus K),\qquad
+ R_1=(V\setminus K)\cup\sigma K.
+\]
+These sets partition $D$ and are exchanged by $\sigma$. If the first and
+third bits of $\alpha$ are $a,c$, that cell contributes
+$(a+c)\beta_p(V_{\alpha})/2$ to $\beta_p(E\cap R_0)$. Summing gives
+$\beta_p(E\cap D)/2=\beta_p(E)/2$. The calculation for $F$ is identical.
+The remaining identities follow by taking complements within $D$.
+\end{proof}
+
+\subsection{Finite covering and matching}
+
+\begin{lemma}\label{lem:two-cover}
+Suppose Borel $A,B$ omit both constant sequences and, for every $0<p<1$,
+\[
+ \beta_p(A)=\beta_p(B)=m_p\ge\frac12,\qquad
+ \beta_p(A\cup\sigma A)=\beta_p(B\cup\sigma B)=1.
+\]
+Then $A\eqv B$.
+\end{lemma}
+\begin{proof}
+Put $T=\{1,\sigma\}$. Take $Q$ from Lemma~\ref{lem:uniform-expansion}
+and let $W=TQ\cup QT$, a finite symmetric family. Form the bipartite graph
+between $A$ and $B$ with edges $x\mapsto wx$ for $w\in W$.
+
+The two parts may overlap in $\Om$. For the matching theorem regard them
+as the disjoint labelled copies $A\times\{0\}$ and $B\times\{1\}$.
+The maps $(x,i)\mapsto(wx,1-i)$ preserve $\beta_p$ times the uniform
+measure on $\{0,1\}$. Thus Lemma~\ref{lem:universal-matching} applies on
+this standard Borel space. The labels are used only for that theorem;
+the resulting pieces are events in the original space.
+
+Fix an interior $p$, write $\mu=\beta_p$, and let $Y$ be a Borel subset of
+one part, with $u=\mu(Y)$. Denote the other part by $C$. Since $TC$ is
+conull and $|T|=2$,
+\[
+ \mu(N(Y))\ge\mu(TQY\cap C)\ge\frac12\mu(QY).
+\]
+For the second inequality, intersect $QY$ with $C$ and $\sigma C$,
+which cover it modulo a null set, and move the latter intersection by
+$\sigma$ into $C$. If $\mu(QY)\ge8u$, we obtain $\mu(N(Y))\ge4u$.
+Otherwise Lemma~\ref{lem:uniform-expansion} gives $\mu(QY)\ge15/16$, so
+\[
+ \mu(N(Y))\ge\mu(QY\cap C)\ge m_p-\frac1{16}>\frac{m_p}{2}.
+\]
+Thus the graph satisfies~\eqref{eq:bipartite-expansion} with $c=1$ for
+every interior bias. Passing to labelled copies scales all the measures
+by $1/2$ and leaves this condition unchanged.
+
+Apply Lemma~\ref{lem:universal-matching} once. Both unmatched sets are
+Borel and null under every interior bias. They omit the constant
+sequences, so they belong to $\I_B$. Partition the matched part of $A$
+by the first $w\in W$ realizing its match. The corresponding images
+partition the matched part of $B$. Permutation invariance and
+Lemma~\ref{lem:calculus}(v) give equivalence of the matched parts.
+Null absorption yields $A\eqv B$.
+\end{proof}
+
+\subsection{Equal Bernoulli profiles and spreadability}
+
+\begin{proposition}\label{prop:equal-profiles}
+If $\beta_p(E)=\beta_p(F)$ for every $p\in[0,1]$, then $E\eqv F$.
+\end{proposition}
+\begin{proof}
+The two constant sequences belong to $E$ and $F$ in exactly the same way.
+Remove their common subset of these sequences and restore it by
+cancellation at the end. We may assume that $E,F$ omit both constants.
+
+Choose $R_0,R_1$ by Lemma~\ref{lem:symmetric-bisection}. For $i=0,1$ put
+\[
+ A_i=R_{1-i}\cup(R_i\cap E),\qquad
+ B_i=R_{1-i}\cup(R_i\cap F).
+\]
+For every interior $p$ their common measure is
+\[
+ \beta_p(A_i)=\beta_p(B_i)=\frac{1+\beta_p(E)}2\ge\frac12.
+\]
+Each set contains $R_{1-i}$, so its union with its $\sigma$-image
+contains $D$ and is conull. Lemma~\ref{lem:two-cover} gives $A_i\eqv B_i$.
+Cancel the common disjoint part $R_{1-i}$ to obtain
+\[
+ R_i\cap E\eqv R_i\cap F,\qquad i=0,1.
+\]
+Finite pasting gives $E\cap D\eqv F\cap D$. The omitted parts are
+universally null: $D$ is conull at interior biases and $E,F$ omit the
+endpoint atoms. Absorb these parts, then restore the common constants.
+\end{proof}
+
+\begin{lemma}[Spreadability]\label{lem:spreadability}
+Every prognostic satisfies
+\[
+ E\eqv t^*E
+ \qquad\text{for every Borel event }E
+ \text{ and every injection }t:\N\to\N.
+\]
+Consequently $E\pre F$ if and only if $t^*E\pre t^*F$.
+\end{lemma}
+\begin{proof}
+Theorem~\ref{thm:perm-null} supplies the nullity hypothesis used in this
+section. An injective selection of independent Bernoulli$(p)$ coordinates
+has the same product law, so $\beta_p(t^*E)=\beta_p(E)$ for every $p$.
+Proposition~\ref{prop:equal-profiles} gives $E\eqv t^*E$. Transitivity
+gives the assertion about comparisons.
+\end{proof}
+
+\subsection{Reducing dominance to equality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order-from-nullity}]
+Suppose $e(p):=\beta_p(E)\le\beta_p(F)$ for every $p$. The function $e$
+is Borel by Borel-kernel integration. Lemma~\ref{lem:prescribed-mass}
+gives a Borel $K\subseteq F$, omitting the constant sequences, with
+$\beta_p(K)=e(p)$ for every interior $p$. Put
+\[
+ G=K\cup\bigl(E\cap\{0^{\N},1^{\N}\}\bigr).
+\]
+The endpoint inequalities ensure that the added constant sequences
+belong to $F$, so $G\subseteq F$. The events $G,E$ have the same
+Bernoulli profile, including at $p=0,1$. Hence
+\[
+ E\eqv G\pre F
+\]
+by Proposition~\ref{prop:equal-profiles} and monotonicity.
+
+For a prognostic, Theorem~\ref{thm:perm-null} supplies the hypothesis
+$\I_B\subseteq\I_{\pre}$. Thus $\pre_B\subseteq\pre_{\min}$.
+Proposition~\ref{prop:benchmark} gives the reverse inclusion, proving
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Unanimity over exchangeable laws}\label{sec:general}
+
+\begin{corollary}\label{cor:exchangeable-order}
+Let $\mathsf{Exch}$ be the class of countably additive exchangeable Borel
+probabilities on $2^{\N}$. Then
+\[
+ E\pre_{\min} F
+ \quad\Longleftrightarrow\quad
+ (\forall\mu\in\mathsf{Exch})\ \mu(E)\le\mu(F),
+\]
+and $\I_{\min}$ equals the polar ideal $\{E:(\forall\mu\in\mathsf{Exch})\ \mu(E)=0\}$.
+\end{corollary}
+\begin{proof}
+Integrate the pointwise Bernoulli comparisons in~\eqref{eq:definetti}.
+For the reverse implications, each $\beta_p$ is itself exchangeable.
+\end{proof}
+
+Thus unanimity over exchangeable laws gives the minimum
+prognostic, although individual exchangeable laws can violate (P4), as
+Example~\ref{ex:mixture} shows.
+
+\section{Comparison with other approaches to exchangeability}
+\label{sec:comparisons}
+
+This section compares the hypotheses and conclusions of the main results
+with representation theorems for probability laws, partial likelihood
+relations, and models on gambles.
+
+\subsection{de Finetti and Hewitt--Savage representation}
+
+For a standard Borel space $S$, a countably additive Borel probability $\mu$
+on $S^{\N}$ is exchangeable if and only if there is a unique probability
+$\Pi$ on $\mathsf P(S)$ such that
+\[
+ \mu=\int_{\mathsf P(S)}\nu^{\otimes\N}\,d\Pi(\nu).
+\]
+This is the standard Borel version of the de Finetti representation
+theorem; the binary case is~\eqref{eq:definetti}
+\cite{deFinetti1937,HewittSavage1955,Kallenberg2005}.
+
+The theorem assumes a countably additive numerical law and invariance under
+finite-support permutations. It concludes a unique mixture representation
+of that law. Our theorem begins with an event preorder, permits
+incomparability, and adds a sectionwise comparison axiom. Its full-order
+conclusion identifies a minimum relation, not a directing measure for each
+prognostic. De Finetti's theorem is also an input to our proof.
+Corollary~\ref{cor:exchangeable-order} states the exact relation between the
+two conclusions.
+
+\subsection{Ryll-Nardzewski spreadability}
+
+For a sequence with values in a standard Borel space, the following
+properties of its countably additive law are equivalent: invariance under
+every increasing subsequence, exchangeability, and representation as a
+mixture of identically distributed independent sequences. This is the
+Ryll-Nardzewski theorem, in the formulation of
+\cite[Theorem 1.1]{Kallenberg2005}; see also~\cite{RyllNardzewski1957}.
+
+Our axiom (P3) assumes invariance under every coordinate permutation,
+including those with infinite support. With positivity, cancellation,
+and the sectionwise comparison axiom, Lemma~\ref{lem:spreadability}
+derives eventwise invariance under every injection. The classical
+equivalence concerns invariance of a countably additive law; ours concerns
+equivalence of events in a possibly incomplete preorder. Theorem~\ref{thm:main}
+also identifies the minimum of these preorders as Bernoulli unanimity.
+
+\subsection{Finite exchangeability}
+
+Let $P_N$ be an exchangeable law on $S^N$, let $P_{N,k}$ be its first
+$k$-coordinate marginal, and let $M_{N,k}$ be the mixture obtained by
+sampling $k$ times independently from the random empirical measure of all
+$N$ observations. For $1\le k\le N$, with
+$d_{\mathrm{TV}}(P,Q)=\sup_A|P(A)-Q(A)|$, the sampling coupling gives
+\[
+ d_{\mathrm{TV}}(P_{N,k},M_{N,k})
+ \le1-\frac{(N)_k}{N^k}\le\frac{k(k-1)}{2N}.
+\]
+This is a finite de Finetti bound in the theory of Diaconis and Freedman
+\cite{DiaconisFreedman1980}. The coupling samples indices with replacement
+and compares with sampling without replacement; it fails only if an index
+is repeated.
+
+This result starts with a numerical law and gives a finite-dimensional
+approximation. Our results concern an infinite sequence and all its Borel
+events, with exact conclusions. The finite estimate alone does not justify
+passage from cylinder comparisons to arbitrary Borel comparisons in an
+abstract preorder. Our nullity and matching arguments provide that passage
+under the stated axioms.
+
+\subsection{Partial likelihood and multiple priors}
+
+Alon and Lehrer~\cite[Theorem 1]{AlonLehrer2014} prove the following finite
+representation. A relation $\succeq$ on $\Pow(W)$, with $W$ finite, is
+unanimous comparison under a nonempty family of additive probabilities if
+and only if it is reflexive, positive, nontrivial, and satisfies generalized
+finite cancellation. The last condition says that, for positive integers
+$k_i$,
+\[
+ \sum_{i=1}^m k_i\1_{A_i}=\sum_{i=1}^m k_i\1_{B_i},\qquad
+ A_i\succeq B_i\ (i<m)
+ \quad\Longrightarrow\quad B_m\succeq A_m.
+\]
+Thus a partial event order can already be represented without total
+comparability. Their infinite-space theorem adds a nonatomic richness
+axiom and obtains a family of finitely additive probabilities; countable
+additivity is not its conclusion.
+
+Our cancellation rule is weaker. We replace their general representation
+hypotheses with coordinate symmetry and conglomerability on a specified
+infinite product. We identify the particular family of all Bernoulli laws
+as a representation of the \emph{minimum} relation.
+
+\subsection{Complete comparative probability}
+
+The Kraft--Pratt--Seidenberg theorem says that a nontrivial, positive total
+preorder on a finite Boolean algebra has an exact additive
+probability representation if and only if it satisfies finite cancellation:
+whenever
+\[
+ \sum_{i=1}^m\1_{A_i}=\sum_{i=1}^m\1_{B_i}
+ \quad\text{and}\quad A_i\succeq B_i\ (i<m),
+ \quad B_m\succeq A_m.
+\]
+See~\cite{KraftPrattSeidenberg1959,Scott1964}. For total orders this is the
+balanced-list form of the absence of a strict comparison cycle.
+
+The conclusion is representation of the given complete order by one
+probability. Our starting order need not be complete, and we assume only
+cancellation of a common disjoint event. The infinite coordinate structure
+and (P4) do essential work absent from the finite representation problem.
+Alon and Lehrer's result is the closer comparison when incompleteness itself
+is the point at issue.
+
+\subsection{Cox-style plausibility}
+
+A precise version is Paris's theorem as stated by
+Halpern~\cite[Theorem 1]{Halpern1999}. Start with a real conditional belief
+function $B(V\mid U)$, for nonempty $U$, satisfying
+\[
+ B(V^c\mid U)=S(B(V\mid U)),\qquad
+ B(V\cap W\mid U)=F(B(W\mid V\cap U),B(V\mid U)),
+\]
+the second equation when $V\cap U\ne\varnothing$.
+Assume range $[0,1]$, normalization at the empty and certain events,
+decreasing $S$, and continuous $F$ strictly increasing in both arguments
+on $(0,1]^2$. Assume also that triples
+\[
+ \bigl(B(U_4\mid U_3),B(U_3\mid U_2),B(U_2\mid U_1)\bigr),
+ \quad U_1\supseteq U_2\supseteq U_3\supseteq U_4,
+ \quad U_3\ne\varnothing,
+\]
+are dense in $[0,1]^3$. Then a continuous one-to-one regraduation satisfies
+the probability calculus.
+
+The scalar range already makes likelihoods comparable. Our axioms neither
+postulate that range nor operations on plausibility values. Instead they
+use repeated coordinates and event sections. Our conclusion is a unanimous
+order over a specified family, not a scalar regraduation.
+
+\subsection{Exchangeable lower previsions}
+
+For finite $S$, de Cooman, Quaeghebeur, and
+Miranda~\cite[Theorem 5]{deCoomanEtAl2009} represent a time-consistent
+family of coherent exchangeable lower previsions $\underline P_n$ on
+gambles over $S^n$ by a unique coherent lower prevision $\underline R$ on
+polynomials on the simplex $\Delta(S)$:
+\[
+ \underline P_n(f)=\underline R(M_n f),\qquad
+ (M_n f)(\theta)=\mathbb E_{\theta^{\otimes n}}f.
+\]
+The representation extends uniquely to continuous gambles on the simplex;
+it does not specify a unique value on every discontinuous gamble.
+
+These hypotheses include numerical evaluations of gambles and coherence
+under their linear operations. Our hypotheses use only events. Conversely,
+their conclusion represents each given finitary model, whereas ours
+identifies the minimum relation on all Borel infinite-sequence events.
+Neither domain nor conclusion is interchangeable with the other. Also,
+comparison of the two lower probabilities $\inf_p\beta_p(E)$ and
+$\inf_p\beta_p(F)$ is not the same relation as $E\pre_B F$.
+
+\subsection{Desirable gambles and choice functions}
+
+There are also exchangeability theorems that do not begin with a scalar
+belief for every event. For finite $S$, de Cooman and
+Quaeghebeur~\cite[Theorem 22]{deCoomanQuaeghebeur2012} prove that a family
+$D_n$ of desirable gambles is coherent, exchangeable, and time-consistent
+if and only if there is a Bernstein-coherent set $H$ of polynomials on
+$\Delta(S)$ such that
+\[
+ D_n=M_n^{-1}(H),\qquad H=\bigcup_n M_n(D_n).
+\]
+The representing set is unique. Bernstein coherence is the cone version
+of desirability with the Bernstein polynomial positivity structure.
+
+Van Camp and de Cooman~\cite[Theorem 19]{VanCampDeCooman2017} similarly
+represent an exchangeable choice function $C$ on finitary gambles by a
+unique choice function $\widetilde C$ on the polynomial space. Its
+marginals satisfy, for every finite option set $O$,
+\[
+ C_n(O)=\{f\in O:M_n f\in\widetilde C(M_n O)\}.
+\]
+Coherence is preserved in both directions with the relevant Bernstein
+ordering.
+
+These are direct precedents for non-scalar exchangeability. Their objects
+retain real-valued payoffs and the associated linear or choice structure.
+Our objects are preorders on Borel events. The full-order theorem identifies
+the comparisons shared by every prognostic, whereas the cited
+theorems represent each specified desirable-gamble or choice model.
+
+\subsection{Conglomerability and descriptive dynamics}
+
+For a finitely additive expectation on bounded functions with a specified
+conditional expectation on each cell of a partition, Dubins's
+conglomerability theorem equates the bounds
+\[
+ \inf_D P(f\mid D)\le P(f)\le\sup_D P(f\mid D)
+ \quad\text{for every bounded }f
+\]
+with disintegration of the expectation over that partition
+\cite[Theorem 1]{Dubins1975}. This result has numerical conditional
+expectations and integration in both its hypotheses and conclusion.
+Our section axiom uses neither, and Example~\ref{ex:mixture} shows why
+substitution into a section must not be identified with ordinary
+conditioning under an exchangeable mixture.
+
+The closest descriptive-dynamical input is Nadkarni's dichotomy stated in
+Section~\ref{sec:nullity}. It converts the absence of an invariant
+probability into a Borel compression. Our contribution at that step is the
+finite comparison argument making the compression defect null, followed
+by automatic countable null closure. For the full order, the closest input
+is the expanding-graph matching theorem stated in
+Lemma~\ref{lem:universal-matching}. We use its measure-free construction
+simultaneously for all biases. A symmetric selector bisects both events;
+finite pasting and cancellation then remove the added parts. These external theorems supply Borel maps and matchings;
+the prognostic axioms turn them into likelihood comparisons.
+
+On all Borel binary-sequence events, the minimum prognostic is
+Bernoulli unanimity. Eventwise spreadability follows from the four axioms,
+and the minimum null ideal consists exactly of the universally
+Bernoulli-null events.
+
+\begin{thebibliography}{99}
+
+\bibitem{AlonLehrer2014}
+S.~Alon and E.~Lehrer,
+Subjective multi-prior probability: A representation of a partial likelihood
+relation, \emph{Journal of Economic Theory} \textbf{151} (2014), 476--492.
+\href{https://www.tau.ac.il/~lehrer/Papers/multiple\%20probability.pdf}{Author manuscript}.
+
+\bibitem{Bartoszynski1988}
+T.~Bartoszy\'nski,
+On covering of real line by null sets,
+\emph{Pacific Journal of Mathematics} \textbf{131} (1988), 1--12.
+\url{https://msp.org/pjm/1988/131-1/pjm-v131-n1-p01-s.pdf}.
+
+\bibitem{deCoomanEtAl2009}
+G.~de Cooman, E.~Quaeghebeur, and E.~Miranda,
+Exchangeable lower previsions,
+\emph{Bernoulli} \textbf{15} (2009), 721--735.
+\href{https://doi.org/10.3150/09-BEJ182}{doi:10.3150/09-BEJ182}.
+\href{https://arxiv.org/abs/0909.1148}{Author manuscript}.
+
+\bibitem{deCoomanQuaeghebeur2012}
+G.~de Cooman and E.~Quaeghebeur,
+Exchangeability and sets of desirable gambles,
+\emph{International Journal of Approximate Reasoning} \textbf{53} (2012),
+363--395.
+\href{https://doi.org/10.1016/j.ijar.2010.12.002}{doi:10.1016/j.ijar.2010.12.002}.
+\href{https://arxiv.org/abs/0911.4727}{Author manuscript}.
+
+\bibitem{deFinetti1937}
+B.~de Finetti,
+La pr\'evision: ses lois logiques, ses sources subjectives,
+\emph{Annales de l'Institut Henri Poincar\'e} \textbf{7} (1937), 1--68.
+\url{https://www.numdam.org/item/AIHP_1937__7_1_1_0/}.
+
+\bibitem{DiaconisFreedman1980}
+P.~Diaconis and D.~Freedman,
+Finite exchangeable sequences,
+\emph{Annals of Probability} \textbf{8} (1980), 745--764.
+\href{https://doi.org/10.1214/aop/1176994663}{doi:10.1214/aop/1176994663}.
+
+\bibitem{Dubins1975}
+L.~E. Dubins,
+Finitely additive conditional probabilities, conglomerability and
+disintegrations,
+\emph{Annals of Probability} \textbf{3} (1975), 89--99.
+\href{https://doi.org/10.1214/aop/1176996451}{doi:10.1214/aop/1176996451}.
+
+\bibitem{GMP2022}
+\L{}.~Grabowski, A.~M\'ath\'e, and O.~Pikhurko,
+Measurable equidecompositions for group actions with an expansion property,
+\emph{Journal of the European Mathematical Society} \textbf{24} (2022),
+4277--4326.
+\href{https://doi.org/10.4171/JEMS/1189}{doi:10.4171/JEMS/1189}.
+\href{https://eprints.lancs.ac.uk/id/eprint/149903/1/current.pdf}{Author manuscript}.
+
+\bibitem{Halpern1999}
+J.~Y. Halpern,
+Cox's theorem revisited,
+\emph{Journal of Artificial Intelligence Research} \textbf{11} (1999),
+429--435.
+\url{https://arxiv.org/abs/cs/9911012}.
+
+\bibitem{HewittSavage1955}
+E.~Hewitt and L.~J. Savage,
+Symmetric measures on Cartesian products,
+\emph{Transactions of the American Mathematical Society} \textbf{80}
+(1955), 470--501.
+\href{https://doi.org/10.1090/S0002-9947-1955-0076206-8}{doi:10.1090/S0002-9947-1955-0076206-8}.
+
+\bibitem{Kallenberg2005}
+O.~Kallenberg,
+\emph{Probabilistic Symmetries and Invariance Principles},
+Springer, New York, 2005.
+\href{https://doi.org/10.1007/0-387-28861-9}{doi:10.1007/0-387-28861-9}.
+
+\bibitem{KechrisWolman2026}
+A.~S. Kechris and M.~Wolman,
+Ditzen's effective version of Nadkarni's theorem,
+in \emph{Model Theory and Groups}, EMS Press, 2026, 193--214.
+\href{https://doi.org/10.4171/MLM/5/8}{doi:10.4171/MLM/5/8}.
+
+\bibitem{KraftPrattSeidenberg1959}
+C.~H. Kraft, J.~W. Pratt, and A.~Seidenberg,
+Intuitive probability on finite sets,
+\emph{Annals of Mathematical Statistics} \textbf{30} (1959), 408--419.
+\href{https://doi.org/10.1214/aoms/1177706260}{doi:10.1214/aoms/1177706260}.
+
+\bibitem{Nadkarni1990}
+M.~G. Nadkarni,
+On the existence of a finite invariant measure,
+\emph{Proceedings of the Indian Academy of Sciences, Mathematical Sciences}
+\textbf{100} (1990), 203--220.
+\url{https://repository.ias.ac.in/25632/}.
+
+\bibitem{RyllNardzewski1957}
+C.~Ryll-Nardzewski,
+On stationary sequences of random variables and the de Finetti's equivalence,
+\emph{Colloquium Mathematicum} \textbf{4} (1957), 149--156.
+\url{https://eudml.org/doc/210023}.
+
+\bibitem{Scott1964}
+D.~Scott,
+Measurement structures and linear inequalities,
+\emph{Journal of Mathematical Psychology} \textbf{1} (1964), 233--247.
+\href{https://doi.org/10.1016/0022-2496(64)90002-1}{doi:10.1016/0022-2496(64)90002-1}.
+
+\bibitem{VanCampDeCooman2017}
+A.~Van Camp and G.~de Cooman,
+Exchangeable choice functions,
+\emph{Proceedings of Machine Learning Research} \textbf{62} (2017),
+346--357.
+\url{https://proceedings.mlr.press/v62/van-camp17a.html}.
+\href{https://arxiv.org/abs/1703.01924}{Author manuscript}.
+
+\end{thebibliography}
+\end{document}
