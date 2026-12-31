@@ -1,5 +1,5 @@
 /.lake/
-/lean/.lake/
+/BorelPrognostics/.lake/
 /build/
 __pycache__/
 *.aux

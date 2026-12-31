@@ -1,0 +1,81 @@
+Borel prognostics
+==================
+
+Lean 4.30.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622
+Mathlib c5ea00351c28e24afc9f0f84379aa41082b1188f
+
+A clean project built all 93 proof modules and the two library entry
+points. The build used local checkouts of the pinned dependencies and
+the Mathlib build cache. The Lean files of this project were rebuilt
+from source. Example.lean also checked independently in that project.
+
+The following is Lean's output for AuditBorel.lean.
+
+structure Prognostics.Borel.Prognostic (r : Ranking) : Prop
+number of parameters: 1
+parents:
+  Prognostics.Borel.Prognostic.toSectionOrder : SectionOrder r
+fields:
+  Prognostics.Borel.SectionOrder.refl : ∀ {E : Event}, MeasurableSet E → r E E
+  Prognostics.Borel.SectionOrder.trans : ∀ {E F G : Event},
+      MeasurableSet E → MeasurableSet F → MeasurableSet G → r E F → r F G → r E G
+  Prognostics.Borel.SectionOrder.pos : ∀ {E : Event}, MeasurableSet E → r ∅ E
+  Prognostics.Borel.SectionOrder.cancel : ∀ {D E F : Event},
+      MeasurableSet D → MeasurableSet E → MeasurableSet F → Disjoint D E → Disjoint D F → (r E F ↔ r (D ∪ E) (D ∪ F))
+  Prognostics.Borel.SectionOrder.perm : ∀ (σ : Equiv.Perm ℕ) {E : Event}, MeasurableSet E → Tied r E (rho ⇑σ ⁻¹' E)
+  Prognostics.Borel.SectionOrder.cong : ∀ {E F : Event},
+      MeasurableSet E → MeasurableSet F → (∀ (y : Board), r (sect E y) (sect F y)) → r E F
+  Prognostics.Borel.Prognostic.nontrivial : ¬Null r Set.univ
+  Prognostics.Borel.Prognostic.wi : WeakIndependence r
+constructor:
+  Prognostics.Borel.Prognostic.mk {r : Ranking} (toSectionOrder : SectionOrder r) (nontrivial : ¬Null r Set.univ)
+    (wi : WeakIndependence r) : Prognostic r
+field notation resolution order:
+  Prognostics.Borel.Prognostic, Prognostics.Borel.SectionOrder
+structure Prognostics.Borel.SectionOrder (r : Ranking) : Prop
+number of parameters: 1
+fields:
+  Prognostics.Borel.SectionOrder.refl : ∀ {E : Event}, MeasurableSet E → r E E
+  Prognostics.Borel.SectionOrder.trans : ∀ {E F G : Event},
+      MeasurableSet E → MeasurableSet F → MeasurableSet G → r E F → r F G → r E G
+  Prognostics.Borel.SectionOrder.pos : ∀ {E : Event}, MeasurableSet E → r ∅ E
+  Prognostics.Borel.SectionOrder.cancel : ∀ {D E F : Event},
+      MeasurableSet D → MeasurableSet E → MeasurableSet F → Disjoint D E → Disjoint D F → (r E F ↔ r (D ∪ E) (D ∪ F))
+  Prognostics.Borel.SectionOrder.perm : ∀ (σ : Equiv.Perm ℕ) {E : Event}, MeasurableSet E → Tied r E (rho ⇑σ ⁻¹' E)
+  Prognostics.Borel.SectionOrder.cong : ∀ {E F : Event},
+      MeasurableSet E → MeasurableSet F → (∀ (y : Board), r (sect E y) (sect F y)) → r E F
+constructor:
+  Prognostics.Borel.SectionOrder.mk {r : Ranking} (refl : ∀ {E : Event}, MeasurableSet E → r E E)
+    (trans : ∀ {E F G : Event}, MeasurableSet E → MeasurableSet F → MeasurableSet G → r E F → r F G → r E G)
+    (pos : ∀ {E : Event}, MeasurableSet E → r ∅ E)
+    (cancel :
+      ∀ {D E F : Event},
+        MeasurableSet D → MeasurableSet E → MeasurableSet F → Disjoint D E → Disjoint D F → (r E F ↔ r (D ∪ E) (D ∪ F)))
+    (perm : ∀ (σ : Equiv.Perm ℕ) {E : Event}, MeasurableSet E → Tied r E (rho ⇑σ ⁻¹' E))
+    (cong : ∀ {E F : Event}, MeasurableSet E → MeasurableSet F → (∀ (y : Board), r (sect E y) (sect F y)) → r E F) :
+    SectionOrder r
+def Prognostics.Borel.WeakIndependence : Ranking → Prop :=
+fun r =>
+  ∀ {E F : Event},
+    MeasurableSet E → MeasurableSet F → Null r (even ⁻¹' E ∩ odd ⁻¹' F) → Null r (even ⁻¹' E) ∨ Null r (odd ⁻¹' F)
+Prognostics.Borel.prognostic_iff (r : Ranking) :
+  Prognostic r ↔ ∃! p, ∀ {E F : Event}, MeasurableSet E → MeasurableSet F → (r E F ↔ (bern p) E ≤ (bern p) F)
+Prognostics.Borel.sectionOrder_iff (r : Ranking) : SectionOrder r ↔ ∃! P, Represents r P
+Prognostics.Borel.bernoulliEquiv : ↑Bias ≃ BorelPrognostic
+Prognostics.Borel.bernoulliEquiv_inverse (r : BorelPrognostic) (E F : BorelEvent) :
+  ↑r E F ↔ (bern (bernoulliEquiv.symm r)) ↑E ≤ (bern (bernoulliEquiv.symm r)) ↑F
+'Prognostics.Borel.board_measurableSpace_eq_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.weakIndependence_iff_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.uniformExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.augmentingMatchings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.nadkarni' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.deFinetti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.bernoulli_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.sectionOrder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.prognostic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.empirical_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.without_nontriviality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.sectionPreorders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.bernoulliEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.bernoulliEquiv_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prognostics.Borel.ViaExchangeability.prognostic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
