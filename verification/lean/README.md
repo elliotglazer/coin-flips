@@ -1,6 +1,6 @@
 # What the Lean project proves
 
-[Original ZIP](../../BorelPrognostics.zip) · [Source](../../BorelPrognostics/Prognostics/Borel/Characterization.lean) · [Statement anchors](anchors.json) · [Expanded binder table](binders.tsv) · [Reproduction program](reproduce.py) · [Main proof ledger](../ARGUMENT.md)
+[Original ZIP](../../BorelPrognostics.zip) · [Source](../../BorelPrognostics/Prognostics/Borel/Characterization.lean) · [Statement anchors](anchors.json) · [Expanded binder table](binders.tsv) · [Reproduction program](reproduce.py) · [Recorded results](checks.txt) · [Main proof ledger](../ARGUMENT.md)
 
 **Coverage.** The two characterization theorems for ordinary Borel events on the countable binary cube are the subject of this audit. The released project is written in Lean 4.30.0 with Mathlib. It uses classical choice. It does not formalize the metatheoretic assertion that the argument works in ZF for codable Borel events, every subsidiary assertion in the new paper, the historical commentary, or an order on all subsets. The choice-free part is addressed by the mathematical proof and the checks in C1–R6.
 
@@ -78,9 +78,11 @@ python -B verification/lean/reproduce.py --imports
 python -B verification/lean/reproduce.py --cache
 python -B verification/lean/reproduce.py --build
 python -B verification/lean/reproduce.py --audit
+python -B verification/lean/reproduce.py --history
+python -B verification/lean/reproduce.py --kernel
 ```
 
-The first command works offline. The second lists the 34 direct Mathlib imports. The third delegates to `lake exe cache get` for their dependency closure. The first build may also need network access for the exact revisions in [lake-manifest.json](../../BorelPrognostics/lake-manifest.json). The fourth command runs `lake build` in the unpacked distribution. The last command runs the [example](../../BorelPrognostics/Example.lean), the [supplied checks](../../BorelPrognostics/AuditBorel.lean) and the additional expressions in `SUITE` in [reproduce.py](reproduce.py). A separate optional command, `python -B verification/lean/reproduce.py --kernel`, asks Lean's own checker to replay `Prognostics` **including** its transitive imports from a fresh environment. It can require substantial memory.
+The first command works offline. The second lists the 34 direct Mathlib imports. The third delegates to `lake exe cache get` for their dependency closure. The first build may also need network access for the exact revisions in [lake-manifest.json](../../BorelPrognostics/lake-manifest.json). The fourth command runs `lake build` in the unpacked distribution. The fifth command runs the [example](../../BorelPrognostics/Example.lean), the [supplied checks](../../BorelPrognostics/AuditBorel.lean) and the additional expressions in `SUITE` in [reproduce.py](reproduce.py). The sixth command reruns the two [historical check programs](original/README.md). The seventh asks Lean's own checker to replay `Prognostics` **including** its transitive imports from a fresh environment. It can require substantial memory.
 
 ### What each check detects
 
@@ -88,5 +90,8 @@ The first command works offline. The second lists the 34 direct Mathlib imports.
 2. The anchor check uses the full indicated lines. In memory the negative controls insert 65 additional binders, a conjunction of 65 premises, an empty fallback for the recovery map and an edit marking the equivalence as deferred. All four must fail the digest test. The test detects changed source, even harmless comments. It cannot tell which edits would change the theorem.
 3. The expanded Lean checks give the carrier, product, section, support, frequency, nullity and recovery equations and compose the published results with a direct statement of the hypotheses. The proofs of `base_check` and `six_check` go both ways. In particular, weakening an order by supplying hidden universal comparison or a preferred parameter set would leave the composition missing an argument.
 4. `#print axioms` computes dependencies of each named declaration. The historical check expects precisely `propext`, `Classical.choice` and `Quot.sound` for each of its 15 results. The larger check rejects any dependency outside this set. Some definitions need fewer axioms. A passing check cannot justify reading `Classical.choice` as a theorem of ZF.
+
+5. [LibraryCheck.lean](LibraryCheck.lean) reads every constant table in the 95 imported project modules. It counts the theorem entries, refuses a newly declared axiom and applies Lean's transitive axiom collector to each entry. It tests the collector on a reflexivity proof and a reflexive equality mentioning classical choice. The test declarations are outside the library. The older [AuditAll.lean](original/AuditAll.lean) makes a separate traversal by module index and constant name.
+6. [ReplayLibrary.lean](original/ReplayLibrary.lean) asks the kernel to check the project again over its external imports. It distinguishes repeated theorem names from distinct statements and replays any additional proof terms separately. The full fresh replay uses Lean's own `leanchecker` on the root module. The software skips unsafe and partial code according to Lean's replay rules. This is a second kernel pass using the same Lean implementation, not a check by an independent proof assistant.
 
 See the [computational record](../COMPUTATIONS.md) for the observed runs and [release record](../../RELEASE.md) for the division between mathematical and formal verification. The [additional research sources](../../research/lean/README.md) are not imported by these tests.

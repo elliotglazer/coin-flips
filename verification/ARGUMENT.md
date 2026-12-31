@@ -1,6 +1,6 @@
 # Verification of the Borel classification
 
-[Scope](../PROJECT.md) · [TeX](../borel-prognostics.tex) · [External inputs](SOURCES.md) · [Findings](../FINDINGS.md) · [Checks](COMPUTATIONS.md) · [History](../RESEARCH.md)
+[Index](INDEX.md) · [Scope](../PROJECT.md) · [TeX](../borel-prognostics.tex) · [External inputs](SOURCES.md) · [Findings](../FINDINGS.md) · [Checks](COMPUTATIONS.md) · [History](../RESEARCH.md)
 
 The references below are to the 21-page text identified in PROJECT.md. The numbers in parentheses are line ranges in that TeX file. A proof in the manuscript can be used at the next step only with the hypotheses checked here. The specialized external input in the manuscript is Borel compression at N3. S1 in the [source ledger](SOURCES.md) gives a published form with the needed hypotheses. The [direct orbit argument](ORBIT.md) supplies a second, internal proof of this precise application.
 
@@ -12,6 +12,8 @@ The references below are to the 21-page text identified in PROJECT.md. The numbe
 | Examples and limitations in §9 | X1–X4. Free ultrafilters are assumed only in the examples that use them. |
 
 ## Getting numerical facts without choosing a sequence of codes
+
+<a name="c1"></a>
 
 ### C1. Coded probability calculus (66–74, 137–142, 239–295)
 
@@ -31,11 +33,15 @@ The open and closed certificates in lines 258–266 work together in any larger 
 
 There is also a direct construction avoiding that last transfer. For a joint code on bits and parameters, seek the section probability of the intersection of a **finite list** of coded sets at once. For basic rectangles it is a cylinder weight times a parameter indicator. Replace a complemented entry by subtracting the value with its child from the value with that entry removed. For a union entry take the supremum of the finite initial union values, computed by inclusion and exclusion with the remaining entries. Each recursive call replaces one code node by finitely many nodes of strictly smaller rank or deletes it. The formal sum of powers $\omega^{\mathrm{rank}}$ in nonincreasing order decreases strictly. The countably many calls are indexed by finite lists of node addresses. For rational cuts all these finite arithmetic operations, countable suprema and limits have explicit Borel codes. Countable additivity in a model containing the particular parameters proves the value identity. Thus one joint code works also for new parameters. The same procedure applies to every kernel in §§3, 6 and 8.
 
+<a name="c2"></a>
+
 ### C2. Frequency tests and the converse direction (297–334)
 
 For the centered sum only a quadruple at one index or two pairs survives. The six orders for a pair of pairs give the bound $n+6\binom n2\le 3n^2$. Dividing by $(n\epsilon)^4$ bounds the deviation probability. The union after a cutoff has mass at most the tail of this convergent series. Use positive rational tolerances with the indicated codes. In particular $\beta_p(B_D)={\bf1}_D(p)$ on every specified infinite subsequence, also at $0,1$.
 
 Positivity and cancellation hold numerically, permutation invariance holds eventwise, and the formula for integrating sections in C1 transfers all section comparisons at a fixed bias. These properties survive intersections of relations, including the empty intersection. If $P$ consists of one bias, the mass of the intersection in (WI) is the product of the two masses. No integration over $P$, or measurability of $P$, is used.
+
+<a name="c3"></a>
 
 ### C3. Prescribing a subevent profile (335–360)
 
@@ -43,17 +49,25 @@ The first differing ternary digit in the displayed encoding dominates the remain
 
 ## Passing from sections to a null ideal
 
+<a name="f1"></a>
+
 ### F1. Finite operations (363–389)
 
 A null event can be added to any event by adding only its difference from that event. Cancellation gives nullity of the difference between nested equivalent sets. For finite pasting the critical case is $A\preceq B$, $C\preceq D$, with $A\cap C=B\cap D=\varnothing$. Add $C\setminus B$ to the first comparison and $B\setminus C$ to the second. Transitivity then permits adding $B\cap C$ to **both endpoints**, as this set meets neither endpoint. This proves the union comparison without cross-disjointness. Induction gives all finite partitions used below.
+
+<a name="f2"></a>
 
 ### F2. Coordinate copies (391–435)
 
 For variable coordinates enumerated by $t$, map $t(n)$ to $2n$ and the unused coordinates into the odds. This is a permutation if the complement is infinite and assigned onto the odds. For an arbitrary injection one needs the extra hypothesis (S) of §5. In the preorder pulled back by a co-infinite $j$, both $j$ and $j\circ t$ have infinite complements, so a permutation relates the lifts. For (P6) use the set $j[2\mathbb N]$ together with infinite padding outside the range of $j$. Its complement contains $j[2\mathbb N+1]$. In each section the variable positions used form a co-infinite copy of the original even section. The same assignment fixes both odd parameters. This proves (S) for the induced order only. Global (S) is proved later at M5.
 
+<a name="n1"></a>
+
 ### N1. Closure with (S), Proposition 5.1 (437–496)
 
 Disjointifying gives numbered null pieces $B_b$. On the space of rows, the event $K$ of at least one hit has the same order value as its restriction $K_i$ to each of three tracks by (S). F1 makes $K\setminus K_i$ null and hence $G=\bigcap_i K_i$ equivalent to $K$. For a point of $G$ at most two tracks are unique maxima for either of the two ranks. On the complement $L_i$ of these winning cases within $G$, fixing all other tracks bounds both the first hit time and its piece number by finite maxima from those tracks. Ties satisfy these same bounds. Thus each such section lies in a **finite** union of lifted $B_b$ and is null, including the empty section when a competing hit is absent. F2 and (P6) give nullity of $L_i$. Their union is $G$. A single row copy is contained in $K$ and is equivalent by (S) to the desired union. No earlier closure under countable unions of order-null events has been used.
+
+<a name="n2"></a>
 
 ### N2. Compression defect, Lemma 5.2 (498–578)
 
@@ -63,6 +77,8 @@ Use six tracks now. A hit is a row in $C$. The first rank is the first hit time.
 
 Partition $G$ by the exact set of winning tracks. At most two win. Track symmetry identifies all pieces of each fixed size. $R_0$ uses one singleton and five pairs. Its relative complement contains five singletons and ten pairs plus the zero-winner piece. Form two disjoint groups each with the same pattern as $R_0$. Both are equivalent to $R_0$ by F1. Each lies below $L_0\preceq R_0$, so cancelling the first group shows its complement in $L_0$ is null. The second group lies in that complement and is equivalent to $L_0$. This works if some or all pieces are empty. The six translates of $L_0$ cover $G$, giving nullity of $C$ by the one-row test. This calculation does not divide an inequality in a preorder by an integer.
 
+<a name="n3"></a>
+
 ### N3. Exchangeability and the compression theorem, Theorem 5.3 (581–642)
 
 For a universally null $E$ use the saturation by the countable group of finite permutations. The saturation $X$ is universally null by the **numerical** coded countable-union rule. If $X$ is empty there is nothing to do. In $L[c]$ an invariant probability on $X$ extends by zero and is exchangeable. To check the mixture step, for each fixed word of length $k$ choose ordered distinct indices among $n\ge k$ uniformly. Exchangeability identifies its probability with the expected sampling-without-replacement frequency. Using independent uniform indices instead changes this value by at most $\binom{k}{2}/n$, by conditioning on no collision. This is uniform in the realized number of ones and holds also for zero counts.
@@ -71,9 +87,13 @@ Here is a direct compactness justification inside $L[c]$. Encode $S_n/n$ in bina
 
 Apply [S1](SOURCES.md) to the Borel graph on $X$ joining distinct members of each orbit, inside the model. Obtain a Borel injection with a defect meeting each orbit. Transfer only the countable partition into implementing permutations, containment and disjointness of their images, and the equation that translates of the defect cover $X$. Each is an equality or inclusion of interpreted codes, so C1 applies. The preorder itself need not be in $L[c]$. In the universe apply N2 to the defect and N1 to its countably many translates. This is precisely the use of the two historical obligations B1 and B2. For an independent check, [ORBIT.md](ORBIT.md) constructs the requisite compression directly from nullity of the saturation, so the finite-orbit method can replace the mixture and published compression steps together.
 
+<a name="l1"></a>
+
 ### L1. Sparse events and limits, Lemmas 6.1–6.2 (643–690)
 
 For an infinite co-infinite support enumerate it increasingly and fill the unused coordinates with zeros. Taking the preimage under this filling gives a coded event whose lift is the original one. The numerical laws agree. Apply N3 to the induced preorder from F2. To compare two limits, first require that the union of their infinite supports be co-infinite. Their joint failure is sparse and universally null by C2. Join the even and odd supports through the residues zero and one modulo four, using three such comparisons. Equal half limits give the full limit by counting the two types of positions. For a fixed further support $S$, use an infinite subset of the evens whose union with $S$ is co-infinite. The intersection case and the splitting case of lines 685–688 exhaust the possibilities. All exceptional unions here are finite.
+
+<a name="l2"></a>
 
 ### L2. Localization, Lemmas 6.3–6.4 (692–766)
 
@@ -83,6 +103,8 @@ When deleting a prefix of length $n$, each retained word has at least one compat
 
 Intersect each covering event with the requirement of subsequence limit $p$ on its own support. At $p$ it is null by construction, at other biases by C2. L1 brings this conclusion back to the desired slice of the full limit. At $p=0$ the all-zero sequence is absent. The first one then lies on one of two halves. On each half the requirement of limit zero and some one is universally null. The case $p=1$ interchanges the digits. This avoids using a positive lower cylinder bound at an endpoint.
 
+<a name="l3"></a>
+
 ### L3. From fixed sections to Theorem 6.5 (768–822)
 
 Use the joint kernel of C1 to form a single Borel event $Z$ of odd sequences with a defined limit and positive mass of the even section at that limit. Under any $\beta_p$ the odd limit is $p$ almost surely. The nonnegative kernel integrates to zero. Hence $Z$ is universally null and its odd lift is order-null by L1. Intersect $E$ with the good event of equal defined half limits and odd sequence outside $Z$. Every even section is empty or is order-null by L2 at the particular odd limit. This is a universal assertion about the sections and requires no simultaneous choice of their covers. By (P6) the intersection is null. Its discarded part is null by L1 and F1. The same conclusion applies to the convergence events in Corollary 6.6 by the coded laws.
@@ -90,6 +112,8 @@ Use the joint kernel of C1 to form a single Borel event $Z$ of odd sequences wit
 ## Simultaneous comparison
 
 Theorem 7.1 (826–835) assumes only positivity, cancellation, permutation invariance and absorption of the universally null events. In this section L3 is a source of that last hypothesis when the original order is a section preorder. In particular the proof of 7.1 uses neither global spreadability nor a new instance of (P6).
+
+<a name="m1"></a>
 
 ### M1. A single matching, Lemma 7.2 (837–940)
 
@@ -109,6 +133,8 @@ $$
 
 The bound for $k=0$ is trivial. The tail tends to zero, since each exponent occurs only twice. A vertex matched at stage $i$ and never changed thereafter is covered by the liminf. This proves the stated estimate on its complement. The very same Borel missed sets have measure zero for every eligible measure. There is no intersection of conull sets indexed by biases. This supplies the simultaneous part of historical obligation B3.
 
+<a name="m2"></a>
+
 ### M2. Uniform expansion, Lemma 7.3 (941–977)
 
 Use reduced words to identify the coordinates with the free group on two generators. All calculations may be made in $L[c,p]$ at one interior bias. The centered products on the subsets of any finite coordinate set form an orthonormal basis there by independence and the dimension count. The empty product is the constant. Finite-coordinate functions are dense by the clopen approximation of C1, first for indicators and then for simple functions. On the nonempty products, translation acts freely. If some power of a translation fixes one group point the power is the identity, and a nonempty cyclically reduced word has nonempty powers. Conjugating to such a word proves torsion-freeness. Each orbit of these products therefore carries the regular representation.
@@ -116,6 +142,8 @@ Use reduced words to identify the coordinates with the free group on two generat
 Orient toward a fixed end of the four-regular tree. For the quadratic form of adjacency on finitely supported vectors, put $u$ at the parent and $v$ at the child in the inequality of line 964. Each vertex receives $3/\sqrt3+\sqrt3=2\sqrt3$ times its squared modulus. This bounds the absolute quadratic form. For a symmetric real operator a bound by $K$ on unit vectors gives the same bound on the bilinear form at unit vectors by polarization at $x+y$ and $x-y$. Density gives the operator bound. Dividing by four gives $\rho=\sqrt3/2$ on mean-zero functions.
 
 The averaging operator preserves the constant and the integral. The mean-zero summand of an indicator has squared norm $u(1-u)$. Cauchy–Schwarz on the support of the twentieth iterate gives the stated fraction when $u>0$. The exponent is forty in the **squared** norm. With $(3/4)^{20}\le1/256$, the denominator is at most $17/256<1/8$ for $u\le1/16$. For $u\ge1/16$ monotonicity gives at least $256/271>15/16$. The zero case is immediate. The words of length at most twenty give a fixed symmetric finite set with identity, independent of $p,Y$. C1 transfers the measure inequality.
+
+<a name="m3"></a>
 
 ### M3. Bisection and two translates, Lemmas 7.4–7.5 (979–1065)
 
@@ -125,11 +153,15 @@ With $T=\{1,\sigma\}$ and $Q$ from M2, the family $TQ\cup QT$ is symmetric. Use 
 
 The single matching leaves coded remainders null at every interior bias. Both omit the constant sequences by hypothesis, so the endpoint masses also vanish. Partition the source of the matching by the first of the finitely many maps implementing its edge. Forget the labels. Each side remains individually disjoint, which is exactly what F1 needs even if the two original events overlap. Null absorption completes Lemma 7.5.
 
+<a name="m4"></a>
+
 ### M4. Equality and domination, Proposition 7.6 and Theorem 7.1 (1067–1095, 1114–1133)
 
 Equality at $0$ and $1$ permits removing the identical constant atoms first. For a fixed half $R_i$ of M3, pad the two restrictions by the common disjoint $R_{1-i}$. Their mass is $(1+\beta_p(E))/2$ at interior biases and two translates cover the moved points. Apply M3, cancel the padding and paste the two comparisons by F1. The omitted fixed points within the reduced events are universally null. Only now restore the original common endpoint atoms.
 
 For domination C3 cuts the desired interior profile out of $F$. Add exactly the constants belonging to $E$. The endpoint inequalities guarantee their membership in $F$. Equality of profiles and monotonicity now prove domination. No auxiliary order on an enlarged sample space was assumed.
+
+<a name="m5"></a>
 
 ### M5. Global spreadability and closure, Lemma 7.7 and Theorem 7.8 (1097–1112, 1135–1144)
 
@@ -137,13 +169,19 @@ For a section preorder use L3 in M4. Every injection preserves the numerical pro
 
 ## Recovering the order
 
+<a name="r1"></a>
+
 ### R1. The positivity set, Lemma 8.1 (1150–1182)
 
 For $S_A=\{p:\beta_p(A)>0\}$, the kernel in C1 gives a code. Take fixed disjoint rows carrying the same code of $A$. M5 gives order-nullity of their union if $A$ is null. At any particular bias the probability of missing the first $n$ rows is $(1-\beta_p(A))^n$. Thus the union has the profile of $B_{S_A}$, so M4 identifies them. Conversely the profile of $A$ lies below that of $B_{S_A}$. These two steps give the stated equivalence of nullity.
 
+<a name="r2"></a>
+
 ### R2. Comparing by a frequency event, Lemma 8.2 (1184–1224)
 
 Let $D=\{p:e(p)>f(p)\}$ for the two mass profiles. Given $E\preceq F$, require the odd half to belong to $B_D$ and impose respectively $E,F$ on the even half. Each pair of sections is either the given comparison or a pair of empty events. Hence (P6) compares $A,B$ with profiles $e{\bf1}_D,f{\bf1}_D$. C3 finds $C\subseteq A$ realizing the latter profile. At either endpoint that target is zero, because a strict drop between endpoint indicators ends at zero. By M4, $C$ is equivalent to $B$, so $A\preceq C\subseteq A$ and F1 gives nullity of $A\setminus C$. Its numerical profile is $(e-f)_+$. Apply R1. Conversely if $B_D$ is null, remove it from both original events. This preserves both order values by F1 and erases precisely the offending biases in the numerical comparison by C2. Apply M4.
+
+<a name="r3"></a>
 
 ### R3. The inverse parameter, Lemma 8.3, Theorem 1.3 and Corollary 8.4 (1226–1293)
 
@@ -151,13 +189,19 @@ Define $P$ by nonnullity of singleton tests in the original relation. If $B_D$ i
 
 R2 now identifies the order with the unanimous relation for $P$, proving the forward direction of Theorem 1.3. C2 proves the inverse in the other direction, even for $P=\varnothing$. Inclusion is reversed. Indeed a point $q\in Q\setminus P$ gives a comparison of $B_{\{q\}}$ to the empty set valid for $P$ and false for $Q$. The full interval therefore gives the minimum relation and exactly the universally null ideal. R1–R3 close historical obligation B4.
 
+<a name="r4"></a>
+
 ### R4. Selection, Theorem 1.2 and 8.5–8.7 (1295–1371)
 
 Two distinct members $p,q$ make the corresponding singleton tests incomparable by C2. The lifted tests on the even and odd halves are separately nonnull, yet their intersection has mass zero at every bias because both limits would have to equal that bias. This violates (WI). For an empty set of biases all events are null and all comparisons hold. A singleton gives a total relation satisfying (WI) by C2. Thus either totality or (WI) gives **at most** one bias, and (P1) gives exactly one. The limit test for that bias is conull. Conversely the represented law is a prognostic and has all finite independence identities for disjoint coordinate families by C1. Bias uniqueness also follows from X4 on finite rectangles.
 
+<a name="r5"></a>
+
 ### R5. Countable additivity, Corollary 8.8 (1373–1390)
 
 Given a sequence of individually codable events, countable choice for sets of reals supplies a code for each from the corresponding nonempty set of possible codes. Their coded union is a code for the ordinary union and C1 now proves the disjoint sum formula for arbitrary such sequences. The proof only uses this as a sufficient assumption for this corollary. It establishes no exact equivalence between a choice principle and additivity.
+
+<a name="r6"></a>
 
 ### R6. Invariant quotient and rational tests, Corollary 8.9 (1392–1437)
 
@@ -167,13 +211,19 @@ For each $p\in P$ the zero-one values respect finite Boolean operations, and equ
 
 ## Boundary examples
 
+<a name="x1"></a>
+
 ### X1. Failure on a smaller algebra (§§9.1–9.2, 1438–1472)
 
 R3–R4 show that intersecting distinct prognostics yields a nontrivial section preorder failing (WI). The distinct singleton orders are incomparable and there is no least prognostic. A nonempty finite-coordinate event has a positive-mass cylinder at every interior bias. Two nonempty events on disjoint finite supports are jointly realizable. Thus finitary (WI) survives arbitrary nonempty interior sets of biases. Sections and permutations remain finite-coordinate, so the restriction to that algebra inherits the other axioms. The comparisons of a head and a tail at $1/4$ and $3/4$ go in opposite directions. This example is genuinely nontotal.
 
+<a name="x2"></a>
+
 ### X2. Mixtures (§2, 162–182 and §9.3, 1474–1494)
 
 For the equal mixture of the two constant laws, the two sections in lines 1482–1485 each have probability $1/2$ and the whole events have probabilities $1,1/2$. For the equal mixture at $1/4$ and $3/4$ the sections still tie but the agreement event has probability $1/16+9/16=5/8$. Thus neither exchangeability nor the latter mixture's small-event property implies (P6). The largest prefix mass of that mixture is at most $(3/4)^n$, enough to partition below any strict gap, and the bound excludes atoms by cutting a positive event into strictly smaller pieces. The single interior law has the analogous bound. For a constant law, test the empty set against the whole space and use the cell containing the atom to see the small-event property fail.
+
+<a name="x3"></a>
 
 ### X3. The ultrafilter examples (§§9.4–9.5, 1496–1584)
 
@@ -182,6 +232,8 @@ Assume a free ultrafilter on the natural numbers. Order by membership of the com
 No singleton-frequency event is nonnull because its bias occurs at most once. But equality of the two empirical limits holds with mass one at every index while each section is empty or a null singleton-frequency event. This directly refutes (P6). The tests at the enumerated biases also show failure of coded countable closure. None of these arguments infers existence of a free ultrafilter from ZF.
 
 For the sharper finite-agreement example, choose an interior transcendental real, for example by successively taking the first closed rational subinterval of positive length, of length below $2^{-n}$, inside the preceding interval and missing the roots of the next nonzero integer polynomial. There are only finitely many such roots at each step. Use a fixed enumeration to take distinct rationals converging to the limit. The difference of two finite-event masses is an integer polynomial. A zero at that limit forces the polynomial to vanish identically. All other signs are eventually stable, and the ultrafilter contains all cofinite sets. This proves agreement on the entire finite algebra. R4's singleton test still precludes any Bernoulli representation on the Borel algebra.
+
+<a name="x4"></a>
 
 ### X4. Finite cuts, closure and the infinitesimal example (§2, 184–207 and 1580–1606)
 

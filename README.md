@@ -1,6 +1,6 @@
 # Borel prognostics and Bernoulli probability
 
-[Read the paper](borel-prognostics.pdf) · [TeX](borel-prognostics.tex) · [Lean theorems](BorelPrognostics/Prognostics/Borel/Characterization.lean) · [Verification](RELEASE.md) · [Research notes](RESEARCH.md)
+[Read the paper](borel-prognostics.pdf) · [TeX](borel-prognostics.tex) · [Statement index](verification/INDEX.md) · [Lean theorems](BorelPrognostics/Prognostics/Borel/Characterization.lean) · [Verification](RELEASE.md) · [Research notes](RESEARCH.md)
 
 For a sequence of binary trials, which qualitative comparisons between events determine a unique probability law?
 
@@ -27,4 +27,8 @@ The [original ZIP](BorelPrognostics.zip) and its [unpacked project](BorelPrognos
 
 The formal development uses classical choice. The paper's ZF argument works with specified codes. Corollary 8.8 uses countable choice for sets of reals to obtain ordinary countable additivity. These distinctions matter when comparing the paper and the formalization.
 
-**Private working edition.** The paper, source and Lean archive are preserved unchanged. The proof ledger and historical handoff are available. The fresh Lean build is in progress. No release tag has been assigned.
+## Private release v1.0.0
+
+[Protocol_A tracked author verification](RELEASE.md) · [Findings](FINDINGS.md) · [Computational evidence](verification/lean/checks.txt) · [File hashes](SHA256SUMS)
+
+The release preserves the supplied PDF, the corresponding TeX, and every original Lean file without edits. The [research handoff](RESEARCH.md) includes earlier mathematical arguments, objections, drafts and formal experiments. The review records the reading qualifications in [P06](FINDINGS.md#p06). No independent referee review is claimed.

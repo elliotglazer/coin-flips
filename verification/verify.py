@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.parse
+import unicodedata
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -108,6 +109,15 @@ def links(names):
             require(rel.is_relative_to(ROOT) and rel.exists(), f"broken link from {name}: {raw}")
             require(rel.is_dir() or rel.relative_to(ROOT).as_posix() in names | {"SHA256SUMS"},
                     f"untracked link from {name}: {raw}")
+            if u.fragment and u.fragment.startswith("L"):
+                frag = re.fullmatch(r"L(\d+)(?:-L(\d+))?", u.fragment)
+                require(frag and rel.is_file(), f"bad local line link from {name}")
+                begin, end = int(frag[1]), int(frag[2] or frag[1])
+                require(1 <= begin <= end <= len(rel.read_bytes().splitlines()),
+                        f"line range outside target in {name}: {raw}")
+            if u.fragment and u.path.endswith(("ARGUMENT.md", "FINDINGS.md")):
+                require(f'<a name="{u.fragment}"></a>' in rel.read_text(encoding="utf-8"),
+                        f"unresolved proof anchor from {name}: {raw}")
             n += 1
     print("Local Markdown file references:", n)
 
@@ -116,6 +126,9 @@ def manuscript(meta):
     pdf = exact(ROOT / meta["attached"], meta["attached_sha256"])
     require(len(pdf) == meta["attached_size"] and pdf.startswith(b"%PDF-"), "attachment length")
     tex = exact(ROOT / meta["input"], meta["input_sha256"]).decode("utf-8")
+    require(sha(tex.encode("utf-8") + b"\n") ==
+            "a6fc90717e37e943010079c1edfd1e75fc9d8378e163a1064c6569d6052efaec",
+            "alternate delivery with an additional newline")
     labels = re.findall(r"\\label\{([^}]+)\}", tex)
     cites = re.findall(r"\\bibitem\{([^}]+)\}", tex)
     uses = set(re.findall(r"\\(?:eqref|ref|pageref)\{([^}]+)\}", tex))
@@ -124,6 +137,53 @@ def manuscript(meta):
     require(len(set(labels)) == len(labels) == 57 and uses <= set(labels), "TeX labels")
     require(len(cites) == len(set(cites)) == 17 and cited == set(cites), "TeX citations")
     print(f"TeX {len(labels)} labels, {len(cites)} bibliography keys. Attachment digest matches.")
+
+
+def index_check(meta, text=None):
+    contents = (HERE / "INDEX.md").read_text(encoding="utf-8")
+    pattern = (r"(?m)^\| \[((?:Definition|Lemma|Proposition|Theorem|Corollary) [0-9]+\.[0-9]+)"
+               r"\]\(\.\./borel-prognostics\.tex#L(\d+)-L(\d+)\) \| (\d+) \|")
+    entries = re.findall(pattern, contents)
+    require(len(entries) == len({k for k, _, _, _ in entries}) == 38, "statement index")
+    lines = (ROOT / meta["input"]).read_text(encoding="utf-8").splitlines()
+    pages = unicodedata.normalize("NFKC", text).split("\f") if text is not None else None
+    for label, first, last, page in entries:
+        kind = "{" + label.split()[0].lower() + "}"
+        require(lines[int(first)-1].startswith("\\begin" + kind)
+                and lines[int(last)-1] == "\\end" + kind, "TeX statement " + label)
+        if pages is not None:
+            require(label in pages[int(page)-1], "PDF statement " + label)
+    print("Index verified for 38 numbered statements" +
+          (" and PDF pages." if pages is not None else "."))
+
+
+def observations(names):
+    """Cross-check the recorded coverage. The separate Lean commands redo the actual proofs."""
+    out = (HERE / "lean" / "checks.txt").read_text(encoding="utf-8")
+    entries = re.findall(r"^MODULE (\S+) (\d+) (\d+)$", out, re.M)
+    counts = {m: (int(k), int(v)) for m, k, v in entries}
+    def modules(prefix):
+        return {q[len(prefix):-5].replace("/", ".") for q in names
+                if q.startswith(prefix + "Prognostics") and q.endswith(".lean")}
+    main, other = modules("BorelPrognostics/"), modules("research/lean/")
+    require(len(main) == 95 and len(other) == 27 and main.isdisjoint(other),
+            "Lean source distribution")
+    require(len(entries) == len(counts) == 122 and set(counts) == main | other,
+            "observation coverage")
+    for group in (main, main | other):
+        decls = sum(counts[m][0] for m in group)
+        thms = sum(counts[m][1] for m in group)
+        summary = f"PASS {len(group)} {decls} {thms} propext Classical.choice Quot.sound"
+        require(summary in out.splitlines(), "module totals")
+    require("PASS 95 1583 1238 " in out and "Replaying 1576 constants" in out,
+            "prior release totals")
+    rows = re.findall(r"^((?:Prognostics\.\S+|base_check|six_check))  (.+)$", out, re.M)
+    require(len(rows) == len(set(n for n, _ in rows)) == 59, "extended declaration count")
+    for n, axioms in rows:
+        require(axioms == "(none)" or
+                set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"},
+                "unrecorded assumption " + n)
+    print("Recorded output covers 59 axiom queries, 95 original modules and 27 companions.")
 
 
 def track_check(k, m):
@@ -201,6 +261,8 @@ def rebuild(meta, strict):
             text_path = work / (label + ".txt")
             run("pdftotext", "-layout", pdf, text_path)
             data = text_path.read_bytes().replace(b"\r\n", b"\n")
+            if label == "a" and (HERE / "INDEX.md").exists():
+                index_check(meta, data.decode("utf-8"))
             run("pdftoppm", "-png", "-scale-to", str(meta["render_long_side"]), pdf, work / label)
             pages = sorted(work.glob(label + "-*.png"))
             require(len(pages) == count, "missing page image")
@@ -232,6 +294,8 @@ def main():
                 "original absent from research guide")
         print("Historical material: 31 sources and 37 Lean working files.")
         links(names)
+        index_check(meta)
+        observations(names)
         subprocess.run([sys.executable, "-B", str(HERE / "lean" / "reproduce.py")], check=True)
     arithmetic()
     if args.rebuild or args.strict:

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+import csv
 import hashlib
 import json
 import os
@@ -219,6 +221,16 @@ def static():
     obj = json.loads(manifest)
     require(digest((ROOT / obj["target"]).read_bytes()) == obj["source_sha256"], "TeX changed")
     archive = ROOT / obj["source_archive"]
+    # These two verification programs were distributed separately from the Borel ZIP.
+    for name, h in [
+        ("AuditAll.lean", "a3faa6e7029494ed01a81b1575f05f357414c795f5f9047ffc33ea26e821a7c9"),
+        ("ReplayLibrary.lean", "32ef58220daeeda1e01c6ab332c3d712f40dfd173c82f216f78f38316fec182b")
+    ]:
+        require(digest((HERE / "original" / name).read_bytes()) == h, "historical checker " + name)
+    passage = read(HERE / "original" / "README.md").split("\n---\n\n")[-1]
+    passage = passage.replace("../../../BorelPrognostics.zip", "BorelPrognostics.zip")
+    require(digest(passage.encode()) == "b281d14f67d272ee49e034243e4a499fbd1a321d4a2a210e99f8925605deb950",
+            "historical Borel audit extract")
     data = archive.read_bytes()
     require(ARCHIVE == digest(data) == obj["archive_sha256"], "wrong ZIP")
     git_blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
@@ -279,6 +291,24 @@ def static():
             "anchor count")
     for row in rows:
         check_anchor(row, (ROOT / row["file"]).read_bytes())
+    # The binder inventory is a human classification. This verifies that its
+    # cross-references and reported totals still describe the checked sources.
+    bfile = HERE / "binders.tsv"
+    require(digest(bfile.read_bytes()) ==
+            "f6792f206f55b71e44ddacb4b794940ade4d541312542e907c4895e43688e9fc", "binder ledger")
+    binders = list(csv.DictReader(read(bfile).splitlines(), delimiter="\t"))
+    require(Counter(b["bin"] for b in binders) == {"SOURCE": 89, "TYPING": 76},
+            "binder totals")
+    closed = {"L01", "L02", "L03", "L04", "L38", "L44", "L48"}
+    require({b["anchor"].split(".")[0] for b in binders} ==
+            {a["id"] for a in rows} - closed - {"L37"}, "binder coverage")
+    nlines = len(read(ROOT / obj["target"]).splitlines())
+    for b in binders:
+        r = b["tex_lines"].split("-")
+        require(1 <= int(r[0]) <= int(r[-1]) <= nlines, "binder line reference")
+    for a in rows:
+        start, end = a["tex_lines"]
+        require(1 <= start <= end <= nlines, "anchor line reference")
     test_rejections(rows)
     print("ZIP 103/103. Lean 97 files. Import closure 95 modules. Direct Mathlib imports 34.")
     print("54 source anchors checked. Rejected all four in-memory statement mutations.")
@@ -342,8 +372,8 @@ def audit(metadata, lib):
             "axiom sets differ from historic release")
     print("AuditBorel.lean 15/15 printed exactly the three standard axioms.", flush=True)
     print("AuditBorel.lean output with LF endings", digest(out.encode()), flush=True)
-    print("Original record contains the same normalized output:",
-          out.strip() in read(PKG / "Verification.txt"), flush=True)
+    require(out.strip() in read(PKG / "Verification.txt"), "historical audit transcript changed")
+    print("Original record contains the same normalized output.", flush=True)
     names = [r["export"] for r in metadata["entries"] if r["kind"] != "structure"]
     # Structures are tested above through their constructors and projections.
     names.extend(["Prognostics.Borel.SectionOrder.universalNullity",
@@ -359,6 +389,33 @@ def audit(metadata, lib):
     print("Probe input", digest(probes.encode()), flush=True)
     for name in sorted(reviewed):
         print(name + "  " + (reviewed[name] or "(none)"))
+    diagnostic = (HERE / "LibraryCheck.lean").read_text(encoding="utf-8")
+    scan = run(["lean", "--stdin"], input_text=diagnostic, quiet=True)
+    modules = re.findall(r"^MODULE (\S+) (\d+) (\d+)$", scan, re.M)
+    require(len(modules) == 95 and {k for k, _, _ in modules} == lib, "module audit coverage")
+    decls = sum(int(n) for _, n, _ in modules)
+    thms = sum(int(n) for _, _, n in modules)
+    expected = f"PASS 95 {decls} {thms} propext Classical.choice Quot.sound"
+    require(scan.strip().endswith(expected) and len(scan.strip().splitlines()) == 96,
+            "unexpected module diagnostics")
+    print("Library audit output", digest(scan.encode()), flush=True)
+    print(scan.rstrip(), flush=True)
+
+
+def history():
+    source = HERE / "original"
+    original = read(source / "README.md")
+    audit_result = run(["lake", "env", "lean", str(source / "AuditAll.lean")])
+    checked = re.search(r"Checked (\d+) declarations in (\d+) project modules. Axioms used \[(.*?)\]",
+                        audit_result)
+    require(checked and (checked[1], checked[2]) == ("1583", "95") and
+            {a.strip() for a in checked[3].split(",")} == ALLOWED, "original library audit")
+    replayed = run(["lake", "env", "lean", "--run", str(source / "ReplayLibrary.lean")])
+    recorded = [line for line in original.splitlines()
+                if line.startswith(("Replaying ", "Kernel replay passed."))]
+    require(len(recorded) == 2 and all(line in replayed.splitlines() for line in recorded),
+            "kernel summary differs from the original record")
+    print("Original declaration and kernel counts reproduced.", flush=True)
 
 
 def main():
@@ -367,6 +424,7 @@ def main():
     parser.add_argument("--cache", action="store_true", help="get these dependencies from Mathlib")
     parser.add_argument("--build", action="store_true", help="build the original Lake package")
     parser.add_argument("--audit", action="store_true", help="run the original and expanded checks")
+    parser.add_argument("--history", action="store_true", help="replay the original library checks")
     parser.add_argument("--kernel", action="store_true", help="fresh kernel replay of the full import")
     parser.add_argument("--inside-lake", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -383,6 +441,8 @@ def main():
         else:
             subprocess.run(["lake", "env", sys.executable, "-B", str(Path(__file__).resolve()),
                             "--inside-lake", "--audit"], cwd=PKG, check=True)
+    if args.history:
+        history()
     if args.kernel:
         subprocess.run(["lake", "env", "leanchecker", "--fresh", "--verbose", "Prognostics"],
                        cwd=PKG, check=True)
