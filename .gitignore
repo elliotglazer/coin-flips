@@ -1,0 +1,11 @@
+/.lake/
+/lean/.lake/
+/build/
+__pycache__/
+*.aux
+*.log
+*.fls
+*.xdv
+*.out
+*.olean
+*.ilean
