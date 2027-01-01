@@ -1,3 +1,21 @@
+# Part II · Verification of version 1.3.0
+
+[Manuscript](main.pdf) · [D12 inputs](history/D12/SOURCES.sha256) · [Findings](FINDINGS.md) · [Research](RESEARCH.md)
+
+**OZ1. Domain of [Theorem 12.4](applications.tex#L609).** In ZF an infinite well-ordered cardinal $\kappa$ absorbs one or two countable factors. For the square calculation order pairs by their maximum and break ties lexicographically. Induction on infinite initial ordinals shows that the predecessors of each pair have cardinal strictly below $\kappa$, using finite counting at $\omega$. Order indices give the injection into $\kappa$. The reverse injection is immediate. The matrix is a rearrangement of the original sequence. The first paragraph of §2 applies both to splitting off the auxiliary subset and, for each fixed subset, separating its rows from the remaining rows. It covers empty blocks and arbitrary outputs. All events, including existence of a parameter, belong to the full domain.
+
+**OZ2. Images and reversal.** The identification in §1 and characteristic functions identify the prohibited surjection with one from $T$ onto $2^\kappa$. For fixed $x$, $D$ is the image of $t\mapsto D_t(x)$. A nonempty finite union of translates of $D+D$ is parametrized by a finite tag and two streams. Code the tag by a finite prefix with a default for unused codes, then interleave the streams. A shift outside the union adds one disjoint translate. Thus $n m(D)\leq 1$ for every positive integer $n$. Only finite induction is involved. This uses the image argument from L6 without requiring a board on $T\times\kappa$.
+
+**OZ3. Sections.** For fixed $A$, the projection to its rows of the event that every entry misses a common $B_t$ lies inside the event that those rows miss a common test. Thus the latter has probability at least $q$. At one such exposed array fix a witness $t$ for that section. Each unexposed row misses it through $k$ entries with probability $(1-\mu(B_t))^k$, which tends to zero. The unexposed marginal is a pushforward of $m$, so commutes with itself. Apply Lemma 4.1 only to the well-ordered indices outside $A$. Almost surely the recorded set equals $A$. With $A$ fixed, §2 now gives a probability at least $q$ for the existence event. With $x$ fixed, OZ2 gives zero. The section identities yield $q=0$. No uniform choice of a parameter is made.
+
+**OZ4. Length.** Each length-$j$ prefix has probability $2^{-j}$. At most two prefixes of that length can extend to an expansion of a given number. Dyadic intervals therefore have the right masses and their endpoints are null. Approximation from within and without proves the interval calculation. Rational interval lists are coded by streams, for example by unary codes for the entries in an enumeration of rational pairs. A finite list can be padded within the available slack. For a short cover with sum $s<1$, use rational enlargements increasing the $n$th length by less than $(1-s)2^{-n-2}$, starting at $n=0$. First admissible pairs suffice. The complement of the union has positive mass. This verifies the passage to Lebesgue outer measure even without countable choice.
+
+**OZ5. Consumers.** The author checked the theorem and its proof against the abstract and the guide. There is no regularity, uniform injection or autonomous completeness premise. The optional strengthening in the [working proof](research/outer-measure/range.md) applies §2 to each of $\kappa$ disjoint subarrays and Lemma 4.1 to their exceptions. The collision probability for a fixed pair is zero by point nullity and the section identity. The indices of pairs are well-orderable. The hypotheses also imply the range is null for $\mu$, a self-commuting pushforward, by the same lemma. No new external source or proof-relevant computation is used.
+
+Only the abstract and the end of §12 changed in the TeX. Earlier statement numbers and their mathematical checks stand. Page numbers in earlier records refer to those editions. The [release record](RELEASE.md) documents the build.
+
+---
+
 # Part II · Verification of version 1.2.1
 
 [Manuscript](main.pdf) · [D11 inputs](history/D11/SOURCES.sha256) · [History](history/README.md) · [Findings](FINDINGS.md) · [Handoff](RESEARCH.md)

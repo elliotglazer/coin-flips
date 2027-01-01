@@ -1,6 +1,6 @@
 # Full-domain prognostics and Fubini measures
 
-Part II · Version 1.2.1 · 1 January 2027
+Part II · Version 1.3.0 · 1 January 2027
 
 **[Read the paper](main.pdf)** · [Version history](history/README.md) · [TeX](main.tex) · [Part I](https://github.com/elliotglazer/coin-flips/tree/v1.0.0)
 
@@ -12,6 +12,7 @@ How much of probability is forced by comparisons of arbitrary events? The paper 
 * [Lemma 4.1](reflection.tex) proves continuity along inclusion chains. A Fubini measure is determined by its null ideal, which is a chain-ideal.
 * [Proposition 5.6](lebesgue.tex) gives existence and uniqueness on countably many positions under universal Lebesgue measurability, without any assumption of countable choice.
 * [Corollary 12.3](applications.tex#L583) gives $|Y|<\beth_2$ if $Y\cong Y^2$ and every nonempty quotient of $Y$ absorbing countably many copies carries a Fubini measure. If $Y$ does not surject onto the reals, $|Y|<\beth_1$.
+* [Theorem 12.4](applications.tex#L609) gives a random $\kappa$-sequence in $[0,1]$ whose range almost surely has Lebesgue outer measure one, given a Fubini measure on the well-ordered cardinal $\kappa$ and no surjection from $\mathbb R$ onto $\mathcal P(\kappa)$. It also gives simultaneous hits for every member of a fixed real-indexed family of positive sets.
 * [Section 13](volume.tex) derives the failure of weak partition, invariant Euclidean volume and consequences for Banach–Tarski, Hahn–Banach and ultrafilters from a countable Fubini law. Every well-orderable set of reals is then meager.
 * [Section 14](subsets.tex) gives simultaneous bisection for length, stationary splitting at regular uncountable cardinals, and parameter-free definability of the standard cut by initial segment coding for almost every predicate on a model of PA. Almost every set of reals fails the Baire property.
 * [Theorem 15.3](patterns.tex) proves simultaneous stationarity of every finite pattern on distinct real-indexed rows of length $\operatorname{cf}(\lambda)$ under the quotient hypothesis of Corollary 12.3 for the reals and the uniform injection hypothesis (25), where $\aleph(\mathbb R)=\Theta=\lambda^+$. In particular the rows are almost surely distinct modulo the nonstationary ideal.

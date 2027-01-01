@@ -1,3 +1,17 @@
+# Part II · Findings for version 1.3.0
+
+[Proof inventory](INVENTORY.md) · [D12 inputs](history/D12/SOURCES.sha256) · [Release](RELEASE.md)
+
+**F26. Uniformity in the cover.** Proving the miss probability zero for one positive test would leave an unjustified real-indexed union. The [row construction](research/outer-measure/range.md) instead considers a single event on the product with $2^\kappa$. When the rows in $A$ have been fixed, the witness is needed only to bound the probability on the complementary rows. The existential event is measurable before selecting any witness. The author checked the order of the integrations and the use of Lemma 4.1 in OZ1–OZ3.
+
+**F27. Which part of Theorem 12.2 is used?** The [first proof](research/outer-measure/first-proof.tex) cited the disjoint translates calculation. Applying the whole theorem with $Y=T$ would require a law on the larger board. The final proof spells out the calculation for the given law on $\kappa$. The abstract now explicitly specifies a well-ordered cardinal. See OZ1–OZ2.
+
+**F28. Two meanings of size.** The distribution of a single coordinate is a total extension of length. Every realization of the range is a well-orderable set and has zero probability for this extension. Theorem 12.4 concerns Lebesgue outer measure via interval covers. The tests in its second assertion are fixed in advance. If tests could be chosen after sampling, the complement of the range would be a positive test that is missed. The author checked the endpoints, rational coding, and arbitrary small enlargements in OZ4–OZ5.
+
+These were author checks of the new proof. The earlier reviews retain their original scopes.
+
+---
+
 # Part II · Findings for version 1.2.1
 
 [Proof inventory](INVENTORY.md) · [Current source list](history/D11/SOURCES.sha256) · [Release](RELEASE.md)

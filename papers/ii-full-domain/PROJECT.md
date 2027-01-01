@@ -1,6 +1,6 @@
 # Full-domain prognostics and Fubini measures
 
-Part II in the series beginning with [Borel prognostics and Bernoulli probability](https://github.com/elliotglazer/coin-flips/tree/v1.0.0). The public edition is `prognostics-ii-v1.2.1` in `papers/ii-full-domain/` of the public repository [coin-flips](https://github.com/elliotglazer/coin-flips). This project covers the [TeX manuscript](main.tex), its [PDF](main.pdf), [inventory](INVENTORY.md), [findings](FINDINGS.md), [research handoff](RESEARCH.md), [working arguments](WORK.md) and [release record](RELEASE.md). The [review](review/INVENTORY.md) and [application records](research/laws/INVENTORY.md) have their own version keys.
+Part II in the series beginning with [Borel prognostics and Bernoulli probability](https://github.com/elliotglazer/coin-flips/tree/v1.0.0). The public edition is `prognostics-ii-v1.3.0` in `papers/ii-full-domain/` of the public repository [coin-flips](https://github.com/elliotglazer/coin-flips). This project covers the [TeX manuscript](main.tex), its [PDF](main.pdf), [inventory](INVENTORY.md), [findings](FINDINGS.md), [research handoff](RESEARCH.md), [working arguments](WORK.md) and [release record](RELEASE.md). The [review](review/INVENTORY.md) and [application records](research/laws/INVENTORY.md) have their own version keys.
 
 ## Target and limits
 
@@ -19,6 +19,10 @@ Corollary 12.3 gives the strict $\beth_2$ bound with its quotient hypothesis. Se
 [Proposition 5.6](lebesgue.tex) assumes universal interval-cover Lebesgue measurability. Its conclusion is existence and uniqueness on the countably infinite positions at every bias. It requires no countable choice for sets of reals. The model example uses the additional property that the first uncountable ordinal has countable cofinality. The separate model construction and its review scope are identified in LM4.
 
 [Theorem 15.3](patterns.tex) assumes that for each quotient $Q$ of $T=2^\omega$ a Fubini measure exists on $Q\times\omega$, and that a single family supplies an injection into $T$ for each ordinal below $\aleph(T)$. The quotient hypothesis is equivalent to the convention of Corollary 12.3 for $T$. No choice of measures as a family is needed. Lemma 15.1 gives $\aleph(T)=\Theta$, the least positive ordinal not surjected by $T$. Write $\Theta=\lambda^+$. For row length $\operatorname{cf}(\lambda)$ and any fixed well-orderable family of stationary targets, one conull event works for all the targets, all finite tuples of distinct rows and all bit patterns. No minimality is claimed. This theorem uses no autonomous completeness.
+
+## Outer measure of a random range
+
+[Theorem 12.4](applications.tex#L609) takes an infinite well-ordered cardinal $\kappa$ and a Fubini measure on it. Assume there is no surjection from $\mathbb R$ onto $\mathcal P(\kappa)$. Reindex a single sample into $\kappa$ binary streams and evaluate them in $[0,1]$. Their range has Lebesgue outer measure one almost surely. For each fixed real-indexed family of sets of positive one-coordinate probability a single conull event ensures hits on the whole family. These tests can be arbitrary subsets. The conclusion uses no regularity of $\kappa$ or axiom of choice.
 
 ## Inputs and reproducibility
 

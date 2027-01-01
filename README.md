@@ -5,11 +5,11 @@ How much probability theory follows from qualitative comparisons of events? The 
 | Paper | Manuscript | Verification | Research |
 |---|---|---|---|
 | I. Borel prognostics and Bernoulli probability | [PDF](borel-prognostics.pdf) · [TeX](borel-prognostics.tex) | [v1.0.0](RELEASE.md) · [Lean](BorelPrognostics/README.md) | [Notes](RESEARCH.md) |
-| II. Full-domain prognostics and Fubini measures | [PDF](papers/ii-full-domain/main.pdf) · [TeX](papers/ii-full-domain/main.tex) | [v1.2.1](papers/ii-full-domain/RELEASE.md) · [Proof inventory](papers/ii-full-domain/INVENTORY.md) | [Notes](papers/ii-full-domain/RESEARCH.md) |
+| II. Full-domain prognostics and Fubini measures | [PDF](papers/ii-full-domain/main.pdf) · [TeX](papers/ii-full-domain/main.tex) | [v1.3.0](papers/ii-full-domain/RELEASE.md) · [Proof inventory](papers/ii-full-domain/INVENTORY.md) | [Notes](papers/ii-full-domain/RESEARCH.md) |
 
 ## Paper II. Full-domain prognostics and Fubini measures
 
-The comparison of an event with a copy of itself on fewer coordinates is the central step. In ZF the paper characterizes total comparability and derives consequences of Fubini measures for weak choice, volume and random subsets. The final section studies stationary patterns in arrays indexed by the reals.
+The comparison of an event with a copy of itself on fewer coordinates is the central step. In ZF the paper characterizes total comparability and derives consequences of Fubini measures for weak choice, volume and random subsets. [Theorem 12.4](papers/ii-full-domain/applications.tex#L609) shows that, given a Fubini measure on a well-ordered cardinal $\kappa$ and no surjection from the reals onto its power set, a random $\kappa$-sequence in $[0,1]$ almost surely has range of Lebesgue outer measure one. The final section studies stationary patterns in arrays indexed by the reals.
 
 See the [guide to the results](papers/ii-full-domain/README.md), [findings and resolutions](papers/ii-full-domain/FINDINGS.md) and [source history](papers/ii-full-domain/history/README.md). Paper II has Protocol_A tracked author verification. The Lean development below covers Paper I only.
 

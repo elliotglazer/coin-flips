@@ -1,0 +1,69 @@
+
+\subsection*{The outer measure of a random range}
+
+Every well-orderable set of reals is null for any point-null total
+probability that commutes with itself, by Lemma~\ref{law:ordinal}.
+Yet a random well-ordered sequence can meet every closed set of
+positive length.
+
+\begin{theorem}\label{law:outer}
+Let $\kappa$ be an infinite well-ordered cardinal carrying a Fubini measure $m$,
+and suppose there is no surjection $\R\to\Pow(\kappa)$.
+Read a sample as $(b_{\alpha j})_{\alpha<\kappa,\,j\in\N}$ and put
+\[
+        X_\alpha=\sum_{j\in\N}2^{-j-1}b_{\alpha j}.
+\]
+Almost surely $\{X_\alpha:\alpha<\kappa\}$ has Lebesgue outer
+measure one in $[0,1]$.
+
+More generally, let $\mu$ be the law of one $X_\alpha$. For any
+fixed family $(B_t)_{t\in T}$ of subsets of $[0,1]$ with
+$\mu(B_t)>0$ for every $t$, almost surely the range meets every
+$B_t$.
+\end{theorem}
+\begin{proof}
+Fix the family and let $q$ be the probability that the range
+misses some $B_t$. Reindex the sequence as a matrix
+$(x_{\alpha n})_{\alpha<\kappa,\,n\in\N}$ using
+$\kappa\times\N\cong\kappa$. For each $t$ record the rows that
+miss $B_t$ altogether,
+\[
+        D_t(x)=\{\alpha<\kappa:\forall n\in\N\quad
+                                      x_{\alpha n}\notin B_t\}.
+\]
+Take a subset $A$ of $\kappa$ with law $m$ on a separate block.
+We compute the probability of
+\[
+                     \exists t\in T\quad D_t(x)=A
+\]
+in both orders. For fixed $x$ the possible answers form an image
+of $T$ in $2^\kappa$, hence an $m$-null set by the disjoint
+translates argument of Theorem~\ref{law:cardinal}, since
+$T^2\cong T$.
+
+Conversely, fix $A$ and expose just the rows in $A$. With
+probability at least $q$ these rows jointly miss some $B_t$,
+since this holds whenever the entire matrix misses one.
+For each such realization fix one witnessing $t$. On each row
+outside $A$ the probability of missing $B_t$ in the first $k$
+entries is $(1-\mu(B_t))^k$ by the block identities of
+Section~\ref{sec:trials}. Thus the probability of missing it
+throughout that row is zero. By Lemma~\ref{law:ordinal} almost
+surely every row outside $A$ hits $B_t$. Hence the section of the
+displayed event over the remaining rows has probability one.
+This uses a witness only within the fixed section. Integrating
+gives a lower bound of $q$ for every $A$. The two orders agree
+by \eqref{eq:fub}, so $q=0$.
+
+The law $\mu$ gives intervals their lengths by the finite binary
+prefix probabilities and dyadic approximation. Endpoints have
+mass zero. Take all sequences of rational open intervals with
+sum of lengths less than one. For each sequence use the complement
+in $[0,1]$ of its union as a test. These tests have positive
+$\mu$-mass by countable subadditivity. The sequences are coded
+by reals, with $[0,1]$ as the test for an invalid code.
+Any set of outer measure less than one has such a cover,
+by enlarging the intervals of a single short cover with
+summable errors smaller in total than the slack. Hence almost
+surely the range has outer measure one.
+\end{proof}

@@ -1,3 +1,17 @@
+# Paper II · Public edition 1.3.0
+
+[Read the paper](main.pdf) · [Theorem 12.4](applications.tex#L609) · [Sources](history/README.md) · [Checks](INVENTORY.md) · [Release](RELEASE.md)
+
+The cumulative handoff now covers versions 1.0.0 through 1.3.0. The new question is whether the range of a random sequence can have Lebesgue outer measure one when a Fubini law is available on the index set and there is no surjection from the reals onto its power set.
+
+* The [working proof](research/outer-measure/range.md) explains why countably many points per row let a short cover recover a subset of the rows. It records the general argument for fixed families of tests and a strengthening to many distinct hits per test.
+* The [first proof](research/outer-measure/first-proof.tex) is the original added TeX before expansion of the translation argument in [the final proof](applications.tex#L609). See [F26–F28](FINDINGS.md). Both files are original to this update and are bound by [SHA256SUMS](SHA256SUMS).
+* The [previous edition](https://github.com/elliotglazer/coin-flips/tree/prognostics-ii-v1.2.1/papers/ii-full-domain) remains pinned. The [source map](history/VERSIONS.tsv) retains the earlier inputs. Historical page numbers refer to the corresponding editions. Earlier archival qualifications still apply.
+
+A further question is which families of tests have the same property when the nonsurjection assumption is dropped. The disjoint translates argument then loses its force. Surjectivity alone does not identify the possible outputs of the row construction.
+
+---
+
 # Paper II · Public edition 1.2.1
 
 [Read the paper](main.pdf) · [Source history](history/README.md) · [Earlier mathematical work](research/antecedents/README.md) · [Checks](INVENTORY.md) · [Release](RELEASE.md)
