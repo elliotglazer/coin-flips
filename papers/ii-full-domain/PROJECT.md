@@ -1,6 +1,6 @@
 # Full-domain prognostics and Fubini measures
 
-Part II in the series beginning with [Borel prognostics and Bernoulli probability](https://github.com/elliotglazer/coin-flips/tree/v1.0.0). The public edition is `prognostics-ii-v1.3.0` in `papers/ii-full-domain/` of the public repository [coin-flips](https://github.com/elliotglazer/coin-flips). This project covers the [TeX manuscript](main.tex), its [PDF](main.pdf), [inventory](INVENTORY.md), [findings](FINDINGS.md), [research handoff](RESEARCH.md), [working arguments](WORK.md) and [release record](RELEASE.md). The [review](review/INVENTORY.md) and [application records](research/laws/INVENTORY.md) have their own version keys.
+Part II in the series beginning with [Borel prognostics and Bernoulli probability](https://github.com/elliotglazer/coin-flips/tree/v1.0.0). The public edition is `prognostics-ii-v1.4.0` in `papers/ii-full-domain/` of the public repository [coin-flips](https://github.com/elliotglazer/coin-flips). This project covers the [TeX manuscript](main.tex), its [PDF](main.pdf), [inventory](INVENTORY.md), [findings](FINDINGS.md), [research handoff](RESEARCH.md), [working arguments](WORK.md) and [release record](RELEASE.md). The [review](review/INVENTORY.md) and [application records](research/laws/INVENTORY.md) have their own version keys.
 
 ## Target and limits
 
@@ -23,6 +23,12 @@ Corollary 12.3 gives the strict $\beth_2$ bound with its quotient hypothesis. Se
 ## Outer measure of a random range
 
 [Theorem 12.4](applications.tex#L609) takes an infinite well-ordered cardinal $\kappa$ and a Fubini measure on it. Assume there is no surjection from $\mathbb R$ onto $\mathcal P(\kappa)$. Reindex a single sample into $\kappa$ binary streams and evaluate them in $[0,1]$. Their range has Lebesgue outer measure one almost surely. For each fixed real-indexed family of sets of positive one-coordinate probability a single conull event ensures hits on the whole family. These tests can be arbitrary subsets. The conclusion uses no regularity of $\kappa$ or axiom of choice.
+
+## Simultaneous integration on the square
+
+In [Lemma 12.5 through Corollary 12.7](applications.tex#L681) let $\kappa$ be an infinite well-ordered cardinal embedding in the reals for which the reals do not surject onto $\mathcal P(\kappa)$. Fix a Fubini measure $M$ on the real positions and put $I=[0,1]$. Reindex by $I^2$. For a fixed point-null pushforward $\mu$ of $M$ on $I$ and a fixed real-indexed family of tests $I\times 2^I\to[0,1]$, almost surely the graph taking a height to its horizontal section gives every test its product integral.
+
+For the binary pushforward of the countable marginal of $M$, all vertical and horizontal sections simultaneously have measure $1/2$. Prescribing bits on any $n$ distinct parallel lines of either kind gives measure $2^{-n}\lambda(Y)$ for their common parameter in any Lebesgue measurable $Y$ of length $\lambda(Y)$. Neither the uniqueness of the law nor an axiom of choice is assumed.
 
 ## Inputs and reproducibility
 

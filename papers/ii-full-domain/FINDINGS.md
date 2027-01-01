@@ -1,3 +1,15 @@
+# Part II · Findings for version 1.4.0
+
+[Proof inventory](INVENTORY.md) · [D13 inputs](history/D13/SOURCES.sha256) · [Release](RELEASE.md)
+
+**F29. A conull event for every line.** Applying Theorem 14.1 to each vertical separately leaves a real-indexed union of exceptions. The common witness and disjoint blocks in [Lemma 12.5](applications.tex#L681) handle the simultaneous quantifier. A witness is used only for a single section of a specified event. Resolved in D13.
+
+**F30. Which height law?** Reversal of integrals requires the actual law of an array of samples, with commutation. [Theorem 12.6](applications.tex#L711) assumes a point-null pushforward of the same board law. [Corollary 12.7](applications.tex#L769) uses the associated binary pushforward. Theorem 14.1 continues to allow any fixed total extension of length for its single-board conclusion.
+
+**F31. Conditional distributions.** For fixed heights the summands can have different laws. Their means are zero after pointwise centering. The variance calculation needs only pairwise independence and the uniform bound. In the other order, one witness at a fixed bad board gives a common nonzero mean. [SQ3–SQ4](INVENTORY.md) check the reversal and extension from dyadic tests. Allowing the whole test family to depend on the sample would fail by the graph example on page 38. The [additional review](research/sections/ROW-AVERAGING-CHECK.md) reported no outstanding gap for the fixed-family statement.
+
+---
+
 # Part II · Findings for version 1.3.0
 
 [Proof inventory](INVENTORY.md) · [D12 inputs](history/D12/SOURCES.sha256) · [Release](RELEASE.md)

@@ -1,3 +1,17 @@
+# Paper II · Public edition 1.4.0
+
+[Read the paper](main.pdf#page=37) · [Theorem 12.6](applications.tex#L711) · [Corollary 12.7](applications.tex#L769) · [Sources](history/README.md) · [Checks](INVENTORY.md) · [Release](RELEASE.md)
+
+This handoff covers versions 1.0.0 through 1.4.0. The first question for D13 was whether almost every random subset of a square has positive measure on all vertical lines. The answer under the two cardinal hypotheses is exact bisection, with the length law specified in [the project brief](PROJECT.md).
+
+* The [working note](research/sections/averaging.md) reconstructs the first proof by flipping sampled bits and records the generalization from signs to averages. No separate earlier file of the sign argument survives. [Lemma 12.5](applications.tex#L681) isolates the part of [the range proof](research/outer-measure/range.md) that extends to arbitrary tests.
+* The [first TeX insertion](research/sections/first-proof.tex) and [focused mathematical check](research/sections/ROW-AVERAGING-CHECK.md) are original files bound by [SHA256SUMS](SHA256SUMS). The final proof states the cardinal hypotheses again in the corollary, explains the test coding and gives the obstruction to choosing tests afterward. See [F29–F31](FINDINGS.md).
+* [Version 1.3.0](https://github.com/elliotglazer/coin-flips/tree/prognostics-ii-v1.3.0/papers/ii-full-domain) remains pinned. The [source map](history/VERSIONS.tsv) reproduces each D3–D13 TeX input. Previous qualifications and omissions still apply.
+
+The fixed-family theorem is proved. Two open variations are to remove the nonsurjection hypothesis and to take a length extension with no sampling map from the given board. The first loses the nullity estimate for the possible words. The second requires a replacement for the joint sampling step.
+
+---
+
 # Paper II · Public edition 1.3.0
 
 [Read the paper](main.pdf) · [Theorem 12.4](applications.tex#L609) · [Sources](history/README.md) · [Checks](INVENTORY.md) · [Release](RELEASE.md)

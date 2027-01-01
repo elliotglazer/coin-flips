@@ -1,3 +1,19 @@
+# Part II · Verification of version 1.4.0
+
+[Manuscript](main.pdf#page=37) · [D13 inputs](history/D13/SOURCES.sha256) · [Findings](FINDINGS.md) · [Research](RESEARCH.md)
+
+**SQ1. Positions and laws.** [Definition 1.2](statements.tex), (1) and the opening of [§2](trials.tex) supply both section identities for any two disjoint groups of positions, including pushforwards and full-domain events. A fixed injection of the infinite well-ordered cardinal $\kappa$ into $T$ and digit interleaving put the array $\kappa\times\mathbb N\times I$, a square and a separate word block on real positions, where $I=[0,1]$. The word marginal is translation invariant by extending translations by zero.
+
+**SQ2. [Lemma 12.5](applications.tex#L681).** As in OZ1–OZ3, finite unions of translates of the sum of a real image in the word cube with itself are real images, hence proper by nonsurjectivity. Finite induction gives arbitrarily many disjoint translates, proving nullity. For each $A\subseteq\kappa$, a common hit on $A$ has probability at least that of a common hit everywhere. On such a realization take one witness. Almost surely all remaining blocks miss for that witness by [Lemma 4.1](reflection.tex) on the complementary subarray, a self-commuting marginal. For empty $A$ use a fixed witness and for full $A$ the assertion is immediate. The event of exact pattern $A$ thus has at least the same lower bound for every $A$. Integrating an independent word proves the bound is zero.
+
+**SQ3. [Theorem 12.6](applications.tex#L711).** The collision probability for each pair of height samples is zero by (1) and point nullity. Lemma 4.1 applies to the well-orderable set of pairs. Fix distinct heights. Center at the horizontal mean at each height. For a fixed test and row the variance of the average of $k^2$ terms is at most $k^{-2}$ by pairwise independence and boundedness. A union bound at squares and interpolation give convergence without identical distributions. SQ2 excludes a common failure in all rows. In the reverse order, one test at a bad board has a nonzero mean for the centered variables in every row. Lemma 4.1 gives convergence to that value on all rows. These section bounds concern the same event, so (1) gives the conclusion.
+
+**SQ4. [Corollary 12.7](applications.tex#L769).** The binary pushforward is point-null and agrees with length on intervals by OZ4. Every pattern has probability $2^{-n}$ by translation invariance on distinct positions. Dyadic tests with finite parameters are real-indexed. For a fixed successful sample the restriction to a pattern, scaled by $2^n$, is a probability by the test on $I$. Agreement extends from dyadic intervals to arbitrary intervals and then, by countable covers and complements, to every length-measurable set. No selection of codes for measurable sets enters. Transposition preserves the board law. Taking $n=1$ and $Y=I$ yields the assertion in the abstract.
+
+**SQ5. Review and limits.** A fixed horizontal board has probability at most $2^{-n}$ for every $n$ by any $n$ specified bits. This proves the final example. The author checked the assembled proof and the changes in the abstract and introduction. The [additional mathematical check](research/sections/ROW-AVERAGING-CHECK.md) covers the proposed argument. It used the prior text of Definition 1.2, which is unchanged. There is no new external theorem, computation or dependence on autonomous completeness. Earlier references to versions and page numbers below concern the stated inputs.
+
+---
+
 # Part II · Verification of version 1.3.0
 
 [Manuscript](main.pdf) · [D12 inputs](history/D12/SOURCES.sha256) · [Findings](FINDINGS.md) · [Research](RESEARCH.md)

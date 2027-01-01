@@ -670,3 +670,140 @@ by enlarging the intervals of a single short cover with
 summable errors smaller in total than the slack. Hence almost
 surely the range has outer measure one.
 \end{proof}
+
+\subsection*{Simultaneous integration of sections}
+
+Put $I=[0,1]$. For a board $b\in2^{I\times I}$ write
+$b^t(x)=b(x,t)$ for its horizontal section at height $t$.
+We first give a form of the preceding argument in which an
+exceptional event may vary from block to block.
+
+\begin{lemma}\label{law:common-exception}
+Suppose $\kappa$ is an infinite well-ordered cardinal injecting into
+$\R$ and there is no surjection $\R\to\Pow(\kappa)$. In a Fubini
+experiment on the real positions let $(S_\alpha)_{\alpha<\kappa}$
+be pairwise disjoint sets of positions. For each $\alpha<\kappa$
+and $r\in T$ let $N_{\alpha r}$ be a null event supported on
+$S_\alpha$. Then
+\[
+              \bigcup_{r\in T}\bigcap_{\alpha<\kappa}N_{\alpha r}
+                    \quad\text{is null}.
+\]
+\end{lemma}
+\begin{proof}
+Write $p$ for the probability in question and set
+$D_r(b)=\{\alpha:b\in N_{\alpha r}\}$. For fixed $A\subseteq\kappa$,
+expose the blocks indexed by $A$. With probability at least $p$
+there is some $r$ giving all the required hits on $A$. For each
+such realization fix one witness. Almost surely all the remaining
+blocks miss their respective events for this $r$, by the block
+identities and Lemma~\ref{law:ordinal}. This also works for
+$A=\varnothing$, with any witness. Hence
+\[
+            \Prob_b\{\exists r\in T\quad D_r(b)=A\}\ge p .
+\]
+Now take $A$ from the $\kappa$-marginal of a separate board.
+For fixed $b$ the possible $D_r(b)$ form a $T$-image in $2^\kappa$,
+null for this marginal by the disjoint translates argument of
+Theorem~\ref{law:outer}. Reversing the integrations gives $p=0$.
+\end{proof}
+
+\begin{theorem}\label{law:sections}
+Assume the cardinal hypotheses of Lemma~\ref{law:common-exception}.
+Let $M$ be a Fubini measure on the real positions, reindexed as
+needed by $I$ or $I\times I$. Let $\mu$ be a point-null probability
+on $\Pow(I)$ obtained as a pushforward of $M$. Fix any family
+of functions $f_r:I\times 2^I\to[0,1]$, $r\in T$.
+For $M$-almost every $b\in 2^{I\times I}$, simultaneously for
+all $r\in T$,
+\[
+    \int_I f_r(t,b^t)\dd\mu(t)
+     =\int_I\left(\int_{2^I} f_r(t,z)\dd M(z)\right)\dd\mu(t).
+\]
+\end{theorem}
+\begin{proof}
+Center each test by setting
+\[
+       g_r(t,z)=f_r(t,z)-\int f_r(t,w)\dd M(w).
+\]
+We use the following elementary observation. For independent
+variables in $[-1,1]$ with common mean $a$, their averages
+converge almost surely to $a$. The mean square error after $k^2$
+terms is at most $k^{-2}$, by cancellation of the mixed terms.
+For each $\epsilon>0$ the probability of an error exceeding
+$\epsilon$ at some square from $m^2$ onward is at most
+$\epsilon^{-2}\sum_{k\ge m}k^{-2}$. Use $\epsilon=1/j$ for
+positive integers $j$ and interpolate between consecutive squares,
+since the next $2k+1$ terms change the average by at most
+$2(2k+1)/k^2$.
+
+On a separate board take heights $t_{\alpha n}$ of law $\mu$,
+$\alpha<\kappa$, $n\in\N$, using disjoint copies of the given
+sampling map. This is possible since
+$\kappa\times\N\times I$ injects into $I$. They are almost surely
+pairwise distinct, since each collision is null by the section
+identities and there are well-orderably many pairs.
+
+Consider the event that there exists $r$ such that, for each
+$\alpha<\kappa$, the averages
+\[
+         \frac1k\sum_{n<k}g_r(t_{\alpha n},b^{t_{\alpha n}})
+\]
+fail to converge to zero. First fix distinct heights. For fixed
+$\alpha,r$ the summands are independent with mean zero since
+they use distinct horizontal sections. Failure is null and is
+supported on $I\times\{t_{\alpha n}:n\in\N\}$. These blocks
+are disjoint as $\alpha$ varies. Lemma~\ref{law:common-exception}
+gives probability zero for the event.
+
+Conversely, fix any $b$ violating the asserted identity and take
+one witnessing $r$. For each $\alpha$ the summands, now functions
+of the heights, are independent with common nonzero mean
+$\int_I g_r(t,b^t)\dd\mu(t)$. Almost surely the averages converge
+to that mean for every $\alpha$, by Lemma~\ref{law:ordinal}.
+The section of our event at this $b$ has probability one.
+Both orders of integration agree by \eqref{eq:fub}, proving the
+claim.
+\end{proof}
+
+\begin{corollary}\label{law:vertical}
+Suppose an infinite well-ordered cardinal $\kappa$ injects into
+$\R$ but $\R$ does not surject onto $\Pow(\kappa)$. Let $M$ be
+a Fubini measure on the real positions and let $\ell$ be the total
+extension of length obtained from its countable marginal by binary
+expansion. For $M$-almost every $B\subseteq I^2$ every vertical and every
+horizontal section of $B$ has $\ell$-measure $1/2$.
+
+In fact, simultaneously for every $n\ge1$, all distinct
+$x_1,\ldots,x_n\in I$, all bits $a_1,\ldots,a_n$ and every
+Lebesgue measurable $Y\subseteq I$,
+\[
+ \ell\{t\in Y:\1_B(x_i,t)=a_i\text{ for }1\le i\le n\}
+                   =2^{-n}\lambda(Y),
+\]
+where $\lambda$ is ordinary length. The same holds with the
+coordinates interchanged.
+\end{corollary}
+\begin{proof}
+Take the tests $\1_J(t)\prod_{i=1}^n\1_{\{z(x_i)=a_i\}}$
+for dyadic intervals $J$ in $I$, including $I$ itself. These tests admit
+a real indexing by coding the finite discrete data and interleaving
+binary expansions, using a fixed test for invalid codes. Their inner means
+are $2^{-n}\1_J(t)$ by fairness. Apply Theorem~\ref{law:sections}
+with $\mu=\ell$.
+
+Fix a successful board and any of the patterns. Multiplying
+$\ell$ restricted to the set realizing the pattern by $2^n$
+gives a probability agreeing with length on dyadic intervals,
+hence on all intervals by approximation. It is bounded by the
+sum of the lengths of any countable interval cover. Applying
+this to a measurable $Y$ and its complement gives equality
+with length on $Y$. Finally use transposition invariance and
+intersect the two conull events.
+\end{proof}
+
+The corollary uses a fixed law $\ell$. In Theorem~\ref{law:sections}
+the family of tests must also be fixed before sampling. Indeed,
+given a particular $b$, the single test $f(t,z)=\1_{\{z=b^t\}}$
+has left integral one and right integral zero, since every
+individual horizontal board has probability zero.
