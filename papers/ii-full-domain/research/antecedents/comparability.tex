@@ -1,0 +1,804 @@
+\section{What balanced copies determine}\label{sec:trial}
+
+Fix a balanced \(j\). Define \(\pre_*\) by comparing
+\(j^*E\) and \(j^*F\) in the original order. The result
+is independent of \(j\) by (P4) and contains the original
+relation by (P6) with constant sections. The composition
+of \(j\) with any injection on its right is balanced
+by Cantor--Bernstein. Thus \(\pre_*\) is spreadable.
+It satisfies (P1)--(P3) directly. For (P5) put the two
+lifted blocks in separate halves, leaving a spare copy
+of \(S\) in each half. For (P6) put the variable block
+into one half with a spare copy there, and use the
+whole other half for the parameter. Apply (P6) before
+lifting to the comparison of sections, each of which
+is a balanced copy. These arguments only use the
+specified countable splitting.
+
+\begin{lemma}\label{lem:trial}
+There is an injection-invariant probability \(\mu\) on
+\(\Om\) with \eqref{eq:fub} whose null sets are exactly
+the \(\pre_*\)-null sets. Its value on \(E\) is the unique
+number \(r\) such that
+\[
+        \lim_{N\to\infty} \frac1N\sum_{n<N}\ind_E(z[n])=r
+\]
+is \(\pre_*\)-conull, where the \(z[n]\)'s are the rows
+of an array on \(\omega\times S\cong S\).
+\end{lemma}
+\begin{proof}
+We use the trial construction of \cite[\S2]{count}
+and \cite[Correspondence theorem]{base}. We spell out
+its scope. Pulling \(\pre_*\) back along the row-success
+map \(z\mapsto(\ind_E(z[n]))_n\) gives the six axioms
+on coded Borel events of the countable cube, since
+interleaving and permuting rows are coordinate operations.
+The coded Borel theorem of \cite{prog} and the strong
+law give \(r=\mu(E)\) and identify zero bias with
+nullity of the single row, hence of \(E\). Simultaneous
+frequencies give finite additivity. Apply the same
+injection inside every row for invariance.
+
+Countable additivity uses only countably many copies of
+the initial board. The countable-null-union and compression
+defect arguments of \cite{prog} for a spreadable preorder
+use three or six tracks of whole rows and finite pasting
+of fixed coordinate permutations. They apply on
+\(\omega\times S\) unchanged. For a countable partition
+label each row by its part. The coded set of label sequences
+on which every frequency exists but their sum is less
+than one admits no probability invariant under finite
+permutations, by bounded convergence. A Borel compression
+by finite permutations of the labels exists by Nadkarni's
+theorem as used in \cite[Lemma 2.1]{count}. Lift its
+enumerated branches by permuting entire rows. Its defect
+is null, and countably many translates cover the bad
+arrays. Thus the individual frequencies for the partition
+sum to one almost surely, giving countable additivity.
+The Borel compression is obtained on the countable
+label space in a choice model. Its coded branch identities
+transfer before taking inverse images under the arbitrary
+label functions.
+
+For fixed \(y\), the frequency for \(D_y\) is
+\(\mu(D_y)\) on a conull set of arrays. By (P6) the
+assertion holds jointly almost surely in \((z,y)\).
+Every map \((z,y)\mapsto (z[n],y)\) preserves the
+joint probability by coordinate injection. Integrate the
+averages and apply bounded convergence. This proves the
+first identity in \eqref{eq:fub}, and the other follows
+by permutation.
+\end{proof}
+
+We recall the following finite matching consequence of
+\cite[\S7]{count}. Let
+\(\Gamma=\mathrm{EL}_3(\mathbb F_2[t])\), and suppose
+\(\Gamma\) acts on \(\Om\) by coordinate permutations.
+Suppose a prognostic on \(\Om\) makes every \(\mu\)-null
+event null. For two events \(E,F\) of the same mass \(r\),
+use a map to a standard Borel \(\Gamma\)-space of the form
+\begin{equation}\label{eq:factor}
+ x\mapsto\left(b(x),
+       (\ind_E(g^{-1}x),\ind_F(g^{-1}x))_{g\in\Gamma}\right),
+\end{equation}
+where \(b\) is equivariant and the factor action is free
+almost surely. All we need is that each of the two
+coordinate events has mass \(r\) in almost every ergodic
+component of the Borel factor law. Then \(E\eqv F\).
+
+Indeed the proof of \cite[Proposition 7.1]{count}
+uses only that factor law from this point on. A partition
+exchanged by an involution of \(\Gamma\) bisects both
+event masses in each of almost all components. Add the
+opposite part to both restricted events. The resulting
+two sets have component mass at least \(1/2\), and
+each together with its translate covers the free part.
+Property \textup{(T)} gives a uniform finite expanding
+set. The measurable matching argument of
+\cite{GMP} gives a matching by finitely many group
+elements off a Borel null set, using the same graph on
+all components. The Borel calculation may be made from
+the code of the single factor law in a choice model.
+Equivariance matches entire fibers upon pullback.
+Finite pasting, absorption of the null defect and
+cancellation of the common part prove the conclusion.
+The argument requires no Borel structure on \(\Om\).
+
+\begin{proposition}\label{prop:balanced}
+The order \(\pre_*\) is precisely the numerical order
+of \(\mu\). In particular a spreadable prognostic satisfies
+trichotomy.
+\end{proposition}
+\begin{proof}
+For \(\mu(E)=\mu(F)\) use copies of the events on the
+identity row of a \(\Gamma\)-array. They are equivalent
+under \(\pre_*\) to the original events by spreadability.
+Label each row by the pair of membership indicators.
+The labels have the Bernoulli product law on the
+four-letter shift by \eqref{eq:fub} on finite lists.
+If there is just one positive-probability letter, the
+two events agree almost surely. Otherwise this shift
+is free almost surely and ergodic, by the usual
+independence of disjoint finite lists of letters.
+Use the label shift as the factor in \eqref{eq:factor}
+with \(b\) trivial. This gives equality of the classes.
+
+When there is an event of mass strictly between zero
+and one, countably many disjoint rows testing it give
+a nonatomic real variable. For instance read the
+success sequence by a fixed Borel injection into
+\([0,1]\). Cutting by initial intervals of this variable
+gives a subset of any prescribed smaller mass, by
+continuity. Equal masses and monotonicity now give
+all weak numerical comparisons. A comparison in the
+strictly wrong direction would make the excess after
+cutting null by cancellation, contrary to
+Lemma~\ref{lem:trial}. If the law has only values zero
+and one, the assertion follows immediately from its
+null ideal. The null ideal also recovers the law by
+Lemma~\ref{lem:trial} and the ordinary strong law for
+any other candidate satisfying the section identities.
+\end{proof}
+
+The numerical representation determines \(\mu\) even
+among probabilities not assumed to satisfy the section
+identities. Indeed for two probabilities with the same
+numerical order, a partition into \(n\) equal pieces
+for one has mass \(1/n\) per piece for the other. Cut by
+the nonatomic variable above to make these partitions.
+Comparison with their finite unions gives every value by
+rational approximation. The two-valued case is immediate.
+
+Finally the \(\mu\)-null ideal is closed under well-ordered
+unions. Otherwise take the first initial segment of
+a family of null sets whose union has positive measure.
+It has limit length. On that union assign each point the
+first index covering it. For a fixed rank the points of
+lower or equal rank form a null set. On the square of the
+union both directions of comparison of the ranks are null
+by \eqref{eq:fub}, a contradiction. If \(S\) is
+well-orderable, a disjoint family of nonempty supports
+can be well ordered by their least positions. Null events
+with empty support are empty. This proves the asserted
+automatic autonomous completeness.
+\section{Passing from one column to the full array}
+\label{sec:substitution}
+
+Assume henceforth that the trial law \(\mu\) has autonomous
+completeness. Denote by \(p\) its common one-bit probability.
+Until the proof of Theorem~\ref{thm:main} take \(0<p<1\).
+The finite marginals are independent by \eqref{eq:fub}.
+A \emph{fair Fubini law} on \(S\) is a probability with
+\eqref{eq:fub}, invariant under coordinate injections
+and all fixed bitwise translations.
+
+\begin{lemma}\label{lem:substitution}
+There is a fair Fubini law \(\tau\) on \(S\) having
+autonomous completeness, with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The full law of a \(\mu\)-sample is obtained
+from a \(\tau\)-array of streams, one at each position,
+by testing each binary value for being less than \(p\).
+\item At each of \(S\) columns use a disjoint fair stream
+to sample a standard Borel object by a given Borel map.
+Two such constructions with the same one-column Borel
+law give the same probability to \emph{every} set of
+output arrays. Countably many streams at a column may
+be interleaved into one.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We explain the use of the substitution theorem of
+\cite{gas}, since its formulation there takes the
+index set to be the reals and starts with a fair law.
+Only the indicated arrays are needed here. Every
+auxiliary address set below embeds in \(S\times\omega\).
+
+From \(\mu\) at each position use two whole streams of
+bits and compare them lexicographically. Each tie is
+null. Simultaneous absence of ties follows from autonomous
+completeness. The array of comparison bits has law
+\(\tau\). Interchanging any prescribed set of pairs
+is a permutation of the original coordinates and gives
+the corresponding translation of the output. Coordinate
+injections and the section identities lift by blocks.
+Autonomous completeness lifts by taking inverse images
+on the disjoint unions of the packets involved. This
+proves the assertion about \(\tau\). The argument also
+gives both orders of integration for arbitrary tests
+involving independent \(\mu\)- and \(\tau\)-arrays,
+by realizing the latter on a separate \(\mu\)-block.
+
+For (i) apply the binary substitution proof of
+\cite[\S\S2--6]{gas} to a single \(\mu\)-bit at each
+index. More explicitly, in that proof take the original
+experiments and all their copies from \(\mu\), and use
+\(\tau\) for all auxiliary fair streams. The finite group
+averaging lemma there uses only fixed permutations on
+the original packets and independently sampled priorities.
+The two return-time changes permute copies of whole
+packets. A packet now consists of an original input
+and its auxiliary fair stream. Each fixed permutation of
+packets is a permutation of the underlying \(\mu\)-positions.
+The triangular finite-word changes and threshold samplers
+operate only on the auxiliary fair streams. The two
+averages over finite subgroups of a free product likewise
+permute entire copies, and the intermediate probability is
+constructed from finite-dimensional distributions.
+In the notation of \cite{gas}, Proposition 8 first
+gives \(K(f)\) with an interior finite-valued parameter
+of expectation \(p\), and Lemmas 9 and 10 and the two
+averages give \(K(f)=K(p)\). All almost sure exceptions
+at separate positions are removed by autonomous completeness
+on their disjoint source packets. The indexing lemma
+of that paper is unnecessary since the tests are already
+indexed by \(S\). This proves (i) without assuming that
+translations preserve \(\mu\).
+
+For (ii) we use the stream substitution theorem
+\cite[Theorem 31]{gas} for the fair law \(\tau\).
+We detail the address bound in this application.
+The finite-alphabet substitution and reconstruction
+proofs through Theorem 14 there use only countably many
+positions for each given stream, with the same supplied
+enumerations at every column. The same is true of
+the argument for an integer decided by a finite prefix
+almost surely. In Theorem 24 of that paper, take as
+reports the bits of the stream itself. The first step
+retaining the inputs is then the identity, and the
+remaining steps give the first-success formula for
+the integer. The finite orbit argument of Theorem 25
+and the domination and two-independent-bounds arguments
+of Lemmas 26 and 27 use only the finite-alphabet results
+and countably many copies. No arbitrary real histories
+are required in these steps.
+
+For precision, the only other use of the general report
+construction in proving the stream theorem can be removed
+as follows. In the proof of \cite[Theorem 28]{gas}, let
+\(F\) be an integer function of a stream approximable in
+probability by finite tables. Choose the successive
+lengths \(m_n\), \(m_0=0\), with \(m_n-m_{n-1}\ge 4n\),
+and finite predictors \(F_n\) with
+\[
+       \Pr(F_n\ne F)\le2^{-m_{n-1}}e_ne_{n+1},
+                \qquad e_n=2^{-4n}.
+\]
+Mark a prefix of length \(m_n\) as bad if its conditional
+error exceeds \(e_{n+1}\). Inside any preceding cylinder
+the probability of a bad prefix is at most \(e_n\).
+For \(n\ge2\) let \(D_n\) initially mark bad prefixes
+and changes of prediction from a good preceding prefix.
+On every preceding cylinder its probability is at most
+\(3e_n\), by the two prediction error bounds.
+Inside each such cylinder enlarge the marked set by
+taking additional words in order until its probability
+is exactly \(4e_n\). The length bound makes this possible.
+A permutation of the new word, depending on the preceding
+prefix, makes this marker precisely the all-zero test
+on the first \(4n-2\) new bits. The triangular word
+lemma \cite[Lemma 4]{gas} preserves the full law and
+the inverse recovers all input words. Its priority
+tables have just countably many addresses per column.
+
+Split each all-zero test into two halves. For each half
+take the last index of a hit, with default 1 for no
+hits or infinitely many. The infinite exception is
+null by summability. The minimum \(L\) of the two
+last indices is a minimum of independent bounds as in
+\cite[Lemma 27]{gas}. Almost surely the predictions
+stabilize by \(L+1\) and \(F=F_{L+1}\). Thus \(F\)
+is bounded by a specified function of \(L\), and the
+domination lemma there supplies the required reconstruction.
+This proves the needed case of Theorem 28 using only
+countably many positions per column.
+
+Consequently the proof of \cite[Lemma 30 and Theorem 31]{gas}
+works on \(S\). The alternating finite predictors there
+reduce an almost sure Borel isomorphism to an invertible
+change of finitely many bits in each stream. The last
+disagreement in the two-stream involution is an integer
+of the kind just handled, so the simultaneous finite
+orbit argument applies. Adding an unused stream gives
+the assertion for equal-law Borel maps by conditional
+quantiles. For arbitrary standard Borel targets first
+encode them by binary streams with a Borel inverse on
+the image. This proves (ii).
+\end{proof}
+
+Thus when an array is produced column by column from
+disjoint streams as in the lemma, we can compare two
+productions by their ordinary Borel laws in one column.
+In particular, a product law at a column gives the full
+array law obtained by using separate blocks for the factors.
+This follows by comparing with that specific construction.
+\section{One variable coupled with many independent variables}
+\label{sec:star}
+
+In this and the next section we work with ordinary standard
+probability spaces. We will use the following way of obtaining
+a correlation bound without approximating a test by functions
+of finitely many columns.
+
+\begin{lemma}\label{lem:star}
+Let \((B,\rho)\) be a standard Borel probability space.
+Let \(h_k(x,y)\) be densities relative to \(\rho^2\)
+of couplings of \(\rho\) with itself. Suppose that
+\(a_k\ge 1\) are finite measurable functions with
+\[
+  \frac1{a_k(x)a_k(y)}
+      \le h_k(x,y)\le a_k(x)a_k(y)
+        \quad\text{a.e.},\qquad
+  \int a_k^r\,d\rho\longrightarrow1
+                     \quad(1\le r<\infty).
+\]
+For each integer \(m\ge2\), for all sufficiently large
+\(k\) there is a joint law of
+\((U,V_1,\ldots,V_m)\) in which the \(V_i\) are
+independent with law \(\rho\) and every pair
+\((U,V_i)\) has density \(h_k\).
+\end{lemma}
+\begin{proof}
+Fix \(m\). We give a density \(w(x,\mathbf y)\) relative
+to \(\rho^{m+1}\). Suppress \(k\), put \(P=8m\)
+and \(\eta=\int(a^P-1)\,d\rho\). Choose \(0<\delta<1/2\)
+and put
+\[
+ A_n=(1+\delta)2^n,\qquad
+ \ell(x)=\min\{n\ge0:a(x)\le A_n\}.
+\]
+Write \(M\) for the maximum level of the variables present
+in a tuple. At every positive level
+\begin{equation}\label{eq:tail}
+ \rho\{\ell\ge n\}
+       \le\frac{\eta}{A_{n-1}^{P}-1}
+       \le C_m(\eta/\delta)\,2^{-Pn}\qquad(n\ge1).
+\end{equation}
+The constants \(C_m\) below may change but depend only
+on \(m\).
+
+Start with the nonnegative function
+\[
+ w_0(x,\mathbf y)=
+ \begin{cases}
+ \prod_{i=1}^m h(x,y_i),&\ell(x)\ge\max_i\ell(y_i),\\
+ h(x,y_j),&\text{otherwise, with \(j\) the first index
+                         maximizing \(\ell(y_j)\).}
+ \end{cases}
+\]
+In particular
+\begin{equation}\label{eq:reserve}
+           A_M^{-2m}\le w_0\le A_M^{2m}
+                     \qquad\text{a.e.}
+\end{equation}
+Our choice of the rule on the largest levels makes the
+marginal errors small compared with the lower bound in
+\eqref{eq:reserve}.
+
+For the \((x,y_i)\)-marginal put
+\(r_i=h-\int w_0\,d\rho^{m-1}(\mathbf y_{\ne i})\).
+If \(\ell(x)\ge\ell(y_i)\), compare \(w_0\) with the
+full product \(\prod_j h(x,y_j)\). Otherwise compare it
+with \(h(x,y_i)\). Either comparison function has the
+desired marginal \(h(x,y_i)\). A difference requires
+a free variable of level at least
+\(n=\max(\ell(x),\ell(y_i))\) and of positive level.
+On the difference set some free variable attains the
+overall maximum \(M\). Thus by \eqref{eq:tail}
+\[
+ |r_i(x,y_i)|
+    \le 2m\sum_{l\ge\max(1,n)}A_l^{2m}\rho\{\ell\ge l\}
+    \le C_m(\eta/\delta)2^{-6mn}.
+\]
+
+For the \(\mathbf y\)-marginal put
+\(r_Y(\mathbf y)=1-\int w_0\,d\rho(x)\).
+If \(n=\max_i\ell(y_i)>0\), compare with \(h(x,y_j)\)
+for the first maximizing \(j\). A difference requires
+\(\ell(x)\ge n\), giving the same bound. For \(n=0\)
+compare with 1. On \(\ell(x)=0\) the product differs
+from 1 by at most \(C_m\delta\), and on the other
+levels use \eqref{eq:tail} again. Consequently for
+each displayed marginal error we have
+\begin{equation}\label{eq:error}
+               |r|\le C_m(\delta+\eta/\delta) A_n^{-2m},
+\end{equation}
+where \(n\) is the maximum level of its retained variables.
+The same bound follows by integration for the one-variable
+errors \(r_X(x),r_{Y_i}(y_i)\) and the total mass error
+\(r_\varnothing=1-\int w_0\), taking \(n=0\) for the latter.
+The one-variable errors are the common marginals of the
+errors already computed.
+
+Let \(\psi=\ind_{\{\ell=0\}}/\rho\{\ell=0\}\). For fixed
+\(\delta\) and \(\eta\) small enough, \(0\le\psi\le2\).
+Write \(\Psi=\prod_i\psi(y_i)\) and
+\(\Psi_{-i}=\prod_{j\ne i}\psi(y_j)\). Set
+\begin{align*}
+ w={}&w_0+\sum_i r_i(x,y_i)\Psi_{-i}
+                    -(m-1)r_X(x)\Psi\\
+   &+\psi(x)\left(r_Y(\mathbf y)
+               -\sum_i r_{Y_i}(y_i)\Psi_{-i}
+                       +(m-1)r_\varnothing\Psi\right).
+\end{align*}
+The expression in parentheses integrates to zero over
+all \(y_j\) except any one \(y_i\). Hence the first
+line repairs the pair marginals and the second leaves
+them unchanged. Integration in \(x\) gives 1, as required
+for the joint law of the \(V_i\).
+
+Finally, each correction is zero unless all omitted
+variables have level zero. On its support the maximum
+level of its retained variables is therefore \(M\).
+Using \eqref{eq:error} and the bound on \(\psi\),
+\[
+              |w-w_0|\le C_m(\delta+\eta/\delta) A_M^{-2m}.
+\]
+Choose \(\delta\) small and then \(k\) large enough that
+the coefficient on the right is less than 1. By
+\eqref{eq:reserve} the corrected density is nonnegative.
+All calculations concern finitely many almost-everywhere
+identities, so null exceptions may be removed.
+\end{proof}
+\section{Moment bounds for random permutations}\label{sec:perm}
+
+We strengthen the random involution of \cite[Lemma 5.1]{count}.
+The input alphabet will later consist of pairs of bits.
+
+\begin{lemma}\label{lem:mom}
+Let \(C\) be a finite alphabet with strictly positive letter
+probabilities, with product law \(\gamma\) on \(C^\omega\).
+For \(0<\delta\le1\) there is a Borel random permutation
+\(\pi\) of \(\omega\) such that if \(V\) has law
+\(\gamma\) independently of \(\pi\), the pair
+\((V,\pi V)\) has a positive density \(h\) relative
+to \(\gamma^2\), with
+\begin{equation}\label{eq:mom}
+   \int(h-1)^2\le C_2\delta,\qquad
+   \max\left\{\int h^r,\int h^{-r}\right\}
+                         \le 1+C_r\sqrt{\delta}
+                    \qquad(r=1,2,\ldots).
+\end{equation}
+The constants depend only on the letter probabilities
+and the indicated exponent.
+\end{lemma}
+\begin{proof}
+Let \(q\) be the pair-letter distribution on \(C^2\).
+First take disjoint successive intervals \(J_n\) of
+length \(b_n\) with \(\min J_n>2n\), for \(n\ge0\).
+Pair the least unused position \(i\) with a uniformly
+chosen position \(j\) in \(J_n\), independently at each
+step. The pivot \(i\) is at most \(2n\), the block is
+unused, and every position is eventually paired.
+
+Read the output as pair-letters \(Z_l\). At step \(n\)
+expose \(Z_i\) with law \(q\) if it is not exposed
+yet, and put its coordinate reversal \(w\) at \(j\).
+Fill the remaining positions of \(J_n\) by fresh letters
+of law \(q\). Keep the position \(j\) marked. Given the
+partner choices the pivot letters are independent of
+one another with law \(q\). This is just the joint
+experiment \((V,\pi V)\).
+
+For a reference process use independent \(q\)-letters
+throughout \(J_n\), then mark a uniformly chosen occurrence
+of \(w\), with a fixed fallback when none occurs. The
+conditional density of the true transition, including
+the mark, is
+\[
+             R_n=\frac{\#\{l\in J_n:Z_l=w\}}{b_n q(w)}.
+\]
+In fact the conditional distribution of the mark given
+the block agrees with the reference rule on \(R_n>0\).
+The reference output has independent pair-letters.
+Under the reference transition \(R_n\) has mean one,
+variance bounded by \(C/b_n\) and a uniform upper
+bound, even conditional on the past and the pivot
+letter. Taylor's inequality on this bounded interval
+gives conditional \(r\)-th moment at most \(1+C_r/b_n\)
+for every positive integer \(r\).
+
+For \(\sum_n b_n^{-1}\le u\le1\) the finite density
+products thus form an \(L^2\)-bounded martingale with
+\(r\)-th moments at most \(\exp(C_r u)\). Its limit is
+a density of the whole marked process, by agreement on
+all finite histories. Projecting to the output and
+using Jensen gives a density \(h_u\) with
+\[
+          \int h_u^r\le1+C'_r u,\qquad
+          \int(h_u-1)^2\le C'_2 u .
+\]
+The constants may be increased in these inequalities.
+
+Now choose \(l\ge1\) with weights \(2^{-l}\), and use
+the construction for \(u_l=\delta 2^{-l^2}\), with the
+lengths and intervals chosen by fixed integer bounds.
+The mixture has density \(h=\sum_l2^{-l}h_{u_l}\).
+The positive moment and variance bounds follow by
+convexity. Moreover
+\[
+  \Pr_{\gamma^2}\{h<2^{-l-1}\}
+     \le \Pr_{\gamma^2}\{h_{u_l}<1/2\}
+     \le 4C'_2\delta 2^{-l^2}.
+\]
+In particular \(h>0\) almost everywhere. On \(h\ge1/4\)
+the positive excess of \(h^{-r}\) over one is bounded
+by \(C_r|h-1|\). On \(h<1/4\) sum the last tail
+inequality over dyadic intervals, multiplying the term
+at \(l\) by \(2^{r(l+2)}\). This proves \eqref{eq:mom}.
+\end{proof}
+
+Fix \(0<p<1\) and the countable group
+\(\Gamma=\mathrm{EL}_3(\mathbb F_2[t])\) with an
+infinite-order element \(a\) and a nonidentity
+involution. One may take
+\[
+ a=\begin{pmatrix}t&1&0\\1&0&0\\0&0&1\end{pmatrix},
+                \qquad \sigma=I+e_{12}.
+\]
+The upper block is a shear times an interchange in
+characteristic two, and degrees of its upper left
+entries grow along the powers.
+
+Let \(B=2^{\Gamma\times\omega}\) with ordinary
+Bernoulli law \(\rho\) of bias \(p\). Choose positive
+\(\delta_j\le1\), \(j\in\Gamma\), with
+\(\sum_j\sqrt{\delta_j}<\infty\).
+Independently on the blocks \(j\) take permutations
+\(\pi_j\) from Lemma~\ref{lem:mom} for the four-letter
+alphabet of two independent bits of bias \(p\), with
+parameter \(\delta_j\). Let \(\Pi\) be the resulting
+permutation. Write \(L_b\) for left shift by \(b\)
+on the group index and put \(T_b=\Pi L_b\Pi^{-1}\).
+
+\begin{lemma}\label{lem:density}
+For \(X\) of law \(\rho\) independent of \(\Pi\), the
+pair \((X,T_{a^k}X)\), \(k\ge1\), has a positive density
+\(d_k\) with respect to \(\rho^2\). For every positive
+integer \(r\),
+\[
+          \int d_k^r\longrightarrow 1,\qquad
+          \int d_k^{-r}\longrightarrow 1 .
+\]
+\end{lemma}
+\begin{proof}
+Take an independent \(Z\) of law \(\rho\), and realize the
+pair as \((\Pi Z,\Pi L_{a^k}Z)\). This is legitimate
+because \(X=\Pi Z\) has the same law at every fixed
+\(\Pi\). The input to block \(j\) is
+\(v_j=(Z_j,Z_{a^{-k}j})\), with the four-letter product
+law \(\gamma\). For a finite set \(J\) of output blocks
+the density of the pairs \(u_j=(x_j,y_j)\) there is
+\[
+            d_{k,J}(\mathbf u)
+             =\int\prod_{j\in J} h_j(v_j,u_j)\,d\rho(Z).
+\]
+Here \(h_j\) is the density of Lemma~\ref{lem:mom}.
+Indeed, given \(Z\) the blocks are conditionally independent
+and the indicated densities describe their conditional
+laws for almost every \(Z\).
+
+For \(r\ge1\) or \(r\le-1\) integral, apply Jensen to
+the displayed integral and integrate the \(u_j\)'s.
+The edges \((j,a^{-k}j)\) can be colored with two colors
+so that edges of each color are disjoint, since they form
+paths. Apply Cauchy--Schwarz between the two edge classes
+and independence within each class to get
+\[
+             \int d_{k,J}^r
+               \le\prod_{j\in J}
+                      \left(\int h_j^{2r}\right)^{1/2}.
+\]
+In the last step we used Jensen for the square of
+\(\int h_j(v_j,u_j)^r\,d\gamma(u_j)\). The bound is finite
+uniformly in \(k,J\) by \eqref{eq:mom}.
+Along a fixed increasing exhaustion of the blocks, the
+densities form an \(L^2\)-bounded martingale. Its limit
+\(d_k\) is the density of the whole pair. Fatou gives
+all the same bounds, including the inverse moments.
+
+Finally replace the output blocks off a finite \(J\)
+by independent product pairs. By conditioning on \(Z\),
+the total variation cost is at most
+\(\frac12\sum_{j\notin J}\int |h_j-1|\), first for
+finite output lists and then on the Borel product.
+This is bounded by \(C\sum_{j\notin J}\sqrt{\delta_j}\).
+For all sufficiently large \(k\), \(J\cap a^{-k}J\)
+is empty. The input pairs within \(J\) are then
+independent, giving the exact product law after the
+replacement. Hence \(d_k\to1\) in \(L^1\).
+Uniform bounds at the doubled positive and negative
+exponents give the two asserted moment limits.
+\end{proof}
+\section{Mixing for events on the full board}\label{sec:mix}
+
+We first give the last standard Borel calculation.
+At a common \(X\) take two independent random permutations
+\(\Pi,\Pi'\) as above, independent of \(X\).
+Write \(Y=T_{a^k}X\), \(Y'=T'_{a^k}X\).
+The pair \((Y,Y')\) has density
+\[
+          h_k(y,z)=\int d_k(x,y)d_k(x,z)\,d\rho(x)
+\]
+by conditional independence. Set
+\[
+ a_k(y)=\max\left\{1,\
+       \left(\int d_k(x,y)^2\,d\rho(x)\right)^{1/2},\
+       \left(\int d_k(x,y)^{-2}\,d\rho(x)\right)^{1/2}
+                         \right\}.
+\]
+Use a default on a null set. Cauchy--Schwarz gives
+\(h_k(y,z)\le a_k(y)a_k(z)\). Jensen applied to the
+reciprocal and then Cauchy--Schwarz give the same
+bound for \(1/h_k(y,z)\). The two conditional second
+moments in the definition have integrals tending to 1 by
+Lemma~\ref{lem:density}, and each is at least one almost
+everywhere because \(\int d_k(x,y)\,d\rho(x)=1\).
+Their higher moments are bounded by the same lemma.
+It follows that \(\int a_k^r\,d\rho\to1\) for every
+finite \(r\ge1\). Thus Lemma~\ref{lem:star} applies to
+\(h_k\).
+
+All preceding standard Borel calculations can be made
+in a choice model containing the real parameter \(p\)
+and the countable codes. In particular the conclusion
+needed in ZF consists of a coded law of permutations
+and, for each \(m\ge2\) and all sufficiently large \(k\),
+a coded probability on \(B^{m+1}\) with specified Borel
+marginals. These marginal identities are checked on
+countable generating algebras and transfer. No class of
+arbitrary full-board events occurs in these calculations.
+
+\begin{proposition}\label{prop:mix}
+Suppose that the trial law \(\mu\) on \(2^S\) has autonomous
+completeness and \(0<p<1\). Given two events \(E,F\)
+there is an action of \(\Gamma\) by coordinate permutations
+and an increasing sequence \(n_l\) such that for \(D=E,F\)
+\[
+       \lim_l\left\|\frac1{n_l}\sum_{j<n_l}
+          (\ind_D-\mu(D))\circ T_a^j\right\|_{L^2(\mu)}=0.
+\]
+Every nonidentity element of this action has a null set
+of fixed points.
+\end{proposition}
+\begin{proof}
+Identify \(S\) with \(S\times\Gamma\times\omega\).
+Call the copy of \(\Gamma\times\omega\) at \(s\) a
+column. Use the fair Fubini law of
+Lemma~\ref{lem:substitution} to supply independent
+streams on these columns. In each column draw one
+\(\Pi\) by the Borel sampler of Section~\ref{sec:perm}.
+Use the notation \(\Pi\) also for the resulting permutation
+of the entire board. Take \(X\) of law \(\mu\) on a
+separate block, and draw a second such permutation
+\(\Pi'\) on a third block. Use the same shift on every
+column. For fixed choices of the permutations the maps
+\(T_b=\Pi L_b\Pi^{-1}\) define a coordinate action.
+Every nonidentity shift moves infinitely many disjoint
+pairs of bits in a single column, so its fixed points
+are null. The same is true after conjugation.
+
+Fix a bounded real \(f\) on \(2^S\) with \(\int f\,d\mu=0\).
+We claim that
+\[
+             c_k=\mathbb E[f(X)f(T_{a^k}X)]\to0 .
+\]
+Here the two occurrences of \(f\) need not be
+approximable by functions of countably many positions.
+For \(Y=T_{a^k}X,\ Y'=T'_{a^k}X\), Cauchy--Schwarz
+after conditioning on \(X\) gives
+\begin{equation}\label{eq:cs}
+              |c_k|^2\le \|f\|_2^2\,
+                            \mathbb E[f(Y)f(Y')].
+\end{equation}
+Indeed the expectation on the right is the integral of
+the square of the conditional mean. This follows by
+two uses of the full section identities.
+
+Fix \(m\ge2\) and take \(k\) sufficiently large for
+Lemma~\ref{lem:star}. At each column use a stream to
+draw \((U,V_1,\ldots,V_m)\) with the Borel law just
+constructed. Regard these as whole boards. By
+Lemma~\ref{lem:substitution}, each pair \((U,V_i)\)
+has exactly the full law of \((Y,Y')\). Their column
+laws agree since both have density \(h_k\).
+The joint law of \(V_1,\ldots,V_m\) is just that of
+\(m\) separate \(\mu\)-boards, by a second application
+of the lemma to the product law \(\rho^m\).
+In particular \(U\) has law \(\mu\), and
+\[
+ \mathbb E[f(Y)f(Y')]
+     =\mathbb E\left[f(U)\,\frac1m\sum_{i=1}^m f(V_i)\right]
+     \le \|f\|_2^2/\sqrt m .
+\]
+This is precisely the point of the additional variables
+in Lemma~\ref{lem:star}. We use no estimate obtained by
+summing positive errors over the set of columns.
+Equation~\eqref{eq:cs} proves the claim.
+
+For \(f=\ind_D-\mu(D)\), invariance at each fixed \(\Pi\)
+gives
+\[
+ \mathbb E_\Pi\left\|\frac1n\sum_{j<n}f\circ T_a^j\right\|_2^2
+         =\frac{n\|f\|_2^2+2\sum_{k=1}^{n-1}(n-k)c_k}{n^2}
+          \longrightarrow0 .
+\]
+Choose increasing \(n_l\) so that the sum of the two
+expectations for \(E,F\) is smaller than \(2^{-l}\).
+For almost every \(\Pi\) both norms tend to zero along
+this sequence. Fix any such permutation.
+\end{proof}
+\section{Proof of the criterion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The first assertions follow from Lemma~\ref{lem:trial}
+and Proposition~\ref{prop:balanced}. In the list of
+equivalences, (i) gives (ii) by the balanced comparison.
+Clearly (ii) implies (i), (iii) and (v), and (iii)
+implies (iv).
+
+We recall why (iv) implies (v), without any autonomous
+completeness hypothesis. Suppose \(N\) has \(\mu\)-mass
+zero but is prognostically nonnull. Replace all positive
+mass sections by the empty set to obtain sections \(A_y\).
+The change is within a cylinder on a \(\mu\)-null set
+of parameters. By Proposition~\ref{prop:balanced} that
+cylinder is prognostically null. Put
+\[
+             Z=\{y:\mu\{z:A_y\pre A_z\}=0\}.
+\]
+If \(\mu(Z)=0\), take countably many samples \(Y_n\)
+on disjoint rows. At each \(y\notin Z\) some \(A_{Y_n}\)
+dominates \(A_y\) almost surely. Full Fubini gives a
+single sequence \(y_n\) for which this happens at almost
+every \(y\). Then \(\bigcup_n A_{y_n}\) is \(\mu\)-null.
+Its cylinder dominates the modified event by (P6) after
+deleting an exceptional parameter cylinder. Both cylinders
+are null, a contradiction.
+
+Hence \(\mu(Z)>0\). In each of countably many disjoint
+infinite batches of rows take the first sample in \(Z\).
+All batches succeed almost surely. Each pair of hits
+has both full section identities for the normalized
+restriction of \(\mu\) to \(Z\), by integrating over
+the two batches before passing to the hits. Thus the
+sections at any pair of hits are incomparable almost
+surely by the definition of \(Z\) and its use in both
+orders. Simultaneously for all pairs this gives the
+sequence excluded by (iv).
+
+Assume (v) and autonomous completeness. If \(p=0\) or
+\(1\), the union of the individual bit exceptions is
+null by autonomous completeness, so the law is a point
+mass. Condition (v) then gives (ii). Suppose \(0<p<1\)
+and \(\mu(E)=\mu(F)=r\). Use Proposition~\ref{prop:mix}
+for these events. In \eqref{eq:factor} take \(b(x)\)
+to be a single column of \(\Pi^{-1}x\), with its usual
+shift action. The column has the ordinary Bernoulli
+law on Borel sets, so the factor action is free almost
+surely. Write \(\lambda\) for the Borel factor law and
+\(\lambda_s\) for its ergodic components, with mixing
+measure \(\eta\). For the coordinate event \(\widehat D\)
+corresponding to either \(D=E,F\), Jensen's inequality
+and invariance give
+\[
+    \int |\lambda_s(\widehat D)-r|^2\,d\eta(s)
+       \le\left\|\frac1{n_l}\sum_{j<n_l}
+           (\ind_D-r)\circ T_a^j\right\|^2_{L^2(\mu)}
+       \longrightarrow0 .
+\]
+The norms are computed equally on the factor. Thus
+both component masses are \(r\) almost everywhere.
+The finite matching argument of Section~\ref{sec:trial}
+and (v) imply \(E\eqv F\). Cutting by a nonatomic real
+variable as in Proposition~\ref{prop:balanced} gives
+every weak numerical comparison. The reverse inclusion
+already holds by \(\pre\,\subseteq\,\pre_*\).
+This proves (ii).
+\end{proof}
+
+We have not used trichotomy to infer autonomous
+completeness. For an arbitrary index set, the remaining
+case of the converse is a trial law without autonomous
+completeness and a prognostic without an assumed translation
+symmetry.

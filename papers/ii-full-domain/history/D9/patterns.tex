@@ -1,0 +1,178 @@
+\section{Stationary patterns in a real-indexed array}\label{sec:patterns}
+
+Consider a random array of bits with one row for each real. How
+long should the rows be for all of them to be distinct almost
+surely? For any two fixed rows, countably many bits suffice.
+Passing to all pairs requires an argument, since
+Lemma~\ref{law:ordinal} gives no general closure under
+real-indexed unions of null events. We give a row length at which one can distinguish all
+the rows even modulo the nonstationary ideal.
+
+Let $\Theta$ be the least nonzero ordinal onto which there is
+no surjection from $T=2^{\N}$. Throughout this section we assume
+that we are given a single family of injections
+\begin{equation}\label{eq:uniform}
+        (u_\alpha:\alpha\hookrightarrow T)_{\alpha<\Theta}.
+\end{equation}
+We first determine the row length from this
+hypothesis alone.
+
+\begin{lemma}\label{lem:width}
+There is a largest cardinal $\lambda$ injecting into $T$.
+We have $\Theta=\lambda^+$, and $\Theta$ is regular. Put
+$\kappa=\operatorname{cf}(\lambda)$. Then $\kappa$ is uncountable
+and there is a family $(g_\alpha:\kappa\to\lambda)_{\alpha<\Theta}$
+such that any two distinct members disagree on a tail of $\kappa$.
+In particular $\Theta$ injects into $\Pow(\kappa)$.
+\end{lemma}
+\begin{proof}
+Well-order the joint range of the $u_\alpha$ by first occurrence
+in the lexicographic order of the pairs $(\alpha,\xi)$ with
+$\xi<\alpha<\Theta$. Let $\lambda$ be its cardinality. An injection
+of a nonzero ordinal into $T$ gives a surjection in the reverse
+direction, so $\lambda<\Theta$. A single bijection of the joint
+range with $\lambda$ gives simultaneous injections
+$e_\alpha:\alpha\hookrightarrow\lambda$ for $\alpha<\Theta$.
+Thus $\Theta=\lambda^+$ and $\lambda$ is as claimed.
+
+If $(\delta_j)_{j<\eta}$ were cofinal in $\Theta$ with
+$\eta<\Theta$, send $\xi<\Theta$ to
+$(e_\eta(j),e_{\delta_j}(\xi))$, where $j$ is least with
+$\xi<\delta_j$. This would inject $\Theta$ into
+$\lambda\times\lambda\cong\lambda$.
+
+Fix an increasing cofinal sequence $(\gamma_i)_{i<\kappa}$ in
+$\lambda$. Recursively on $\alpha<\Theta$ put
+\[
+ g_\alpha(i)=
+   \min\bigl(\lambda\setminus
+       \{g_\beta(i):\beta<\alpha,\ e_\alpha(\beta)<\gamma_i\}\bigr).
+\]
+At most $|\gamma_i|<\lambda$ values are forbidden. For each
+$\beta<\alpha$, the value $g_\beta(i)$ is forbidden for all
+sufficiently large $i$. Consequently
+\[
+          \Theta\hookrightarrow\lambda^\kappa
+             \hookrightarrow T^\kappa\cong\Pow(\kappa).
+\]
+If $\kappa=\omega$, this would inject $\Theta$ into $T$.
+\end{proof}
+
+Now fix a Fubini measure on $T$. Since $\kappa$ is regular and
+$\kappa\le\lambda\le |T|$, the same law can be used on
+$T\times\kappa\cong T$. Write $X_r=\{i<\kappa:X(r,i)=1\}$ for
+the row at $r$ of a board $X$. By Lemma~\ref{lem:width}, a
+surjection $T\to 2^\kappa$ would give a surjection $T\to\Theta$
+by inverting the injection on its range and using zero elsewhere.
+Thus Theorem~\ref{law:cardinal} with $Y=T$ and $Z=\kappa$
+already gives almost sure injectivity of the row map. We will
+distinguish rows on stationary sets by translating entire groups
+of rows at once.
+
+\begin{lemma}\label{lem:masks}
+For each stationary $D\subseteq\kappa$ there is a family of
+binary words $c_\alpha:\kappa\to 2$ for $\alpha<\Theta$ such that every
+prescription of finitely many of the bits $c_\alpha(i)$ at
+distinct indices $\alpha$ holds for stationarily many $i\in D$.
+\end{lemma}
+\begin{proof}
+Fix $h:\lambda\hookrightarrow T$. On one auxiliary random board
+$U$ put
+\[
+       c_\alpha(i)=U(h(g_\alpha(i)),i).
+\]
+Fix finitely many distinct indices and the bits prescribed at
+them. By Lemma~\ref{lem:width} there is a tail $J$ of $\kappa$
+on which the corresponding graphs of addresses are disjoint.
+Start with the stationary set $D\cap J$. Each successive
+prescription cuts the preceding stationary set into two stationary
+sets almost surely, by Theorem~\ref{thm:stationary}. Indeed, fix the
+preceding words and integrate over the next word by the block
+identity of Section~\ref{sec:trials}. The marginal on $J$ is the
+restriction of the fair marginal on $\kappa$.
+
+Thus the given pattern occurs stationarily often almost surely.
+There are only well-orderably many finite prescriptions.
+Lemma~\ref{law:ordinal} lets us fix one $U$ that works for all
+of them.
+\end{proof}
+
+\begin{theorem}\label{thm:patterns}
+Assume \eqref{eq:uniform} and let $M$ be a Fubini measure on $T$.
+Write $\Theta=\lambda^+$ and $\kappa=\operatorname{cf}(\lambda)$.
+Fix a stationary set $D\subseteq\kappa$. For $M$-almost every
+$X\subseteq T\times\kappa$, simultaneously for every $n<\omega$,
+all pairwise distinct $r_0,\ldots,r_{n-1}\in T$ and every
+$\epsilon\in 2^n$, the set
+\[
+    \{i\in D:X(r_j,i)=\epsilon(j)\text{ for every }j<n\}
+\]
+is stationary in $\kappa$. The conclusion holds simultaneously
+for any fixed well-orderable family of stationary sets $D$.
+\end{theorem}
+\begin{proof}
+The empty pattern occurs throughout $D$. Fix $n\ge 1$ and
+$\epsilon\in 2^n$. Restrict $r_j$ to a basic cylinder $B_j$
+of $T$, with the $B_j$ pairwise disjoint. Reindex the family of
+Lemma~\ref{lem:masks} as $(c_{\alpha,j})_{\alpha<\Theta,\,j<n}$.
+For $\alpha<\Theta$ translate a board $X$ to $X^\alpha$ by putting
+\[
+     X^\alpha(r,i)=X(r,i)+c_{\alpha,j}(i)
+                   \quad(r\in B_j,\ i<\kappa),
+\]
+where addition is modulo two. Leave the remaining rows unchanged.
+Call a shift $\alpha$ bad for a tuple $\vec r\in\prod_{j<n}B_j$
+if its pattern $\epsilon$ on the translated board occurs only on
+a nonstationary subset of $D$.
+
+For \emph{every} board $X$, any one tuple has fewer than $2^n$
+bad shifts. Indeed, suppose there were distinct bad shifts
+$\alpha_v$ indexed by $v\in 2^n$. Take a club on which all these
+shifts miss $\epsilon$ at every point of $D$, by intersecting
+finitely many clubs. By the lemma there is an $i$ in this club
+and in $D$ with
+\[
+            c_{\alpha_v,j}(i)=v(j)
+               \qquad(v\in 2^n,\ j<n).
+\]
+Take $v(j)=X(r_j,i)+\epsilon(j)$. Then $X^{\alpha_v}$ realizes
+$\epsilon$ at $i$, a contradiction.
+
+Let $A_X$ be the set of shifts bad for at least one such tuple.
+By listing each tuple's bad shifts in increasing order we exhibit
+$A_X$ as the image of a subset of $T^n\times 2^n\cong T$. If
+$A_X$ were unbounded, its order type would be $\Theta$ by regularity.
+Taking order indices and assigning zero off the domain would give
+a surjection from $T$ onto $\Theta$. Hence
+\[
+          b(X)=\sup\{\alpha+1:\alpha\in A_X\}<\Theta.
+\]
+By Lemma~\ref{law:ordinal} the random ordinal $b(X)$ is concentrated
+on a countable set. Its values there have a common upper bound
+$\beta<\Theta$. Thus the \emph{fixed} shift $\beta$ is good for
+every tuple almost surely. Since $X^\beta$ has the law of $X$,
+the conclusion holds for $X$ itself.
+
+Every finite tuple of distinct reals is separated by cylinders
+given by sufficiently long initial segments. There are countably
+many finite lists of such cylinders, arities and patterns.
+The last assertion follows by another application of
+Lemma~\ref{law:ordinal}.
+\end{proof}
+
+Taking $D=\kappa$ and prescribing only ones shows that every
+finite intersection of rows is stationary almost surely. Allowing
+both bits shows that almost surely
+\[
+         r\longmapsto [X_r]_{\mathrm{NS}_\kappa}
+\]
+is an injection into the quotient of $\Pow(\kappa)$ by the
+nonstationary ideal, with Boolean-independent range. In
+particular the array gives a random injection $T\to 2^\kappa$.
+
+For comparison, a random function $T\to T$ uses the same sampling
+rule with rows of length $\omega$. Under autonomous completeness
+these shorter rows are almost surely pairwise distinct, by the
+finite-tuples lemma of Part~III \cite[Lemma~17.1]{III} applied to
+equality of two streams. That argument needs no family
+\eqref{eq:uniform}.

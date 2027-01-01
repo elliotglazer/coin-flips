@@ -1,0 +1,120 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Full-domain prognostics and Fubini measures},
+ pdfsubject={Qualitative probability, countable additivity and choice}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Om}{\Omega}
+\newcommand{\pre}{\preccurlyeq}
+\newcommand{\eqv}{\equiv}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Symfin}{\operatorname{Sym}_{\mathrm{fin}}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\Null}{\mathcal N}
+\newcommand{\KK}{\mathbb F_8}
+\newcommand{\restr}{\mathord{\upharpoonright}}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\title{Full-domain prognostics and Fubini measures}
+\author{}
+\date{}
+\begin{document}
+\begin{abstract}
+We study qualitative comparisons of arbitrary events in an
+infinite binary experiment. Repeating events on disjoint rows
+determines a countably additive probability. On every nonempty set of
+positions equipotent to its countable sum, comparability of all
+pairs of events is equivalent to invariance under injections and
+to exact numerical representation. The representing board laws
+satisfy both Fubini identities on all sets. Distinct board laws on the same positions
+are mutually singular. On countably many positions the fair Fubini
+measures parametrize the laws of each interior bias.
+
+We prove a sharp two-exponent inequality for noisy observations.
+A Fubini measure on the natural numbers refutes the weak partition
+principle, gives invariant volume on all subsets of Euclidean
+space and implies that every well-orderable set of reals is meager.
+Under a Fubini measure on the real positions, almost every
+subset of the reals lacks the Baire property and simultaneously
+bisects every Lebesgue measurable set for a fixed total extension
+of length. The same hypothesis rules
+out maximal orthonormal families in the $L^2$ space of any point-null
+total probability on the reals. Under a Fubini measure on a regular
+uncountable cardinal, almost every subset is stationary and
+costationary. On a model of Peano arithmetic carrying a Fubini measure, a
+random predicate defines the standard cut by initial segment coding.
+Under a Fubini measure on the real positions, suppose also that
+injections into the reals are given simultaneously for all
+ordinals below $\Theta$. Then $\Theta=\lambda^+$ and almost
+every real-indexed array with rows of length
+$\operatorname{cf}(\lambda)$ realizes every finite pattern
+of distinct rows stationarily often.
+All arguments are in $\ZF$.
+\end{abstract}
+\maketitle
+\input{statements}
+\input{trials}
+\input{matching}
+\input{reflection}
+\input{streams}
+\input{columns}
+\input{observations}
+\input{noise}
+\input{applications}
+\input{volume}
+\input{subsets}
+\input{patterns}
+\appendix
+\input{totality}
+\begin{thebibliography}{9}
+\bibitem{I}
+\emph{Borel prognostics and Bernoulli probability}, v1.0.0 (2026),
+\url{https://github.com/elliotglazer/coin-flips/tree/v1.0.0}.
+\bibitem{III}
+\emph{Autonomous completeness and substitution for Fubini measures},
+v1.0.0 (2027), \S17, Lemma~17.1,
+Part III of this series.
+\bibitem{law:Glazer}
+E.~Glazer, \emph{A choiceless box game paradox},
+arXiv:2211.10474v1 (2022), \S4, Lemma~1 and \S5, Proposition~2,
+\url{https://arxiv.org/abs/2211.10474v1}.
+\bibitem{Hig}
+M.~Higasikawa, \emph{Partition principles and infinite sums of
+cardinal numbers}, Notre Dame J. Formal Logic \textbf{36} (1995),
+425--434, \href{https://doi.org/10.1305/ndjfl/1040149358}{doi:10.1305/ndjfl/1040149358}.
+\bibitem{Paw}
+J.~Pawlikowski, \emph{The Hahn--Banach theorem implies the
+Banach--Tarski paradox}, Fund. Math. \textbf{138} (1991), 21--22,
+\href{https://doi.org/10.4064/fm-138-1-21-22}{doi:10.4064/fm-138-1-21-22}.
+\bibitem{BT}
+\emph{A five-piece Banach--Tarski decomposition from one free
+ultrafilter}, v1.0.0 (2026), \S\S 1--3,
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/bt-v1.0.0/banach-tarski}{TeX and proof record}.
+\end{thebibliography}
+\end{document}

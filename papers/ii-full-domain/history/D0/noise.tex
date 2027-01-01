@@ -1,0 +1,246 @@
+\section{Sharp bounds for noisy observations}\label{law:noisesection}
+
+Even on a countable set of positions a total law need not come
+with a density theorem for cylinder functions. We give a noise
+estimate which applies directly to arbitrary functions of a board.
+The finite cubes in its proof consist of truth tables acting on the
+board. Their dimensions can grow while every position of the
+board is still used in every observation.
+
+Let $S\ne\varnothing$, $S\cong S\times\N$, and let $m$ be a fair
+Fubini law on $2^S$. Throughout this section addition of bits or
+boards is modulo two. Sample a board $U$ and a disjoint array
+$(Z_{t,j}:t\in S,\ j\in\N)$ of bits from this law. Given
+$p_t\in[0,1]$, put
+\[
+ R_t=\sum_{j\ge0}2^{-j-1}Z_{t,j},\qquad
+ V(t)=U(t)+\1_{\{R_t<p_t\}},\qquad
+ \rho=\sup_{t\in S}|1-2p_t|.
+\]
+For each $t$, $R_t$ is uniform on $[0,1]$ by the dyadic interval
+calculation. There is no simultaneous deletion of endpoint exceptions.
+The board $V$ has law $m$ by translation after fixing the array.
+
+\begin{theorem}[Two exponents]\label{law:noise}
+Let $1\le a,b<\infty$. The inequality
+\begin{equation}\label{law:holder}
+ \mathbb E f(U)g(V)\ \le\ \|f\|_{L^a(m)}\|g\|_{L^b(m)}
+\end{equation}
+holds for all nonnegative functions of finite indicated norms if and
+only if $(a-1)(b-1)\ge\rho^2$. The optimal common exponent is
+$1+\rho$. The least $c$ such that
+\[
+ |\operatorname{Cov}(f(U),g(V))|
+ \le c\sqrt{\operatorname{Var}(f(U))\operatorname{Var}(g(V))}
+\]
+for all square-integrable real $f,g$ is $\rho$. These statements
+also hold when the noise at each position is computed by a specified
+truth table on the first $r$ bits there, with a common finite $r$
+and with $p_t$ the proportion of ones in the table.
+\end{theorem}
+
+We shall use the following invariance on the full power set.
+\begin{lemma}\label{law:tables}
+Given $r$ disjoint fair boards, applying a prescribed permutation of
+$2^r$ to their bits at each position preserves their joint law. The
+permutation can depend on the position.
+\end{lemma}
+\begin{proof}
+Transposing the ends of one edge of $2^r$ at a prescribed set of
+positions translates one board by a function of the others. Integrate
+over this board first. Edge transpositions generate all permutations,
+since the cube is connected and a swap along a path can be composed
+from adjacent swaps. Apply this argument on the finitely many sets
+where the prescribed permutation is constant.
+\end{proof}
+
+\subsection*{The finite cube estimate}
+Write $P_\eta$ for independent noise of flip probability
+$(1-\eta)/2$ on a finite fair bit cube, $0\le\eta\le1$. We prove
+\begin{equation}\label{law:finite}
+ |\langle h,P_\eta k\rangle|\le\|h\|_a\|k\|_b
+       \qquad ((a-1)(b-1)\ge\eta^2).
+\end{equation}
+One can take absolute values of the functions. On one bit write
+$\mathbb E$ for the uniform average. For $w\ge0$,
+\[
+ \operatorname{Ent}(w^2)
+ :=\mathbb E(w^2\log w^2)-(\mathbb E w^2)\log(\mathbb E w^2)
+ \le 2\operatorname{Var}(w),
+\]
+with $0\log 0=0$. By scaling, the nonzero case has values
+$1\pm t$, $0\le t\le1$. The right side minus the left and its first
+derivative vanish at zero, and the second derivative on $[0,1)$ is
+\[
+ 2\log\frac{1+t^2}{1-t^2}+\frac{4t^2}{1+t^2}\ \ge\ 0.
+\]
+For $d>1$, Cauchy--Schwarz applied to the integral of
+$(d/2)v^{d/2-1}$ between the values of $u>0$ gives
+\[
+ \operatorname{Var}(u^{d/2})
+ \le \frac{d^2}{4(d-1)}\,\mathbb E[u^{d-1}(u-\mathbb E u)] .
+\]
+Indeed the two sides before the scalar factor are one quarter
+of the squared difference of the powers and of the product of
+the differences of $u^{d-1}$ and $u$, respectively.
+
+Suppose $b>1$ and $k>0$. Put $u=P_{e^{-s}}k$ and
+$d=1+(b-1)e^{2s}$, for $s\ge0$. Since $u'=\mathbb E u-u$,
+\[
+ (\mathbb E u^d)\frac{d}{ds}\log\|u\|_d
+ =\frac{2(d-1)}{d^2}\operatorname{Ent}(u^d)
+    -\mathbb E[u^{d-1}(u-\mathbb E u)]\le0.
+\]
+For $\eta>0$ take $s=-\log\eta$. Then $a,b>1$ and
+$d\ge a/(a-1)$ under the hypothesis of \eqref{law:finite}.
+Monotonicity of probability norms and H\"older's inequality give
+\eqref{law:finite}, allowing zeros by continuity. At $\eta=0$ the
+two observations are independent. For a product apply the inequality
+first to sections in one factor, then to their norms in the other.
+Indeed, condition on the two observations in the other factor.
+The resulting bound is the product of a function of the first and
+a function of the second. Their norms are the original joint norms.
+This argument works for any finite product of pairs satisfying the
+same bound and the full section identities.
+
+\subsection*{A sphere estimate}
+First consider a constant dyadic $p\in(0,1/2]$ implemented by a
+finite table. Put $\eta=1-2p$, $N=2^r$ and $\ell=pN$, taking $r$
+large enough that $\ell$ is an integer and $N/2$ is even.
+On the cube of $N$ bits let $K_\ell$ average translations by
+words of weight $\ell$ and let $D$ be multiplication by total
+parity, the sign $(-1)^{\sum_i x_i}$. In $L^2$ operator norm,
+\begin{equation}\label{law:sphere}
+ K_\ell=P_\eta+(-1)^\ell D P_\eta D+o(1)
+          \qquad (r\longrightarrow\infty).
+\end{equation}
+To see this, use the orthonormal basis of parity signs indexed by
+subsets of the $N$ positions. They are orthogonal by flipping one
+bit and their number is the dimension. On a sign of degree $j$ the
+eigenvalue of $P_\eta$ is $\eta^j$, with $\eta^0=1$, and that of
+$K_\ell$ is the mean parity $\gamma_j$ of the intersection of
+$j$ marked positions with a uniform $\ell$-subset. For a fixed
+list of $d$ positions the chance of a particular pattern with $i$
+ones is
+\[
+ \frac{(\ell)_i(N-\ell)_{d-i}}{(N)_d}
+        \ \longrightarrow\ p^i(1-p)^{d-i},
+\]
+where the factorials are falling. Thus $\gamma_j\to\eta^j$ for
+fixed $j$. For $L\le j\le N/2$, pair $L$ marked positions with
+different unmarked ones. If any pair is split by the sample,
+exchanging the two positions of the first split pair cancels its
+contribution. Consequently $|\gamma_j|$ is at most the probability
+of no split, tending to $(p^2+(1-p)^2)^L$ independently of $j$ in
+this range. Let $L$ grow. This gives uniform approximation by
+$\eta^j$ on the lower half, where $\eta^{N-j}$ is uniformly small.
+Now $\gamma_{N-j}=(-1)^\ell\gamma_j$ and $D$ exchanges
+complementary signs. This proves \eqref{law:sphere}. In particular
+\begin{equation}\label{law:balanced}
+ K_{N/2}=\Pi_0+\Pi_N+o(1),
+\end{equation}
+where the projections are onto constants and total parity.
+
+\subsection*{Averaging over truth tables}
+\begin{proof}[Proof of Theorem~\ref{law:noise}]
+Continue with constant dyadic $p\in(0,1/2]$ and a finite table.
+Use bounded $f,g\ge0$. Independently of $U$, take $r$ fair boards
+giving the column of inputs $Z(t)\in2^r$. For each truth table
+$h:2^r\to2$ put
+\[
+ U_h(t)=U(t)+h(Z(t)),\qquad F(h)=f(U_h),\quad G(h)=g(U_h).
+\]
+These are random functions on the $N$-bit cube. For fixed $h$,
+$U_h$ is fair independently of the full input array by conditional
+translation. If $w$ has weight $\ell$, the pair
+$(U_h,U_{h+w})$ has the desired noisy law. Indeed
+$w(Z)$ has the given noise law by Lemma~\ref{law:tables}, padding
+the original table by ignored bits. For $w$ of weight $N/2$,
+$w(Z)$ has the law of a single fair board, so this pair consists of
+independent fair boards by translation and Fubini.
+
+For any bounded real $u$ put $H(h)=u(U_h)-\mathbb E u(U)$.
+The balanced pairs give
+$\mathbb E\langle H,K_{N/2}H\rangle=0$, where the inner product
+averages over tables. Thus by \eqref{law:balanced}
+\[
+ \mathbb E\|\Pi_0 H\|_2^2+\mathbb E\|\Pi_N H\|_2^2
+       \le o(1)\,\mathbb E\|H\|_2^2=o(1).
+\]
+Apply this to $f^a,g^b$. The table averages of their readings
+converge in mean square to the respective expectations. By uniform
+continuity of the roots on bounded intervals, $\|F\|_a,\|G\|_b$
+tend in probability to the corresponding board norms. They are
+uniformly bounded, so their product converges in mean. Here each
+error probability is estimated in its own finite experiment.
+
+Equations \eqref{law:sphere} and \eqref{law:finite} now give
+\[
+ \mathbb E f(U)g(V)=\mathbb E\langle F,K_\ell G\rangle
+ \le 2\mathbb E(\|F\|_a\|G\|_b)+o(1).
+\]
+Multiplication by $D$ preserves the norms. The left side is
+independent of $r$, giving the desired bound with a factor of two.
+Use that bound on $d$ disjoint copies of the whole experiment,
+viewed as a single board on $S\times\{1,\ldots,d\}\cong S$.
+For the products of the respective $d$ functions the expectation
+and both norms are raised to their $d$th powers by the section
+identities. Taking $d$th roots and letting $d$ grow eliminates the
+factor of two.
+
+The case $p=0$ follows from H\"older's inequality, and complementing
+the second board handles $p>1/2$. For a common finite table size,
+partition positions by the finitely many probabilities. On one
+piece use a constant table of the required bias, extended to all
+positions and tested only on the piece. Lemma~\ref{law:tables}
+allows every table there with that bias. The pieces together with
+their inputs satisfy the required product identities by disjointness.
+Apply the product argument following \eqref{law:finite}.
+
+In the stream experiment fix the tails after the first $r$ digits at
+every position and integrate over the remaining digits and $U$.
+The resulting finite tables have proportions within $2^{-r}$ of
+$p_t$, since the possible values of $R_t$ form a mesh of step
+$2^{-r}$ starting in $[0,2^{-r}]$. The strict endpoint test is
+included in this bound. Put $\delta=2^{1-r}$. Use exponents
+$a+\delta,b+\delta$, since
+\[
+ (a-1+\delta)(b-1+\delta)
+ \ge \bigl(\sqrt{(a-1)(b-1)}+\delta\bigr)^2
+ \ge (\rho+\delta)^2.
+\]
+The right side of the norm bound is independent of the fixed tails.
+Integrate and let $r\to\infty$ for bounded $f,g$, then truncate
+and use monotone convergence for the full assertion. This argument
+takes no limit of membership in an arbitrary event.
+
+For necessity test a single position with functions
+$1+h c(-1)^{U(t)}$ and $1\pm h d(-1)^{V(t)}$, choosing the sign of
+the correlation and $c,d>0$. The coefficient of $h^2$ in the
+expectation is $cd|1-2p_t|$, and in the norm product it is
+$((a-1)c^2+(b-1)d^2)/2$. Comparison for all $c,d$ gives the
+criterion, including either exponent one, by taking the infimum
+over ratios and then the supremum over positions.
+For bounded centered functions of variance one use
+$1+hf,1\pm hg$ at the common exponent $1+\rho$.
+The same second-order expansion bounds the absolute covariance by
+$\rho$. Scaling and truncation extend this to $L^2$, by
+Cauchy--Schwarz and equality of the two marginal laws. Single bits
+give the lower bound for the best constant.
+\end{proof}
+
+\begin{corollary}\label{law:prediction}
+Suppose $\rho<1$. If $A\subseteq2^S$ has $m(A)=1/2$, every
+prediction of $\1_A(U)$ from $V$ is correct with probability at most
+$(1+\rho)/2$. This bound is sharp as a supremum over $A$ and
+predictions. Any real-valued function of $U$ agreeing almost surely
+with a function of $V$ is almost surely constant.
+\end{corollary}
+\begin{proof}
+Write both the target and the prediction as signs. Their mean product
+is at most $\rho$, since the target has mean zero and both variances
+are at most one. Predicting a single bit, with complementation if
+necessary, approaches the bound. For the last claim apply the
+covariance bound to the two equal bounded readings obtained by
+composing with arctangent. The common variance must vanish.
+\end{proof}

@@ -1,0 +1,121 @@
+\section{The circle}
+
+Let $T=2^\omega$ with coordinatewise addition modulo two, written
+$\oplus$. Let $\mu$ be a countably additive probability on
+$\Pow(T)$ invariant under all translations and all permutations
+of the positions. We assume that splitting a stream into its even
+and odd bits gives two streams with law $\mu$ satisfying the two
+Fubini identities on \emph{all} subsets of $T^2$. These are the
+Fubini measure assumptions on $\omega$. We call a stream of law
+$\mu$ raw. All countable arrays used below have explicit
+enumerations. We can take them from one stream and integrate
+over disjoint parts in either order by the split and reindexing.
+Indeed, to see that an arbitrary subsequence along an injection
+has the raw law, first take the even subsequence and then apply
+that injection. The composite has infinite complement, so it is
+a reindexing of the even subsequence. All words of a fixed length
+have equal probability by translation invariance.
+
+\begin{theorem}\label{th:circle}
+Let $\TT=\mathbb R/\mathbb Z$ and put
+\[
+      \pi(x)=\sum_{i=0}^\infty x(i)2^{-i-1}\pmod 1,\qquad
+      \lambda(A)=\mu(\pi^{-1}A)\qquad(A\subseteq\TT).
+\]
+Then $\lambda$ is a total countably additive probability extending
+normalized Lebesgue measure, and
+\[
+                   \lambda(A+a)=\lambda(A)
+               \qquad(A\subseteq\TT,\ a\in\TT).
+\]
+\end{theorem}
+
+\begin{lemma}\label{lem:blocks}
+Partition the positions into consecutive finite nonempty blocks.
+Apply any prescribed permutation of the possible words in each
+block, simultaneously in all blocks. The resulting map preserves
+$\mu$ on all sets.
+\end{lemma}
+\begin{proof}
+For each block and each of its words take a separate raw stream.
+In each block select the word with lexicographically least stream.
+There are only countably many comparisons and ties are null.
+The law $\nu$ of the resulting concatenation is invariant under
+the stated permutations, since they only reindex the streams.
+In particular $\nu$ is invariant under every fixed XOR translation.
+For independent samples $X\sim\mu$ and $Y\sim\nu$, the law of
+$X\oplus Y$ is $\mu$ by fixing $Y$, and $\nu$ by fixing $X$.
+The two integrations are allowed since $Y$ is sampled from a
+separate raw stream. Thus $\nu=\mu$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{th:circle}]
+Each singleton of $T$ is null. The eventually constant streams
+form an explicitly countable set, so the dyadic ambiguity has
+measure zero. The dyadic intervals have their usual lengths.
+This proves agreement on the ordinary Borel sets by uniqueness,
+and hence on the Lebesgue completion by monotonicity. Equivalently,
+any countable cover by intervals bounds the mass from above by
+the sum of their lengths. Apply this to a set and its complement
+to get equality whenever the classical inner and outer lengths
+agree.
+
+Fix $a\in\TT$ and $\eps>0$. Choose consecutive blocks numbered
+from zero, of lengths $\ell_n$ with $M_n=2^{\ell_n}$ and
+\[
+                       \sum_{n\ge1}\frac{1}{M_n}<\eps .
+\]
+For example take $\ell_n=n+k$ for $k$ sufficiently large.
+Use the expansion of $a$ ending in zeros when there is a choice.
+Write $x_n,a_n$ for the integers represented by the respective
+blocks, most significant bit first.
+
+First update the even blocks, leaving the odd blocks fixed, by
+\begin{equation}\label{eq:even}
+       y_n=\big(x_n+a_n+
+          \one_{\{x_{n+1}+a_{n+1}\ge M_{n+1}\}}\big)\bmod M_n
+                  \qquad(n\text{ even}).
+\end{equation}
+Then leave those outputs fixed and update the odd blocks by
+\begin{equation}\label{eq:odd}
+       y_n=\big(x_n+a_n+\one_{\{y_{n+1}<a_{n+1}\}}\big)\bmod M_n
+                  \qquad(n\text{ odd}).
+\end{equation}
+At either pass fix the blocks of the opposite parity. The operation
+is a prescribed permutation in every moving block. The lemma and
+Fubini show that the resulting $y$ has law $\mu$ on all sets.
+
+The carry \emph{out} of a block goes one block to the left.
+Given a carry $c\in\{0,1\}$ into block $j$, the exact
+output digit $z_j$ and carry out $b_j$ satisfy
+\[
+              x_j+a_j+c=z_j+M_jb_j,\qquad 0\le z_j<M_j .
+\]
+These identities follow by taking integer parts of the successive
+scaled tails of the sum. We may omit the null set of exceptional
+binary expansions. The carry out of block zero is discarded.
+There is just one exceptional input word to exclude per block $j\ge1$.
+\begin{itemize}
+\item In an odd block, $b_j=\one_{\{x_j+a_j\ge M_j\}}$ regardless
+of $c$, unless $x_j=M_j-1-a_j$. Excluding these words makes all
+even outputs in \eqref{eq:even} exact.
+\item In an even block $j\ge2$, $b_j=\one_{\{z_j<a_j\}}$ regardless
+of $c$, unless $x_j=M_j-1$. Indeed, without overflow $z_j\ge a_j$,
+and with overflow $z_j<a_j$ unless $x_j+c=M_j$. Since all even
+outputs are now exact, excluding these additional words makes
+\eqref{eq:odd} exact as well.
+\end{itemize}
+The total exceptional probability is at most $\sum_{j\ge1}1/M_j$.
+Thus $\pi(y)=\pi(x)+a$ except on a set of probability less than
+$\eps$. For every $A\subseteq\TT$ this gives
+\[
+     |\lambda(A)-\lambda(A-a)|
+       \le\PP\{\pi(y)\ne\pi(x)+a\}<\eps .
+\]
+Let $\eps$ decrease to zero.
+\end{proof}
+
+The circle can equally be coded by a bijection with $T$ obtained
+by changing the binary expansion map on an explicit countable
+set. The conclusion is insensitive to these changes. Bitwise
+complementation induces negation modulo one, so $\lambda$ is
+also invariant under reflections.

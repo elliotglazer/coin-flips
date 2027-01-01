@@ -1,0 +1,91 @@
+\subsection{Lebesgue measure without countable choice}\label{sec:lm}
+
+Let $\mathsf{LM}$ assert that every subset of the unit interval
+is Lebesgue measurable. We use the interval-cover formulation
+$\lambda^*(A)+\lambda^*([0,1]\setminus A)=1$ for all
+$A\subseteq[0,1]$.
+
+\begin{proposition}\label{prop:lm}
+In $\ZF+\mathsf{LM}$, Lebesgue measure in binary coordinates is
+a Fubini measure on $\N$. It is the unique Fubini measure there.
+At each bias $p\in[0,1]$ there is exactly one board law on $\N$.
+No countable choice for sets of reals is required.
+\end{proposition}
+\begin{proof}
+On $T$ give a cylinder of length $k$ weight $2^{-k}$ and a clopen
+set its weight by finite subdivision. Give an open set $U$ the
+supremum of the weights of its clopen subsets. This is the sum
+of the weights in its disjoint decomposition by shortest
+prefixes whose cylinders lie in $U$. We use compactness of $T$
+in $\ZF$. If an open cover has no finite subcover, repeatedly
+take the first child cylinder with this property. The resulting
+branch contradicts coverage.
+
+For arbitrary $A\subseteq T$ let $m(A)$ be the infimum of the
+weights of its open supersets. If $b:T\to[0,1]$ is the binary
+expansion map, then $m(A)=\lambda^*(b[A])$. Indeed the prefix
+decomposition of an open superset gives an interval cover of
+the same total length. Conversely, the inverse image of an
+open interval cover is open, and every clopen subset of it maps
+to a finite union of intervals of total length equal to its
+weight, counting shared endpoints once. This length is bounded
+by the covering sum, by compactness. One can enlarge any given
+interval cover to an open one at arbitrarily small extra cost
+by a geometric sequence of increments.
+
+The two images $b[A]$ and $b[T\setminus A]$ overlap only at
+dyadic points, a fixed null set. Hence $\mathsf{LM}$ gives
+$m(A)+m(T\setminus A)=1$. Thus $m(A)$ is also the supremum of
+$m(K)$ for compact $K\subseteq A$, by complementation.
+The function $m$ is finitely additive. For subadditivity use
+open supersets and finite subdivision of clopens inside their
+union. For the opposite bound approximate two disjoint sets
+from within by compact sets. Inside any open superset of their
+union these compact sets have disjoint clopen neighborhoods
+by finite subdivision. Coordinate permutations and arbitrary
+bit flips preserve clopen weights and hence $m$.
+
+Write $m_2$ for the law on $T^2$ obtained by interleaving.
+We first prove the section identities with the finitely additive
+integrals of Lemma~\ref{law:ordinal}. Let $U\subseteq T^2$ be
+open, and let $U_k$ be the union of all cylinders of length $k$
+in the interleaving contained in $U$. Write
+\[
+       f_k(y)=m((U_k)_y),\qquad f(y)=m(U_y).
+\]
+For any increasing sequence of clopens the weight of the union
+is the supremum of the weights, since each clopen subset of the
+union is covered at a finite stage. Thus $f_k\uparrow f$ and
+$m_2(U_k)\uparrow m_2(U)$. Moreover for each $t$,
+\[
+        m\{f_k>t\}\uparrow m\{f>t\},
+\]
+since the sets on the left are clopen and their union is the set
+on the right. To pass to integrals use
+\[
+     d_q(s)=\frac1q\sum_{j=1}^q\1_{\{s>j/q\}},
+          \qquad 0\le s-d_q(s)\le 1/q\quad(0\le s\le1).
+\]
+For each positive integer $q$, the integrals of $d_q(f_k)$
+converge to that of $d_q(f)$ by the finite sum. The uniform
+error bound and finite counting on $U_k$ now give
+\[
+        \int f\dd m=\lim_k\int f_k\dd m
+                    =\lim_k m_2(U_k)=m_2(U).
+\]
+
+By complementation the same identity holds for compact sets.
+For each $E\subseteq T^2$ and each $\epsilon>0$ take one compact
+subset and one open superset with $m_2$-masses differing by less
+than $\epsilon$. Their section integrals bound that of $E$ on
+both sides. This gives the identity for $E$, and interchanging
+the coordinates gives the other one. Thus $m$ commutes with
+itself. Lemma~\ref{law:ordinal} supplies countable additivity.
+No sequence of approximations for arbitrary sets was chosen.
+
+Finally every Fubini measure on $\N$ agrees with $m$ on clopens
+by bit flips, hence on opens by countable additivity and on all
+sets by the same compact and open bounds. The assertion for
+general biases follows from Theorem~\ref{thm:bias}, with the
+constant boards at the endpoints.
+\end{proof}

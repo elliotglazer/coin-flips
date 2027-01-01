@@ -1,0 +1,149 @@
+\section{Random subsets of the positions}\label{sec:subsets}
+
+Identify a board with the subset of positions carrying a one.
+Three examples illustrate different ways to pass from one test
+to a simultaneous assertion about a random subset.
+
+\subsection{Bisecting every Lebesgue measurable set}
+
+\begin{theorem}\label{thm:leb}
+Let $M$ be a Fubini measure on the real positions. Fix any countably
+additive total extension $\mu_\omega$ of length on $I=[0,1]$, for
+example the one given by Theorem~\ref{thm:volume} from the marginal
+on a countably infinite set of positions. For $M$-almost every
+$X\subseteq\R$ one has simultaneously
+\[
+       \mu_\omega(X\cap Y)=\tfrac12\lambda(Y)
+           \qquad\text{for every Lebesgue measurable }Y\subseteq I,
+\]
+where $\lambda$ denotes ordinary length. In particular both
+$X\cap I$ and $I\setminus X$ have inner measure zero and outer
+measure one.
+\end{theorem}
+\begin{proof}
+Use $\nu(A)=\mu_\omega(A\cap I)$ on $\Pow(\R)$. It has arbitrarily
+fine finite partitions by the dyadic intervals, with the remaining
+points of $\R$ in one null cell. The events on which the successive
+binary digits in $[0,1)$ are one are independent for $\nu$. Use
+terminating expansions at dyadic rationals. Corollary~\ref{law:probability}
+gives one conull set of boards $X$ bisecting every finite pattern,
+including the empty pattern. Fix such an $X$.
+
+The probability $Y\mapsto 2\mu_\omega(X\cap Y)$ agrees with
+length on every dyadic interval, hence on all intervals by dyadic
+approximation. A countable interval cover of any $Y\subseteq I$
+bounds this probability by the sum of the lengths in the cover.
+Apply the resulting outer measure inequality to $Y$ and to
+$I\setminus Y$. For measurable $Y$ their outer measures sum to one,
+so both inequalities are equalities. No choice of covers for a
+family of sets is needed. Every measurable set contained in either
+part has length zero, proving the last assertion by complementation.
+\end{proof}
+
+For the extension $\Lambda_1$ in Theorem~\ref{thm:volume} the same
+identity holds on all of $\R$. Apply the proof in each integer
+translate of $[0,1)$, discard a countable union of exceptions and
+sum. The extension is fixed before $X$ is sampled. One cannot
+interchange these quantifiers, since for each successful $X$ the
+probability $Y\mapsto 2\mu_\omega(X\cap Y)$ is itself a total
+extension of length on $I$ giving $X\cap I$ mass one.
+
+\subsection{Stationary sets}
+
+\begin{theorem}\label{thm:stationary}
+Assume countable choice. Let $M$ be a Fubini measure on the
+positions $\omega_1$. For every fixed well-orderable family
+$\mathcal A$ of stationary subsets of $\omega_1$,
+\[
+ M\{X:\text{both }A\cap X\text{ and }A\setminus X
+                  \text{ are stationary for every }A\in\mathcal A\}=1 .
+\]
+In particular almost every $X$ is stationary and costationary.
+\end{theorem}
+\begin{proof}
+First $\omega_1$ injects into $T$. Take a stream at each
+$\alpha<\omega_1$ on positions $\omega\alpha+n$ for $n<\omega$.
+For distinct $\alpha,\beta$ agreement through $k$ bits has
+probability $2^{-k}$ by translation invariance. The pairwise
+collisions are null and there are well-orderably many pairs.
+Lemma~\ref{law:ordinal} gives an array with no collision. Fix the
+resulting injection $f$.
+
+Write $\mathcal J$ for the nonstationary ideal. Countable choice
+makes $\omega_1$ regular, since a countable union of countable
+ordinals is countable. It also supplies, for any given sequence
+of nonstationary sets, a sequence of clubs disjoint from the
+respective sets. Their intersection is club. For unboundedness
+start above a given ordinal and take successively the least larger
+point of the next club, visiting each club infinitely often.
+The supremum lies in all the clubs. Thus $\mathcal J$ is countably
+complete.
+
+If $[A]$ were an atom of $\Pow(\omega_1)/\mathcal J$, for each
+$n$ there would be a unique bit $b_n$ with
+$\{\alpha\in A:f(\alpha)(n)\ne b_n\}\in\mathcal J$.
+Removing all these exceptional sets leaves a stationary set on
+which $f$ is constant, a contradiction. Hence the quotient is
+atomless.
+
+Fix a stationary $A$. As in Theorem~\ref{law:boolean}, the law of
+$[A\cap X]$ is invariant under translation on the interval below
+$[A]$ in this quotient. To translate by a class, flip the bits of
+one representative inside $A$. The interval is infinite, so all
+singletons have probability zero. In particular $0$ and $[A]$
+are avoided almost surely. Apply Lemma~\ref{law:ordinal} to the
+exceptional events for $A\in\mathcal A$. The special case follows
+by taking $\mathcal A=\{\omega_1\}$.
+\end{proof}
+
+\subsection{The standard cut in a random expansion}
+
+Let $\mathcal M=(S,+,\cdot)$ be a model of Peano arithmetic.
+Write $\omega^{\rm std}=\{\bar k^{\mathcal M}:k\in\N\}$ for its
+standard cut. We use the usual parameter-free arithmetic definitions
+of $0,1,<$ and of $\operatorname{Bit}(c,i)$, which says that the
+$i$th binary digit of $c$ is one. Equivalently, division by
+$2^{i+1}$ leaves remainder at least $2^i$, with exponentiation
+expressed by its arithmetic graph. Pairing in $\mathcal M$ and the
+standard numerals give $S\times\N\hookrightarrow S$.
+
+\begin{theorem}\label{thm:standard}
+Suppose $S$ carries a Fubini measure. For almost every predicate
+$P\subseteq S$ the formula
+\[
+       \varphi(n)\ \equiv\
+       \exists c\,\forall i<n\,
+           \bigl(P(i)\longleftrightarrow\operatorname{Bit}(c,i)\bigr).
+\]
+defines $\omega^{\rm std}$ without parameters in $(\mathcal M,P)$.
+In other words, $P\restr n$ admits a G\"odel code in
+$\mathcal M$ exactly for standard $n$. A finitely additive probability
+on all predicates invariant under flips on arbitrary subsets of
+$\omega^{\rm std}$ suffices.
+\end{theorem}
+\begin{proof}
+For standard $n$ any predicate on $[0,n)$ has a standard finite
+binary code. Let $H$ be the event that some nonstandard $n$ also
+satisfies $\varphi$. We show that $H$ has infinitely many pairwise
+disjoint translates.
+
+Take $P,Q\in H$ and restrict their codes to the smaller of the two
+witnessing lengths, say $b$. The disagreements below $b$ are
+defined in $\mathcal M$ by comparing the two coded bits. If nonempty
+they have a greatest member by arithmetic induction, using just
+the codes and $b$ as parameters. Thus $P\triangle Q$ cannot be an
+infinite subset of $\omega^{\rm std}$. Such a subset would lie
+entirely below $b$ and have no greatest member.
+
+Take pairwise disjoint infinite sets $A_j\subseteq\omega^{\rm std}$
+by using the standard numerals for $2^j(2k+1)$, $k\in\N$.
+The translates $H+A_j$ are pairwise disjoint, since a common point
+would give predicates in $H$ differing exactly on $A_j\triangle A_\ell$
+for $j\ne \ell$. They have equal probability, so $H$ is null.
+This treats all nonstandard lengths at once, regardless of their
+coinitiality.
+\end{proof}
+
+In a nonstandard model the resulting expansion fails the induction
+instance for $\varphi$. The maximum argument in the proof uses only
+induction in the original arithmetic language.

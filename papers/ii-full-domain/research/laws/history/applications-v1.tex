@@ -1,0 +1,366 @@
+\section{Null tests and the order of integration}\label{law:tests}
+
+A probability may commute with itself without our knowing whether it
+commutes with a second law. We give two tests for the former property,
+then a result about the latter problem. All probabilities here are
+total.
+
+\begin{theorem}\label{law:orders}
+Let $m$ be translation invariant on $\Om=2^S$. On $G=\Om^2$ write
+$J$ for the joint law of its two blocks, and $L,R$ for the two
+successive integrations against $m$,
+\[
+ L(D)=\int m\{y:(x,y)\in D\}\,dm(x),\qquad
+ R(D)=\int m\{x:(x,y)\in D\}\,dm(y).
+\]
+If $L(D)=0$ implies $R(D)=0$ for every $D\subseteq G$, then $m$
+is a Fubini measure. Every surjective group endomorphism of $\Om$
+preserves $m$.
+\end{theorem}
+\begin{proof}
+Transposition gives the reverse implication. A nonnegative bounded
+function has zero integral precisely when its positive set is null.
+Consequently permuting any finite number of successive integrations
+against $m$ preserves vanishing on nonnegative bounded tests. For an
+adjacent interchange fix the preceding arguments and integrate out
+the later ones.
+
+Reindex a single sample into $s=(s_i)_{i\in\N}\in G^{\N}$,
+with law $q$. This uses a specified bijection of bits and gives
+translation invariance on the sequence space. We assume no
+independence of the $s_i$. Fix $D\subseteq G$ and put
+\[
+ A_n(s,x)=2^{-n}\sum_{e\in 2^n}
+               \1_D\Bigl(x+\sum_{i<n}e_i s_i\Bigr).
+\]
+For fixed $x$ write $v(z)=\1_D(z+x)-\1_D(z)$.
+Replacing $s_i$ by $s_i+\delta_i x$ for $i<n$ changes
+$A_n(s,x)-A_n(s,0)$ into
+\[
+ 2^{-n}\sum_{e\in2^n}(-1)^{e\cdot\delta}
+                           v\Bigl(\sum_{i<n}e_i s_i\Bigr),
+\]
+since $v(z+x)=-v(z)$. Averaging its square over $\delta\in2^n$
+kills every cross term. By translation invariance of $q$,
+\[
+ \int |A_n(s,x)-A_n(s,0)|^2\,dq(s)\le 2^{-n}.
+\]
+Summability gives convergence of the difference to zero for
+$q$-almost every $s$, separately for every $x$.
+
+Integrate the failure indicator in $s$ first and then in $x$ with
+each of $J,L,R$. Each integral vanishes. Interchanging these
+integrations preserves vanishing by the first paragraph, since $s$
+uses one copy of $m$ and $x$ one or two. Thus one $s$ works for
+almost every $x$ under all three laws. Each law $\sigma$ among
+them is translation invariant, so bounded convergence gives
+\[
+ \sigma(D)=\int A_n(s,x)\,d\sigma(x)
+       \quad\text{for all }n,\qquad A_n(s,0)\longrightarrow\sigma(D).
+\]
+Hence $J=L=R$. In particular $m$ commutes with itself. If $\phi$ is
+a surjective endomorphism, $\phi_*m$ is translation invariant and
+commutes with $m$ by pullback. Integrating $\1_E(x+y)$ against
+these laws in the two orders gives $m(E)=(\phi_*m)(E)$ for every
+$E$. This includes all permutations of positions and completes
+the proof.
+\end{proof}
+
+There is a second test when rectangular independence is known.
+Here one can dispense with translations.
+\begin{proposition}\label{law:graph}
+Suppose $m$ is invariant under permutations of positions and
+$J(A\times B)=m(A)m(B)$ for all events $A,B$. Then either $m$
+is a board law or there is a symmetric $D\subseteq\Om^2$ with
+$J(D)=1$ and $m\{y:(x,y)\in D\}=0$ for every $x$.
+\end{proposition}
+\begin{proof}
+By symmetry of $J$, failure of the board law gives $E$ with
+$J(E)\ne L(E)$. Write $x,y$ as sequences of rows $x_i,y_i$
+using $S\cong\N\times S$. The rows of a single sample have common
+law $m$ and are pairwise independent on arbitrary rectangles.
+Indeed rectangular independence gives the balanced marginals,
+hence invariance under injections as in Definition~\ref{def:fubini}.
+Interleave any two rows and split again. Under $J$ the pairs
+$(x_i,y_i)$ likewise have law $J$ and are pairwise independent,
+by viewing each interleaved pair as one row of the original sample.
+
+Let $D_0$ be the failure of convergence to zero of
+\[
+ 2^{-k}\sum_{i<2^k}
+       \bigl(\1_E(x_i,y_i)-m\{v:(x_i,v)\in E\}\bigr).
+\]
+For fixed $x$ the summands are centered and uncorrelated in $y$.
+The variance of the average is at most $2^{-k}$, so the section
+is null by summability. Under $J$ the average converges almost
+surely to $J(E)-L(E)$ by the same estimate after centering.
+Take $D=D_0\cap D_0^{\mathsf T}$. Conversely such a set precludes
+the section identity.
+\end{proof}
+
+\begin{lemma}\label{law:ordinal}
+If a probability $\nu$ on $Y$ commutes with itself, its null ideal
+is closed under well-ordered unions. Every ordinal-valued function
+is concentrated on a countable set of values.
+\end{lemma}
+\begin{proof}
+Take the shortest positive initial union of a proposed counterexample.
+Normalize on that union, preserving commutation by restriction. The
+first covering index now has every lower or equal segment null,
+since adjoining one more null set does not change a null union.
+Strict inequality between the ranks of two samples has iterated
+integrals zero and one. This is impossible. For the last assertion,
+each fiber outside the positive atoms of the image law is null.
+The values with mass at least $1/n$ are finite with their natural
+order, so the atoms have a countable listing.
+\end{proof}
+
+As a first application, let $\lambda$ be a fair Fubini law on the
+countable positions. Every well-orderable subset of $\T$ is null.
+Thus $\T$ cannot be well-ordered, and one sample almost surely
+avoids every test in any given well-ordered family of coded
+fair-coin null sets. If $I$ is a nonempty well-orderable
+set of boxes admitting an injection into $S$, sample a stream per
+box from a Fubini measure on $S$, using $I\times\N\hookrightarrow S$.
+Suppose a player inspects boxes in batches determined by the record
+so far and guesses an unopened stream. For a fixed target, changing
+only that stream preserves the history up to a guess at that target,
+by induction on the inspection stages, including unions at limits.
+The success section there is empty or a singleton. The full section
+identity makes success at that target null. By Lemma~\ref{law:ordinal}
+even a well-orderable team has almost surely no successes, allowing
+a well-orderable list of possible guesses at each record as well.
+
+\begin{theorem}[Positive hits]\label{law:hits}
+Let $\nu$ on $Y$ commute with itself, and let $\lambda$ be as above.
+For every assignment $y\mapsto A_y\subseteq\T$ of individually
+well-orderable sets,
+\[
+              \nu\{y:t\in A_y\}=0
+                 \quad\text{for }\lambda\text{-almost every }t.
+\]
+No commutation between $\nu$ and $\lambda$ is required. More
+generally, if the $A_y$ are well-orderable subsets of any set $Z$,
+the points of $Z$ hit with positive $\nu$-probability contain no
+copy of $\T$.
+\end{theorem}
+\begin{proof}
+Write $B_t=\{y:t\in A_y\}$. Take a sequence $r_i$ of independent
+streams from a single $\lambda$-sample. For $t\in\T$ set
+\[
+ C_t(r)=\bigcup_i B_{t+r_i},\qquad
+ a_n=\mathbb E_r\,\nu\Bigl(\bigcup_{i<n}B_{r_i}\Bigr).
+\]
+Suppose the conclusion fails, so $a_1>0$. For each fixed $t,i$,
+$B_{t+r_i}$ is contained modulo $\nu$-null sets in $C_0(r)$
+almost surely in $r$. Indeed take any $n$ distinct indices other
+than $i$. The expected $\nu$-mass of the part missed by their
+unshifted sets is $a_{n+1}-a_n$ by finite independence, reindexing
+and translation. This tends to zero. Take the union over $i$,
+then shift all the $r_i$ by $t$ to obtain the reverse inclusion
+modulo null sets. Hence $\nu(C_t(r)\triangle C_0(r))=0$ almost
+surely for each $t$.
+
+Use the two orders of integration for $r,t$ under the stream law.
+Fix $r$ with $H=C_0(r)$ of positive $\nu$-mass and a
+$\lambda$-conull set $C$ of $t$ for which the last equality holds.
+Such an $r$ exists since $\mathbb E_r\nu(C_0(r))\ge a_1$.
+Write $\nu_H$ for the normalized restriction. Put
+\[
+ L_y=C\cap\bigcup_i(r_i+A_y).
+\]
+Each $L_y$ is well-orderable, using one well-order of $A_y$ and
+the first index in the union. Hence it is $\lambda$-null. Each
+fixed $t\in C$ belongs to $L_y$ for $\nu_H$-almost every $y$.
+For fixed $y$, almost all $y'$ satisfy $L_y\subseteq L_{y'}$
+by Lemma~\ref{law:ordinal} for $\nu_H$. For fixed $y'$, take a
+single $t\in C\setminus L_{y'}$. Almost no $y$ satisfies that
+inclusion. This contradicts commutation of $\nu_H$ with itself.
+Pulling back along any proposed injection of $\T$ into the
+positive-hit set proves the final assertion.
+\end{proof}
+
+\section{Extending independent families}\label{law:independence}
+
+We consider two meanings of independence. For probabilities we ask
+for the product formula on every finite pattern. In a Boolean
+quotient we only require every finite pattern to be nonzero.
+The same random subset can supply a new member of either kind.
+The proofs differ, since a Boolean independent family need not
+give orthogonal functions.
+
+\subsection*{Probability independence}
+Take a Fubini measure $m$ on $S$. Let $\nu$ be any finitely
+additive probability on $\Pow(S)$ with arbitrarily fine finite
+partitions, meaning that the maximum cell mass can be made less
+than any given $\delta>0$. No commutation with $m$ is assumed.
+When $S=T$, any countably additive $\nu$ vanishing on points
+qualifies. Otherwise some fixed $\delta>0$ would give cylinders
+of arbitrarily great length with mass at least $\delta$.
+Their prefix tree has a branch, obtained by always taking the
+first successor of unbounded height. Continuity from above gives
+a point of mass at least $\delta$.
+
+Use the real inner product of $\nu$-integration on simple functions
+modulo zero norm. All vector assertions below hold in this space
+and in any inner product space $H$ containing it isometrically as
+a dense subspace, in particular in the usual $L^2(\nu)$ when
+$\nu$ is countably additive. Density in this case follows by
+truncation and dyadic rounding. For $x\in2^S$ write
+$\sigma_x(t)=(-1)^{x(t)}$.
+
+\begin{theorem}\label{law:orthogonal}
+For every family $(u_i)_{i\in I}$ in $H$ satisfying a Bessel bound
+\[
+ \sum_{i\in F}|\langle h,u_i\rangle|^2\le C\|h\|^2
+        \qquad(h\in H,\ F\subseteq I\text{ finite})
+\]
+with a finite common $C$, almost every $\sigma_x$ is orthogonal
+to all the $u_i$ simultaneously. In particular $H$ has no maximal
+orthonormal family.
+\end{theorem}
+\begin{proof}
+For each fixed $h\in H$ and $D\subseteq S$,
+$\langle\1_D\sigma_x,h\rangle=0$ almost surely. Indeed take a
+finite partition $\mathcal C$ of mesh less than $\delta$.
+The contributions on distinct cells have zero mixed moment, since
+a fixed translation changes the sign on one cell alone.
+Consequently
+\[
+ \mathbb E_x|\langle\1_D\sigma_x,h\rangle|^2
+ =\sum_{A\in\mathcal C}\mathbb E_x
+                  |\langle\1_{A\cap D}\sigma_x,h\rangle|^2
+ \le\delta\|h\|^2.
+\]
+For each $x$ the cell vectors are orthogonal of squared norm at
+most $\delta$. Normalize the nonzero ones and subtract the finite
+orthogonal projection of $h$ to see the bound. Let $\delta$
+decrease to zero. This calculation uses no sequence of partitions.
+
+Put $I_D(x)=\{i:\langle\1_D\sigma_x,u_i\rangle\ne0\}$ and
+$I(x)=I_S(x)$. Each is a countable union of finite sets, using
+the Bessel bound at thresholds $1/n$. For each fixed $D$,
+$I_D(x)$ and $I_{S\setminus D}(x)$ are disjoint almost surely.
+Freeze the bits on $D$. For each index in the resulting
+$I_D(x)$, the coefficient on the other cell vanishes almost
+surely by the preceding paragraph. Take finite unions at each
+threshold, then a countable union and integrate over the frozen
+bits. This uses the section identity on the two cells.
+
+Thus for each fixed $y\in2^S$, taking $D=\{t:y(t)=1\}$,
+\[
+                 I(x)=I(x+y)\quad\text{for almost every }x.
+\]
+In fact each coefficient has at most one nonzero contribution,
+whose magnitude is unchanged by flipping $D$. On the other hand,
+for fixed $x$, translation invariance and the first paragraph
+give $I(x)\cap I(x+y)=\varnothing$ for almost every $y$,
+using the same finite thresholds on $I(x)$. Integrating in both
+orders gives $I(x)=\varnothing$ almost surely. Orthonormal
+families have $C=1$ by the finite projection calculation, and the
+new sign has norm one.
+\end{proof}
+
+\begin{corollary}\label{law:probability}
+Every independent family of events for $\nu$ extends by a fair
+event. Almost every $m$-board supplies such an extension. The same
+holds for pairwise independence and for families given as event
+classes modulo null sets.
+\end{corollary}
+\begin{proof}
+Take the indicators of the events of mass strictly between zero and
+one, center them and normalize them. Products over finite subsets
+of the family, including the empty product, are orthonormal by
+independence. Products of classes here are well defined by finite
+choice of representatives. Orthogonality of $\sigma_x$ to all the
+products gives zero integral against every finite pattern by
+expansion. Thus $x$ bisects every pattern, as required, including
+patterns with events of mass zero or one. For the pairwise variant
+use the constant and just the individual normalized functions.
+When $\nu$ is countably additive and actual events are given, the
+bisection identity extends to the generated $\sigma$-algebra by
+uniqueness of the two finite measures agreeing on finite patterns.
+\end{proof}
+
+\subsection*{Boolean independence}
+For a proper ideal $\mathcal J$ on $S$ put
+$\mathcal A=\Pow(S)/\mathcal J$. Write $[x]$ for the quotient
+class of a board. For elements $a_i\in\mathcal A$ indexed by $I$,
+a finite pattern $p:I\rightharpoonup 2$ has value
+\[
+ c_p=\bigwedge_{i\in\operatorname{dom}p}a_i^{p(i)},\qquad
+ a^1=a,\quad a^0=\neg a .
+\]
+The empty pattern has value one. Boolean independence means
+$c_p\ne0$ for every finite pattern.
+
+\begin{theorem}\label{law:boolean}
+Suppose $m$ is any translation-invariant total probability on
+$2^S$. Let $(a_i)_{i\in I}$ be Boolean independent in $\mathcal A$.
+If $I$ is infinite or $\mathcal A$ is atomless, then almost every
+board $x$ satisfies
+\[
+               c_p\wedge[x]\ne0,\qquad
+               c_p\wedge\neg[x]\ne0\qquad\text{for every }p.
+\]
+In particular no atomless quotient has a maximal Boolean independent
+family.
+\end{theorem}
+\begin{proof}
+Each interval below $c_p$ is infinite. For infinite $I$ this follows
+by meeting $c_p$ with the remaining generators, which give distinct
+values. Otherwise use atomlessness to split parts repeatedly.
+For each fixed $p$ the random value $c_p\wedge[x]$ has a
+translation-invariant distribution on this interval under symmetric
+difference, since a single translating class has a representative.
+Each point therefore has mass zero by taking arbitrarily many
+distinct points. Both failures for this $p$ are null.
+
+Let $E$ be the event of any failure. Call a pattern positive at
+$x$ if $c_p\le[x]$, and negative if $c_p\le\neg[x]$. Opposite
+patterns in these two classes cannot be compatible, since a common
+extension has nonzero value. For $x\in E$, let $J(x)$ be the
+intersection of the domains of all positive or negative patterns,
+and otherwise let $J(x)=\varnothing$. This is always finite.
+Let $K_n(x)$ consist of the indices $i$ such that a positive
+pattern of size at most $n$ becomes negative on flipping its
+entry at $i$.
+
+For fixed $x,n$, the set $K_n(x)$ is finite. In the auxiliary cube
+$2^I$ assign each pattern cylinder weight $2^{-|\operatorname{dom}p|}$
+and finite unions their usual weights by passing to common finite
+coordinates. Take a finite union $U$ of positive cylinders within
+strictly less than $2^{-n}$ of the supremum of such weights,
+allowing the empty union. A witness to $i\in K_n(x)$ has positive
+cylinder of weight at least $2^{-n}$, so this cylinder meets $U$.
+If $i$ were absent from the finite domains used in $U$, flipping
+$i$ would show that its negative twin meets $U$, a contradiction.
+
+For each fixed $i$ take one representative $v$ of $a_i$. If
+$x\in E$ and $i\notin J(x)$, some positive or negative pattern
+omits $i$. Its two extensions at $i$ are of opposite signs at
+$x+v$. Thus $i\in K_n(x+v)$ for some $n$. Translation gives
+\[
+ m(E)\ \le\ m\{x:i\in J(x)\}
+                 +m\{x:i\in\textstyle\bigcup_n K_n(x)\}.
+\]
+If $m(E)>0$, every $i$ then occurs with positive probability
+in at least one of the specified finite sets $J(x),K_n(x)$.
+For any one such assignment $F(x)$, the set of $i$ with
+\[
+ m\{x:i\in F(x),\ |F(x)|\le k\}>1/\ell
+\]
+has size at most $k\ell$, by adding the inequalities over finite
+lists of distinct indices. Taking the union over $k,\ell\ge1$
+accounts for every positive occurrence by countable additivity.
+It follows that $I$ is a countable union of finite sets.
+So is the set of patterns, by taking the patterns on successive
+finite unions of those sets. The first paragraph would give
+$m(E)=0$, a contradiction.
+\end{proof}
+
+For example a Fubini measure on the countable positions already
+rules out maximal families of subsets of $\N$ whose every finite
+Boolean pattern is infinite. Take the ideal of finite sets.
+Every infinite subset of $\N$ splits into two infinite sets by
+alternating its increasing enumeration.

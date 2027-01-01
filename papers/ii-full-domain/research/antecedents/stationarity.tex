@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\CA}{\mathfrak C}
+\newcommand{\BA}{\mathfrak B}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\NS}{\mathrm{NS}_{\omega_1}}
+\title{Prognostic analysis\\\large Random subsets of $\omega_1$}
+\author{}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the symmetric Fubini-measure model, the restriction of a random
+field to an embedded copy of $\omega_1$ is stationary and
+co-stationary almost surely. Under autonomous completeness, all
+nonzero finite Boolean combinations of the rows of a random
+$\mathbb R\times\omega_1$ array are simultaneously stationary.
+These conclusions follow from the measure axioms and a stationary
+partition. More generally, a Fubini measure on an infinite cardinal
+$\kappa$ makes its random sequence of real rows injective. If there
+is no surjection $2^\omega\twoheadrightarrow\Pow(\kappa)$, that
+range has full outer Lebesgue measure almost surely. The proof uses
+well-ordered null unions and a family of subsets coded by Borel
+covering tests. No uniform coherent pasting principle is used.
+\end{abstract}
+
+\section{The induced measures}
+
+Work in the symmetric model $M$ of the existing real-index
+construction. Put $T=(2^\omega)^M$, a fixed presentation of the
+real index set, and let $\mu$ be its total Fubini measure on
+$K=(2^T)^M$. Fix any injection $e:\omega_1\hookrightarrow T$ in
+$M$. By a random subset of $\omega_1$ we mean the restriction
+\[
+ X(\alpha)=Y(e(\alpha)),\qquad Y\sim\mu.
+\]
+Write $\nu_e$ for its law on $\Pow^M(2^{\omega_1})$.
+This is a pushforward of the given total measure, not an appeal to
+uniqueness from finite-dimensional distributions.
+For $a\subseteq\omega_1$, translation by $e[a]$ on $K$ induces
+translation by $a$ on $2^{\omega_1}$. Hence $\nu_e$ is translation
+invariant and its finite coin marginals are fair.
+
+We also use the induced law $\mathbb P$ on
+$2^{T\times\omega_1}$, and write $Z_r(\alpha)=Z(r,\alpha)$.
+The coin-index set $T\times\omega_1$ embeds into $T$, using $e$
+and a fixed coding of pairs of reals. In fact it is equipotent with
+$T$ by Cantor--Bernstein. The Fubini splitting and permutation
+axioms give full finite-product independence for disjoint coordinate
+blocks, and mixed Fubini for all the induced laws. These assertions
+hold on the full internal power sets. Autonomous completeness
+passes to these restrictions by adding the unused coordinates as
+one more block with the empty exceptional event.
+
+For clarity, arbitrary coordinate splitting can be obtained by
+interchanging any chosen set of coordinates between two independent
+samples. This is a coordinate permutation on the doubled cube.
+Its invariance, followed by full self-Fubini, identifies the law of
+the two complementary restrictions with the iterated product of
+their marginals on every event. Iteration gives the finite-block
+version used below.
+
+Fix in $M$ a partition $(S_\xi)_{\xi<\omega_1}$ of $\omega_1$
+into stationary sets. Such a partition can be taken from the choice
+ground of the construction. The forcing is c.c.c., preserves
+$\omega_1$, and preserves every ground stationary subset of it.
+Consequently these sets are stationary in the intermediate model
+$M$ as well. Here is the preservation argument. Below a condition
+forcing that $\dot C$ is club, choose for each $\alpha<\omega_1$
+a maximal antichain deciding a point of $\dot C$ above $\alpha$.
+The antichain is countable, so its possible points are bounded by
+some ground ordinal $f(\alpha)<\omega_1$. A ground club of limit
+ordinals closed under $f$ is forced to be contained in $\dot C$.
+Every ground stationary set meets that club. All choices in this
+argument take place in the external choice ground.
+
+\section{Stationary and co-stationary samples}
+
+\begin{theorem}\label{thm:stationary}
+For every embedding $e$ as above, $\nu_e$-almost every subset of
+$\omega_1$ is stationary and co-stationary. This uses only
+translation invariance and finite additivity, together with the
+stationary partition.
+\end{theorem}
+\begin{proof}
+View $N=\NS$ as an event in $2^{\omega_1}$. Its translates
+\[
+ N+S_\xi=\{A\triangle S_\xi:A\in\NS\}
+\]
+are pairwise disjoint. Indeed, membership of some $X$ in the
+$\xi$ and $\eta$ translates would give
+\[
+ S_\xi\triangle S_\eta=A\triangle B
+ \quad\text{for some }A,B\in\NS.
+\]
+The right side is nonstationary, since $\NS$ is an ideal.
+For $\xi\ne\eta$ the left side is the union of two disjoint
+stationary sets, a contradiction. Each translate has measure
+$\nu_e(N)$. For every positive integer $n$, finite additivity
+gives $n\nu_e(N)\leq1$, so $\nu_e(N)=0$.
+Complementation is translation by $\omega_1$ and preserves the
+measure. The event that either $X$ or its complement is
+nonstationary is therefore null.
+\end{proof}
+
+\section{All finite Boolean combinations of rows}
+
+Let $\nu$ denote the common row law on $2^{\omega_1}$ under
+$\mathbb P$. Common row laws and independence of finitely many
+rows follow from the coordinate symmetries and splitting just
+described. Assume autonomous completeness throughout this section.
+
+\begin{lemma}[One prescribed finite pattern]\label{lem:fixedpattern}
+For independent $A_1,\ldots,A_n$ with law $\nu$ and any
+$\varepsilon\in2^n$, the set
+\[
+ B_\varepsilon(A_1,\ldots,A_n)
+ =\{\alpha<\omega_1:(\forall,1\leq i\leq n)\ A_i(\alpha)=\varepsilon_i\}
+\]
+is stationary almost surely.
+\end{lemma}
+\begin{proof}
+Use the countably many disjoint stationary sets $S_k$, $k<\omega$,
+from the fixed partition. On each $S_k$, the $2^n$ pattern classes
+partition $S_k$. At least one class is stationary, since a finite
+union of nonstationary sets is nonstationary. Translating the
+appropriate rows on $S_k$ permutes the patterns transitively and
+preserves their joint law. Thus, if $G_{k,\varepsilon}$ is the
+event that $S_k\cap B_\varepsilon$ is stationary, then
+\[
+ \nu^n(G_{k,\varepsilon})\geq2^{-n}.
+\]
+For different $k$ these events depend on disjoint coin blocks.
+Finite-product splitting therefore gives
+\[
+ \nu^n\Bigl(\bigcap_{k<m}G_{k,\varepsilon}^{\,c}\Bigr)
+ \leq(1-2^{-n})^m.
+\]
+If $B_\varepsilon$ is nonstationary, all the events
+$G_{k,\varepsilon}$ fail. Letting $m$ tend to infinity proves
+that this failure has probability zero. This lemma itself does
+not require autonomous completeness.
+\end{proof}
+
+\begin{lemma}[Finite null-relation amplification]\label{lem:amplify}
+Let $Q\subseteq(2^{\omega_1})^n$ have $\nu^n(Q)=0$.
+For independent arrays $U^1,\ldots,U^n$ with law $\mathbb P$,
+\[
+ \mathbb P^n\{\exists r_1,\ldots,r_n\in T:
+           (U^1_{r_1},\ldots,U^n_{r_n})\in Q\}=0.
+\]
+\end{lemma}
+\begin{proof}
+For $n=1$, this is autonomous completeness applied to the
+disjoint row blocks. Suppose the result holds for $n-1$.
+For $b\in2^{\omega_1}$ let
+$Q_b=\{\mathbf a:(\mathbf a,b)\in Q\}$.
+Full Fubini gives $\nu^{n-1}(Q_b)=0$ for almost every $b$.
+The induction hypothesis then gives
+\[
+ \mathbb P^{n-1}\{\exists r_1,\ldots,r_{n-1}:
+       (U^1_{r_1},\ldots,U^{n-1}_{r_{n-1}},b)\in Q\}=0
+\]
+for almost every $b$.
+For fixed first $n-1$ arrays, let $H$ be the set of all $b$
+satisfying the displayed existential assertion. Interchanging
+integrals shows that $\E[\nu(H)]=0$, hence $\nu(H)=0$
+for almost every such tuple of arrays. For each of these fixed
+tuples, autonomous completeness says that no row of $U^n$ lies
+in $H$, almost surely. Integrating proves the induction step.
+All these events belong to the full power-set domains; no
+selection of witnessing rows is made.
+\end{proof}
+
+\begin{theorem}\label{thm:boolean}
+With $\mathbb P$-probability one, simultaneously for every
+$n\geq1$, every tuple of distinct reals $r_1,\ldots,r_n$, and
+every $\varepsilon\in2^n$, the set
+\[
+ \{\alpha<\omega_1:(\forall,1\leq i\leq n)\ Z(r_i,\alpha)=\varepsilon_i\}
+\]
+is stationary. Consequently every nonzero finite Boolean
+combination of the sections $(Z_r)_{r\in T}$ is stationary.
+If the Boolean function is nonconstant, its value is
+co-stationary as well.
+\end{theorem}
+\begin{proof}
+For fixed $n,\varepsilon$, Lemma~\ref{lem:fixedpattern} makes
+the failure relation on $(2^{\omega_1})^n$ null.
+Lemma~\ref{lem:amplify} therefore proves the conclusion
+simultaneously for every choice of one row from each of $n$
+independent arrays.
+
+Identify the row labels with $2^\omega$. For every $m<\omega$,
+partition them into the cylinders $[s]$, $s\in2^m$.
+Deleting the first $m$ bits bijects each cylinder with $T$.
+The corresponding restrictions of one array, after reindexing,
+have the joint law of independent arrays. The preceding paragraph
+therefore applies to every choice of one row from each of any
+$n$ distinct cylinders, simultaneously. Intersect the conull
+events over $m,n$, the finitely many choices of distinct
+cylinders, and the finitely many patterns. This is a countable
+intersection.
+
+Every finite tuple of distinct reals has pairwise distinct
+prefixes of some common length $m$. Thus it is covered by one
+of these events, proving the simultaneous statement. A nonzero
+Boolean function is one on at least one pattern, so its value
+contains a stationary pattern class. If the function is not
+constant, the same reasoning applies to its complement.
+\end{proof}
+
+The overlapping exceptional events indexed by all finite tuples
+are never declared autonomous. Autonomous completeness is used
+only on single rows in Lemma~\ref{lem:amplify}, after the other
+parameters have been fixed. This theorem follows from the Fubini
+and autonomous-completeness axioms inside $M$, with the stationary
+partition as a combinatorial input.
+
+\section{An abstract full-outer-measure theorem}
+
+This section works in $\mathsf{ZF}$. Let $\kappa$ be an infinite
+well-ordered cardinal and let $\rho$ be a Fubini measure on
+$2^\kappa$, with its full power-set domain. Fixed bijections
+$\kappa\times\omega\cong\kappa$ and
+$\kappa\times\kappa\cong\kappa$ let us regard a sample as a
+sequence, or a double sequence, of real rows. Write $\lambda$
+for ordinary fair-coin Borel probability on $2^\omega$ and
+$\lambda^*$ for its outer measure.
+
+\begin{lemma}[Well-ordered null unions]\label{lem:ordinalnull}
+For any total probability measure satisfying full self-Fubini,
+a union of null events indexed by an ordinal is null.
+\end{lemma}
+\begin{proof}
+Let $(N_\alpha)_{\alpha<\eta}$ be null events, and put
+$U_\gamma=\bigcup_{\alpha<\gamma}N_\alpha$.
+If their union has positive measure, let $\delta\leq\eta$ be
+least with $p=\rho(U_\delta)>0$. Finite additivity makes
+$\delta$ a limit ordinal. On $D=U_\delta$, let $f(x)$ be the
+least $\alpha$ with $x\in N_\alpha$.
+
+Consider $Q=\{(x,y)\in D^2:f(x)<f(y)\}$.
+For fixed $y\in D$, its $x$-section is contained in
+$U_{f(y)}$ and is null. For fixed $x\in D$, its $y$-section
+is $D\setminus U_{f(x)+1}$ and has measure $p$.
+The two iterated integrals of $\one_Q$ are therefore $0$ and
+$p^2$, contradicting full Fubini.
+\end{proof}
+
+\begin{lemma}[Real images are null]\label{lem:realimage}
+Suppose there is no surjection
+$2^\omega\twoheadrightarrow2^\kappa$.
+If $A\subseteq2^\kappa$ is a surjective image of $2^\omega$,
+then $\rho(A)=0$.
+\end{lemma}
+\begin{proof}
+Suppose $p=\rho(A)>0$. A pairwise disjoint family of translates
+of $A$ has at most $\lfloor1/p\rfloor$ members. Choose a finite
+such family of maximum cardinality, say $A+t_i$, $i<m$.
+Maximality implies that every translate $A+x$ meets one of
+them. Hence
+\[
+ 2^\kappa=\bigcup_{i<m}(A+A+t_i).
+\]
+If $q:2^\omega\twoheadrightarrow A$, the map
+$(r,s,i)\mapsto q(r)+q(s)+t_i$ is a surjection onto $2^\kappa$.
+Its domain is a surjective image of $2^\omega$, a contradiction.
+Only finitely many choices were used.
+\end{proof}
+
+\begin{theorem}\label{thm:outer}
+Assume there is no surjection
+$2^\omega\twoheadrightarrow\Pow(\kappa)$.
+A $\rho$-random subset of $\kappa$, read as a sequence
+$(R_\alpha)_{\alpha<\kappa}$ of subsets of $\omega$, is
+almost surely injective and satisfies
+\[
+ \lambda^*\{R_\alpha:\alpha<\kappa\}=1.
+\]
+Autonomous completeness is not required.
+\end{theorem}
+\begin{proof}
+For $\alpha\ne\beta$, the probability that $R_\alpha=R_\beta$
+is zero, by agreement on longer and longer finite prefixes.
+The pairs of ordinals form a well-orderable set, so
+Lemma~\ref{lem:ordinalnull} makes all rows distinct simultaneously.
+This part does not need the cardinal hypothesis.
+
+For the outer-measure assertion, let
+\[
+ p=\rho\{R:\lambda^*(\{R_\alpha:\alpha<\kappa\})<1\}.
+\]
+Regroup another sample as a double sequence of real rows
+$X=(X_{\alpha,\beta})_{\alpha,\beta<\kappa}$.
+Its full range has the same distribution as the range defining
+$p$. For each fixed $X$, define
+\[
+ \mathcal F_X=
+ \left\{\{\alpha<\kappa:(\forall\beta<\kappa)\
+                 X_{\alpha,\beta}\in B\}:
+          B\text{ is coded open and }\lambda(B)<1\right\}.
+\]
+Open sets have real codes. The empty code supplies a default,
+so $\mathcal F_X$ is a surjective image of $2^\omega$.
+Lemma~\ref{lem:realimage} gives
+\[
+                         \rho(\mathcal F_X)=0
+                         \quad\text{for every }X. \tag{1}
+\]
+
+Now fix $Z\subseteq\kappa$. Split the double array into the
+coordinates with $\alpha\in Z$ and those with $\alpha\notin Z$.
+Full coordinate splitting gives the product of their induced
+laws. The selected range has outer measure less than one with
+probability at least $p$, because it is contained in the full
+range. Fix a selected array $u$ with this property, and take
+one coded open $B$ of measure less than one containing its range.
+
+For each fixed unselected $\alpha$, independent fair real rows
+at countably many distinct $\beta$ give, for every $N$,
+\[
+ \Pr\{(\forall\beta<\kappa)\ X_{\alpha,\beta}\in B\}
+ \leq\lambda(B)^N.
+\]
+Thus that row-containment event is null. By
+Lemma~\ref{lem:ordinalnull}, almost surely none of the
+unselected rows is contained in $B$. This same $B$ then
+characterizes exactly $Z$, so $Z\in\mathcal F_X$.
+No uniform choice of $B$ from $u$ is needed: for each fixed $u$,
+the existence of one such $B$ proves that its entire section
+of the existential event has probability one.
+Full Fubini consequently gives
+\[
+                       \Pr_X(Z\in\mathcal F_X)\geq p
+                       \quad\text{for every }Z. \tag{2}
+\]
+
+Choose $Z$ independently with law $\rho$. Applying mixed Fubini
+to $\{(X,Z):Z\in\mathcal F_X\}$ and using (1)--(2),
+\[
+ 0=\int\rho(\mathcal F_X)\,d\Pr(X)
+   =\int\Pr_X(Z\in\mathcal F_X)\,d\rho(Z)
+   \geq p.
+\]
+Hence $p=0$, proving full outer measure.
+\end{proof}
+
+\subsection{The null-code version of the contradiction}
+
+The proposed family using null Borel codes gives a literal
+zero-versus-one contradiction under the stronger temporary
+assumption that a random range is contained in a coded null
+Borel set almost surely. Define
+\[
+ \mathcal F_X^0=
+ \left\{\{\alpha:(\forall\beta)\ X_{\alpha,\beta}\in B_r\}:
+                 r\text{ codes a null Borel set}\right\}.
+\]
+It is a real image, so $\rho(\mathcal F_X^0)=0$ for every $X$.
+For fixed $Z$, the selected range has a null Borel cover almost
+surely. Fix such a selected array and one cover $B_r$.
+Every unselected real entry lies outside this fixed $B_r$
+almost surely. The entries are well-orderably indexed, so
+Lemma~\ref{lem:ordinalnull} makes this simultaneous. Thus
+\[
+ \Pr_X(Z\in\mathcal F_X^0)=1\quad\text{for every }Z,
+ \qquad
+ \int\rho(\mathcal F_X^0)\,d\Pr(X)=1,
+\]
+contradicting its pointwise value zero. The use of open codes of
+measure less than one in Theorem~\ref{thm:outer} gives the full
+outer-measure conclusion directly. It also avoids any need to
+choose a sequence of progressively smaller covers in $\mathsf{ZF}$.
+
+\section{Application to the embedded $\omega_1$ in $M$}
+
+The choice audit established $M\models\Theta=\omega_2$, where
+$\Theta=\sup\{\alpha:2^\omega\twoheadrightarrow\alpha\}$.
+There is a surjection $\Pow(\omega_1)\twoheadrightarrow\omega_2$
+in $\mathsf{ZF}$: use subsets of $\omega_1$ to code well-orders
+of subsets of $\omega_1$, send a valid code to its order type,
+and use zero for invalid codes. Every ordinal below $\omega_2$
+has such a code. Therefore a surjection
+$2^\omega\twoheadrightarrow\Pow(\omega_1)$ would give a
+surjection onto $\omega_2$, contrary to the value of $\Theta$.
+
+To check the inherited symmetries, every well-orderable subset
+$A\subseteq T$ has complement equipotent with $T$. Indeed $T$
+is not well-orderable: its induced atomless total measure and
+Lemma~\ref{lem:ordinalnull} rule out a well-ordering. Under a
+fixed coding $T\cong T^2$, the first-coordinate projection of
+$A$ is well-orderable, so it omits some $t\in T$. The slice
+$\{t\}\times T$ is disjoint from $A$; Cantor--Bernstein gives
+$T\setminus A\cong T$. Thus a bijection between two embedded
+copies of $\omega_1$ extends to an ambient coordinate permutation.
+The same applies to each half in a doubling of $\omega_1$.
+
+Consequently the induced law $\nu_e$ is a Fubini measure on
+$\omega_1$: its permutation invariance and identical split
+marginals follow from these ambient permutations, and full
+Fubini follows by pushforward and coordinate splitting. Apply
+Theorem~\ref{thm:outer}. For every fixed bijection
+$b:\omega_1\times\omega\to\omega_1$ in $M$,
+\[
+ R_X(\alpha)(n)=X(b(\alpha,n))
+\]
+is almost surely an injection with full outer Lebesgue-measure
+range. This replaces the earlier model-specific proof by the
+abstract argument above. None of these results establishes
+uniform coherent pasting.
+\end{document}

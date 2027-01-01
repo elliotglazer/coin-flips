@@ -1,0 +1,483 @@
+\section{Random permutations and the column test}\label{sec:columns}
+
+We prove the column criterion in Theorem~\ref{thm:criterion}.
+For a countable board it would suffice to control the total
+variation distance between a randomly permuted pair and two
+independent sequences. On a large board we will use an exact
+coupling. The ordinary experiments in the next three subsections
+all have Borel codes. The last subsection uses the column test to
+transfer whole arrays of these experiments to the full domain.
+
+\subsection{A random involution with moment bounds}
+
+\begin{lemma}[Random involutions]\label{lem:permutation}
+Let $C$ be a finite alphabet with strictly positive letter
+probabilities, with product law $\gamma$ on $C^\N$.
+For $0<\delta\le1$ there is a Borel map $s\mapsto\pi_s$ from
+one fair stream to involutions of $\N$ with the following property.
+For $V$ of law $\gamma$ independent of $s$, the law of
+$(V,\pi_s V)$ has a positive density $h$ relative to $\gamma^2$
+with
+\begin{equation}\label{eq:mom}
+   \int(h-1)^2\le C_2\delta,\qquad
+   \max\left\{\int h^r,\int h^{-r}\right\}
+                         \le 1+C_r\sqrt{\delta}
+                    \qquad(r=1,2,\ldots).
+\end{equation}
+The constants depend only on the letter probabilities
+and the indicated exponent.
+For every $v$ outside one Borel $\gamma$-null set, the Borel
+law of $\pi_s v$ has density $h(v,\cdot)$ relative to $\gamma$.
+In particular, using any Fubini measure $\lambda$ on $\N$ to
+sample $s$, the full law of $\pi_s v$ is absolutely continuous
+with respect to $\bar\gamma$ from Lemma~\ref{lem:transport}.
+\end{lemma}
+\begin{proof}
+Let $q$ be the pair-letter distribution on $C^2$.
+First take disjoint successive intervals $J_n$ of
+length $b_n$ with $\min J_n>2n$, for $n\ge0$.
+Pair the least unused position $i$ with a uniformly
+chosen position $j$ in $J_n$, independently at each
+step. The pivot $i$ is at most $2n$, the block is
+unused, and every position is eventually paired.
+
+Read the output as pair-letters $Z_l$. At step $n$
+expose $Z_i$ with law $q$ if it is not exposed
+yet, and put its coordinate reversal $w$ at $j$.
+Fill the remaining positions of $J_n$ by fresh letters
+of law $q$. Keep the position $j$ marked. Given the
+partner choices the pivot letters are independent of
+one another with law $q$. This is just the joint
+experiment $(V,\pi V)$.
+
+For a reference process use independent $q$-letters
+throughout $J_n$, then mark a uniformly chosen occurrence
+of $w$, with a fixed fallback when none occurs. The
+conditional density of the true transition, including
+the mark, is
+\[
+             R_n=\frac{\#\{l\in J_n:Z_l=w\}}{b_n q(w)}.
+\]
+In fact the conditional distribution of the mark given
+the block agrees with the reference rule on $R_n>0$.
+The reference output has independent pair-letters, as one
+can equivalently sample them all in advance and then select
+the marks from the exposed blocks.
+Under the reference transition $R_n$ has mean one,
+variance bounded by $C/b_n$ and a uniform upper
+bound, even conditional on the past and the pivot
+letter. Taylor's inequality on this bounded interval
+gives conditional $r$-th moment at most $1+C_r/b_n$
+for every positive integer $r$.
+
+Here and below we use this elementary density argument. Suppose
+consistent densities on increasing information have uniformly
+bounded second moments. Regard them as functions on the full
+reference experiment. The integral of each later density on an
+earlier event agrees with that of the earlier density. By truncation
+and simple approximation this identity also holds against the
+earlier density, so the identity \eqref{eq:mart} holds. The same
+subsequence construction, now using summability of the successive
+$L^2$ distances, gives a nonnegative limit in mean square and along
+the subsequence almost everywhere. It is a density on the full
+Borel space if the earlier events generate it, by agreement on
+their algebra. Fatou's inequality, obtained by integrating tail
+infima, retains uniform moment bounds. To project a density onto
+a Borel report, take its averages on successive finite prefix
+partitions of the report. Jensen's inequality retains the second
+moment bound and the same construction gives the projected
+density. For the convex powers used below Jensen follows by
+integrating the supporting line at the mean, with truncation
+if needed.
+
+For $\sum_n b_n^{-1}\le u\le1$ the finite density
+products thus form an $L^2$-bounded martingale with
+$r$-th moments at most $\exp(C_r u)$. Its limit is
+a density of the whole marked process, by agreement on
+all finite histories. Projecting to the output and
+using Jensen gives a density $h_u$ with
+\[
+          \int h_u^r\le1+C'_r u,\qquad
+          \int(h_u-1)^2\le C'_2 u .
+\]
+The constants may be increased in these inequalities.
+
+Now choose $l\ge1$ with weights $2^{-l}$, and use
+the construction for $u_l=\delta 2^{-l^2}$, taking
+$b_n=\lceil2^{n+1}/u_l\rceil$ and the first possible intervals.
+The mixture has density $h=\sum_l2^{-l}h_{u_l}$.
+The positive moment and variance bounds follow by
+convexity. Moreover
+\[
+  \Pr_{\gamma^2}\{h<2^{-l-1}\}
+     \le \Pr_{\gamma^2}\{h_{u_l}<1/2\}
+     \le 4C'_2\delta 2^{-l^2}.
+\]
+In particular $h>0$ almost everywhere. On $h\ge1/4$
+the positive excess of $h^{-r}$ over one is bounded
+by $C_r|h-1|$. On $h<1/4$ sum the last tail
+inequality over dyadic intervals, multiplying the term
+at $l$ by $2^{r(l+2)}$. This proves \eqref{eq:mom}.
+
+The mixing index and the independent finite choices can all be
+sampled by a single interleaved fair stream. For a fixed input
+$v$, let $K_v$ be the Borel law of $\pi_s v$. For every prefix
+cylinder $H$ the identity of the joint laws gives
+$K_v(H)=\int_H h(v,y)\dd\gamma(y)$ almost everywhere, by testing
+on all Borel sets of $v$. Take the simultaneous conull set for
+this countable algebra, including the normalization identity.
+Borel uniqueness gives the density assertion there. For each
+such fixed $v$, apply Lemma~\ref{lem:transport} to the Borel
+sampler $s\mapsto\pi_s v$.
+\end{proof}
+
+\subsection{Conjugating the shift}
+Take $0<p<1$, the group $\Gamma$ of Section~\ref{sec:matching}
+and $a=h$ from \eqref{eq:h}.
+Let $B=2^{\Gamma\times\N}$ with ordinary
+Bernoulli law $\rho$ of bias $p$. Choose positive
+$\delta_j\le1$, $j\in\Gamma$, with
+$\sum_j\sqrt{\delta_j}<\infty$, for example
+$\delta_j=2^{-2e(j)-2}$ with $e(j)$ the index in a fixed
+enumeration of $\Gamma$.
+Independently on the blocks $j$ take permutations
+$\pi_j$ from Lemma~\ref{lem:permutation} for the four-letter
+alphabet of two independent bits of bias $p$, with
+parameter $\delta_j$. Let $\Pi$ be the resulting
+permutation. Write $L_b$ for left shift by $b$
+on the group index and put $T_b=\Pi L_b\Pi^{-1}$.
+
+\begin{lemma}\label{lem:density}
+For $X$ of law $\rho$ independent of $\Pi$, the
+pair $(X,T_{a^k}X)$, $k\ge1$, has a positive density
+$d_k$ with respect to $\rho^2$. For every positive
+integer $r$,
+\[
+          \int d_k^r\longrightarrow 1,\qquad
+          \int d_k^{-r}\longrightarrow 1 .
+\]
+\end{lemma}
+\begin{proof}
+Take an independent $Z$ of law $\rho$, and realize the
+pair as $(\Pi Z,\Pi L_{a^k}Z)$. This is legitimate
+because $X=\Pi Z$ has the same law at every fixed
+$\Pi$. The input to block $j$ is
+$v_j=(Z_j,Z_{a^{-k}j})$, with the four-letter product
+law $\gamma$. For a finite set $J$ of output blocks
+the density of the pairs $u_j=(x_j,y_j)$ there is
+\[
+            d_{k,J}(\mathbf u)
+             =\int\prod_{j\in J} h_j(v_j,u_j)\,d\rho(Z).
+\]
+Here $h_j$ is the density of Lemma~\ref{lem:permutation}.
+Indeed, given $Z$ the blocks are conditionally independent
+and the indicated densities describe their conditional
+laws for almost every $Z$.
+
+For $r\ge1$ or $r\le-1$ integral, apply Jensen to
+the displayed integral and integrate the $u_j$'s.
+The edges $(j,a^{-k}j)$ can be colored with two colors
+so that edges of each color are disjoint, since they form
+paths. Apply Cauchy--Schwarz between the two edge classes
+and independence within each class to get
+\[
+             \int d_{k,J}^r
+               \le\prod_{j\in J}
+                      \left(\int h_j^{2r}\right)^{1/2}.
+\]
+In the last step we used Jensen for the square of
+$\int h_j(v_j,u_j)^r\,d\gamma(u_j)$. The bound is finite
+uniformly in $k,J$ by \eqref{eq:mom}.
+Along a fixed increasing exhaustion of the blocks, the
+densities form an $L^2$-bounded martingale. Its limit
+$d_k$ is the density of the whole pair. Fatou gives
+all the same bounds, including the inverse moments. In particular $d_k>0$ almost everywhere.
+
+Finally replace the output blocks off a finite $J$
+by independent product pairs. By conditioning on $Z$,
+the total variation cost is at most
+$\frac12\sum_{j\notin J}\int |h_j-1|$, first for
+finite output lists by replacing one factor at a time, and
+then on the Borel product by approximation with finite-block
+events under the sum of the two laws.
+This is bounded by $C\sum_{j\notin J}\sqrt{\delta_j}$.
+For all sufficiently large $k$, $J\cap a^{-k}J$
+is empty. The input pairs within $J$ are then
+independent, giving the exact product law after the
+replacement. Hence $d_k\to1$ in $L^1$.
+Uniform bounds at the doubled positive and negative
+exponents give the two asserted moment limits. Indeed each power
+converges in probability to 1 and has uniformly bounded second
+moment, so Cauchy--Schwarz controls the integral on every set
+of small probability.
+\end{proof}
+
+\subsection{An exact coupling with independent outputs}
+
+\begin{lemma}\label{lem:star}
+Let $(B,\rho)$ be a coded Borel probability space.
+Let $h_k(x,y)$ be densities relative to $\rho^2$
+of couplings of $\rho$ with itself. Suppose that
+$a_k\ge 1$ are finite measurable functions with
+\[
+  \frac1{a_k(x)a_k(y)}
+      \le h_k(x,y)\le a_k(x)a_k(y)
+        \quad\text{a.e.},\qquad
+  \int a_k^r\,d\rho\longrightarrow1
+                     \quad(1\le r<\infty).
+\]
+For each integer $m\ge2$, for all sufficiently large
+$k$ there is a joint law of
+$(U,V_1,\ldots,V_m)$ in which the $V_i$ are
+independent with law $\rho$ and every pair
+$(U,V_i)$ has density $h_k$.
+\end{lemma}
+\begin{proof}
+Fix $m$. We give a density $w(x,\mathbf y)$ relative
+to $\rho^{m+1}$. Suppress $k$, put $P=8m$
+and $\eta=\int(a^P-1)\,d\rho$. Choose $0<\delta<1/2$
+and put
+\[
+ A_n=(1+\delta)2^n,\qquad
+ \ell(x)=\min\{n\ge0:a(x)\le A_n\}.
+\]
+Write $M$ for the maximum level of the variables present
+in a tuple. At every positive level
+\begin{equation}\label{eq:tail}
+ \rho\{\ell\ge n\}
+       \le\frac{\eta}{A_{n-1}^{P}-1}
+       \le C_m(\eta/\delta)\,2^{-Pn}\qquad(n\ge1).
+\end{equation}
+The constants $C_m$ below may change but depend only
+on $m$.
+
+Start with the nonnegative function
+\[
+ w_0(x,\mathbf y)=
+ \begin{cases}
+ \prod_{i=1}^m h(x,y_i),&\ell(x)\ge\max_i\ell(y_i),\\
+ h(x,y_j),&\text{otherwise, with $j$ the first index
+                         maximizing $\ell(y_j)$.}
+ \end{cases}
+\]
+In particular
+\begin{equation}\label{eq:reserve}
+           A_M^{-2m}\le w_0\le A_M^{2m}
+                     \qquad\text{a.e.}
+\end{equation}
+Our choice of the rule on the largest levels makes the
+marginal errors small compared with the lower bound in
+\eqref{eq:reserve}.
+
+For the $(x,y_i)$-marginal put
+$r_i=h-\int w_0\,d\rho^{m-1}(\mathbf y_{\ne i})$.
+If $\ell(x)\ge\ell(y_i)$, compare $w_0$ with the
+full product $\prod_j h(x,y_j)$. Otherwise compare it
+with $h(x,y_i)$. Either comparison function has the
+desired marginal $h(x,y_i)$. A difference requires
+a free variable of level at least
+$n=\max(\ell(x),\ell(y_i))$ and of positive level.
+On the difference set some free variable attains the
+overall maximum $M$. Thus by \eqref{eq:tail}
+\[
+ |r_i(x,y_i)|
+    \le 2m\sum_{l\ge\max(1,n)}A_l^{2m}\rho\{\ell\ge l\}
+    \le C_m(\eta/\delta)2^{-6mn}.
+\]
+
+For the $\mathbf y$-marginal put
+$r_Y(\mathbf y)=1-\int w_0\,d\rho(x)$.
+If $n=\max_i\ell(y_i)>0$, compare with $h(x,y_j)$
+for the first maximizing $j$. A difference requires
+$\ell(x)\ge n$, giving the same bound. For $n=0$
+compare with 1. On $\ell(x)=0$ the product differs
+from 1 by at most $C_m\delta$, and on the other
+levels use \eqref{eq:tail} again. Consequently for
+each displayed marginal error we have
+\begin{equation}\label{eq:error}
+               |r|\le C_m(\delta+\eta/\delta) A_n^{-2m},
+\end{equation}
+where $n$ is the maximum level of its retained variables.
+The same bound follows by integration for the one-variable
+errors $r_X(x),r_{Y_i}(y_i)$ and the total mass error
+$r_\varnothing=1-\int w_0$, taking $n=0$ for the latter.
+The one-variable errors are the common marginals of the
+errors already computed.
+
+Let $\psi=\1_{\{\ell=0\}}/\rho\{\ell=0\}$. For fixed
+$\delta$ and $\eta$ small enough, $0\le\psi\le2$.
+Write $\Psi=\prod_i\psi(y_i)$ and
+$\Psi_{-i}=\prod_{j\ne i}\psi(y_j)$. Set
+\begin{align*}
+ w={}&w_0+\sum_i r_i(x,y_i)\Psi_{-i}
+                    -(m-1)r_X(x)\Psi\\
+   &+\psi(x)\left(r_Y(\mathbf y)
+               -\sum_i r_{Y_i}(y_i)\Psi_{-i}
+                       +(m-1)r_\varnothing\Psi\right).
+\end{align*}
+For fixed $x,y_i$ the other $m-1$ terms in the first
+sum contribute $(m-1)r_X(x)\psi(y_i)$ after integrating the
+remaining $y$ variables. This cancels against the last term of
+the first line. The expression in parentheses integrates to zero over
+all $y_j$ except any one $y_i$. Hence the first
+line repairs the pair marginals and the second leaves
+them unchanged. Integration in $x$ gives 1, as required
+for the joint law of the $V_i$.
+
+Finally, each correction is zero unless all omitted
+variables have level zero. On its support the maximum
+level of its retained variables is therefore $M$.
+Using \eqref{eq:error} and the bound on $\psi$,
+\[
+              |w-w_0|\le C_m(\delta+\eta/\delta) A_M^{-2m}.
+\]
+Choose $\delta$ small and then $k$ large enough that
+the coefficient on the right is less than 1. By
+\eqref{eq:reserve} the corrected density is nonnegative.
+All calculations concern finitely many almost-everywhere
+identities, so null exceptions may be removed.
+\end{proof}
+
+We apply this lemma to the following joint law.
+At a common $X$ take two independent random permutations
+$\Pi,\Pi'$ as above, independent of $X$.
+Write $Y=T_{a^k}X$, $Y'=T'_{a^k}X$.
+The pair $(Y,Y')$ has density
+\[
+          h_k(y,z)=\int d_k(x,y)d_k(x,z)\,d\rho(x)
+\]
+by conditional independence. Indeed $d_k(x,\cdot)$ is a conditional
+density at almost every $x$ by the same cylinder test as in
+Lemma~\ref{lem:permutation}. Set
+\[
+ a_k(y)=\max\left\{1,\
+       \left(\int d_k(x,y)^2\,d\rho(x)\right)^{1/2},\
+       \left(\int d_k(x,y)^{-2}\,d\rho(x)\right)^{1/2}
+                         \right\}.
+\]
+Use a default on a null set. Cauchy--Schwarz gives
+$h_k(y,z)\le a_k(y)a_k(z)$. Jensen applied to the
+reciprocal and then Cauchy--Schwarz give the same
+bound for $1/h_k(y,z)$. The two conditional second
+moments in the definition have integrals tending to 1 by
+Lemma~\ref{lem:density}, and each is at least one almost
+everywhere because $\int d_k(x,y)\,d\rho(x)=1$.
+Their higher moments are bounded by the same lemma and Jensen's
+inequality. Thus $a_k$ tends to one in probability with bounded
+moments of each integer order.
+It follows that $\int a_k^r\,d\rho\to1$ for every
+finite $r\ge1$. Thus Lemma~\ref{lem:star} applies to
+$h_k$.
+
+All preceding standard Borel calculations can be made
+in the constructible universe relative to $p$
+and the countable codes. In particular the conclusion
+needed in $\ZF$ consists of a coded law of permutations
+and, for each $m\ge2$ and all sufficiently large $k$,
+a coded probability on $B^{m+1}$ with specified Borel
+marginals. These marginal identities are checked on
+countable generating algebras and transfer. No class of
+arbitrary full-board events occurs in these calculations.
+
+\subsection{Bringing the coupling back to the board}
+
+\begin{proposition}\label{prop:mix}
+Suppose $0<p<1$, $\nu=\nu_{\tau,p}$ and $\tau$ passes the
+column test. Given two events $E,F\subseteq\Om$, there is an
+action $T_g$ of $\Gamma$ by coordinate permutations admitting
+a marker for $\nu$ and an increasing sequence $n_l$ such that,
+for $D=E,F$,
+\[
+       \lim_l\left\|\frac1{n_l}\sum_{j<n_l}
+          (\1_D-\nu(D))\circ T_a^j\right\|_{L^2(\nu)}=0 .
+\]
+\end{proposition}
+\begin{proof}
+Identify $S$ with $S\times\Gamma\times\N$, calling the copy of
+$\Gamma\times\N$ at each $s\in S$ a column. From $\tau$, use
+disjoint streams to draw the Borel permutation $\Pi$ just
+constructed in each column. Write $\Pi$ also for the whole
+resulting permutation. On separate blocks use \eqref{eq:threshold}
+to draw a board $X$ of law $\nu$ and draw another permutation
+$\Pi'$ by the same procedure as $\Pi$. All the data at one
+column come from a fixed Borel experiment on a countable stream.
+As a result we can use the column test for comparisons of output
+laws. The three blocks have the full section identities by
+pullback. For each fixed $\Pi$ use the left shift on every column
+to define $T_g=\Pi L_g\Pi^{-1}$.
+
+Fix a bounded real $f$ on $2^S$ with $\int f\,d\nu=0$.
+We claim that
+\[
+             c_k=\mathbb E[f(X)f(T_{a^k}X)]\to0 .
+\]
+Here the two occurrences of $f$ need not be
+approximable by functions of countably many positions.
+For $Y=T_{a^k}X,\ Y'=T'_{a^k}X$, Cauchy--Schwarz
+after conditioning on $X$ gives
+\begin{equation}\label{eq:cs}
+              |c_k|^2\le \|f\|_2^2\,
+                            \mathbb E[f(Y)f(Y')].
+\end{equation}
+Indeed the expectation on the right is the integral of
+the square of the conditional mean. This follows by
+two uses of the full section identities.
+
+Fix $m\ge2$ and take $k$ sufficiently large for
+Lemma~\ref{lem:star}. At each column use a stream to
+draw $(U,V_1,\ldots,V_m)$ with the Borel law just
+constructed. Regard these as whole boards. By
+the column test, each pair $(U,V_i)$
+has exactly the full law of $(Y,Y')$. Their column
+laws agree since both have density $h_k$.
+The joint law of $V_1,\ldots,V_m$ is just that of
+$m$ separate $\nu$-boards, by a second application
+of the test to the product law $\rho^m$.
+In particular $U$ has law $\nu$, and
+\[
+ \mathbb E[f(Y)f(Y')]
+     =\mathbb E\left[f(U)\,\frac1m\sum_{i=1}^m f(V_i)\right]
+     \le \|f\|_2^2/\sqrt m .
+\]
+This is precisely the point of the additional variables
+in Lemma~\ref{lem:star}. We use no estimate obtained by
+summing positive errors over the set of columns.
+Equation~\eqref{eq:cs} now gives
+$|c_k|\le\|f\|_2^2m^{-1/4}$ for all sufficiently large $k$
+at each fixed $m$, proving the claim.
+
+For $f=\1_D-\nu(D)$, invariance at each fixed $\Pi$
+gives
+\[
+ \mathbb E_\Pi\left\|\frac1n\sum_{j<n}f\circ T_a^j\right\|_2^2
+         =\frac{n\|f\|_2^2+2\sum_{k=1}^{n-1}(n-k)c_k}{n^2}
+          \longrightarrow0 .
+\]
+Choose increasing $n_l$ so that the sum of the two
+expectations for $E,F$ is smaller than $2^{-l}$.
+For almost every $\Pi$ both norms tend to zero along
+this sequence. Fix any such permutation.
+
+As marker use the bits of $\Pi^{-1}X$ in one fixed column, in an
+enumeration. The ordinary law of that column is $\rho$ under
+$\nu$. Each nonidentity shift moves infinitely many disjoint pairs
+of positions. Their simultaneous agreement has probability zero.
+Distinct orbit points thus have distinct markers outside a null
+set.
+\end{proof}
+
+\begin{proof}[Column criterion in Theorem~\ref{thm:criterion}]
+Suppose (v) holds. At an endpoint, concentration on the constant
+board gives (ii) by null absorption. For $0<p<1$ suppose a Fubini
+measure $\tau$ passes the column test and has $\nu_{\tau,p}=\nu$.
+For two events of the same mass take the action of
+Proposition~\ref{prop:mix}. Their conditional masses for this action
+are their respective ordinary masses by the invariant average
+test, and hence are equal. By (P4) each transformation preserves
+prognostic equivalence classes. Apply Proposition~\ref{prop:equal}
+and cut by a real variable as before. This proves the obstruction
+assertion. On $\N$ the required $\tau$ exists at interior biases
+by Theorem~\ref{thm:bias} and Corollary~\ref{cor:stream}, and the
+endpoints give point masses. The translation-invariant case was
+proved in Proposition~\ref{prop:translation}.
+\end{proof}

@@ -1,0 +1,180 @@
+\section{Countable observations of large rows}\label{sec:observations}
+
+Fix a Fubini measure on $S$. We can sample a given finite or
+countably infinite family of rows $x_i$ on address sets $I_i$
+whenever $\bigsqcup_i I_i$ embeds into $S$. The rows need have
+no enumerations. Observations can use \emph{all} bits of earlier
+rows, including those omitted from earlier reports.
+
+Let $\lhd$ be a well-founded strict partial order on an explicitly
+enumerated countable set $D$, and put $P_i=\{j:j\lhd i\}$. In
+this section assume either that $T$ embeds in $S$ or that every
+$P_i$ is finite. The former permits countably many observations
+in each of countably many rounds, with later rounds using all
+preceding rounds. The latter includes the ordinary order of
+the natural numbers for any $S$.
+
+\begin{lemma}\label{lem:word}
+Give each $i\in D$ a finite
+binary word of length $k_i$. Permuting the possible words at
+$i$ by a permutation depending on the input words at all
+$j\lhd i$ preserves the joint marginal on the whole array.
+\end{lemma}
+\begin{proof}
+Write $P_i=\{j:j\lhd i\}$. Give each triple $(i,u,a)$ a
+fresh stream of priorities, where $u$ is an assignment of
+words on $P_i$ and $a$ is a possible word at $i$. The triples
+can be coded by reals, or by integers when all $P_i$ are finite.
+Thus the required streams can be placed by $S\times\N\cong S$. By well-founded recursion, for the
+predecessor assignment $u$ already chosen, choose at $i$
+the word of least priority in lexicographic order, breaking
+ties by the word order.
+
+There is almost surely no tie at any \emph{visited} entry.
+Indeed the predecessor assignment at $i$ uses only tables
+at predecessors, so at each fixed choice of those tables
+the finitely many priorities compared at $i$ are independent
+and atomless. Apply Fubini and take a countable union over
+$i$. This does not exclude ties at all possible assignments.
+
+Any indicated transformation $g$ is bijective by recursion.
+It relabels the triples by
+\[
+                 (i,u,a)\longmapsto
+                 (i,g^{P_i}u,g_{i,u}(a)),
+\]
+where $g^{P_i}$ is the induced bijection of predecessor
+assignments and $g_{i,u}$ the permutation at that entry.
+Moving the priorities by this fixed permutation carries the
+chosen words to their image by $g$ on the no-tie event, by
+induction. Hence their law is invariant under every $g$.
+In particular it is translation invariant. Adding an
+independent array with the original marginal and integrating
+in the two orders identifies the two laws.
+\end{proof}
+
+\begin{theorem}\label{thm:observe}
+For the order and rows just described, consider arbitrary reports
+\[
+                    Y_i=f_i(x\restr P_i,x_i)\in\N .
+\]
+Suppose there are transition probabilities $p_i(s,k)$, for
+$s\in\N^{P_i}$ and $k\in\N$, such that for each $i$
+and almost every fixed predecessor array
+\begin{equation}\label{eq:transition}
+        \Prob_{x_i}\{Y_i=k\}=p_i(Y\restr P_i,k)
+                                      \qquad(k\in\N).
+\end{equation}
+Then the law of the reports on \emph{every} subset of
+$\N^D$ is the law obtained by sampling recursively
+from $p_i$ by the usual interval construction with one fresh
+binary stream per step. In particular, two systems with
+the same transition probabilities and the same underlying Fubini
+measure give identical report laws.
+\end{theorem}
+
+\begin{proof}
+Use the full marginal on the array of reference streams.
+Convert stream $i$ to a uniform number $v_i\in[0,1)$,
+with the convention zero for the stream of all ones.
+Write $Q_i(s,v)$ for the label of the interval containing
+$v$, with successive half-open intervals of lengths $p_i(s,k)$
+in order of $k$. The reference reports are
+$Z_i=Q_i(Z\restr P_i,v_i)$.
+
+Fix $\epsilon>0$. Choose positive $\delta_i$ summing to at most
+$\epsilon$ using the given enumeration. For each $i$ take an
+integer $K_i\ge1$ and a power of two $N_i$ so large that
+\[
+       \Prob\{Y_i\ge K_i\}<\delta_i,\qquad
+       K_i/N_i+K_i/\sqrt{N_i}<\delta_i .
+\]
+Least choices suffice. Independently of the reference streams
+take an array of $N_i$ candidate copies of row $i$ for all $i$.
+
+Choose a candidate at each $i$ by recursion. For the already
+chosen predecessor rows let $s$ be their vector of reports.
+Each current candidate gives a label by $f_i$. Match the
+$N_i$ grid labels
+\[
+                  Q_i(s,l/N_i),\qquad 0\le l<N_i,
+\]
+to the candidate labels by a permutation maximizing the number
+of agreements, using the first such permutation. Use the
+candidate matched to $l_i=\lfloor N_i v_i\rfloor$.
+
+For \emph{every} fixed candidate array the resulting indices
+have the original joint law of $(l_i)_i$. Indeed the permutation
+at $i$ depends on the predecessor indices alone, and hence on
+the predecessor input words alone. Apply Lemma~\ref{lem:word}
+to the corresponding initial bits of the reference streams,
+ignoring a countable union of endpoint exceptions. The chosen
+indices are therefore independent of the entire candidate
+array. For fixed indices the selected rows are a coordinate
+projection with the original law. Consequently the selected
+array has exactly that law, and its reports, denoted by $Y'_i$,
+have the original report law.
+
+We bound the chance that $Y'_i\ne Q_i(s,v_i)$, still using
+$s=Y'\restr P_i$. Fix the earlier candidates and
+earlier reference streams. The chosen predecessors have
+their original marginal, so outside a null set the
+current candidate labels are independent trials of law
+$p=p_i(s,\cdot)$ by \eqref{eq:transition}. Write $\widehat p$
+for their empirical law and $q$ for the grid law. With
+$K=K_i$ and $N=N_i$, rounding $v_i$ down to the grid
+changes the interval label with probability at most
+\[
+                         K/N+p([K,\infty)).
+\]
+This bounds $\|p-q\|_{\rm TV}$ as well. The expected total
+variation distance between $\widehat p$ and $p$ is at most
+$K/(2\sqrt N)+p([K,\infty))$, by summing the expected
+absolute frequency errors on the first $K$ labels and
+bounding the remaining mass. Each individual variance is
+at most $1/(4N)$. The optimal permutation has mismatch
+fraction $\|\widehat p-q\|_{\rm TV}$, since each label can be
+matched up to the smaller of its two multiplicities. Thus, including rounding,
+the conditional probability of the indicated discrepancy is at
+most
+\[
+                   2K/N+K/(2\sqrt N)+3p([K,\infty)).
+\]
+Its expectation is at most $5\delta_i$, since the expected
+tail mass is $\Prob\{Y_i\ge K_i\}$.
+
+Except on a set of probability at most $5\epsilon$ we have
+$Y'_i=Q_i(Y'\restr P_i,v_i)$ for every $i$. Recursion
+then gives $Y'=Z$ as whole vectors. Let $\epsilon$ decrease to
+zero. The estimate was averaged over the \emph{actual}
+predecessors and needed no union bound over possible histories.
+\end{proof}
+
+\begin{corollary}\label{cor:calendarobs}
+For rows $I_n$ ordered by $n\in\N$, let $x'_n$ be fresh copies on
+a separate block. At each $n$ form a row by keeping $x_n$ on a
+set of positions determined by the preceding pairs of rows and
+using $x'_n$ on the remaining positions. Applying the report
+functions of Theorem~\ref{thm:observe} to the resulting rows
+preserves the probability of every test of the report vector.
+In particular one may select a bit at each row by an address
+computed from the preceding rows and test the resulting stream
+by an arbitrary event.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:observe} a second time with the input
+rows now consisting of pairs of an original and a fresh row.
+For fixed earlier pairs the output row is formed with a
+fixed mask and has its original marginal by coordinate selection. Every finite
+prefix of output rows has the correct joint law by finite
+iteration. Therefore \eqref{eq:transition} holds with the
+same probabilities for the reports read on the output.
+For the address example the transitions are all fair binary choices.
+\end{proof}
+
+The theorem uses that a countable distribution can be
+approximated in total variation by empirical frequencies.
+For an atomless report law every finite empirical measure
+has total variation distance one from it. Consequently this
+argument does not by itself treat the report of an entire
+infinite row.

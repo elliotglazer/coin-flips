@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\om}{\omega}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\into}{\hookrightarrow}
+\title{Prognostic analysis\\\large Fubini measures and a cardinal bound}
+\author{}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Work in ZF. A Fubini measure on an index set $S$ means a total probability
+on $2^S$ with the translation, coordinate-permutation, and full block
+Fubini properties. We deduce from Glazer's canonical collision-selection
+lemma that $\Pow(\R)$ admits no Fubini measure. We then prove that if
+$X\cong X^2$ and every quotient of $X$ admits a Fubini measure, then
+$|X|<|\Pow(\R)|$. The proof constructs an almost surely injective random
+map into a power set whenever no surjection onto that power set exists.
+The construction requires no choice axiom.
+\end{abstract}
+
+\section{Conventions}
+A quotient of a set means a surjective image. We write $X\cong Y$ for
+equipotence, and use the injection ordering for cardinal inequalities.
+Thus $|X|<|Y|$ means that $X$ injects into $Y$ but is not equipotent to it.
+We identify $2^S$ with $\Pow(S)$; addition is symmetric difference.
+Fix a bijection between $\R$ and $2^\om$ and put
+$\beth_1=|\R|$, $\beth_2=|\Pow(\R)|$.
+
+For the infinite index sets used here, $S\cong S\times\om$. A
+\emph{Fubini measure on $S$} is a normalized countably additive measure
+on $(2^S,\Pow(2^S))$, invariant under translations and coordinate
+permutations, with full Fubini under balanced coordinate block
+identifications. In particular, if two disjoint blocks are each
+identified with $S$, their laws are the given measure and the two
+iterated-integral formulas hold for every subset of the block product.
+The same identities hold after arbitrary measurable pushforwards.
+All sets and functions between full-power-set measurable spaces are
+measurable. Finite coordinate marginals are uniform by translation
+invariance.
+
+We will use a basic consequence of $X\cong X^2$. If $X$ has at least
+two elements, then
+\begin{equation}\label{eq:absorb}
+ \om\into X,\qquad X\times\om\cong X,\qquad X\times n\cong X
+ \quad(1\le n<\om).
+\end{equation}
+Indeed, a pairing bijection supplies two injections $u_0,u_1:X\to X$
+with disjoint ranges. For a fixed $a\in X$, the points
+$u_0^k(u_1(a))$ are distinct. Now apply Cantor--Bernstein to
+$X\times\om\into X^2\cong X$ and the evident reverse injection.
+This uses no choice axiom.
+
+\section{The obstruction at \texorpdfstring{$\Pow(\R)$}{P(R)}}
+The ingredient from \cite[Lemma 1]{Glazer} is the following canonical
+selection statement: for every equivalence relation $E$ on $\R$, there
+is a fixed function assigning to each map
+\[
+ f:\Pow(\R)\longrightarrow\R/E
+\]
+two distinct arguments with the same image. The selection depends only
+on $f$, not on chosen representatives of its values.
+
+\begin{theorem}\label{thm:obstruction}
+There is no Fubini measure on $\Pow(\R)$.
+\end{theorem}
+\begin{proof}
+Put $I=\Pow(\R)$ and suppose such a measure exists. Since
+$I\times\om\cong I$, transport it to random arrays
+$z\in2^{I\times\om}$. Write $z_i\in2^\om$ for the row at $i\in I$.
+Let $E_0$ be eventual equality on $2^\om$ and apply the canonical
+selection statement to
+\[
+ f_z:I\longrightarrow 2^\om/E_0,\qquad i\longmapsto[z_i]_{E_0}.
+\]
+It gives distinct $u(z),v(z)\in I$ with $z_{u(z)}E_0z_{v(z)}$.
+
+Changing any finite set of whole columns leaves $f_z$ unchanged and
+therefore leaves the selected pair unchanged. Fix $n<\om$ and
+$m\ge1$. Condition on all columns outside
+$J=\{n,\ldots,n+m-1\}$. The selected pair is now fixed. The conditional
+probability that its two rows agree at all $m$ columns in $J$ is
+$2^{-m}$, because the $2m$ relevant bits have the uniform marginal law.
+Full block Fubini applies: $I\times J$ and its complement are both
+equipotent to $I$.
+
+Consequently the event
+\[
+ D_n=\{z:(\forall k\ge n)\ z_{u(z)}(k)=z_{v(z)}(k)\}
+\]
+has measure at most $2^{-m}$ for every $m$, and hence measure zero.
+But $\bigcup_{n<\om}D_n$ is the entire array space by the defining
+property of the selected pair. Countable additivity gives a
+contradiction.
+\end{proof}
+
+\section{Random coding without a surjection}
+\begin{lemma}[Finite translate packing]\label{lem:packing}
+Suppose $X\cong X^2$ and $|X|\ge2$. Let $G=2^T$, and suppose there is
+no surjection $X\onto G$. For every total translation-invariant
+probability $\nu$ on $G$, every nonempty surjective image
+$D\subseteq G$ of $X$ has $\nu(D)=0$.
+\end{lemma}
+\begin{proof}
+The set $D+D$ is a surjective image of $X^2\cong X$. By
+\eqref{eq:absorb}, each nonempty finite union of translates of $D+D$
+is also a surjective image of $X$. Such a union cannot equal $G$.
+
+Given pairwise disjoint translates $t_1+D,\ldots,t_k+D$, choose
+\[
+ t\notin\bigcup_{i=1}^k(t_i+D+D).
+\]
+Then $t+D$ is disjoint from all the previous translates. Finite induction
+therefore gives $n$ disjoint translates for each positive integer $n$.
+Thus $n\nu(D)\le1$ for every $n$, proving $\nu(D)=0$.
+We do not choose one infinite sequence of translates.
+\end{proof}
+
+\begin{lemma}[Random injection]\label{lem:injection}
+Let $X\cong X^2$, $|X|\ge2$, and $T\ne\varnothing$. Suppose that
+$X\times T$ admits a Fubini measure and that no surjection
+$X\onto2^T$ exists. Then $X$ injects into $2^T$. More precisely, a
+random array $Z\in2^{X\times T}$ is almost surely injective as a
+row map $x\mapsto Z_x$.
+\end{lemma}
+\begin{proof}
+Put $Y=X\times T$ and choose one Fubini measure on $Y$.
+Let $m$ be the resulting law of $Z\in2^Y$. Its self-Fubini property,
+followed by coordinate projections of a second copy of $2^Y$, supplies
+laws $\lambda$ on $2^X$ and $\nu$ on $2^T$, with full Fubini between
+$m$ and either law. Explicitly, project onto $X\times\{t_0\}$ and
+$\{x_0\}\times T$, for fixed $t_0\in T$ and $x_0\in X$.
+These laws are translation invariant and have uniform finite
+coordinate marginals. No compatibility between separately selected
+Fubini measures is needed.
+
+For fixed $A\subseteq X$ and $B\in2^T$, define
+\[
+ p_A(B)=m\{Z:(\exists x\in A)(\exists y\notin A)\ Z_x+Z_y=B\}.
+\]
+Translating the array by the fixed element that equals $B$ on each row
+indexed by $A$ and zero on the other rows gives
+\begin{equation}\label{eq:constant}
+ p_A(B)=p_A(0)=:p_A.
+\end{equation}
+For a fixed array let
+\[
+ D_A(Z)=\{Z_x+Z_y:x\in A,\ y\notin A\}\subseteq2^T.
+\]
+If nonempty, this set is a surjective image of $X$: it is the image of
+a nonempty subset of $X^2$, and the map extends to all of $X^2$ by a
+fixed default value. Lemma~\ref{lem:packing} therefore gives
+$\nu(D_A(Z))=0$ for every $Z$, including the empty case.
+Full Fubini and \eqref{eq:constant} yield
+\begin{equation}\label{eq:pzero}
+ p_A=\int p_A(B)\,d\nu(B)
+     =\int\nu(D_A(Z))\,dm(Z)=0.
+\end{equation}
+
+Now sample $A$ with law $\lambda$, and let
+\[
+ C(Z,A)\ \Longleftrightarrow\
+ (\exists x\in A)(\exists y\notin A)\ Z_x=Z_y.
+\]
+Equation~\eqref{eq:pzero} and full Fubini imply
+\[
+ \int \lambda\{A:C(Z,A)\}\,dm(Z)=0.
+\]
+If $Z$ is not injective, take any distinct colliding pair $x,y$.
+The event $x\in A$, $y\notin A$ has $\lambda$-probability $1/4$ and
+implies $C(Z,A)$. Hence
+\[
+ \lambda\{A:C(Z,A)\}\ge
+ \tfrac14\ind_{\{Z\text{ is not injective}\}}.
+\]
+This is a pointwise bound and requires no simultaneous selection of
+colliding pairs. Integrating proves that noninjective arrays have
+$m$-measure zero. A measure-one set is nonempty, so an injection exists.
+\end{proof}
+
+\newpage
+\section{The cardinal bound}
+\begin{theorem}\label{thm:bound}
+If $X\cong X^2$ and every quotient of $X$ admits a Fubini measure, then
+\[
+ |X|<\beth_2.
+\]
+If $X$ does not surject onto $\R$, the stronger conclusion
+$|X|<\beth_1$ holds.
+\end{theorem}
+\begin{proof}
+The cases $|X|\le1$ are immediate. Assume $|X|\ge2$.
+
+First suppose that $X$ does not surject onto $\R\cong2^\om$.
+By \eqref{eq:absorb}, $X\times\om\cong X$, so $X\times\om$ admits
+a Fubini measure. Lemma~\ref{lem:injection} with $T=\om$ gives
+$X\into2^\om\cong\R$. A bijection would give the excluded surjection
+$X\onto\R$. Thus $|X|<\beth_1<\beth_2$.
+
+Now suppose that $q:X\onto\R$ exists. There can be no surjection
+$X\onto\Pow(\R)$: otherwise the quotient hypothesis would contradict
+Theorem~\ref{thm:obstruction}.
+The set $Y=X\times\R$ is a quotient of $X$, since
+\[
+ X\cong X^2\ \xrightarrow{\operatorname{id}\times q}\ X\times\R
+\]
+is a surjection. Consequently $Y$ admits a Fubini measure.
+Lemma~\ref{lem:injection} with $T=\R$ gives
+$X\into2^\R=\Pow(\R)$. The absence of a surjection
+$X\onto\Pow(\R)$ excludes equipotence, proving $|X|<\beth_2$.
+\end{proof}
+
+\begin{remark}
+Only infinite quotients that absorb a countable product are needed in
+the quotient hypothesis.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Glazer} E. Glazer, \emph{A choiceless box game paradox},
+arXiv:2211.10474, Lemma 1.
+\url{https://arxiv.org/abs/2211.10474}.
+\end{thebibliography}
+\end{document}

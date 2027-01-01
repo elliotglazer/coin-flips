@@ -1,0 +1,275 @@
+\section{From comparability to spreadability}\label{sec:totality}
+
+We prove \textup{(iii)}$\Rightarrow$\textup{(i)} of
+Theorem~\ref{thm:criterion} for arbitrary $S$. Split a board as
+$x\oplus y$. The plan is to replace each event $E$ by an equivalent
+event of the form
+\[
+                 \{x\oplus y:U(x)<\nu(E_y)\},
+\]
+where $U$ is uniform and leaves a spare block of positions in $x$.
+All these replacements can then be compared on one balanced copy.
+The difficulty is that the conditional mass of $E_y$ for the
+action in Section~\ref{sec:matching} may vary with $x$. We order
+the deviations from $\nu(E_y)$ by means of the original comparisons.
+The following lemma will bound them in that order by functions
+whose integrals are still zero.
+
+\subsection{Order bounds from random signs}
+
+\begin{lemma}\label{lem:total-signs}
+Let $V$ be a rational vector space of bounded real functions on
+a set, closed under sums of series of its members with summable
+supremum norms. Let $\unlhd$ be a translation-invariant total
+preorder on $V$ preserved and reflected by multiplication by
+positive rationals. Suppose there is a total probability on
+$\{-1,1\}^{\N}$ invariant under flipping any finite set of signs.
+Then every sequence in $V$ bounded in supremum norm has an upper
+bound and a lower bound in $V$ for $\unlhd$.
+\end{lemma}
+\begin{proof}
+Write $\lhd$ for strict comparison. Suppose $(a_n)$ has no upper
+bound. Let $c_i$ be the first greatest member of the finite list
+$0,a_0,-a_0,\ldots,a_i,-a_i$ in this preorder. Since $2^ic_i$
+is not an upper bound, take the least $k_i$ with
+$2^ic_i\lhd a_{k_i}$. Thus
+\[
+  0\unlhd c_i\lhd u_i,\qquad u_i=2^{-i}a_{k_i},\qquad
+                          \sum_i\|u_i\|_\infty<\infty .
+\]
+For every sign sequence $\varepsilon$ we have
+$Z(\varepsilon)=\sum_i\varepsilon_i u_i\in V$.
+
+Fix $i$ and consider the event
+\[
+                -c_i\unlhd Z(\varepsilon)\unlhd c_i .
+\]
+Freeze all signs except at $2m$ indices $j\ge i$, identifying
+the remaining choices with subsets of these indices by their
+positive signs. The choices in the event form an antichain.
+Indeed strict inclusion increases the sum by twice a nonempty
+finite sum of terms $u_j$, each strictly above $c_i$ since
+$c_i\unlhd c_j$. The increase strictly exceeds $2c_i$, impossible
+for two sums in the interval. This only compares sums differing
+in finitely many terms and uses no continuity of the preorder.
+
+Each chain of initial segments of a permutation meets the antichain
+at most once. Averaging over permutations counts each set of size
+$k$ with weight $1/\binom{2m}{k}$. There are at most
+$\binom{2m}{m}$ sets in the antichain. Thus at every sign sequence
+the average of the indicator over flips of the selected coordinates
+is at most
+\[
+        4^{-m}\binom{2m}{m}=\prod_{j=1}^m(1-1/(2j))\longrightarrow0 .
+\]
+Integrating and using flip invariance proves the event null.
+Yet the intervals $[-c_i,c_i]$ in this preorder cover $V$.
+For any $v\in V$ some $a_j$ lies strictly above $v$ and some
+$a_k$ strictly above $-v$. Use $i\ge j,k$. Countably many null
+events would therefore cover the sign space. This proves the
+upper bound, and negating the sequence gives the lower bound.
+\end{proof}
+
+\subsection{A shift on part of one block}
+
+Assume now that the prognostic satisfies trichotomy. Its trial
+law $\nu$ is a board law by Theorem~\ref{thm:balanced}.
+Proposition~\ref{prop:antichain} gives null reflection, since
+failure would give incomparable events. Thus events agreeing
+almost surely are equivalent. If $\nu$ takes only the values
+zero and one, every event is equivalent to the empty or the full
+event according to its mass, and the result follows. Otherwise
+fix an event $R$ with $0<r=\nu(R)<1$.
+
+Choose $D\subset S$ with $D\cong S\setminus D\cong S$, and
+identify $D$ with $\Gamma\times S$ for the group of
+Section~\ref{sec:matching}. Write $x_a$ for row $a\in\Gamma$
+of $x$ on $D$. Use the action by left shifts of the rows, fixing
+all other positions. On the joint board $x\oplus y$ use the same
+action on $x$ alone. Both actions preserve the respective laws
+and the equivalence classes of events by permutation invariance
+and (P4). On the joint board all comparisons refer to the original
+prognostic under the fixed interleaving.
+
+Write $J,J'$ for the conditional averaging operators of
+Lemma~\ref{lem:conditional} on $x$ and on $x\oplus y$ respectively.
+For every bounded function $F$ on the joint board we use the version
+\begin{equation}\label{eq:total-sections}
+                  (J'F)(x,y)=J(F_y)(x).
+\end{equation}
+Indeed the specified averages act only on $x$, including the test
+of convergence and invariance along the orbit used to set the
+default. Equivalently, the right side is invariant and has the
+required integrals on invariant sets by \eqref{eq:fub}. This
+fixes all versions without any simultaneous choice.
+
+The bits $M_a=\1_R(x_a)$ have independent finite lists of common
+bias $r$, by the reindexing in Section~\ref{sec:trials}. Listing
+these bits in a fixed enumeration of $\Gamma$ gives a marker for
+both actions. For a nonidentity shift choose successively disjoint
+pairs of an index and its image, always taking the first available
+index. Agreement on $m$ such pairs has probability
+$(r^2+(1-r)^2)^m$. Thus the list differs from its shifted list
+almost surely. Removing the countably many exceptions and their
+translates gives the required invariant conull set.
+
+Each event specified by finitely many $M_a$ has constant conditional
+mass equal to its ordinary probability for both actions. In fact
+the translates of its indicator by powers of $h$ in \eqref{eq:h}
+have zero covariance except at finitely many lags, since the
+corresponding lists of indices are then disjoint. The centered
+averages over the first $n$ powers have variance $O(1/n)$.
+Integration on any invariant set gives the assertion.
+
+Index the bits instead by $\N\times\N\times 2$. In list $n$
+take the first bit of the first unequal pair, calling it $b_n$
+with default zero. The default has probability zero by the same
+geometric bound. Finite lists of the $b_n$ are independent fair
+bits, also in conditional mass. Indeed truncate the searches
+after $m$ pairs. For a single search the two successful outputs
+have equal probability by exchange, and different searches use
+disjoint pairs. The finite tests have constant conditional mass.
+Integrate on each invariant set and let $m$ increase, since the
+probability of any unfinished search on the given list tends
+to zero. Moreover the law of $(2b_n-1)_{n\in\N}$ on \emph{all}
+sets of signs is invariant under finite flips. For each selected
+list swap the two entries of every pair by a permutation of rows.
+This flips precisely the required bits outside a null set.
+
+Put $U(x)=\sum_{n\ge0}2^{-n-1}b_n$. For either action and every
+invariant $f$ valued in $[0,1]$ write
+\[
+                            L_f=\{U(x)<f\}.
+\]
+Its conditional mass is $f$ almost everywhere. For a constant
+threshold this follows by the dyadic grid bounds from the finite
+lists, also at zero and one. For a finite-valued invariant
+threshold partition into invariant level sets. Approximation
+above and below by dyadic thresholds gives the general case.
+By Proposition~\ref{prop:equal} every event is equivalent to
+$L_f$ for its conditional mass $f$.
+
+\subsection{Comparing functions}
+
+On either space use actual bounded invariant functions defined
+everywhere. For $f,g$ in the unit cube of functions with values in
+$[0,1]$, write $f\unlhd g$ if $L_f\pre L_g$. This is a total
+preorder. If $w$ is in the cube and so are $w+f,w+g$, then
+\begin{equation}\label{eq:total-add}
+          f\unlhd g\quad\Longleftrightarrow\quad w+f\unlhd w+g .
+\end{equation}
+Indeed $L_{w+f}\setminus L_w$ and $L_{w+g}\setminus L_w$
+have conditional masses $f,g$ respectively. Apply
+Proposition~\ref{prop:equal} and cancel $L_w$ by (P3).
+Removing the common minimum now shows that comparison depends
+only on the difference.
+
+For $n\ge1$ and $f,g$ valued in $[0,1/n]$ we also have
+\begin{equation}\label{eq:total-scale}
+               f\unlhd g\quad\Longleftrightarrow\quad nf\unlhd ng .
+\end{equation}
+Pass from $nf$ to $ng$ along $(n-k)f+kg$ for $0\le k\le n$.
+By \eqref{eq:total-add} each step preserves both weak and strict
+comparisons. This proves the forward implication. If $f\unlhd g$
+fails then $g\lhd f$ by totality, giving $ng\lhd nf$ as required.
+
+For a bounded invariant real function $v$ set $v^+=\max(v,0)$
+and $v^-=\max(-v,0)$. Declare $v$ nonnegative in the order when
+\begin{equation}\label{eq:total-cone}
+                     v^-/n\unlhd v^+/n
+\end{equation}
+for an integer $n\ge\max(1,\|v\|_\infty)$. Taking a common multiple
+of two denominators in \eqref{eq:total-scale} shows independence of
+$n$. This cone contains zero and at least one of $v,-v$. To add
+two members $v,w$, take $n$ also at least
+$\|v\|_\infty+\|w\|_\infty$. Add their inequalities using
+\eqref{eq:total-add} twice and remove the common minimum to get
+\eqref{eq:total-cone} for $v+w$. Membership is preserved and
+reflected by multiplying by a positive integer, since we may
+multiply the denominator by the same integer. Hence this holds
+for positive rationals.
+
+Define $a\unlhd b$ by membership of $b-a$ in this cone. The
+common-minimum calculation shows that this extends the comparison
+on the cube. We have obtained a translation-invariant total
+preorder of the kind in Lemma~\ref{lem:total-signs}. Write
+$\unlhd_x,\unlhd_{xy}$ for the two versions, and
+$\simeq_x,\simeq_{xy}$ for their equivalences.
+
+Two facts connect these orders.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For bounded invariant $a,b$ on the joint board,
+$a_y\unlhd_x b_y$ for $\nu$-almost every $y$ implies
+$a\unlhd_{xy} b$. Use a single denominator
+in \eqref{eq:total-cone} for $b-a$ on the entire board. Sections
+of the two threshold events are exactly the corresponding
+thresholds in $x$. Remove the exceptional parameter cylinder
+from both events, apply (P6), and absorb the removed pieces by
+\eqref{eq:fub} and null reflection.
+\item If $g$ is a bounded invariant function of $x$ with
+$\int g\dd\nu=0$, then $g(x)\simeq_{xy}0$. Indeed both threshold
+events in \eqref{eq:total-cone} use the $x$ block alone. They have
+equal probability by centering and the conditional mass formula.
+Balanced comparison \eqref{eq:balanced} gives their equivalence
+on the joint board.
+\end{enumerate}
+In (b) we do not know at this stage that $g\simeq_x0$.
+
+\subsection{Bounding the sections}
+
+Let $V_0$ be the rational vector space of bounded invariant
+functions of $x$ of integral zero with the preorder $\unlhd_x$.
+It is closed under series with summable supremum norms by uniform
+convergence. For any event $E$ on the joint board set
+\[
+     f(x,y)=J\1_{E_y}(x),\qquad p(y)=\nu(E_y),\qquad
+     d(x,y)=f(x,y)-p(y).
+\]
+These functions are invariant on the joint board. Each $d_y$
+belongs to $V_0$ and has supremum norm at most one. We claim
+there are $g_-,g_+\in V_0$ with
+\begin{equation}\label{eq:total-bounds}
+          g_-\unlhd_x d_y\unlhd_x g_+
+                           \quad\text{for almost every }y .
+\end{equation}
+
+Put $q(y)=\nu\{z:d_y\unlhd_x d_z\}$. On the square of the set
+$\{q=0\}$ this comparison holds on a null set by integrating first
+in $z$, and the reverse comparison on a null set by integrating
+first in $y$. Totality and \eqref{eq:fub} give $\nu\{q=0\}=0$.
+Likewise $\nu\{z:d_z\unlhd_x d_y\}>0$ for almost every $y$.
+
+Take rows $(z_i)_{i\in\N}$ on a separate board. For fixed $y$
+with $q(y)>0$ the probability that none of the first $m$ rows
+satisfies $d_y\unlhd_x d_{z_i}$ is $(1-q(y))^m$. Use the same
+argument for the opposite comparison. Interchange the integrations
+over $y$ and the board of rows. There is one realization of the
+sequence for which almost every $d_y$ lies above some $d_{z_i}$
+and below some $d_{z_j}$. All comparison tests are events on
+the respective full power sets. Lemma~\ref{lem:total-signs}
+applied to this sequence in $V_0$, with the sign law constructed
+above, gives \eqref{eq:total-bounds}.
+
+Now (a) and (b) give
+\[
+      g_-(x)\unlhd_{xy}d(x,y)\unlhd_{xy}g_+(x),\qquad
+                      g_-(x)\simeq_{xy}0\simeq_{xy}g_+(x).
+\]
+Hence $d\simeq_{xy}0$ and $f\simeq_{xy}p$. Both $f$ and $p$ are
+in the cube. By \eqref{eq:total-sections} and
+Proposition~\ref{prop:equal},
+\[
+             E\eqv L_f\eqv L_p
+                        =\{x\oplus y:U(x)<p(y)\}.
+\]
+This last event has mass $\int p\dd\nu=\nu(E)$ and uses only
+$D$ in the $x$ block and the whole $y$ block. These positions
+form a single balanced set, the same for every $E$. Using one
+enumeration of it by $S$, all replacements are balanced pullbacks,
+whose masses equal those of their respective originals by the
+marginal identity. Thus \eqref{eq:balanced} yields
+\[
+              E\pre F\quad\Longleftrightarrow\quad\nu(E)\le\nu(F)
+\]
+for arbitrary events. Since $\nu$ is a board law, this proves
+spreadability.\qed

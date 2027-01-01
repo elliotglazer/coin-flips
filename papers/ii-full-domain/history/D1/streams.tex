@@ -1,0 +1,296 @@
+\section{Experiments on a countable stream}\label{sec:streams}
+
+We next establish Theorem~\ref{thm:bias}. We shall need more than
+the ability to decide one bit by a uniform real. A whole Borel
+experiment, including its distribution on arbitrary sets of
+reports, can be transported between descriptions on countable
+streams.
+
+Throughout this section $\lambda$ is a Fubini measure on $\N$.
+Its restriction to coded Borel events is $\beta$. We use Borel
+spaces with given codes, represented as Borel subsets of $T$.
+Finite or countable products used below have explicit enumerations.
+For example, use one-hot sequences to code integers and the
+terminating expansion at dyadic numbers in $[0,1)$.
+We use the coded probability calculus of \cite[Lemma~3.1]{I}.
+In particular the values on cylinders determine a Borel law,
+integration of coded bounded functions against a coded kernel is
+Borel in the parameter, and identities of the resulting codes
+may be checked in the constructible universe relative to the
+supplied real data. None of the total laws or arbitrary events
+will be moved into that model. The elementary cylinder approximation
+used below follows by recursion on a code. Complement the
+approximant for a complement. For a countable union first take
+enough terms to approximate the union in probability and then
+approximate those finitely many terms. Finite output tables can
+always be taken first in a fixed enumeration.
+
+\subsection{Permuting words on a stream}
+Group consecutive bits of $T$ into nonempty finite words, with
+specified lengths. At each level allow a permutation of the
+possible next words depending on the earlier input words. The
+resulting transformations are automorphisms of the rooted tree
+of word prefixes.
+
+\begin{lemma}\label{lem:tree}
+All these automorphisms preserve $\lambda$ on every event.
+\end{lemma}
+\begin{proof}
+Index separate streams by the edges of the tree. At each vertex
+send its child labels to their ranks in the lexicographic ordering
+of the streams on its outgoing edges. Break ties by the fixed word
+order. Almost surely there are no ties anywhere by countable
+additivity and the ordinary two-stream calculation. Applying these
+permutations at the input vertices gives a random tree
+automorphism $g$. Its law is right invariant. In fact for fixed
+$h$ the composite $gh$ uses the streams relabelled by the action
+of $h$ on edges. This is a coordinate permutation.
+
+For independent copies $g,g'$ integrate $\1_A(g(g')^{-1})$ in
+the two orders. Right invariance and left invariance of the inverse
+law show that $g$ and $g^{-1}$ have the same law. Thus the law
+is also left invariant. The image of the zero path under $g$ has
+a law invariant under the entire tree group, in particular under
+addition of any fixed stream. It commutes with $\lambda$ since
+it is a pushforward of $\lambda$. Adding independent paths with
+the two laws and integrating in the two orders shows that the laws
+coincide.
+\end{proof}
+
+\begin{lemma}\label{lem:iso}
+A Borel automorphism modulo null sets of $(T,\beta)$, given with a
+Borel inverse modulo null sets, preserves $\lambda$ on all subsets.
+\end{lemma}
+\begin{proof}
+Write $Y=H(X)$ for an ordinary fair stream $X$ and the given
+map $H$. Fix $\epsilon>0$. Starting at $m_0=0$, take strictly
+increasing lengths $m_i$ and let $W_i$ be the prefix of length
+$m_i$ of $X$ at even $i$ and of $Y$ at odd $i$. There are tables
+\[
+ f_i:2^{m_{i+1}}\to 2^{m_i},\qquad
+ |f_i^{-1}\{u\}|=2^{m_{i+1}-m_i},\qquad
+ \sum_i\Prob\{f_i(W_{i+1})\ne W_i\}<\epsilon .
+\]
+Indeed each target word is readable almost surely from the opposite
+stream. Approximate by a finite table with error below
+$\epsilon 2^{-i-3}$. The predicted distribution has total
+variation distance from the uniform one at most this error.
+Reassign words from overfull to deficient fibers. This changes
+exactly the fraction given by that distance. Take the first
+adequate lengths and tables.
+
+Define bijections $b_i$ of words of length $m_i$, starting with
+the empty word, by letting $b_{i+1}(v)$ be $b_i(f_i(v))$ followed
+by the binary index of $v$ in its fiber. When all predictions hold,
+the words $b_i(W_i)$ are compatible prefixes of one path.
+On the $X$ side take the tree with levels at the even lengths.
+Prescribe $u\mapsto b_i(u)$ wherever all earlier even prefixes of
+$u$ have $b$-images agreeing with the corresponding prefixes of
+$b_i(u)$. The prescriptions are injective at each level and
+include the required parent assignments. Complete the child lists
+at every parent by matching unused words in order. This gives a
+tree automorphism $P$. Use the odd lengths on the $Y$ side,
+adjoining the empty root, to obtain $Q$. Then $PX=QY$ except
+on a Borel event of probability less than $\epsilon$. The same
+is true under $\lambda$. Lemma~\ref{lem:tree} shows that
+$Q^{-1}P$ preserves $\lambda$, so on every event the discrepancy
+for $H$ is at most $\epsilon$. Let $\epsilon$ tend to zero.
+\end{proof}
+
+\subsection{Reports with the same Borel law}
+
+For a Borel probability $\eta$ on a coded subspace of $T$, sample
+it by a Borel function $f$ of a fair stream. One may read a
+uniform number in $[0,1)$, giving the exceptional all-ones stream
+value zero, and successively subdivide the interval by the masses
+of the prefix cylinders. Any exceptional output outside the subspace
+can be replaced by a fixed member. The interval lengths give the
+specified law on cylinders and hence on Borel sets.
+
+\begin{lemma}[Full laws of Borel experiments]\label{lem:transport}
+Define $\bar\eta=f_*\lambda$. This is independent of the chosen
+Borel sampler $f$. Extension commutes with Borel pushforwards, and
+the extension of a product satisfies both section identities for
+all subsets. For any two Borel laws $\eta,\xi$ on the same space,
+\begin{equation}\label{eq:tv}
+ \|\bar\eta-\bar\xi\|_{\tv}=\|\eta-\xi\|_{\tv},\qquad
+ \eta\ll\xi\ \Longrightarrow\ \bar\eta\ll\bar\xi ,
+\end{equation}
+where variation distance is the supremum of absolute differences
+over events in the respective domains.
+\end{lemma}
+\begin{proof}
+We give the conditional sampling argument to specify the codes
+and avoid any selection assumption. Interleave the original input
+with an unused fair stream to obtain $w$, and let $z$ be the output
+of $f$ on the even bits. For each finite word $s$ and output prefix
+cell $B$ of length $n$ define the function
+\[
+ p_{s,n}(z)=\frac{\Prob\{w\in[s],\ z\in B\}}{\eta(B)}
+             \qquad(z\in B,\ \eta(B)>0),
+\]
+using $2^{-|s|}$ on zero cells. Here we use ordinary Borel laws.
+For $j\ge n$ the average of $p_{s,j}$ in each positive length-$n$
+cell is $p_{s,n}$. Consequently
+\begin{equation}\label{eq:mart}
+  \|p_{s,j}-p_{s,n}\|_2^2=\|p_{s,j}\|_2^2-\|p_{s,n}\|_2^2 .
+\end{equation}
+The squared norms increase to a finite limit. Along successive
+least indices at which the gap is less than $2^{-4l}$, the successive
+differences have summable mean absolute values. The subsequence
+converges almost surely and in mean square to a coded $p_s$, with
+a default on failure, and \eqref{eq:mart} gives mean-square
+convergence of the whole sequence.
+
+For every prefix cell $B$,
+$\int_B p_s\dd\eta=\Prob\{w\in[s],\ z\in B\}$.
+Simultaneously for all $s$ we have almost surely
+\[
+ p_{\varnothing}=1,\qquad p_s=p_{s0}+p_{s1},\qquad
+             0\le p_s\le2^{-\lfloor|s|/2\rfloor}.
+\]
+The bound comes from the unused odd bits. Use the fair weights
+where these identities fail. Split $[0,1)$ into nested half-open
+intervals $I_s(z)$ of lengths $p_s(z)$, in child order. For $v$
+uniform and independent of $z$, let $J_f(z,v)$ be the path of
+intervals containing $v$. The reverse map $R_f(z,w)$ is the
+limit of the left endpoints along $w$, with default zero if
+the limit is one. These maps are Borel. Since lengths shrink
+uniformly, $R_f(z,J_f(z,v))=v$. By the integral identities on
+cylinders, $(z,J_f(z,v))$ has the same Borel law as $(z,w)$.
+Thus $J_f(z,R_f(z,w))=w$ almost surely under that law. Also
+the even bits of $J_f(z,v)$ give output $z$ almost surely.
+
+This gives a Borel isomorphism modulo null sets between the enlarged
+input and the product of the report law and a uniform variable.
+For two samplers $f,g$ with the same output law, composing the first
+isomorphism with the inverse of the second identifies the outputs
+on the enlarged streams almost surely. Lemma~\ref{lem:iso}
+preserves the full input law under this change. Discard the unused
+stream to conclude $f_*\lambda=g_*\lambda$ on all events.
+For a Borel pushforward use the composite sampler. For a product
+use samplers on the two disjoint halves and apply \eqref{eq:fub}
+before taking inverse images.
+
+For the last assertions use the reference probability
+$\zeta=(\eta+\xi)/2$. The ratios $\eta(B)/\zeta(B)$ on successive
+prefix cells are bounded by 2. The calculation \eqref{eq:mart}
+gives a nonnegative Borel density $a$ of $\eta$ relative to $\zeta$,
+first on cylinders and hence on all Borel sets. Put $b=2-a$ for
+$\xi$, using versions in $[0,2]$. On the full domain,
+\[
+                        \bar\eta=a\,\bar\zeta,\qquad
+                        \bar\xi=b\,\bar\zeta .
+\]
+Indeed sample a point $Z$ with Borel law $\zeta$ and a separate
+uniform $V$. Output $Z$ if $2V<a(Z)$ and otherwise a new independent
+sample of $\eta$. On Borel sets the output has law $\eta$.
+On all sets the first part gives $a\,\bar\zeta/2$ by the product
+rule just proved, and the second gives $\bar\eta/2$. This proves
+the first formula and the second is identical. The event $a>b$
+realizes the variation distance in both domains. If $\eta\ll\xi$,
+then $a=0$ almost everywhere on the Borel set $b=0$, which gives
+the asserted absolute continuity.
+\end{proof}
+
+\begin{corollary}\label{cor:stream}
+Every Fubini measure on $\N$ passes the column test. For example,
+the law on the circle obtained by reading a binary expansion
+modulo one is rotation invariant on the full power set.
+\end{corollary}
+\begin{proof}
+The two countable output arrays have the same ordinary law by
+independence on finite lists of streams. Apply
+Lemma~\ref{lem:transport} to the arrays as two Borel reports from
+one interleaved input. For the circle, the ordinary distribution
+is length by the dyadic interval calculation. Rotation gives a
+second report with the same Borel law, as seen on intervals.
+\end{proof}
+
+\subsection{Recovering a biased law}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bias}]
+The threshold construction \eqref{eq:threshold} from a fair
+Fubini measure yields a board law on any $S$. Coordinate
+permutations lift to permutations of streams and the two section
+formulas follow by integration over their disjoint blocks.
+For $S=\N$ this law is the extension of $\beta_p$ in
+Lemma~\ref{lem:transport}. In particular at $p=1/2$ it gives
+the original $\lambda$. The endpoints were settled in
+Section~\ref{sec:reflection}.
+
+Let $\nu$ be a board law on $\N$ with $0<p<1$. From one sample
+take countably many disjoint pairs of streams and in each pair
+output 1 if the first stream is lexicographically smaller, and 0
+otherwise. Almost surely
+there is no tie in any pair, since the probability of agreement
+through $r$ positions in one pair is $(p^2+(1-p)^2)^r$.
+Swapping any specified pairs of streams realizes the corresponding
+translation of the answers. Permuting pairs and splitting them
+into blocks also lift. Thus the output law $\lambda$ is a Fubini
+measure on $\N$. If $\nu=\nu_{\lambda',p}$ for another candidate,
+the same Borel comparison applied after thresholding has ordinary
+fair product law. Lemma~\ref{lem:transport} applied with $\lambda'$
+then gives $\lambda=\lambda'$.
+
+For existence fix $\epsilon>0$ and explicit positive integers $d_n$
+with $\sum_n(2\sqrt{d_n})^{-1}<\epsilon$. Use a $\nu$-sample for
+bits $X_{n,i}$, $i<d_n$, and a separate sample to generate
+$\lambda$ as above. From the latter read uniform numbers
+$V_n\in[0,1)$ on disjoint streams, reading the all-ones stream
+as zero. Compare the two sequences
+\[
+     X_{n,\lfloor d_n V_n\rfloor},
+              \qquad\1_{\{V_n<p\}} .
+\]
+Fixing the numbers first, the left sequence has full law $\nu$
+by injection invariance. Fix instead the entire bit array and
+permute the $d_n$ equal subintervals of $[0,1)$ to put successful
+indices first, at each $n$. This Borel map preserves the ordinary
+joint law, hence the full law by Lemma~\ref{lem:transport}. Thus
+the left sequence conditionally has the law of thresholding at
+$p_n=d_n^{-1}\sum_{i<d_n}X_{n,i}$. Use the same $V_n$ to compare
+thresholds $p_n,p$ at fixed array. The probability of any
+discrepancy is at most $\sum_n|p_n-p|$. Integrating gives
+\[
+ \|\nu-\nu_{\lambda,p}\|_{\tv}\le\sum_n\E|p_n-p|
+        \le\sum_n\sqrt{p(1-p)/d_n}<\epsilon .
+\]
+The two integrations commute since both inputs are obtained from
+separate $\nu$-blocks. Arbitrary $\epsilon$ proves equality.
+\end{proof}
+
+\begin{corollary}\label{cor:commute}
+Two fair Fubini laws on $S$ commute exactly when they are equal.
+On countably many positions two board laws of interior biases
+commute exactly when their inducing fair laws coincide. In both
+statements, when commutation fails there is an event whose two
+inner integrals are identically one and identically zero,
+respectively.
+
+For arbitrary $S$ the assertion for interior biases still holds
+among the laws $\nu_{\tau,p}$ with $\tau$ passing the column test.
+Within this class the inducing $\tau$ is unique.
+\end{corollary}
+\begin{proof}
+Different fair laws have an event $A$ of mass one for the first
+and zero for the second by Theorem~\ref{thm:balanced}. Use
+$\{(x,y):x+y\in A\}$. Each section is a translate of $A$.
+Conversely, arbitrary images of the same board law commute.
+
+For the remaining assertions, recover $\tau$ from $\nu_{\tau,p}$
+by the pair comparison used above. On a general $S$ take a pair
+of streams at each position, using a fixed reindexing. The
+composition of thresholding and comparison on one column has
+ordinary fair output by exchange of the two streams and the
+tie estimate. The column test compares it with reading the
+first raw bit, encoding each bit as a constant stream. Thus
+the law of the entire output is $\tau$. This argument also
+works for $S=\N$ by Corollary~\ref{cor:stream}. It proves
+uniqueness, and the separating test for two different fair laws
+pulls back along the two comparison maps.
+\end{proof}
+
+Commutation and singularity can therefore coexist. Different
+biases from the same fair law already give mutually singular
+laws on $\N$. A point mass commutes with every total probability.

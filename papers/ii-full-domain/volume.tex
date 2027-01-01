@@ -1,0 +1,289 @@
+\section{Choice and invariant volume}\label{sec:volume}
+
+Here we need a Fubini measure only on the countable set of
+positions. Write $\mu$ for this probability on all subsets of the
+Cantor group $T=2^\N$. Translation invariance makes a coset
+calculation possible. Commutation of $\mu$ with itself lets us
+discard a well-ordered family of exceptional events at once.
+
+\subsection{The weak partition principle}
+
+The weak partition principle says that if there are both an
+injection and a surjection from $X$ to $Y$, then $X$ and $Y$ are
+equipotent. We separate two of its consequences.
+
+\begin{theorem}\label{thm:wpp}
+If there is a Fubini measure on $\N$, the following two assertions
+cannot both hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every quotient of $T$ injects into $T$.
+\item Every well-ordered family of nonempty sets has a choice function.
+\end{enumerate}
+In particular the weak partition principle fails.
+\end{theorem}
+\begin{proof}
+Suppose (i) and (ii) hold. Write $\theta=h(T)$ for the least ordinal
+that does not inject into $T$. We shall obtain $\theta$ functions
+from $T$ to $T$ whose pairwise coincidence sets are null.
+
+Fix linearly independent vectors $b_{t,n}$ in the group $T$, for
+$t\in T$ and $n\in\N$. Indeed, encode $(t,n)$ by the branch
+$1^n0t$ and take the indicator of its finite prefixes, using
+a fixed enumeration of the binary words. Any finite set of distinct
+branches separates at some level, proving independence. For $A\subseteq T$
+let
+\[
+             H_A=\langle b_{t,n}:t\in A,\ n\in\N\rangle .
+\]
+If $t\in A\setminus B$, the elements $b_{t,n}$ belong to $H_A$
+and are pairwise distinct modulo $H_B$.
+
+For each $\alpha<\theta$ some $A\subseteq T$ codes a well-order of a
+subset of $T$ of type $\alpha$, by coding the domain and relation
+on disjoint parts of $T$. By (i) some $f:T\to T$ has the cosets of
+$H_A$ as its fibers. Apply (ii) to the sets of such \emph{pairs}
+to obtain $(A_\alpha,f_\alpha)_{\alpha<\theta}$. Distinct order types
+give distinct sets $A_\alpha$.
+
+Fix $\alpha\ne\beta$. Exchanging them if necessary, take
+$t\in A_\alpha\setminus A_\beta$. Put
+\[
+                 C_{\alpha\beta}=\{x:f_\alpha(x)=f_\beta(x)\}.
+\]
+The translates $C_{\alpha\beta}+b_{t,n}$ are pairwise disjoint.
+Indeed two points of $C_{\alpha\beta}$ whose difference lies in
+$H_{A_\alpha}$ have the same $f_\alpha$-value, hence the same
+$f_\beta$-value. Their difference belongs to $H_{A_\beta}$.
+Thus $\mu(C_{\alpha\beta})=0$. Lemma~\ref{law:ordinal} makes the
+union of all these coincidence sets null. Any point $x$ outside
+the union gives the impossible injection
+$\alpha\mapsto f_\alpha(x)$ of $\theta$ into $T$.
+
+For completeness, suppose the weak partition principle holds.
+Whenever $X\cong X\sqcup X$ maps onto $Q$, it maps onto $X\sqcup Q$
+and injects into it. Hence $Q$ injects into $X$. This gives (i).
+For (ii) we give the argument explicitly. See also Higasikawa~\cite{Hig}.
+If (ii) fails, take a counterexample $(D_\alpha)_{\alpha<\eta}$
+of least initial ordinal length. Each $B_\beta=\prod_{\alpha<\beta}D_\alpha$
+is nonempty for $\beta<\eta$. Recursively put
+\[
+ \gamma_\beta=h\Bigl(\N\sqcup\bigcup_{\xi<\beta}Z_\xi\Bigr),
+ \qquad Z_\beta=\{\beta\}\times B_\beta\times\gamma_\beta\times\N.
+\]
+The $\gamma_\beta$ increase strictly since $\gamma_\beta$ injects
+into $Z_\beta$. The union $Z$ of the levels absorbs two copies and
+maps onto $\sup_{\beta<\eta}\gamma_\beta$. The preceding observation
+gives an injection of this ordinal into $Z$. Its range meets
+unboundedly many levels, since the levels through $\beta$ cannot
+accommodate $\gamma_{\beta+1}$. Here $\eta$ is an infinite initial
+ordinal and thus a limit. For each $\alpha$ take the first argument
+landing above level $\alpha$ and use the $\alpha$-entry of the
+resulting partial choice function. This contradicts the choice of
+the family.
+\end{proof}
+
+\subsection{Euclidean volume on every set}
+
+\begin{theorem}\label{thm:volume}
+The law $\mu$ induces, in every finite dimension $d\ge1$, a countably
+additive isometry-invariant measure $\Lambda_d$ on $\Pow(\R^d)$
+extending Lebesgue volume on bounded measurable sets. Its restriction to the unit cube is a
+probability. All orders of coordinate integration agree for every
+nonnegative function.
+\end{theorem}
+\begin{proof}
+Read a binary fraction modulo one and let $m$ be its full law on
+$[0,1)$. Write $m_d$ for the law of $d$ such fractions from disjoint
+streams. By Lemma~\ref{lem:transport}, these are the extensions of
+the ordinary uniform probabilities, with both section identities
+on arbitrary events for each splitting of the coordinates. Put
+\[
+ \Lambda_d(E)=\sum_{k\in\mathbb Z^d}m_d\bigl((E-k)\cap[0,1)^d\bigr).
+\]
+Countable additivity follows by summing nonnegative terms.
+The section identities on the tiles give the asserted integration
+formula, first for indicators, then by increasing simple approximation.
+All sums here use specified countable index sets.
+
+By Corollary~\ref{cor:stream}, $m$ is invariant under addition
+modulo one. Splitting a unit interval at the carry shows that
+$\Lambda_1$ is invariant under every real translation. Reflection
+modulo one preserves the ordinary uniform law, hence also $m$ by
+Lemma~\ref{lem:transport}. Thus reflection preserves $\Lambda_1$ as
+well. By integrating first in the moving coordinate we obtain
+invariance of $\Lambda_d$ under translations, coordinate reflections
+and every shear $x_i\mapsto x_i+t x_j$ for $i\ne j$. Each plane
+rotation of angle $\alpha$ with $\cos\alpha\ne-1$ is a product of
+three shears. With $u=\tan(\alpha/2)$ and $v=\sin\alpha$ we have
+\[
+ \begin{pmatrix}1&-u\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\v&1\end{pmatrix}
+ \begin{pmatrix}1&-u\\0&1\end{pmatrix}
+ =
+ \begin{pmatrix}\cos\alpha&-\sin\alpha\\
+                 \sin\alpha&\cos\alpha\end{pmatrix}.
+\]
+A half turn uses two reflections. Successively rotating a unit
+vector onto the first axis and repeating on its orthogonal
+complement reduces every orthogonal matrix to these operations.
+An isometry fixing zero preserves inner products by polarization,
+so its values on the standard basis determine such a matrix. Even an
+isometry between arbitrary nonempty subsets extends to a rigid motion.
+Translate a corresponding pair to zero, map a finite basis of the
+source span to its images and extend orthogonally. Preservation of
+the Gram matrix and norms gives agreement on the entire subset.
+
+On each tile the measure of a box is its ordinary volume. Hence
+the measure of any subset of the tile is at most its Lebesgue
+outer measure, by considering one countable box cover at a time.
+For a Lebesgue measurable set the two outer measures of the set
+and its relative complement sum to one, giving equality on both.
+This proves the assertion for bounded sets. For unbounded sets we
+use the sum over the integer tiles as the convention for volume.
+The boundary of the closed unit cube is null.
+\end{proof}
+
+\begin{corollary}\label{cor:volume-choice}
+A Fubini measure on $\N$ rules out a Banach--Tarski duplication
+of the ball, the Hahn--Banach theorem, and the existence of a
+nonprincipal ultrafilter on $\N$.
+\end{corollary}
+\begin{proof}
+The unit ball has finite positive $\Lambda_3$-measure. A finite
+dissection yielding two copies by rigid motions would double that
+measure while preserving it. For the connection of the other two assertions with duplication,
+see Pawlikowski~\cite{Paw} and~\cite{BT}. We give direct proofs
+using the invariant probability
+$\xi$ obtained by normalizing $\Lambda_3$ on the punctured unit ball
+$B$. Both proofs use that \emph{every} function out of $B$ into
+a Borel space is measurable for $\xi$.
+
+\smallskip
+\noindent\emph{Hahn--Banach.}
+Take rotations $a,b$ with block
+$\frac13\left(\begin{smallmatrix}1&-2\sqrt2\\2\sqrt2&1\end{smallmatrix}\right)$
+on the coordinate planes $(1,2)$ and $(2,3)$ respectively.
+They freely generate a group. To see this, multiply each letter
+$a^{\pm1},b^{\pm1}$ by $3$ and reduce modulo $3$ in the field
+$\mathbb F_3[r]/(r^2-2)$, sending $\sqrt2$ to $r$.
+Each resulting matrix is a column times a row, supported on
+the indicated two coordinates, with factors
+\[
+             (1,\ \pm2r)^{\mathsf T},\qquad(1,\ \mp2r).
+\]
+The middle scalar in the product of two letters is nonzero
+unless they are inverses. For equal letters it is $1-8$, and
+different planes have one common coordinate. Thus a nonempty
+reduced word of length $n$ gives a nonzero product modulo $3$,
+whereas $3^n$ times the identity reduces to zero.
+
+Remove the fixed axes of the countably many nonidentity elements.
+They are null, and the remaining invariant set has free orbits.
+Let $\mathcal O$ be their collection. Hahn--Banach would supply
+a probability charge $q_O$ on each orbit $O$ simultaneously.
+Indeed take the algebraic direct sum of the real spaces
+$\ell^\infty(O)$ for $O\in\mathcal O$, with the sum of the supremum
+norms. On the subspace of orbitwise constants sum the constants.
+This functional has norm one. A norm-one extension restricts on
+each summand to a positive functional of value one on the unit,
+since $0\le f\le1$ gives $\|1-f\|_\infty\le1$. Evaluate it on
+indicators to get $q_O$.
+
+For a point $x\in O$ and letter $s$, let $p_s(x)$ be the
+$q_O$-mass of the component containing $sx$ after cutting the edge
+$\{x,sx\}$ in the orbit tree. At $x$ these four components are
+disjoint, whereas across an edge the two sides are complementary.
+Consequently
+\[
+    \sum_{s\in\{a,a^{-1},b,b^{-1}\}}p_s(x)\le1,\qquad
+                   p_s(x)+p_{s^{-1}}(sx)=1.
+\]
+Integrate the two identities for $s=a,b$. Invariance gives integral
+two for the displayed sum, a contradiction.
+
+\smallskip
+\noindent\emph{A free ultrafilter.}
+We adapt the conjugation in~\cite{BT}. Suppose $\mathcal U$ is
+a free ultrafilter on $\N$. Write $\sim$ for equality on a member
+of $\mathcal U$ and $\{t\}$ for fractional part. Bounded sequences
+have $\mathcal U$-limits by repeated bisection of a closed interval.
+For $r=\sqrt3$ put
+\[
+ h(t)=\lim_{n\to\mathcal U}\{nt\},\qquad
+ e_n(t)=\{nt\}-h(t),\qquad D_n(t)=e_n(rt)-r e_n(t).
+\]
+The carry in adding two fractional parts has two possible values,
+so agrees with its $\mathcal U$-limit on a member of $\mathcal U$.
+Subtracting the limits gives additivity of $e_n$ and thus of
+$D_n$ modulo $\sim$. Also $D_n(rt)\sim 3 e_n(t)-r e_n(rt)=-rD_n(t)$.
+For each $t\ne0$, $D_n(t)$ is eventually nonzero. Indeed, a zero
+forces
+\[
+ r\lfloor nt\rfloor-\lfloor nrt\rfloor=h(rt)-r h(t).
+\]
+Irrationality determines the two integers uniquely if they exist,
+and the first occurs only finitely often.
+
+Set $a=2-r$, $c=2+r$ and $d=1-a^2$. For $i=1,2$ let $R_i$
+be the rotation in coordinates $(i,3)$ with cosine $a$ and sine
+$\sqrt d$. Define
+\[
+ W_n(x)=(D_n(x_1),D_n(x_2),D_n(x_3/\sqrt d)).
+\]
+In coordinates $(x_i,x_3/\sqrt d)$ the rotation has matrix
+$\left(\begin{smallmatrix}a&-d\\1&a\end{smallmatrix}\right)$.
+Thus for fixed $x$ we have $W_n(R_i x)\sim L_i W_n(x)$, where
+$L_i$ fixes the remaining axis and has block
+\[
+                  \begin{pmatrix}c&c^2-1\\1&c\end{pmatrix}
+\]
+on $(i,3)$. Only finitely many additions and the sign change of
+$r$ are used at each $x$. For $x\in B$ the vectors $W_n(x)$ are
+eventually nonzero. Let $w(x)$ be the coordinatewise
+$\mathcal U$-limit of their unit directions, with a fixed unit
+vector at any exceptional terms. Then
+\[
+             w(R_i x)=\frac{L_i w(x)}{\|L_i w(x)\|}.
+\]
+The law $w_*\xi$ on the unit sphere is therefore invariant under
+both normalized linear maps.
+
+Each $L_i$ has three distinct positive eigenvalues
+$1,c+\sqrt{c^2-1},c-\sqrt{c^2-1}$. In an eigenbasis, the ratio
+of the absolute values of any two nonzero components, larger
+eigenvalue first, is multiplied by a fixed $q>1$ under the normalized
+map. The bands $[q^k,q^{k+1})$ for $k\in\mathbb Z$ consequently
+have equal mass, hence zero. Countable additivity concentrates
+$w_*\xi$ on the three eigenlines. But these two triples have no
+line in common. For $L_i$ they are the remaining coordinate axis
+and the spans of $e_3\pm\sqrt{c^2-1}\,e_i$, with $e_j$ the standard
+basis vectors. This is impossible.
+\end{proof}
+
+\subsection{Well-orderable sets of reals}
+
+\begin{theorem}\label{thm:wo-meager}
+If there is a Fubini measure on $\N$, then every well-orderable
+set of reals is meager. In fact there is a fixed meager $F_\sigma$
+set $F\subseteq\R$ such that, for each well-orderable $A\subseteq\R$,
+\[
+              A\subseteq t+F
+     \qquad\text{for $m$-almost every }t\in[0,1),
+\]
+where $m$ is the binary fraction law of Theorem~\ref{thm:volume}.
+\end{theorem}
+\begin{proof}
+Enumerate the rationals as $(q_n)_{n\ge0}$ and let
+\[
+ U_k=\bigcup_{n\ge0}
+       (q_n-2^{-k-n-2},q_n+2^{-k-n-2}),\qquad
+ G=\bigcap_{k\ge1}U_k .
+\]
+Each $U_k$ is dense open and has $\Lambda_1$-measure at most
+$2^{-k}$. Thus $G$ is null and $F=\R\setminus G$ is a countable
+union of closed nowhere dense sets.
+For each $a\in A$, the parameters $t$ with $a\notin t+F$ form
+$(a-G)\cap[0,1)$, an $m$-null set by isometry invariance.
+The law $m$ commutes with itself by pushforward. Apply
+Lemma~\ref{law:ordinal} to the union over $a\in A$.
+\end{proof}

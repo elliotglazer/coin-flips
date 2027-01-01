@@ -1,0 +1,562 @@
+We recall some order calculus. Positivity and cancellation
+give monotonicity, absorption of null sets and closure of the
+null ideal under finite unions. If \(E\pre F\), \(G\pre H\),
+\(E\cap G=F\cap H=\varnothing\), then
+\(E\cup G\pre F\cup H\) by the finite pasting lemma of
+\cite{prog}. We will use the equivalence case. By (P4) and
+(P6), permuting the coordinates of \(x\) by a permutation
+depending arbitrarily on \(y\), with \(y\) unchanged,
+preserves the equivalence class of every event in the
+interleaving. The same holds with \(x,y\) interchanged.
+
+\section{Balanced copies and trial probabilities}\label{sec:trial}
+
+Fix a balanced injection \(k\) and set
+\[
+     E\pre_* F\quad\Longleftrightarrow\quad
+                                      k^*E\pre k^*F .
+\]
+By (P4) this is independent of \(k\). We have
+\(\pre\,\subseteq\,\pre_*\) by (P6) with constant sections.
+The composition \(k\circ j\) is balanced for every injection
+\(j\), so \(\pre_*\) is spreadable. The first three axioms
+follow immediately. For (P5) place the two lifted blocks
+in the two halves, leaving spare positions in both. For
+(P6) put the variable block into one half with infinitely
+many spare positions, and use the whole other half for
+the parameter. Each section is a balanced lift of the
+corresponding original section. Apply (P6) for \(\pre\).
+Thus \(\pre_*\) is a prognostic, of the same bias since
+the balanced lift of a coded Borel event has the same
+Bernoulli probability.
+
+\begin{lemma}\label{lem:trial}
+There is a probability \(\nu\) on \(\Pow(T)\), invariant
+under coordinate injections and satisfying \eqref{eq:fub},
+whose null sets are exactly the \(\pre_*\)-null sets.
+For an array of trials \(z[n]\in T\) on disjoint rows
+partitioning the board, the event
+\begin{equation}\label{eq:trial}
+       \lim_{N\to\infty}\frac1N\sum_{n<N}\ind_E(z[n])=\nu(E)
+\end{equation}
+is conull for \(\pre_*\) for every \(E\subseteq T\).
+\end{lemma}
+\begin{proof}
+We give the trial argument of \cite{base} to specify where
+translation invariance can be omitted. Pull \(\pre_*\)
+back to coded Borel events via the success sequence
+\((\ind_E(z[n]))_n\). This is a prognostic. Indeed row
+permutations lift to coordinate permutations, and row
+interleaving realizes both (P5) and (P6). For (P6)
+one substitutes the actual success sequence of the
+parameter rows. The coded Borel theorem of \cite{prog}
+gives a Bernoulli bias \(\nu(E)\). Its one-trial test
+identifies zero bias with \(\pre_*\)-nullity of \(E\)
+by spreadability. The coded strong law gives
+\eqref{eq:trial}. The biases are unique, so no family of
+choices is needed. Intersecting finitely many conull events
+gives finite additivity and normalization. Applying the same
+coordinate injection inside all rows gives invariance of
+\(\nu\) by spreadability.
+
+Here are details for countable additivity. We use the
+countable union and compression defect lemmas of
+\cite{prog}, applied to \(\pre_*\). Their proofs require
+only (P2), (P3), (P6), and invariance under injections.
+On the full power set the same finite-track proofs apply
+to arbitrary events. In the compression lemma the branches
+may use any supplied countable family of coordinate
+permutations, including permutations of whole rows.
+Indeed the bounded branch lists on the variable track
+give finitely many fixed coordinate permutations, which
+is the only property of the branches used there.
+
+For a partition \((E_i)_{i<\omega}\) of \(T\) label each
+row by the unique index of its part. In \(\omega^\omega\)
+consider the invariant coded Borel set of sequences for
+which every label frequency \(d_i\) exists but
+\(\sum_i d_i<1\). This set admits no probability invariant
+under finite permutations of positions. Otherwise bounded
+convergence gives \(\mathbb E d_i\) equal to the probability
+of label \(i\) in the first position, contradicting
+\(\mathbb E\sum_i d_i<1\). By Nadkarni's theorem
+\cite{Nadkarni} there is a Borel injective orbit map
+on the set with defect meeting every orbit. This use
+is in a choice model containing the Borel code. The
+branch partition, injectivity, and coverage by the
+translates of the defect are coded Borel statements and
+transfer to the interpreted codes.
+
+Lift each branch by the first finite permutation of rows
+realizing it on labels. This is injective since the
+output labels determine the input labels and the
+permutation. Its defect is the inverse image of the
+label defect, since reversing the prescribed permutation
+works on every row array over a point of the range.
+The compression lemma and countable union lemma now show
+that the bad arrays are null for \(\pre_*\). The same
+union lemma gives \eqref{eq:trial} for all \(E_i\)
+simultaneously almost surely. Hence
+\(\sum_i\nu(E_i)=1\), giving countable additivity.
+
+Finally let \(D\) be an arbitrary two-block event.
+For each fixed \(y\) use \eqref{eq:trial} for \(D_y\).
+By (P6) its convergence assertion holds on a jointly
+\(\pre_*\)-conull event, and therefore on a
+\(\nu\)-conull event. For every \(n\), the map
+\((z,y)\mapsto(z[n],y)\) preserves the joint law by
+coordinate injection invariance. Integrating the averages
+and passing to the limit proves the first identity
+in \eqref{eq:fub}. Interchange the blocks for the second.
+For the event \(E=\{x:x(0)=1\}\) the frequency event
+with limit \(p\) is coded Borel and \(\beta_p\)-conull,
+hence \(\pre_*\)-conull. Uniqueness of the conull limit
+gives \(\nu(E)=p\). The section identities and injection
+invariance now give the Bernoulli law of bias \(p\)
+on every finite set of coordinates.
+\end{proof}
+
+We use countable additivity with supplied sequences. For
+example, bounded convergence on a full power set follows
+by considering the decreasing tail error sets at each
+rational tolerance. All coded probability arguments below
+may be made in \(L[r]\) for one real coding their data.
+A Borel set identity transfers by emptiness of the
+coded differences, and a probability calculation transfers
+by recursion on the codes.
+\section{Uniform paths and fair Fubini probabilities}\label{sec:tree}
+
+Here and in the next section, a Fubini probability
+\(\tau\) on \(\omega\) has the fair marginal. Functions
+of disjoint subarrays of a sample have the full section
+identities with one another. In particular one may
+interchange two integrations against laws obtained as
+pushforwards of \(\tau\). This assertion uses
+\eqref{eq:fub} before the pushforwards.
+
+\begin{lemma}\label{lem:uniform}
+Let \(U_i\) be nonempty finite sets with specified
+enumerations. There is a probability on all subsets of
+\(\prod_i U_i\), obtained from \(\tau\), invariant under
+every automorphism of the tree of finite initial words.
+It agrees with every pushforward of \(\tau\) invariant
+under the product of the cyclic shifts of the \(U_i\).
+In particular if \(U_i=2^{l_i}\), \(1\le l_i<\omega\),
+the original \(\tau\), grouped into words of these lengths,
+is invariant under all such tree automorphisms.
+\end{lemma}
+\begin{proof}
+Index independent streams by the edges of the tree.
+At a vertex \(u\), send its child labels to their ranks
+in the lexicographic order of the respective streams.
+Use a default on ties. Ties are absent almost surely at
+all vertices by countable additivity. The permutations
+so obtained specify a random tree automorphism \(g\),
+by applying the permutation at the original vertex to
+the next input letter. Its law \(\rho\) is right invariant.
+For a fixed tree automorphism \(h\), computing \(gh\)
+just relabels the edges by \(h\) before taking ranks,
+and this relabeling preserves the law.
+
+The inverse law is left invariant. Integrate
+\(\ind_A(uv)\) against \(\rho\) in \(u\) and the inverse
+law in \(v\). Both are pushforwards of \(\tau\), so the
+two iterated integrals agree. They give the two laws
+of \(A\), proving left invariance of \(\rho\) as well.
+Apply \(g\) to the first path in the specified
+enumerations. Its law is invariant under all tree
+automorphisms. For uniqueness under cyclic shifts,
+view paths as the product of the cyclic groups.
+Two invariant pushforward laws agree by the same double
+integration applied to \(\ind_A(u+v)\).
+For binary words use instead the product of the bitwise
+addition groups. Both the random path law and the
+grouped \(\tau\) are invariant under these translations.
+This proves the last assertion without assuming invariance
+of \(\tau\) under binary addition with carries.
+\end{proof}
+
+We record an approximation argument for use with coded
+Borel experiments. It is a one-stream version of the
+alternating prediction argument in \cite{gas}.
+
+\begin{lemma}\label{lem:iso}
+Every coded Borel map preserving fair Bernoulli probability
+and having a coded Borel inverse modulo null sets preserves
+\(\tau\) on all events.
+\end{lemma}
+\begin{proof}
+Let \(Y=H(X)\), with \(X\) a fair Borel sample, and fix
+\(\epsilon>0\). We may use the specified Borel inverse
+off a coded null set. Choose lengths
+\(0=m_0<m_1<\cdots\), and let \(W_i\) be the prefix of
+length \(m_i\) of \(X\) for even \(i\) and of \(Y\)
+for odd \(i\). There are maps
+\[
+     f_i:2^{m_{i+1}}\longrightarrow 2^{m_i},
+     \qquad |f_i^{-1}\{u\}|=2^{m_{i+1}-m_i}
+\]
+with \(\sum_i\Pr\{f_i(W_{i+1})\ne W_i\}<\epsilon\).
+Indeed each finite prefix on one side is readable almost
+surely from the whole other side. Approximate by a finite
+table, with error less than \(\epsilon\,2^{-i-3}\).
+Its output distribution differs from the required uniform
+distribution by at most that error in total variation.
+Move words from overfull to underfull fibers to balance
+the table. The fraction moved is exactly that distance.
+The choices of length and table can always be the first
+meeting the bound.
+
+Define bijections \(b_i:2^{m_i}\to 2^{m_i}\) recursively,
+starting at the empty word. For each \(v\) set
+\(b_{i+1}(v)\) equal to \(b_i(f_i(v))\) followed by the
+binary index of \(v\) within its fiber. On the event
+where all predictions hold, the words \(b_i(W_i)\)
+are prefixes of one path.
+
+For the even lengths there is a tree automorphism
+\(P\), grouping the bits by those lengths, which sends
+\(X\) to this path whenever all predictions hold. At
+each level prescribe \(u\mapsto b_i(u)\) on those
+words whose earlier even prefixes have \(b\)-images
+equal to the corresponding prefixes of \(b_i(u)\).
+These prescriptions are injective and respect their
+parents. Complete the bijection of children at each
+parent by matching the remaining lists in order.
+Use the odd lengths with the empty root appended to
+obtain \(Q\) on the \(Y\) side. It follows that
+\[
+                       H(X)=Q^{-1}P(X)
+\]
+except on a coded Borel set of probability less than
+\(\epsilon\). The exceptional set has the same probability
+for \(\tau\). Both tree automorphisms preserve \(\tau\)
+by Lemma~\ref{lem:uniform}, so the discrepancy on any
+test is at most \(\epsilon\). Let \(\epsilon\) tend to zero.
+\end{proof}
+\section{Changing the bias}\label{sec:tv}
+
+Fix a Fubini probability \(\tau\) on \(\omega\).
+We use standard Borel spaces with supplied codes. For
+a coded Borel probability \(\rho\) on \(Y\) take a Borel
+map \(f:T\to Y\) with \(f_*\beta=\rho\), for instance by
+coding in \([0,1]\) and using a quantile. Put
+\(\bar\rho=f_*\tau\). Total variation is the supremum
+over events of the absolute difference.
+
+\begin{lemma}\label{lem:law}
+The following hold in ZF.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(f_*\beta=g_*\beta\) then \(f_*\tau=g_*\tau\).
+\item For Borel probabilities \(\rho,\eta\) on the same
+space,
+\[
+ \|\bar\rho-\bar\eta\|_{\tv}=\|\rho-\eta\|_{\tv}.
+\]
+If \(\rho\ll\eta\), then \(\bar\rho\ll\bar\eta\).
+\item The extension of a product satisfies both section
+formulas on all subsets. The extension commutes with
+pushforward by any Borel map.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i) add one unused independent stream to the input
+of each map. The map \((x,u)\mapsto f(x)\) now has
+atomless conditional probabilities over almost every
+output, since the second stream is free. Disintegrate
+over the output in a choice model containing the joint
+code \cite{Kallenberg}. Code the input pair by a Borel
+injection into \([0,1]\). Its conditional distribution
+function evaluated at the code is uniform given the output,
+and the conditional quantile recovers the code almost
+surely. The distribution function and quantile are Borel
+in the output and the argument, using rational cuts.
+This gives a Borel isomorphism modulo null sets with the
+product of the output law and uniform probability.
+Do the same for \(g\). Composing the two isomorphisms
+gives an automorphism modulo null sets of the fair input
+pair identifying the two outputs. The Borel identities
+and null exceptions transfer. Apply Lemma~\ref{lem:iso}
+after interleaving, then discard the unused stream.
+
+For (ii) couple \(\rho,\eta\) by putting their common
+part on the diagonal and coupling the two residuals by
+their normalized product, omitting this step if the residuals
+vanish. The common part has density the minimum of the two
+densities with respect to \(\rho+\eta\). Sample the Borel
+coupling by one stream. Its marginals on arbitrary events
+are the claimed extensions by (i), and the disagreement
+probability is a Borel calculation. This gives the upper
+bound. The reverse bound follows by restriction.
+
+If \(\rho\ll\eta\), truncate its density at \(n\) and
+normalize, for sufficiently large \(n\), to get \(\rho_n\).
+Each \(\rho_n\) is obtained by rejection sampling from
+\(\eta\) with a bounded density, using a supplied countable
+array of independent candidates and uniform variables.
+Every candidate has total law \(\bar\eta\). The event of
+never accepting is Borel null. Hence every \(\bar\eta\)-null
+set is \(\bar\rho_n\)-null. Total variation convergence
+proves the assertion for \(\bar\rho\).
+
+The pushforward assertion is immediate from (i). For
+products, use a separate stream for each input and apply
+the two full section identities for \(\tau\).
+\end{proof}
+
+Thus \(\nu_{\tau,p}=\overline{\beta_p}\), it is
+invariant under coordinate injections, and its numerical
+order is a prognostic by the product and section identities.
+
+\begin{proposition}\label{prop:bias}
+Let \(\lambda\) be any countably additive probability
+on \(\Pow(T)\) invariant under coordinate injections
+and satisfying \eqref{eq:fub}, with bit probability
+\(0<p<1\). There is exactly one Fubini probability
+\(\tau\) on \(\omega\) with \(\lambda=\nu_{\tau,p}\).
+\end{proposition}
+\begin{proof}
+The finite-dimensional distributions of \(\lambda\)
+are Bernoulli by the section identities. From a
+\(\lambda\)-sample take countably many disjoint pairs
+of streams. In each pair record which stream is
+lexicographically smaller, using a default on a tie.
+The ties have probability zero even after taking the
+countable union. The resulting law \(\tau\) is invariant
+under translations because swapping a prescribed set
+of pairs is a coordinate permutation. It is spreadable,
+and it satisfies both section identities by splitting
+the pairs into two blocks. Thus it is a Fubini probability.
+If \(\lambda=\nu_{\tau',p}\) for any other candidate
+\(\tau'\), this Borel experiment applied to the threshold
+samples has Borel law \(\beta\). Lemma~\ref{lem:law}(i)
+with \(\tau'\) identifies its full law with \(\tau'\).
+This proves uniqueness.
+
+For existence, fix \(\epsilon>0\) and positive integers
+\(d_n\) with \(\sum_n(2\sqrt{d_n})^{-1}<\epsilon\).
+Use one \(\lambda\)-sample for bits \(X_{n,i}\) with
+\(i<d_n\), and independently use \(\tau\)-streams to
+supply uniform numbers \(U_n\in[0,1)\). We may integrate
+in either order for all events since \(\tau\) itself is
+obtained from \(\lambda\). Compare
+\[
+       X_{n,\lfloor d_n U_n\rfloor}
+                  \qquad\text{and}\qquad
+                  \ind_{\{U_n<p\}} .
+\]
+The left sequence has law \(\lambda\) by first fixing
+the uniforms and using an injection. Now fix the entire
+bit array. Permuting the \(d_n\) equal subintervals
+of each \(U_n\) to put the successful labels first
+preserves their joint full law by Lemma~\ref{lem:law}.
+Thus the conditional law of the left sequence is the
+law of thresholding the uniforms at
+\(p_n=d_n^{-1}\sum_{i<d_n}X_{n,i}\).
+Couple this last sequence with the right sequence by
+the same uniforms. The probability of any discrepancy
+is at most \(\sum_n |p_n-p|\). Averaging gives
+\[
+   \|\lambda-\nu_{\tau,p}\|_{\tv}
+       \le \sum_n\mathbb E |p_n-p|
+       \le \sum_n\sqrt{p(1-p)/d_n}<\epsilon .
+\]
+Here the coupling after fixing the array is used only
+to bound the difference on each test. Since \(\epsilon\)
+was arbitrary, the two full laws coincide.
+\end{proof}
+
+In particular the trial law of Lemma~\ref{lem:trial}
+at a nondegenerate bias is one of these laws. If \(p=0\)
+or \(1\), the complement of the constant sequence is a
+coded Borel null event for the original order. Positivity
+and cancellation then give the point-mass order.
+
+\section{Recovering comparisons}\label{sec:match}
+
+\begin{proposition}\label{prop:eq}
+If \(\nu(E)=\nu(F)\), then \(E\eqv F\).
+\end{proposition}
+\begin{proof}
+Use the action of Lemma~\ref{lem:mix}. Let \(r=\nu(E)=\nu(F)\).
+There is an equivariant map to a standard Borel
+\(\Gamma\)-space,
+\[
+ \varphi(x)=
+ \left(\Pi^{-1}x,\,
+ \big(\ind_E(T_{b^{-1}}x),\ind_F(T_{b^{-1}}x)\big)_{b\in\Gamma}\right)
+ \in K=T\times(2^2)^\Gamma ,
+\]
+where the first factor has the unconjugated shift action.
+The two original events are inverse images of coordinate
+events \(\widehat E,\widehat F\). The map need not be
+Borel on the original cube. Restrict its pushforward of
+\(\nu\) to Borel sets of \(K\), obtaining an invariant
+Borel probability \(\lambda\).
+
+For the Borel matching argument, work in \(L[r_0]\) for
+a real \(r_0\) coding \(\lambda\), the action, the coordinate
+events and the subsequence of Lemma~\ref{lem:mix}.
+The squared norms in that lemma can now be read on
+the factor. Their convergence is a numerical statement
+about these codes. Only a coded Borel matching and the
+measure of its defect will be needed back in the universe.
+
+Use Borel ergodic decomposition
+\(\lambda=\int\lambda_s\,d\eta(s)\), with invariant
+component map \(b_0:K\to S\) and \(\lambda_s\) concentrated
+on \(b_0^{-1}\{s\}\) for almost every \(s\)
+\cite[Theorem 5.12]{Kechris}. For \(D=E,F\) invariance
+and Jensen's inequality give
+\[
+ \int |\lambda_s(\widehat D)-r|^2\,d\eta(s)
+ \le \left\|\frac1n\sum_{k<n}
+         (\ind_{\widehat D}-r)\circ a^k\right\|^2_{L^2(\lambda)} .
+\]
+Hence both component masses are \(r\) almost everywhere.
+The first coordinate of \(\varphi\) has Borel law \(\beta_p\).
+Every nonidentity shift moves infinitely many disjoint
+pairs of positions, so its fixed point set is null.
+Restrict to the invariant Borel part \(D_0\) with trivial
+stabilizers, of full mass in almost every component. These
+components are atomless since every orbit is infinite.
+
+There is a Borel partition \(R_0,R_1\) of \(D_0\), exchanged
+by \(\sigma\), such that almost every component satisfies
+\[
+ \lambda_s(R_i)=1/2,\qquad
+ \lambda_s(R_i\cap\widehat E)=
+ \lambda_s(R_i\cap\widehat F)=r/2 .
+\]
+To see this, take the lexicographically first point from
+each \(\sigma\)-pair and divide the selector into the sixteen
+cells describing membership of the two points in the two
+events. In each cell bisect its \(\lambda_s\)-mass by the
+median of a fixed Borel injection into \([0,1]\). The
+median may be taken by a rational infimum at \(s=b_0(z)\),
+so all choices are Borel. Assign the two halves opposite
+colors and give the partner of each selected point the
+opposite color. Atomlessness gives the stated masses.
+
+There is a single finite symmetric \(Q\subseteq\Gamma\)
+containing the identity such that on each of these
+ergodic components
+\begin{equation}\label{eq:expand}
+        \lambda_s(QY)\ge\min\{8\lambda_s(Y),15/16\}.
+\end{equation}
+Indeed take the symmetric average on a finite Kazhdan set,
+made lazy by averaging with the identity. Its norm on the
+mean-zero spaces is bounded by a common constant less than
+one, by the squared displacement inequality. Take a power
+with squared norm at most \(1/256\), and let \(Q\) be the
+support of the resulting average. Cauchy--Schwarz on the
+averaged indicator gives the lower bound
+\(u/(u+(1-u)/256)\) for \(u=\lambda_s(Y)\), which implies
+\eqref{eq:expand}.
+
+Fix \(i=0,1\) and use labelled copies of
+\[
+ D_i'=R_{1-i}\cup(R_i\cap\widehat E),\qquad
+ D_i''=R_{1-i}\cup(R_i\cap\widehat F).
+\]
+They have the same component mass \(d=(1+r)/2\ge1/2\).
+Either set together with its \(\sigma\)-translate covers
+\(D_0\). Join the two copies using the finite set
+\(W=\{1,\sigma\}Q\cup Q\{1,\sigma\}\). For a subset \(Y\)
+of either side, its neighborhood on the other side has
+mass at least \(\lambda_s(QY)/2\) by the covering property.
+If \(\lambda_s(QY)\ge15/16\), then the neighborhood has
+mass at least \(d-1/16>d/2\), since \(Q\subseteq W\).
+Otherwise it has mass at least \(2\lambda_s(Y)\).
+This gives the bipartite expansion hypothesis of
+\cite[Theorem 3.3]{GMP}.
+
+Use the same Borel matching on all these components.
+In fact the Borel sequence eliminating successively longer
+augmenting paths in \cite[Lemma 3.1]{GMP} uses only the
+finite Borel graph. Its eventual matching is almost perfect
+for every probability satisfying the expansion hypothesis,
+by the proof of their Theorem 3.3. One may equally work on
+two copies of \(K\) with the additional interchange of the
+copies. Integrating gives a \(\lambda\)-null unmatched set.
+The Borel matching identities and the
+measure of the unmatched set transfer back to the
+original universe.
+
+Partition the matched sources by the first element of \(W\)
+realizing their match. Pull back by \(\varphi\). Equivariance
+carries the whole fiber over a matched point bijectively to
+the whole fiber over its partner. Thus (P4) and finite
+pasting equate the matched parts. The unmatched inverse
+images are \(\nu\)-null and hence prognostically null by
+\eqref{eq:nullhyp}. Cancelling the common inverse
+image of \(R_{1-i}\) gives equivalence on the \(i\)-th part.
+Paste the two parts and absorb the null complement of the
+inverse image of \(D_0\).
+\end{proof}
+
+\begin{proposition}\label{prop:reconstruct}
+Under \eqref{eq:nullhyp} the original order is the numerical
+order of \(\nu\).
+\end{proposition}
+\begin{proof}
+For any event \(C\) and \(0\le t\le\nu(C)\), some subset of
+\(C\) has mass \(t\). Indeed the cumulative mass of \(C\)
+along a fixed Borel injection into \([0,1]\) is continuous
+since singletons have mass zero. If \(\nu(E)\le\nu(F)\),
+cut such a subset out of \(F\) with mass \(\nu(E)\) and
+use Proposition~\ref{prop:eq} and monotonicity.
+
+No event of positive mass can be prognostically null.
+Otherwise cut from it a subset of the same mass as a
+positive Borel cylinder, using for example \(p^n\) with
+\(n\) sufficiently large. Proposition~\ref{prop:eq}
+contradicts the known order on the Borel sets. Now if
+\(E\pre F\) and \(\nu(E)>\nu(F)\), cut \(E'\subset E\)
+of mass \(\nu(F)\). Then \(E\pre F\eqv E'\) makes
+\(E\setminus E'\) prognostically null, a contradiction.
+\end{proof}
+
+
+\begin{proposition}\label{prop:dimension}
+Suppose that on the family of \(\mu\)-null sets the
+original relation is the intersection of a well-ordered
+family of total preorders. Then the original relation is
+spreadable.
+\end{proposition}
+\begin{proof}
+First, any well-ordered union of \(\mu\)-null sets is
+null. Otherwise take the first initial segment with union
+of positive measure. It has limit length. On its union,
+give each point the least index covering it. For each
+fixed rank the points of smaller or equal rank form a
+null set. By the full section identities neither of two
+independent points of the union can have rank at most
+the other, outside a set of product measure zero.
+This contradicts positivity of the square of the union.
+
+Let \(N,N_0,B\) be as in the preceding proof and set
+\(C_y=(N_0)_y\). Write \(\pre_\alpha\) for the supplied
+total preorders. For each \(\alpha\),
+\[
+       \mu\{z:C_y\pre_\alpha C_z\}>0
+                      \quad\text{for almost every }y.
+\]
+Indeed on the square of the exceptional set either comparison
+has measure zero by Fubini, whereas their union is the
+square. Take a sequence of independent samples \(Y_n\) on
+countably many coordinate blocks. For each fixed \(\alpha\)
+and almost every \(y\), the probability of never obtaining
+\(C_y\pre_\alpha C_{Y_n}\) is zero. Interchanging the
+sequence and \(y\) by Fubini, and using the well-ordered
+union assertion for the sample space, choose one sequence
+\((y_n)\) working for every \(\alpha\) and almost every \(y\)
+simultaneously. The set \(C=\bigcup_n C_{y_n}\) has measure
+zero. As each preorder extends the original order, we have
+\(C_y\pre_\alpha C\) for every \(\alpha\) off the common
+exception, hence \(C_y\pre C\) there. The exceptional
+parameter cylinder and the cylinder over \(C\) are both
+prognostically null. Conglomerability and absorption yield
+nullity of \(N\), as required.
+\end{proof}
+

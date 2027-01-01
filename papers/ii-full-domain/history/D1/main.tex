@@ -1,0 +1,85 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Full-domain prognostics and Fubini measures},
+ pdfsubject={Qualitative probability, countable additivity and choice}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Om}{\Omega}
+\newcommand{\pre}{\preccurlyeq}
+\newcommand{\eqv}{\equiv}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Symfin}{\operatorname{Sym}_{\mathrm{fin}}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\Null}{\mathcal N}
+\newcommand{\KK}{\mathbb F_8}
+\newcommand{\restr}{\mathord{\upharpoonright}}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\title{Full-domain prognostics and Fubini measures}
+\author{}
+\date{}
+\begin{document}
+\begin{abstract}
+We study comparisons of arbitrary events in an infinite binary
+experiment. Every prognostic determines a countably additive law
+by repeating each event on separate rows. This law represents exactly
+the comparisons made on copies with a spare block of coordinates.
+Consequently spreadable prognostics correspond to permutation-invariant
+probabilities satisfying the full Fubini identities. Distinct such
+laws are mutually singular, and each is recovered from its null ideal.
+On countably many coordinates spreadability is equivalent to
+comparability of every pair of events. For each interior bias the
+orders so obtained are parametrized by the fair Fubini measures.
+We also prove the comparability criterion on arbitrary boards with
+translation symmetry, and isolate the possible obstruction for
+general biases. We prove a sharp two-exponent inequality for noisy observations
+of entire boards. A Fubini measure on the real positions precludes
+maximal orthonormal families in the $L^2$ space of any point-null
+total probability on the reals. The arguments work in $\ZF$.
+\end{abstract}
+\maketitle
+\input{statements}
+\input{trials}
+\input{matching}
+\input{reflection}
+\input{streams}
+\input{columns}
+\input{observations}
+\input{noise}
+\input{applications}
+\begin{thebibliography}{9}
+\bibitem{I}
+\emph{Borel prognostics and Bernoulli probability}, v1.0.0 (2026),
+\url{https://github.com/elliotglazer/coin-flips/tree/v1.0.0}.
+\bibitem{law:Glazer}
+E.~Glazer, \emph{A choiceless box game paradox},
+arXiv:2211.10474v1 (2022), \S4, Lemma~1 and \S5, Proposition~2,
+\url{https://arxiv.org/abs/2211.10474v1}.
+\end{thebibliography}
+\end{document}

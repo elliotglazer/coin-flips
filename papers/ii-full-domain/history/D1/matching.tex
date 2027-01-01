@@ -1,0 +1,338 @@
+\section{A finite matching relative to invariant sets}\label{sec:matching}
+
+We give one comparison argument for several actions on boards.
+It uses only finite partitions in the preorder. The auxiliary
+probability will pay for the unmatched sets, so its null events must
+be null in the order to which the argument is applied. Our actions
+need not be ergodic. Three explicitly given finite subgroups will
+provide expansion relative to the invariant sets.
+
+\subsection{Averaging over three finite groups}
+Put $K=\KK=\mathbb F_2[d]/(d^3+d+1)$, a field since the cubic
+has no root in $\mathbb F_2$. In $\mathrm{SL}_3(K[t])$ let
+\[
+ U_1=I+K e_{12},\qquad U_2=I+K e_{23},\qquad
+ U_3=I+tK e_{31},\qquad \Gamma=\langle U_1,U_2,U_3\rangle .
+\]
+Here $e_{ij}$ is the matrix unit. The group is explicitly countable
+by words in the generators. Write $\sigma=I+e_{12}$ and
+\begin{equation}\label{eq:h}
+ h=(I+e_{12})(I+e_{23})(I+te_{31})=
+ \begin{pmatrix}1+t&1&1\\t&1&1\\t&0&1\end{pmatrix}.
+\end{equation}
+The characteristic polynomial of $h$ is $(z+1)^3+tz^2$. No root
+is a root of unity, since $t$ would be algebraic over $K$.
+Equivalently, for each $n>0$ the polynomial has no common factor
+with $z^n-1$ over $K(t)$, as one sees by splitting $z^n-1$ in a
+finite extension of $K$. Thus $h^j-h^k$ is nonsingular over $K(t)$
+for $j\ne k$ nonnegative, and $h$ has infinite order.
+
+Consider any action of $\Gamma$ preserving a total probability $m$.
+Write $P_i$ for the average on functions over $U_i$ and set
+$A=(P_1+P_2+P_3)/3$. The $P_i$ are orthogonal projections by the
+finite group identities. All inner products below may be computed
+on bounded real functions modulo equality almost everywhere.
+
+\begin{lemma}\label{lem:gap}
+For $d_0=(1-2/\sqrt8)/3>0$ we have
+\[
+    \|(1-A)v\|_2^2\ge d_0\langle v,(1-A)v\rangle .
+\]
+\end{lemma}
+\begin{proof}
+Each pair of subgroups generates a finite group. For two successive
+matrix positions in cyclic order the commutator of elements of
+parameters $a,b$ is in the remaining position of the path of length
+two and has parameter $ab$. There is one factor of $t$ there when
+the pair includes $U_3$. This commutator subgroup is central, and the
+three parameters give all $8^3$ different products in a fixed order.
+
+Let $P,Q$ be the two averaging projections. Restrict to the
+finite-dimensional span of the translates of $v$ under the pair
+group. Split it into simultaneous eigenspaces of the central
+involutions by their commuting projections $(1\pm z)/2$. On the
+trivial central character the projections $P,Q$ commute. On any
+other character, $P g P=0$ for each nonidentity element $g$ of
+the second subgroup. Indeed conjugation by elements of the first
+subgroup leaves the compression unchanged and runs through all
+central multipliers of $g$, whose signs sum to zero. Therefore
+\[
+              PQP=P/8,\qquad QPQ=Q/8
+\]
+on this summand.
+
+Put $c=1/\sqrt8$. If $(u_j)$ is an orthonormal basis of the range
+of $P$ there, $(Qu_j/c)$ is one for the range of $Q$ by the two
+identities. The cross inner products are $c\delta_{ij}$. The two
+families thus give mutually orthogonal two-planes. In each plane the
+ranges of $1-P$ and $1-Q$ are lines whose unit vectors have inner
+product of absolute value $c$. On the orthogonal remainder both
+complements act as the identity. The commuting case gives a
+nonnegative cross term. Summing by Cauchy--Schwarz, we obtain
+\[
+ \langle(1-P)v,(1-Q)v\rangle
+       \ge -c\|(1-P)v\|_2\|(1-Q)v\|_2 .
+\]
+Expand $\|\sum_i(1-P_i)v\|_2^2$ and use $2ab\le a^2+b^2$.
+The result is at least $(1-2c)\sum_i\|(1-P_i)v\|_2^2$,
+which gives the stated inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:conditional}
+For bounded functions $f$ the limit $Jf=\lim_n A^nf$ exists almost
+everywhere and in mean square. It has an invariant version and
+agrees in integral with $f$ on every invariant set. For a fixed
+finite symmetric $Q\subseteq\Gamma$ containing the identity, independent
+of the action, one has for every event $Y$, almost everywhere,
+\begin{equation}\label{eq:expansion}
+       J\1_{QY}\ \ge\ \min\{8J\1_Y,15/16\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $D(v)=\langle v,(1-A)v\rangle$. Positivity of $A$ applied to
+$(1-A)v$ and Lemma~\ref{lem:gap} give
+\[
+ D(Av)\le D(v)-\|(1-A)v\|_2^2\le (1-d_0)D(v).
+\]
+Also $\|(1-A)v\|_2^2\le D(v)\le\|v\|_2^2$ by averaging the three
+projections. With $\rho=\sqrt{1-d_0}$ the successive differences
+of $A^nf$ have norms bounded by $\rho^n\|f\|_2$. Their absolute
+values have summable integrals, proving almost sure convergence.
+Bounded convergence gives mean-square convergence. Each
+$(1-P_i)A^nf$ tends to zero in mean square, hence the limit
+is fixed almost surely by each generator. For example
+$\sum_{g\in U_i}\|gf-f\|_2^2=2|U_i|\|(1-P_i)f\|_2^2$.
+Put the limit equal to zero on the saturation of the null set
+of failures, using the given enumeration of $\Gamma$.
+Every average preserves the integral on an invariant set, so
+the limit does also.
+
+These integral identities determine the invariant function
+uniquely almost everywhere by testing where two such functions
+are ordered strictly. Thus $J$ is positive, linear, commutes with
+multiplication by bounded invariant functions, and preserves bounded
+increasing limits. Also $J(gf)=Jf$ for $g\in\Gamma$.
+All these identities are understood almost everywhere. In particular
+$J\1_Y$ gives a conditional mass, which we denote by $[Y]$.
+Only supplied countable lists of identities will be used together.
+
+Summing the difference estimates from $n$ on, with $f-Jf$ in
+place of $f$, bounds $\|A^nf-Jf\|_2$ by
+$\rho^n(1-\rho)^{-1}\|f-Jf\|_2$. The same bound holds with both
+norm integrals restricted to any invariant set. Choose $n$ so
+the coefficient is at most $1/16$, and take $Q$ to be the words
+of length at most $n$ in the three subgroups. With $u=[Y]$ the
+restricted estimates and the invariant integral identity give
+\[
+  J\big((A^n\1_Y)^2\big)\le u^2+u(1-u)/256.
+\]
+Indeed the inequality holds in integral on every invariant set,
+and both sides are invariant. As $A^n\1_Y$ vanishes off $QY$,
+conditional Cauchy--Schwarz gives
+$u^2\le[QY]J((A^n\1_Y)^2)$. This follows by applying $J$ to
+the squares of $A^n\1_Y-r\1_{QY}$ for rational $r$.
+For $u>0$, the lower bound $u/(u+(1-u)/256)$ is at least $8u$
+when $u\le1/16$ and at least $256/271$ otherwise.
+\end{proof}
+
+\subsection{Matching with conditional masses}
+
+A \emph{marker} is a map $b$ from the probability space to $T$
+such that on an invariant conull part $D_0$ the values $b(gx)$,
+$g\in\Gamma$, are pairwise distinct. It orders each orbit and
+also gives
+\begin{equation}\label{eq:markers}
+        \max_{s\in 2^n}[b^{-1}([s])]\longrightarrow 0
+             \qquad\text{almost everywhere},
+\end{equation}
+where $[s]$ inside $b^{-1}$ denotes a prefix cylinder. Indeed for
+the first $k$ distinct elements $g_i$ in the enumeration, let
+$D_n$ say that two of $b(g_i x)$ agree through length $n$.
+For any $s\in 2^n$ we have
+\[
+   \sum_{i<k}\1_{[s]}(b(g_i x))\le1+k\1_{D_n}(x).
+\]
+Apply $J$. The maximum in \eqref{eq:markers} is at most
+$1/k+[D_n]$, and $[D_n]\downarrow0$ almost everywhere since
+$D_n$ decrease to a null set. Let $k$ increase. This uses only a
+specified countable list of identities. We work on $D_0$ below.
+
+\begin{lemma}\label{lem:matching}
+Let $B,C\subseteq D_0$ have the same conditional mass $d\ge1/2$
+almost everywhere and suppose
+$B\cup\sigma B=C\cup\sigma C=D_0$. There is a matching between
+the two sets, missing only $m$-null subsets, which uses a fixed
+finite list of elements of $\Gamma$.
+\end{lemma}
+\begin{proof}
+Take $Q$ from Lemma~\ref{lem:conditional} and $H=\{1,\sigma\}$.
+Join two labelled copies of $B,C$ using the finite symmetric
+list $W=HQ\cup QH$. For $Y$ in either side and opposite side $C'$
+the conditional mass of its neighborhood satisfies
+\[
+ [N(Y)]\ \ge\ [HQY\cap C']\ \ge\ [QY]/2 .
+\]
+Indeed $QY$ is covered by $C'$ and $\sigma C'$, and the part in
+the latter may be moved into $C'$ by $\sigma$. If $[QY]\ge15/16$
+we also have $[N(Y)]\ge d-1/16>d/2$. By \eqref{eq:expansion},
+almost everywhere either $[N(Y)]>d/2$ or $[N(Y)]\ge2[Y]$.
+
+We detail the augmenting-path argument of \cite[\S7]{I} for
+conditional masses. Starting with the empty matching $M_0$, obtain
+$M_{i+1}$ from $M_i$ by eliminating augmenting paths of lengths
+at most $2i+1$. Here an augmenting path begins and ends at unmatched
+vertices on opposite sides, alternates unmatched and matched edges,
+and has no repeated vertex. Color all simple candidate paths of
+these lengths, starting each at its $B$-endpoint, so that
+conflicting paths receive different colors.
+Use the sequence of markers with side labels along the path, encoded
+as a binary stream with its length. Paths sharing a vertex are in
+the same orbit and hence distinguished by this code. A path has
+only finitely many conflicts by local finiteness, so the shortest
+prefix distinguishing it from them is a color from a countable list.
+
+Visit each color infinitely often in a fixed schedule. At each
+visit flip all currently augmenting paths of that color. The paths
+are disjoint, and each flip adds two new matched endpoints while
+retaining all previously matched vertices. Each edge changes only
+finitely often, since every change uses a new endpoint within a
+fixed finite ball. The eventual matching $M_{i+1}$ has no short
+augmenting path, by stabilization near each candidate and recurrence
+of its color.
+
+The unmatched sets on either side in $M_i$ have common conditional
+mass $u_i$, since matching pieces move by finitely many group
+elements. The set of vertices on either side changed in constructing
+$M_{i+1}$ has conditional mass at most $(i+1)u_i$. In fact the
+newly matched starting points at distinct visits are disjoint
+subsets of the initial unmatched set. Partition them at each visit
+by their path words in $W$, using first representatives. Each vertex
+position along a fixed word is a measure-preserving translate of
+its starting point, also for conditional mass.
+
+For $i\ge1$ direct nonmatching edges from $B$ to $C$ and matching
+edges back. From the unmatched vertices in $B$ form the sets
+$B_j,C_j$ reachable in at most $2j,2j+1$ steps respectively.
+Then $C_j=N(B_j)$, since a matching neighbor of a reached
+$B$-vertex already lies on a path to it. For $j<i$, $C_j$ is
+entirely matched, so $[B_{j+1}]=u_i+[C_j]$. Reverse the directions
+and start from unmatched vertices in $C$ for the analogous estimate.
+Let $k=\lfloor(i-1)/2\rfloor$. The two sets reached on the $B$ side
+at distances at most $2k$ forward and $2k+1$ backward are disjoint.
+An intersection would give an augmenting path of length at most
+$4k+1\le2i-1$ after deleting loops. At least one of the two
+conditional masses is at most $d/2$ at each point outside a null set.
+In the forward case $[C_j]\le d/2$ for $j<k$ by the recurrence,
+and in the backward case the reverse odd stages through $k$ have
+this bound by nesting. The corresponding growth estimate doubles
+the even-stage mass at least $k$ times. Thus $u_i\le d\,2^{-k}$.
+
+All conditional identities here are used on the countably many
+stages and reachable sets of a specified construction. In particular
+the changes have summable ordinary masses and the unmatched
+masses tend to zero. Edges present at every sufficiently late stage
+therefore give the desired matching.
+\end{proof}
+
+\begin{proposition}[Recovering equality]\label{prop:equal}
+Suppose a prognostic makes all $m$-null events null, and each
+element of the action above preserves equivalence classes of
+events. If there is a marker and $[E]=[F]$ almost everywhere, then
+$E\eqv F$.
+\end{proposition}
+\begin{proof}
+We first show that any event $L$ can be bisected in conditional
+mass. At level $n$ take the longest initial list of marker cylinders
+of length $n$ in lexicographic order whose intersections with $L$
+have total conditional mass at most $[L]/2$. The list is determined
+by invariant functions and may vary between orbits. The union of the
+corresponding parts of $L$ has the indicated conditional mass by
+partitioning according to the finitely many possible lists.
+The selected parts increase with $n$ outside a fixed null set,
+since each cylinder splits into its two children. The shortfall
+is bounded by the largest conditional cylinder mass. By \eqref{eq:markers} and
+continuity the union gives a bisection.
+
+Choose the point with smaller marker on each $\sigma$-pair of
+$D_0$. Partition the selector into the sixteen cells specified by
+\[
+       (\1_E(x),\1_F(x),\1_E(\sigma x),\1_F(\sigma x)).
+\]
+Bisect each cell and assign its halves opposite colors, reversing
+the colors at the partners. The resulting parts $R_0,R_1$ are
+exchanged by $\sigma$ and each has conditional mass $1/2$.
+If the first and third bits of a cell are $a,c$, it contributes
+$(a+c)/2$ times its conditional mass to $[R_i\cap E]$.
+Consequently $[R_i\cap E]=[E]/2$ and $[R_i\cap F]=[F]/2$.
+Apply Lemma~\ref{lem:matching} to
+\[
+    R_{1-i}\cup(R_i\cap E),\qquad R_{1-i}\cup(R_i\cap F).
+\]
+These have equal conditional mass at least $1/2$ and satisfy the
+covering condition. The matching gives equivalence by finite
+pasting over the first implementing group elements and absorption
+of the unmatched null sets. Cancel $R_{1-i}$, paste for $i=0,1$
+and absorb the complement of $D_0$.
+\end{proof}
+
+We shall often check a conditional mass by a sequence of averages.
+If $\|n^{-1}\sum_{j<n} f\circ h^j-c\|_2\to0$ along a subsequence,
+then $Jf=c$ almost everywhere, for the integral on any invariant set
+is unchanged by averaging. In particular, for a bounded
+observable whose shifts have zero covariance outside a finite
+list of lags, expansion of the square gives variance $O(1/n)$.
+
+\subsection{Applying the matching to rows}
+
+\begin{proof}[Proof of Theorem~\ref{thm:balanced}]
+Use the trial law of $\pre_*$. Suppose $\nu(E)=\nu(F)$. Index the
+rows by $\Gamma$ and mark each row by the pair of membership bits
+in $E,F$. Under $\nu$ these letters have independent finite lists
+with a common distribution, by Proposition~\ref{prop:trial}. If
+only one letter has positive probability then $E,F$ agree almost
+surely and are equivalent under $\pre_*$. Otherwise use the action
+of $\Gamma$ by left shifts of whole rows. The sequence of letters,
+encoded by successive pairs of bits, is a marker. Indeed each
+nonidentity shift moves infinitely many disjoint pairs of rows,
+obtained successively by skipping the finitely many used indices
+and their inverse images. Equality of the letters on all these pairs
+has probability zero. This also gives separation of all translates
+by a countable union.
+
+The two events on the identity row have equal constant conditional
+masses by the average test, since distinct powers of $h$ read
+independent rows. Proposition~\ref{prop:equal} applies to
+$\pre_*$ by \eqref{eq:trialnull}. Spreadability of $\pre_*$ now
+gives $E\eqv_* F$, with $\eqv_*$ denoting mutual comparison in
+$\pre_*$.
+
+If $\nu$ takes a value strictly between zero and one, repeat an
+event with that value on countably many rows. The success sequence
+has null singletons by the finite distributions. Reading the sequence
+as a ternary fraction with digits 0 and 2 gives a real variable $Z$
+with null level sets. For any event $H$, the function
+$t\mapsto\nu(H\cap\{Z\le t\})$ is continuous by countable additivity,
+and ranges from 0 to $\nu(H)$. Thus if $\nu(E)\le\nu(F)$ we can cut
+a subset of $F$ of mass $\nu(E)$, giving $E\pre_* F$.
+If also $F\pre_* E$ the discarded part must be null by cancellation,
+so its mass is zero. If $\nu$ takes only the values zero and one,
+absorption of null events gives the numerical order directly.
+This proves \eqref{eq:balanced} and the comparison implication
+since $\pre\,\subseteq\,\pre_*$.
+
+Conversely $\pre_\nu$ is a spreadable prognostic for any board law.
+The first four axioms and spreadability follow from additivity,
+normalization and invariance. The rectangle identity in
+\eqref{eq:fub} gives (P5) for events supported on the two blocks,
+and integration gives (P6). A spreadable order equals its derived
+order. Uniqueness and the assertion about nested ideals follow
+from Proposition~\ref{prop:trial}. For uniqueness even among other
+representing probabilities, in the nontrivial-valued case cut the
+space into $n$ pieces each of $\nu$-mass $1/n$. Any probability
+representing this same weak comparison order must assign them
+equal masses, hence mass $1/n$ apiece. Comparison of any event
+with their finite unions determines its mass by all rational cuts.
+If all values are zero or one, equivalences with the empty or full
+event already determine the values. Finally the construction
+preserves translation symmetry in both directions.
+\end{proof}

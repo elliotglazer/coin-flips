@@ -1,0 +1,139 @@
+\section{Two sufficient conditions}
+
+Put $T=2^\omega$ and $X=2^T$. Addition is coordinatewise
+modulo two. A \emph{Fubini measure on $T$} is a countably
+additive probability $\mu$ on $\Pow(X)$ invariant under
+translations and coordinate permutations and satisfying
+both Fubini identities for every $D\subseteq X^2$.
+Explicitly, on splitting the coordinates into two copies
+of $T$, we have
+\[
+  \mu\{x:(x_0,x_1)\in D\}=
+     \int\mu(D_u)\,d\mu(u)=\int\mu(D^v)\,d\mu(v).
+\]
+The marginal on a countable stream is denoted by $\tau$.
+It is a probability on \emph{all} subsets of $T$. Its
+finite coordinates are independent fair bits.
+
+We record the conventions on reindexing. Any injection
+$T\to T$ preserves the law of the sampled board. Compose
+first with the inclusion into one half. The resulting map
+from a copy of $T$ on one half extends to a permutation,
+as both complements have size $|T|$. Thus any array of
+positions supplied with an injection into $T$ has an
+unambiguous law. To compare two enumerations first move
+both into a half. To integrate functions of two disjoint
+subarrays, place them in separate halves, reserving room
+for unused coordinates. We will use this for full
+power-set events throughout.
+
+Let $z=(z_i)_{i\in T}$ be the array of streams obtained by
+indexing the bits by $T\times\omega$. Put
+\[
+       p=\PP\{\exists i\in T\quad z_i=0^\omega\},
+       \qquad
+       \Balg=\Pow(T)/\Null_\tau ,
+\]
+where $\Null_\tau$ denotes the ideal of $\tau$-null sets.
+Splitting the row indices in two gives $1-p=(1-p)^2$,
+so $p$ is zero or one. Autonomous completeness, which
+declares a union of null events on specified pairwise
+disjoint supports null, implies $p=0$.
+
+\begin{theorem}\label{th:main}
+Assume $\ZF$ and a Fubini measure on $T$. Suppose at least one of the
+following conditions holds.
+\begin{enumerate}
+\item $p=0$,
+\item there is no surjection from $T$ onto $\Balg$.
+\end{enumerate}
+Let $I$ embed into $T$ and let $j_i:T\to T$ be an injection
+for each $i\in I$, supplied as a family. For $\mu$-almost
+every $x$,
+\[
+                 x[j_i[T]]=\{0,1\}
+                              \qquad\text{for every }i\in I .
+\]
+The second hypothesis follows from $\CPP$, the assertion
+that every equivalence on $T$ is the kernel of a map
+from $T$ to $T$.
+\end{theorem}
+
+\begin{corollary}\label{cor:bern}
+Under either hypothesis a random subset of the real line
+is almost surely Bernstein. In particular this holds
+under autonomous completeness alone in addition to the
+Fubini axioms, and also under $\CPP$ alone in addition
+to the Fubini axioms.
+\end{corollary}
+\begin{proof}
+Use a fixed bijection of the line with $T$. Every nonempty
+perfect subset $P$ of the line has a real code, for example
+the list of rational basic intervals meeting $P$. There
+is a uniform injection of $T$ into $P$. Start with the
+first bounded rational interval meeting $P$. At each
+successor step take the first pair of rational intervals
+meeting $P$ whose closures are disjoint, lie inside the
+parent interval and have lengths at most $2^{-n}$ at
+level $n$. Such pairs exist since $P$ has no isolated
+points. Nested closures give the desired injection. Apply
+the theorem to this family. Both colours meet every
+nonempty perfect set, which is the Bernstein property.
+\end{proof}
+
+The two alternatives arise in the symmetric models of
+\cite{F,N}. In the first the measure satisfies autonomous
+completeness. In the second $p=1$ and $\CPP$ holds.
+No properties of either construction are needed in the
+proofs below.
+
+\section{Keeping disjoint samples when $p=0$}
+
+If $p=0$, then for any array of disjoint streams indexed
+by a set embeddable into $T$, none equals its prescribed
+word almost surely. This follows by a single translation
+of the whole array and restriction. A prescription may
+also have a smaller domain. In particular this statement
+requires no simultaneous choices of words from nonempty sets.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} when $p=0$]
+Independently of $x$, sample disjoint streams $z_{i,n}$
+for $i\in I$ and $n<\omega$. Write
+\[
+                         t_{i,n}=j_i(z_{i,n}).
+\]
+Retain row $i$ if all its points are distinct and none
+occurs in any other row. Denote the set of retained
+indices by $R(z)$.
+
+For \emph{each fixed} $i$,
+\begin{equation}\label{eq:keep}
+                       \PP_z(i\in R(z))=1.
+\end{equation}
+Repetitions within the row have probability zero by the
+ordinary two-stream calculation and a countable union.
+Freeze the whole row. For a fixed $n$ and every $l\ne i$,
+$m<\omega$, a collision $j_l(z_{l,m})=t_{i,n}$ requires
+$z_{l,m}$ to equal the unique inverse of $t_{i,n}$ under
+$j_l$, if it exists. The preceding translation observation
+excludes all these collisions at once. Take the countable
+union over $n$ and integrate back over the frozen row.
+
+Now fix $z$. The sequences $(x(t_{i,n}))_{n<\omega}$ for
+$i\in R(z)$ use disjoint coordinates of $x$. The probability
+that any is all zero or all one is zero. Thus
+\[
+ \PP_{z,x}\{\exists i\in R(z)\quad
+             x\text{ is constant on }j_i[T]\}=0.
+\]
+On the other hand, for any fixed $x$ constant on at least
+one $j_i[T]$, the inner probability in $z$ is one, by
+\eqref{eq:keep} for any one witness. Interchanging the two
+integrals proves the assertion.
+\end{proof}
+
+One must discard rows \emph{before} applying the zero-row
+hypothesis to the board. We never assert that almost surely
+all rows are retained. Neither do we choose a witnessing
+index as a function of a bad board.
+

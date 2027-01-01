@@ -1,0 +1,199 @@
+\section{Null events and translation symmetry}\label{sec:reflection}
+
+We now return to the original prognostic. We call
+$\Null_\nu\subseteq\I$ \emph{null reflection}. The reverse inclusion
+always holds. Even before null reflection, every balanced copy of
+a $\nu$-null event is prognostically null. Thus (P6) can be used with
+a $\nu$-almost sure comparison of sections. Remove the exceptional
+parameter cylinder from both events, apply (P6), and absorb the
+removed pieces.
+
+\begin{lemma}\label{law:ordinal}
+If a total probability $\nu$ on $Y$ commutes with itself, its null ideal
+is closed under well-ordered unions. Every ordinal-valued function
+is concentrated on a countable set of values.
+\end{lemma}
+\begin{proof}
+Take the shortest positive initial union of a proposed counterexample.
+Its length is a limit since adjoining a null set preserves nullity.
+Normalize on that union, preserving commutation by restriction. The
+first covering index now has every lower or equal segment null.
+Strict inequality between the ranks of two samples has iterated
+integrals zero and one. This is impossible. For the last assertion,
+each fiber outside the positive atoms of the image law is null.
+The values with mass at least $1/n$ are finite with their natural
+order, so the atoms have a countable listing.
+\end{proof}
+
+\begin{proposition}\label{prop:antichain}
+Suppose null reflection fails. Let $I$ be any infinite well-ordered
+set for which $I\times S$ embeds in $S$. There is a $\nu$-null
+event $H$ and a family $(H_i)_{i\in I}$ of subsets of $H$ such that
+\begin{equation}\label{eq:irredundant}
+                  H_i\not\pre\bigcup_{j\ne i}H_j .
+\end{equation}
+Thus $J\mapsto\bigcup_{i\in J}H_i$ embeds $(\Pow(I),\subseteq)$
+into the preorder below $H$. In particular there is a sequence
+of pairwise incomparable events in $\Null_\nu\setminus\I$.
+\end{proposition}
+\begin{proof}
+Take $N\in\Null_\nu\setminus\I$. By \eqref{eq:fub} its sections
+have mass zero almost everywhere. Replace positive-mass sections
+by the empty event and denote the resulting sections by $A_y$.
+The change lies in a prognostically null parameter cylinder.
+Draw a full array $Y=(Y_{i,n})$ of rows on $I\times\N$, using
+$I\times\N\times S\hookrightarrow S$. For every fixed array
+\[
+       W(Y)=\bigcup_{i,n} A_{Y_{i,n}}
+\]
+is $\nu$-null by Lemma~\ref{law:ordinal}. Put
+$q(y)=\Prob_Y\{A_y\pre W(Y)\}$ and $Z=\{y:q(y)=0\}$.
+
+Suppose $\nu(Z)=0$. Take countably many independent copies of
+this whole array. For each $y\notin Z$ the probability of missing
+a union dominating $A_y$ on the first $m$ copies is $(1-q(y))^m$,
+which tends to zero. Apply the section identities between these
+arrays and a fresh $y$ to obtain one realization for which almost
+every $A_y$ is dominated by some such union. The union of all
+these countably many unions is $\nu$-null. Almost-everywhere
+conglomerability puts the modified event below its balanced
+cylinder, a contradiction.
+
+Hence $\nu(Z)>0$. In each batch $i$ let $z_i$ be its first hit
+of $Z$, using a fixed default on failure. All batches succeed
+simultaneously almost surely, by the geometric bound for one batch
+and Lemma~\ref{law:ordinal} applied to the array law, which
+commutes with itself by pullback. For fixed $i$ and $y\in Z$,
+\[
+ \Prob\left\{ A_y\pre\bigcup_{\substack{j\in I\setminus\{i\}\\ n\in\N}} A_{Y_{j,n}}\right\}=0
+\]
+by containment in the event defining $q(y)$. The union in this
+display uses only the other batches. Integrate over them first,
+then over batch $i$, substituting $z_i$ for $y$ on success.
+Thus almost surely $A_{z_i}$ is not dominated by that union.
+Remove the well-ordered union of these exceptions over $i$ and
+fix a successful array. Take $H=W(Y)$ and $H_i=A_{z_i}$.
+Monotonicity gives \eqref{eq:irredundant} and proves both
+directions of the embedding assertion by considering an index
+in the difference of two subsets. Take $I=\N$ for the last claim.
+\end{proof}
+
+\begin{corollary}\label{cor:dimension}
+Suppose the restriction of $\pre$ to $\Null_\nu$ is the
+intersection of a well-ordered family of total preorders.
+Then null reflection holds.
+\end{corollary}
+\begin{proof}
+Suppose there is a defect $N$ and use the modified sections $A_y$
+in the proof above. For every preorder $\pre_\alpha$ in the family,
+\[
+       \nu\{z:A_y\pre_\alpha A_z\}>0
+                         \qquad\text{for almost every }y.
+\]
+Otherwise on the square of the positive exceptional set either
+direction of comparison would have zero measure, contradicting
+totality. For fixed $\alpha$ and almost every $y$, some member
+of a countable sequence of independent rows will therefore give
+a dominating section almost surely in $\pre_\alpha$. The failure
+set is null on the joint space of $y$ and the sequence. Take
+the well-ordered union of these failures and apply the section
+identities. One sequence works for all $\alpha$ simultaneously
+for almost every $y$. The union of its sections is $\nu$-null.
+It dominates each of them in every $\pre_\alpha$ by monotonicity
+of the original preorder. Thus it dominates almost every $A_y$
+in the intersection, and the same cylinder contradiction applies.
+\end{proof}
+
+The equivalence of (i) and (ii) in Theorem~\ref{thm:criterion}
+follows from Theorem~\ref{thm:balanced}, and (ii) implies (iii),
+which implies (iv). Proposition~\ref{prop:antichain} gives the
+implication from (iv) to (v). Conversely, (v) makes all trial-null
+events equivalent to each other, which gives (iv). The proof of (iii) implying (i)
+in Appendix~\ref{sec:totality} uses only the results through this
+proposition. Here and in Section~\ref{sec:columns} we go from (v)
+to (ii) in the cases stated. It suffices to show that
+$\nu(E)=\nu(F)$ implies $E\eqv F$. The cutting argument at the
+end of Section~\ref{sec:matching} then gives all weak comparisons,
+and the other inclusion is already known.
+
+\subsection{An affine action}
+Suppose the prognostic is translation invariant. Its trial law is
+a Fubini measure by the balanced construction. The following
+observation uses the full section identities. On any finite power
+of the board, a surjective additive endomorphism $L$ preserves the
+joint probability $m$. Indeed $L_*m$ is translation invariant by
+surjectivity. Integrating $\1_B(x+Ly)$ against two copies of $m$
+in the two orders gives $m(B)$ and $L_*m(B)$.
+
+Write $V=K^{\mathbb Z\times S}$ for $K=\KK$. Using three bits
+per field element in the polynomial basis, identify $\Om$ with
+$V^3$ by a coordinate bijection. Let $t$ act by bilateral shift.
+Every nonzero scalar polynomial $P(t)$ acts surjectively on $V$.
+After removing a power of $t$, prescribe zero values on a consecutive
+interval of length $\deg P$ and solve the recurrence in the two
+directions. The leading and constant coefficients are nonzero,
+and the same recursion works at every $s\in S$. The adjugate
+identity now gives surjectivity for any square polynomial matrix
+with nonzero determinant.
+
+Each elementary generator of $\Gamma$ on $V^3$ preserves the
+prognostic class of every event. It translates one block by a
+function of the others, which is allowed by (P6) in both directions
+after fixing the other blocks. The same calculation with
+\eqref{eq:fub} gives preservation of the law. Thus for any $a\in V^3$
+we can use the action
+\[
+                   T_gx=a+g(x+a)\qquad(g\in\Gamma).
+\]
+The three field coordinates along $\mathbb Z\times\{s_0\}$ for one
+fixed $s_0\in S$ give a binary marker $b(x)$ in a fixed enumeration.
+For $g\ne1$, equality $b(T_gx)=b(x)$ requires a nonzero row of
+$g-I$ to vanish on that line of $x+a$. Its output is a fair field
+stream in distribution. Indeed the row maps onto a full $V$ by
+the scalar argument. More directly, on any finite list of output
+positions all values are equiprobable by translating the inputs
+by solutions of the row equation. The zero stream therefore has
+probability zero. Invariance and countability give marker
+separation simultaneously for all group elements.
+
+\begin{proposition}\label{prop:translation}
+For a translation-invariant prognostic, null reflection implies
+$\pre\,=\,\pre_\nu$.
+\end{proposition}
+\begin{proof}
+Let $\nu(E)=\nu(F)$. For any bounded centered $f$ the random choice
+of $a$ gives
+\begin{equation}\label{eq:affine}
+ \int\left\|n^{-1}\sum_{k<n}f\circ T_{h^k}\right\|_2^2\dd\nu(a)
+                      =\frac{\|f\|_2^2}{n}.
+\end{equation}
+Indeed for independent $x,a$ the pair $u=x+a,a$ has the same
+joint law. For $k\ne l$ the map
+\[
+        (u,a)\longmapsto (a+h^k u,a+h^l u)
+\]
+is a surjective additive endomorphism, by \eqref{eq:h} and the
+adjugate argument. The two outputs have the full joint law, so
+the cross term vanishes. The $n$ diagonal terms give
+\eqref{eq:affine}.
+
+Sum \eqref{eq:affine} along $n=2^j$ for the centered indicators
+of $E,F$. For almost every $a$ the two norms tend to zero,
+so $[E]=[F]$ by the average test. Fix such an $a$. The marker
+already separates the orbit points.
+Apply Proposition~\ref{prop:equal} and the cutting argument.
+\end{proof}
+
+If the trial law is a point mass, null reflection likewise gives
+the numerical order by absorption of null sets. On $S=\N$ one
+can dispense with null reflection at the two endpoint biases.
+Indeed the restriction of the original prognostic to coded Borel
+sets is a prognostic there. Its Bernoulli bias agrees with the
+trial bias, since in the Borel order each event is equivalent to
+its even copy and balanced comparisons determine the one-bit
+probability. More explicitly, \eqref{eq:balanced} and the Borel
+spreadability identify that order with $\pre_\nu$ on Borel sets.
+The latter is the Bernoulli order of the trial bias by finite
+distributions and coded uniqueness. The complement of the constant
+board at an endpoint is therefore prognostically null, and every
+event is equivalent to its intersection with that singleton.

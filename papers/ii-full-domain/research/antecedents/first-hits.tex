@@ -1,0 +1,76 @@
+\section{The problem}
+
+Write $K=2^T$ with addition modulo two. Identify a subset of $T$ with
+its indicator, put $e_t=\{t\}$ and let $D=\Fin(T)$ be the group of
+finite subsets of $T$. For $N\subseteq K$ write $\sat N=N+D$.
+
+\begin{definition}
+A \emph{Fubini measure} on $T$ is a countably additive probability
+$\mu$ on $\Pow(K)$ invariant under all translations and all coordinate
+permutations, with the following property. On splitting $T$ by its
+first bit and identifying each half with $T$, the two resulting fields
+have law $\mu$ and their joint law satisfies both Fubini identities
+for every subset of $K^2$.
+\end{definition}
+
+An event is supported on a set of coordinates if its membership
+depends only on the bits there. \emph{Autonomous completeness}
+($\Auc$) asserts that a family of null events with specified pairwise
+disjoint supports has null union. \emph{Robustness of randomness}
+($\RR$) asserts that $\mu(\sat N)=0$ whenever $\mu(N)=0$.
+It is equivalent to the same assertion with just one bit allowed to
+change, by iteration and countable additivity.
+
+\begin{theorem}\label{main}
+Assume $\Auc$. For every additive subgroup $H\le K$,
+\[
+                   \mu(H)=0\quad\Longrightarrow\quad\mu(H+D)=0 .
+\]
+For every homomorphism $\pi:K\to G$ to a group
+whose underlying set is a surjective image of $T$, the saturation of any null inverse
+image $\pi^{-1}(B)$ is null.
+\end{theorem}
+
+No selection of a finite change at each point of $H+D$ is needed.
+We will also prove a version for events whose traces on finite-change
+classes have few possible shapes. The question for an arbitrary null
+event remains open here.
+
+We work in $\ZF$. A \emph{real image} is a surjective image of $T$.
+We call a set $J$ \emph{small} if there is no surjection $J\to T$.
+In particular, $T$ itself is a real image and is not small.
+
+\subsection*{Independent samples}
+For $I$ with a specified injection into $T$ let $\mu_I$ denote the
+marginal on $2^I$. The law on a countably infinite sequence of distinct
+coins is denoted by $\tau$. It is diffuse, since each prescribed
+initial word of length $n$ has probability $2^{-n}$.
+Here and below diffuse means that singletons have measure zero.
+
+We recall why we have the same marginal on every copy
+of $I$, and both orders of integration for disjoint subarrays.
+Use two copies of the whole field given by the split. A bijection
+between coordinate sets in the different copies can be implemented
+by the permutation that exchanges corresponding positions and fixes
+the others. This proves independence of the embedding. To compute
+the joint law on two disjoint sets in one copy, exchange the second
+set with its copy in the other field. Apply the split law there.
+This proves both integration formulas, and iteration gives the
+finite product assertions we use. A field can likewise supply an
+array of whole fields indexed by $T$ or $\omega$, using fixed
+bijections of their coordinate products with $T$. Infinite arrays
+always have these marginal laws.
+
+A \emph{sampled law} is the distribution of a specified function of
+a field. Its restriction to a positive event, normalized, is again
+sampled. Use the first success among countably many independent
+trials, with a fixed default on the null failure event. The Fubini
+identities above pass to functions of separate inputs.
+Every sampled law annihilates well-ordered unions of null sets.
+Indeed, at the first initial segment with positive union, restrict to
+the union and assign to each point the first index covering it.
+Every lower or equal segment of this rank has probability zero.
+Comparing the ranks of two independent points by strict inequality
+gives incompatible iterated integrals.
+
+
