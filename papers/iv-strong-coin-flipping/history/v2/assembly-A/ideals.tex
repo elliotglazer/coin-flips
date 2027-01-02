@@ -1,0 +1,430 @@
+\subsection{Translation-invariant ideals of null events}\label{id:section}
+
+Consider three events. All the coins in a fixed countably infinite
+set come up heads, all those in a fixed set of size \(\omega_1\)
+come up heads, or every coin on the board comes up heads. All
+three events have probability zero. They can be distinguished by
+how many bits one must prescribe before the event can have positive
+probability.
+
+Work in \(\ZF+\SCFA(F)\) with \(F\) a sufficiently large fixed
+finite fragment of \(\ZFC\). We use Corollary~\ref{cor:level}
+and include two more applications of
+Theorem~\ref{th:presentations}(a) below. Let \(v\) be the
+prescribed law on \(K=2^T\), where \(T=2^\omega\).
+By Theorem~\ref{c:classifier}(a),
+\[
+  h(T)=\Theta=\kappa^+,\qquad
+  \kappa=\max\{\eta:\eta\text{ is a cardinal and }\eta\into T\}.
+\]
+Here and below ordinals called cardinals are initial ordinals.
+Real codes for countable ordinals give a surjection from \(T\)
+onto \(\omega_1\), so \(\omega_1\le\kappa\). The set \(T\) is
+not well-orderable. Its countable marginal is point-null, and
+the null ideal of that marginal is closed under well-ordered
+unions by pulling back to \(K\).
+
+For each infinite cardinal \(\lambda\le\Theta\), write
+\(|W|<\lambda\) if \(W\) injects into an ordinal below \(\lambda\).
+Use the overwrites \(x[p]\) from Section~\ref{c:sec:game}.
+For \(E\subseteq K\) put
+\[
+ \begin{aligned}
+ E[p]&=\{x:x[p]\in E\},\\
+ E^{[<\lambda]}&=\{x:\exists y\in E\ (|x\sym y|<\lambda)\},\\
+ \I_\lambda&=\{E\subseteq K:v(E[p])=0
+          \text{ for every }p\in 2^W,\ W\subseteq T,\ |W|<\lambda\}.
+ \end{aligned}
+\]
+We identify boards with sets of ones. Thus \(E^{[<\lambda]}\)
+is the union of the \(E[p]\) in the definition. At the last
+level write
+\[
+       \I_{\R}=\I_\Theta,\qquad E^{[<\Theta]}=E^{\mathrm{wo}} .
+\]
+The allowed domains there are precisely the well-orderable
+subsets of \(T\). At the first level \(\I_\omega\) is the full
+null ideal. Indeed the empty assignment tests \(E\) itself, and
+for finite \(W\) each \(E[p]\) lies in the union of the finitely
+many translates of \(E\) by masks supported on \(W\).
+In particular \(\I_{\omega_1}\) tests all countable overwrites.
+
+Each \(\I_\lambda\) is an ideal by inverse images and is
+translation-invariant by the identity
+\[
+           x[p]+h=(x+h)[p+(h\res W)]
+           \qquad (p\in 2^W,\ h\in K).
+\]
+
+\begin{proposition}[The all-heads test]\label{id:cylinders}
+For \(D\subseteq T\) and \(b\in 2^D\), put
+\(C_b=\{x:x\res D=b\}\). Then
+\[
+     C_b\notin\I_\lambda \quad\Longleftrightarrow\quad
+              |D|<\lambda.
+\]
+Consequently all the ideals contain the singletons, and
+\(\I_\rho\subsetneq\I_\lambda\) for
+\(\omega\le\lambda<\rho\le\Theta\).
+\end{proposition}
+\begin{proof}
+When \(|D|<\lambda\), the overwrite \(b\) gives \(C_b[b]=K\).
+Otherwise every allowed \(W\) leaves infinitely many sites in
+\(D\setminus W\), since adjoining finitely many points to a set
+of size below \(\lambda\) keeps its size below \(\lambda\).
+For each \(n\) the probability of matching the prescribed bits on
+\(n\) such sites is \(2^{-n}\). Thus \(v(C_b[p])=0\) for each
+\(p\in 2^W\). Take \(D=T\) for singletons. For strictness, take
+\(|D|=\lambda\), which is possible since \(\lambda<\Theta\).
+\end{proof}
+
+In particular the three opening events belong respectively to
+\(\I_\omega\setminus\I_{\omega_1}\),
+\(\I_{\omega_1}\setminus\I_{\omega_2}\) and \(\I_{\R}\).
+The index records a threshold for prescriptions. It assigns no
+new numerical value to a null event.
+
+\begin{proposition}[Chains of events]\label{id:chain}
+Every \(\I_\lambda\) is a chain-ideal, that is, it is closed
+under unions of families linearly ordered by inclusion. In fact
+for each nonempty such family \(\mathcal C\),
+\[
+ v\left(\left(\bigcup\mathcal C\right)^{[<\lambda]}\right)
+       =\sup_{E\in\mathcal C}v(E^{[<\lambda]}).
+\]
+\end{proposition}
+\begin{proof}
+We recall the chain argument of \cite{PaperII}. For a nonempty
+chain \(\mathcal A\), put \(s=\sup_{A\in\mathcal A}v(A)\).
+Fix \(\epsilon>0\), choose \(A\in\mathcal A\) with
+\(v(A)>s-\epsilon\), and let \(B=(\bigcup\mathcal A)\setminus A\).
+On \(B\) write \(x\pre y\) if every member of \(\mathcal A\)
+containing \(y\) contains \(x\). Any two points are comparable.
+For fixed \(y\in B\), take a member containing \(y\). It includes
+\(A\), so the lower section of \(y\) in \(B\) has measure at
+most \(\epsilon\). The relation and its converse cover \(B^2\).
+Self-commutation gives \(v(B)^2\le 2\epsilon v(B)\), whence
+\(v(\bigcup\mathcal A)=s\) on letting \(\epsilon\) decrease to zero.
+Apply this identity to the chain of saturations for the displayed
+formula and to the chain of inverse images for each fixed \(p\)
+for the ideal assertion. Both operations commute with arbitrary unions.
+The empty union is harmless.
+\end{proof}
+
+This argument uses only the Fubini law. It also gives closure
+of each ideal under well-ordered unions by induction on the
+initial unions. A family indexed by a linear order need not be
+a chain of events. For example, for \(D\) countably infinite the
+cylinders \(C_b\), \(b\in 2^D\), are pairwise disjoint null
+events covering \(K\), with index set equipotent to \(T\).
+
+\begin{theorem}\label{id:greatest}
+Simultaneously for all infinite cardinals \(\lambda\le\Theta\),
+\[
+       E\in\I_\lambda
+          \quad\Longleftrightarrow\quad v(E^{[<\lambda]})=0.
+\]
+For each infinite cardinal \(\eta\le\kappa\),
+\(\I_{\eta^+}\) is the greatest translation-invariant subideal
+of \(\I_\omega\) closed under \(2^\eta\)-indexed unions.
+More precisely, if \(E_i\in\I_{\eta^+}\) for every \(i\in2^\eta\),
+then
+\begin{equation}\tag{J}\label{id:joint}
+         v\left(\left(\bigcup_{i\in 2^\eta}E_i\right)^{[<\eta^+]}
+           \right)=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Deduction from \eqref{id:joint}]
+Each allowed \(E[p]\) lies in \(E^{[<\lambda]}\), giving one
+implication. At \(\lambda=\omega\) the converse follows from
+finite-change mass transport, Theorem~\ref{c:classifier}(c).
+Take all edges \(x\to y\) with \(x\in E\) and \(x\sym y\)
+finite. For a null \(E\) the outgoing integral is zero and the
+incoming degree is positive on the saturation. This use of
+transport matters, as the example in Section~\ref{mk:sec:marks}
+will show.
+
+At \(\lambda=\eta^+\) apply \eqref{id:joint} to the constant
+family. At an uncountable limit cardinal \(\lambda\), use
+\[
+ E^{[<\lambda]}
+    =\bigcup_{\substack{\omega\le\eta<\lambda\\\eta\text{ a cardinal}}}
+                  E^{[<\eta^+]}
+\]
+and closure of the null ideal under well-ordered unions.
+Equation~\eqref{id:joint} also gives the asserted closure at
+each successor.
+
+For maximality, suppose \(\mathcal J\) is a translation-invariant
+subideal of \(\I_\omega\) closed under \(2^\eta\)-indexed unions.
+Let \(E\in\mathcal J\), let \(W\subseteq T\) have size at most
+\(\eta\), and fix \(p\in2^W\). Writing \(\widehat b\) for extension
+of \(b\in2^W\) by zeros, we have
+\[
+             E[p]\subseteq\bigcup_{b\in 2^W}(E+\widehat b),
+\]
+as seen by taking \(b=(x\res W)+p\) for each \(x\in E[p]\).
+Restriction along one injection \(W\into\eta\) gives a surjection
+from \(2^\eta\) onto \(2^W\). Thus the union is in \(\mathcal J\),
+proving \(v(E[p])=0\) and \(E\in\I_{\eta^+}\).
+\end{proof}
+
+The proof of \eqref{id:joint} takes place first in the classifier.
+It will use selection of a witness by inspecting the input. The
+number of inspected sites, as well as the length of the
+reported witness, is important.
+
+\begin{lemma}\label{id:read}
+In the model \(M\) of Theorem~\ref{thm:consistency}, let
+\(R\subseteq K\times T^\eta\) have nonempty sections, where
+\(\omega\leq\eta\leq\kappa\) is a cardinal. There is an inspection
+as in Section~\ref{ad:section} which stops on every board after
+reading at most \(\eta\) sites and reports \(a(x)\in T^\eta\)
+such that \(R(x,a(x))\) holds for \(\mu\)-almost all \(x\).
+\end{lemma}
+\begin{proof}
+Work in the choice ground. The full forcing is ccc and the
+symmetric model contains the ground. Thus \(\eta\) is a ground
+cardinal and \(\kappa\) is the ground continuum, by
+\eqref{eq:theta}. As usual work below a condition as necessary,
+including the condition in the support and defaulting to the full
+relation elsewhere.
+
+Let \(D,P\) support the relation, with \(D\) small and closed and
+\(P\) including the declared raw parameters. Take a fresh
+distinguished sample \(f\) of empty memory. Put \(D'=D\cup\{f\}\),
+identifying the sample with its tag in this notation.
+Consider the Boolean table on lists \(r\) of \(\eta\) canonical
+real names
+\[
+                        r\longmapsto \val{R(f,r)} .
+\]
+The join of its values is one. Indeed all these tuples belong to
+\(M\) by short closure in Section~\ref{sec:a7}, and the lists
+exhaust the possible tuples by taking the Boolean coefficients
+of their digits. Mix witnesses along a maximal antichain refining
+the cover to obtain one list \(u\) with \(\val{R(f,u)}=1\).
+The antichain is countable, and mixing is performed on the digit
+coefficients in the ground.
+
+We need terms for a witness whose parameters other than \(f\)
+can be protected while keeping \(f\) fresh. An arbitrary auxiliary
+tag in a term might have \(f\) in its memory. The table is
+equivariant under \(\Gamma\cap A(D',P)\). By
+Lemma~\ref{c:lem:tables} it is equivariant under all of
+\(A(D',P)\), since its arguments form a ground list of length at
+most \(\kappa\).
+Forget the other graphs by Lemma~\ref{lem:a4}. On the full
+algebra we then have the free presentation on \(D'\), with the
+original raw positions and extra raw positions. Express the
+digits of \(u\) by countable terms in this presentation.
+At most \(\eta\) extra positions occur. Swap them simultaneously
+with distinct original raw positions outside \(P\) and all the
+terms, using that the original width exceeds \(\kappa\). The raw
+renaming in Lemma~\ref{lem:a3} belongs to \(A(D',P)\), so table
+equivariance preserves success. After this change all terms use
+only the \(D'\)-graphs and original raw positions.
+
+Now substitute a variable board \(x\) for \(f\) in these terms,
+giving \(a(x)\). The syntax is ground data. The remaining graphs
+and raw bits have a joint support given by \(D\) and the enlarged
+raw set, still avoiding \(f\). Evaluation uses recursion on the
+terms, with the prescribed defaults for partial graphs. This
+defines the function in \(M\) with that support. At \(f\) it
+gives the moved tuple with Boolean value one, by induction on
+terms, using genericity at countable joins. Consequently \(f\)
+is fresh for the failure event \(\{x:\neg R(x,a(x))\}\) and
+avoids it with Boolean value one. Equation~\eqref{eq:localfrequency}
+at the unit condition gives expectation zero for its nonnegative
+internal probability, proving almost sure success.
+
+The disjoint union of the term trees for all the digits has
+ground size at most \(\eta\). Order its nodes by increasing rank
+with a fixed ground well-order to break ties. At a lookup of
+\(x\), its address has already been computed. Read that site if
+it has not been read before. Between successive queries all
+operations are determined by the parameters and the replies so
+far. The same holds after limits. The well-order bounds the play
+on every input and first queries inject into its set of nodes.
+This proves the stated bound even for singular \(\eta\).
+\end{proof}
+
+\begin{proof}[Proof of \eqref{id:joint}]
+In the classifier put \(H=(\bigcup_i E_i)^{[<\eta^+]}\).
+On \(H\) request a witness \((i,p)\) to \(x[p]\in E_i\),
+and off \(H\) request a failure symbol. These are outputs of
+the form in Lemma~\ref{id:read}. Along \(\eta\) give the index
+bits and a list of sites with their assigned values, allowing
+blank entries. Finite tags, including the failure flag, fit in
+the real entries of the list. An injection of the domain of an
+individual assignment into \(\eta\) gives a code. No simultaneous
+enumeration is needed.
+
+Let \(B\) be the event that the inspection reports a valid pair
+\((i,p)\) and \(x[p]\in E_i\). Then \(B\subseteq H\) and
+\(\mu(H\setminus B)=0\). Fix the input \(x\) and write \(Q(x)\)
+for the sites read. Refill all other sites from a board \(z\),
+as in Theorem~\ref{ad:replacement}. The record, and hence the
+report, is unchanged. For an invalid report or the failure
+symbol the resulting board is outside \(B\). Otherwise it belongs
+to \(B\) exactly when
+\[
+   z[p']\in E_i,\qquad
+   p'=p\cup\bigl(x\res(Q(x)\setminus\operatorname{dom}p)\bigr).
+\]
+For fixed \(x\) this is one fixed assignment on at most \(\eta\)
+sites. Thus the section in \(z\) is null in every case. The
+replacement identity gives \(\mu(B)=0\), proving the assertion
+in the classifier.
+
+For transfer present the size by any infinite well-orderable
+\(L\subseteq T\) and take \(i\subseteq L\) as indices.
+Universally supply a predicate \(E\) on pairs of boards and a
+computation record for \(v\), conditioning on its correctness.
+Tag them as one event as in Section~\ref{sec:presentations}.
+All remaining quantifiers are lower. A well-order of \(L\) and
+an injection of a set of sites into \(L\) have board codes by
+interleaving real addresses. Two boards give the domain and the
+positive part of \(p\). Overwriting is checked site by site.
+In \eqref{eq:final} substitute the membership tests
+\[
+ E(i,x[p]),\qquad
+ \exists i\subseteq L\ \exists p\
+   \bigl(\operatorname{dom}p\preccurlyeq L\ \land\ E(i,x[p])\bigr),
+\]
+where the size test means existence of an injection.
+Require that if the first test has probability zero for every
+permitted \(i,p\), then the second has probability zero.
+This is one \(\Pi^3_1\) sentence. The selector and its inspection
+occur only in the proof in the classifier.
+Theorem~\ref{th:presentations}(a) and Corollary~\ref{cor:level}
+give the conclusion for one sufficiently large fixed finite
+fragment, uniformly in \(L\).
+\end{proof}
+
+\begin{corollary}\label{id:limit}
+For every infinite cardinal \(\lambda\le\Theta\), \(\I_\lambda\)
+is the greatest translation-invariant subideal of the null ideal
+closed under \(2^\eta\)-indexed unions for every cardinal
+\(\eta<\lambda\).
+\end{corollary}
+\begin{proof}
+At \(\omega\) this is finite union closure. For \(\lambda>\omega\)
+the fixed overwrite tests give
+\[
+        \I_\lambda=
+         \bigcap_{\substack{\omega\le\eta<\lambda\\\eta\text{ a cardinal}}}
+                   \I_{\eta^+}.
+\]
+Any competing ideal lies in each factor by Theorem~\ref{id:greatest}.
+For closure under unions indexed by \(2^\xi\) with
+\(\omega\le\xi<\lambda\), one can take only the factors with
+\(\eta\ge\xi\), by nesting. Each is closed under such unions by
+restriction from \(2^\eta\) onto \(2^\xi\).
+\end{proof}
+
+\subsection{Unions indexed by quotients of the board space}
+
+We can improve the bound on indices in the union assertion of
+Theorem~\ref{c:classifier}(e). An orientation of the quotient is
+enough. Pulling it back along a surjection need not give an
+orientation of the domain, since two arguments may have the same
+image. We therefore code the equivalence relation as well.
+
+\begin{theorem}\label{id:quotients}
+Let \(L\) admit a choice function on pairs. If \(L\) is a
+surjective image of \(\alpha\times K\) for some ordinal \(\alpha\),
+then \(\I_{\R}\) is closed under \(L\)-indexed unions.
+In particular this holds for every partition of \(K\) admitting
+a choice function on pairs of cells.
+\end{theorem}
+\begin{proof}
+First consider a surjection \(q:K\onto L\). We describe the
+extra assertion to be transferred. Supply three binary relations
+\(D,A,R\) on \(K\). Assume that \(D\) is an equivalence relation,
+that \(A\) is constant on \(D\)-classes in both variables, and
+that \(R\) is constant on \(D\)-classes in its first variable.
+Require \(A(a,b)\) to be false if \(aDb\), and exactly one of
+\(A(a,b),A(b,a)\) to hold otherwise. Writing
+\(R_a=\{x:R(a,x)\}\), assert under these assumptions that
+\[
+ \bigl(\forall a\in K\quad v(R_a^{\mathrm{wo}})=0\bigr)
+    \ \Longrightarrow\
+       v\bigl(\{x:\exists a\in K\ \ x\in R_a^{\mathrm{wo}}\}\bigr)=0.
+\]
+
+In the classifier, \(A\) induces an orientation on \(K/D\).
+The rows \(R_a\) give a family on this quotient. Since
+\(R_a[p]\subseteq R_a^{\mathrm{wo}}\) for each well-orderable
+prescription, Theorem~\ref{c:th:union} applies to the family.
+Saturation commutes with unions, giving the displayed conclusion.
+
+Pairs of boards have board codes. Universally supply \(D,A,R\)
+and one computation record, conditioning on its correctness.
+For \(x\in R_a^{\mathrm{wo}}\) the witnesses are a board \(y\)
+with \(R(a,y)\) and a well-order on \(x\sym y\). The well-order
+and every subset needed to verify it have board codes. Both
+probability tests thus use lower formulas in \eqref{eq:final}
+with the same record. Tagging the predicates gives a single
+\(\Pi^3_1\) assertion. Theorem~\ref{th:presentations}(a)
+and Corollary~\ref{cor:level} apply.
+
+Given \(E_i\in\I_{\R}\) for \(i\in L\), take \(D\) to be the
+kernel of \(q\), let \(A(a,b)\) hold when \(q(a)\ne q(b)\)
+and \(q(a)\) is chosen from their pair, and set \(R_a=E_{q(a)}\).
+Theorem~\ref{id:greatest} and the transferred assertion give
+\(\bigcup_i E_i\in\I_{\R}\). We have used no transversal.
+
+Finally, for \(q:\alpha\times K\onto L\), first take the union
+over the range of \(q(\xi,\cdot)\) for each \(\xi<\alpha\),
+using the inherited orientation. These unions form a well-ordered
+family in the ideal. Apply Proposition~\ref{id:chain}. The same
+argument works if \(L\) is a well-ordered union of images of \(K\)
+without a simultaneous choice of witnessing maps.
+\end{proof}
+
+\begin{corollary}\label{id:separate}
+Among translation-invariant subideals of the null ideal, the
+greatest one closed under real-indexed unions is \(\I_{\omega_1}\).
+The greatest one closed under unions indexed by all linearly
+orderable subsets of \(K\) is \(\I_{\R}\). It is also greatest
+for the index sets of Theorem~\ref{id:quotients}. For
+\(\Pow(\omega_1)\)-indexed unions the greatest one is
+\(\I_{\omega_2}\), and
+\[
+ \I_{\omega_2}=\I_{\R}
+ \quad\Longleftrightarrow\quad
+ \Theta=\omega_2
+ \quad\Longleftrightarrow\quad
+ \omega_2\text{ does not inject into }T .
+\]
+Both equality and strict inclusion occur in the classifier
+construction.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{id:greatest} at \(\omega\) and \(\omega_1\).
+Each nonempty linearly orderable subset of \(K\) is an oriented
+image of \(K\), so Theorem~\ref{id:quotients} gives closure.
+Conversely \(2^\kappa\) admits the linear order by first difference
+and embeds into \(K\) by fixing an injection from \(\kappa\)
+into \(T\). Theorem~\ref{id:greatest} at \(\kappa\) thus gives both
+maximality claims for \(\I_{\R}\).
+
+Now use Proposition~\ref{id:cylinders} and \(h(T)=\Theta\).
+In the classifier over \(V\), equation~\eqref{eq:theta} gives
+\(\Theta=((2^{\aleph_0})^+)^V\), and the ground cardinals
+are preserved. Theorem~\ref{th:presentations}(b) therefore
+gives examples with equality over a choice ground satisfying
+\(\mathsf{CH}\), and with strict inclusion
+\(\I_{\R}\subsetneq\I_{\omega_2}\) over a choice ground satisfying
+\(\neg\mathsf{CH}\).
+\end{proof}
+
+Write \(\mathsf{SVC}(K)\) for the assertion that every nonempty
+set is a surjective image of \(\alpha\times K\) for some ordinal
+\(\alpha\). By Theorem~\ref{id:quotients}, adding
+\(\mathsf{SVC}(K)\) suffices for closure of \(\I_{\R}\) under
+unions indexed by arbitrary sets admitting choice on pairs.
+In the classifier, Theorem~\ref{c:th:upper} provides exactly
+this assertion.

@@ -1,0 +1,131 @@
+# A classifier inside a forcing extension of the ordinary Chang model
+
+29 December 2026. This argument uses no change of predicate in the Chang sharp. The conclusion here concerns an actual forcing extension. A separate descent argument is needed to obtain the countably closed class in the original universe.
+
+Write \(T=2^\omega\), and let \(\Phi\) be the strong coin-flipping sentence in *A universal fourth-order sentence for the real-classifier model*, Theorem 1.1. We use the following inputs of the classifier manuscripts.
+
+* The free law on diagrams, restriction, supply of all types, and strong support for tables, in *Fubini measures with autonomous completeness, mass transport, and the continuum partition principle*. We use its symmetric group \(\Gamma\) and basic subgroups \(\Gamma\cap A(D,P)\).
+* The small diagram calculation in *Ordinal definability of the Fubini measure*, §10, especially the short schedule and description lemmas, with the arbitrary choice ground provision of §2 of the universal-sentence paper. We spell out below what needs to be absolute.
+* In every choice ground the full classifier forces that its symmetric model satisfies \(\Phi\). Only its universal form in the event sort is relevant here.
+
+The [experiment in a choiceless universe](../random-support.tex) suggests how to use small diagrams. We work in a case where the collection of their codes is itself wellorderable. This allows one to transfer **the entire sentence** from the ordinary choice construction, without redoing the intermediate-ground or event-recognition arguments in a choiceless universe.
+
+## 1. The preparation
+
+Work in an ambient choice universe \(V\). Write \(C\) for its ordinary Chang model. One can work throughout with sets at a strongly inaccessible height \(\Theta\) instead, taking \(V_\Theta\) as the ambient universe. Suppose \(\lambda\) is strongly inaccessible and a closure point for the following function. Let
+\[
+ P={} ^{<\omega_1}T\times\operatorname{Col}(\omega_1,{<}\lambda)
+\]
+with end extension on the left and countable conditions on the right. Use the version with coordinates \((\eta,\xi)\), \(\omega_1\le\eta<\lambda,\ \xi<\omega_1\), with values below \(\eta\). Let \(P_\beta\) use only coordinates with \(\eta<\beta\) and retain the entire left factor. For \(\beta<\lambda\) require
+\[
+               \mathcal P(P_\beta\times\omega_1)^C
+                    \ \subseteq\ C_{\alpha(\beta)}
+             \quad\text{for some }\alpha(\beta)<\lambda .
+             \tag{1}
+\]
+Here \(C_\alpha\) are the definability stages with countable ordinal sets added at limits. In fact (1) holds at **any** strongly inaccessible \(\lambda\) above the continuum. Fix \(\beta<\lambda\). Put \(S=P_\beta\times\omega_1\). Choose an infinite \(\mu<\lambda\) with \(\mu^\omega=\mu\) containing the size of the transitive closure of \(S\) in its bound, taking a countable power if necessary. For \(x\subseteq S\) in \(C\) take a stage of occurrence and the construction through it, and form a countably closed elementary hull in the ambient choice universe of size \(\mu\) containing these data, \(x\), and the transitive closure of \(S\) pointwise. Collapse. It fixes \(x\), and the collapsed hierarchy is the actual hierarchy through the collapsed ordinal. This follows at definability levels by absoluteness of satisfaction for set structures and at word levels by countable closure. In the latter check, lift any proposed countable ordinal list to a countable list of representatives in the hull. The collapsed stage is below \(\mu^+<\lambda\), a uniform bound. This argument also works at an inaccessible set height by using sufficiently large regular ranks there.
+
+All conditions belong to \(C\). The order is countably closed and \(\lambda\)-cc in \(V\). For the latter, a family of \(\lambda\) countable supports has a delta system of size \(\lambda\) by the generalized delta-system lemma at an inaccessible. The common countable root has fewer than \(\lambda\) assignments and the left factor has size below \(\lambda\). Thus \(\lambda\) remains regular, becomes \(\omega_2\), and no countable sequences of ground elements are added.
+
+Take \(g\) generic over \(V\) and put \(U=C[g]\). It is transitive, satisfies ZF, and contains all ambient countable ordinal sequences. The collapse functions give \(\omega_2^U=\lambda\), and the first component gives a surjection from \(\omega_1\) onto \(T\). In fact
+\[
+          U\models |\mathcal P(\omega_1)|=\lambda .
+          \tag{2}
+\]
+To see this, for a name \(\tau\in C\) evaluating to a subset of \(\omega_1\), choose in **the ambient ground** maximal antichains deciding the \(C\)-forcing assertions \(\xi\in\tau\) for all \(\xi<\omega_1\). The sets of deciding conditions are dense in the actual order. The antichains are bounded together in some \(P_\beta\). The full table
+\[
+       \{(p,\xi)\in P_\beta\times\omega_1:
+                                  p\Vdash_C\check\xi\in\tau\}
+\]
+belongs to \(C\), and its evaluation by membership of \(p\) in \(g\) gives the desired subset. The selected antichains need not belong to \(C\). There is no use of a maximum principle there.
+
+For each \(\alpha<\lambda\) the old \(C_\alpha\) can be enumerated in \(U\) by \(\omega_1\), uniformly in \(\alpha\) for nonempty levels. The generic enumerates \(\alpha\) and the reals. These enumerate all countable words on \(\alpha\) via countable lists of countable ordinals, and there are no new such words. Use recursion on the old levels, taking finite formulas and tuples of earlier entries at successors, and earlier lists and the word inputs at limits. The hierarchy through \(\lambda\) computed this way agrees with the old one. Equivalently use the old set of stages as a parameter. Hence \(U\) can enumerate the needed tables in (1) from \(\lambda\) and evaluate them all. Cantor's theorem gives the lower bound in (2).
+
+Put \(\kappa=\omega_1\). In \(U\) fix enumerations of \(T\) by \(\kappa\) and of \(\mathcal P(\kappa)\) by \(\lambda\). Relations on \(\kappa\) and pointed collapses give a uniform list of \(H_\lambda\), where this means hereditary wellorderable size at most \(\kappa\). In particular the list gives specified enumerations of each nonempty \(\alpha<\lambda\) by \(\kappa\). Every \(\kappa\)-sequence in \(\lambda\) is bounded by regularity in the ambient universe, so
+\[
+                        U\models\lambda^\kappa=\lambda .
+\]
+Encode the two enumerations by a set of ordinals \(a\). For any additional set of ordinals \(p\in U\), put
+\[
+             D_p=\mathrm{HOD}_{a,p}^{U}.
+\]
+The subscripts are fixed parameters in the definitions. These are transitive choice models with the same reals, \(\kappa,\lambda,\mathcal P(\kappa),H_\lambda\) and \({}^\kappa\lambda\) as \(U\). For instance each member of the list of subsets of \(\kappa\) is hereditarily definable from \(a\) and its index. The well-founded relations and their collapses agree. Both enumerations belong to every \(D_p\). No inclusion among the different \(D_p\)'s is needed.
+
+## 2. Small restrictions of a full classifier
+
+For this section work inside one such choice model \(D_p\). Use its ordinary **full** classifier, of the full width specified by the classifier theorem. Denote its complete probability algebra by \(A\). In addition to all real names, given by bit lists in \(A\), take as board labels all supported normalized tables on these real names. A table takes values in \(A\), respects equality on every Boolean piece, and is fixed by some basic supporting subgroup. This is a set \(\mathcal L\). It gives exactly the board sort of the symmetric interpretation, allowing equality on pieces. Indeed the membership values of a symmetric name give such a table, defaulting off a condition and enlarging the support by its term if necessary. Conversely invariance gives a symmetric name by the orbit construction, since real names are symmetric. The construction is equivariant under \(\Gamma\).
+
+Take \(X\prec H_\theta\) containing all these sets and their relevant operations for sufficiently large regular \(\theta\) in \(D_p\), with
+\[
+             |X|=\lambda,\qquad \lambda\subset X,\qquad
+             {}^\kappa X\subset X .
+\]
+This uses \(\lambda^\kappa=\lambda\) and regularity. Include local term evaluations, the action on the labels, and Boolean equality tables in the data. Put \(A_X=A\cap X\), and restrict the real and board labels in \(X\) to \(A_X\). The real labels are exactly \(A_X^\omega\). The subalgebra is complete. Any family in \(A_X\) has the same join as a countable subfamily by the probability argument, and the latter belongs to \(X\). Equality of board labels restricts correctly. For two labels in \(X\) the join of all real witnesses of a difference has a countable attaining list in \(X\) by elementarity, and the members of that list belong to \(X\). In particular restriction of the normalized labels is injective.
+
+Here are three facts about this restriction.
+
+1. Every scalar Boolean or board label with a basic support \(D,P\) consisting of small sets of indices from \(X\) belongs to \(X\). For a scalar, strong support and locality put it on a small \(D\)-array with raw positions in \(X\) containing \(P\) and \(\kappa\) spares. The array belongs to \(X\), as does each of its elements. For a board use the same array. Its real names are in \(X\), and the restricted table takes values there by locality. The table itself belongs to \(X\) by closure. Strong support, forgetting and the local-table lemma give uniqueness of the supported lift, so the full label belongs to \(X\) by elementarity. This applies to scalar and board tables, with no such assertion for arbitrary event tables.
+2. Any finite list of full real and board labels and Booleans can be moved into \(X\) by a member of \(\Gamma\) fixing any prescribed small closed support in \(X\) pointwise on its raw bits and graphs. Include the supports and term positions of the list in a single small closed diagram. Rename its raw positions into the raw positions in \(X\) fixing the protected ones. Rename its tags in dependency order into \(X\) over the protected diagram, transporting their types. Use the supply over each exact small memory. The transported type is available in \(X\) from its local table, list terms and raw parameters, by closure and uniqueness of its full reading. Distinguished samples can be sent to distinct distinguished samples, using a permutation moving at most \(\kappa\) of them. Extend to the whole experiment by the matching lemma. More explicitly, after extending the raw bijection and sample permutation, within each rank and each transported memory and normalized type, fill out the given small partial matching to a bijection on auxiliary copies. The full supply of copies has cardinality the full width, and the prescribed part is small. The resulting automorphism and its inverse send graphs to graphs and raw bits to raw bits. It is in \(\Gamma\). Apply fact 1 to the moved labels. If some particular old labels or Booleans in \(X\) are to be fixed, include their small supports, chosen in \(X\), among the protected data.
+3. Suppose \(d=(D,P)\) is such a support in \(X\), \(l,l'\) are full labels in \(X\), and \(\gamma\in\Gamma\cap A(D,P)\) takes \(l\) to \(l'\). For a prescribed \(u\in A_X\) one cannot in general demand that an automorphism in \(X\) have the same value at \(u\) unless the image is in \(X\). But if some \(\gamma_0\in X\cap\Gamma\cap A(D,P)\) takes \(l\) to \(l'\), and \(u\) is fixed by the full subgroup in \(X\) fixing \(l\), then **every** such \(\gamma\) takes \(u\) to \(\gamma_0 u\). Indeed any violation of fixation by a member of the full stabilizer of \(l\) would have a witness in \(X\), by elementarity. Existence of \(\gamma_0\) follows by the same elementarity. This works also for finite lists. Here \(A(D,P)\) denotes the graph and raw stabilizer as in the classifier paper.
+
+## 3. Independence of the small restriction
+
+We record precisely how to identify restrictions obtained in two different choice models from §1. Retain the raw positions and tags in \(X\), their memory relation, the distinction of ordinary samples, the declared parameters, and the local descriptions of the types. Regard all these indices as relabelled by ordinals below \(\lambda\). Retain a coding of the term evaluation and the restricted labels and tables by ordinal indices as well. There are at most \(\lambda\) entries in each list. One may take the label sets literally as the normalized tables on the enumerated real names. Everything just specified has an ordinal code in \(U\).
+
+The small algebras and tests used here agree between choice models. A small diagram can be renumbered on \(\kappa\). It uses only a well-founded small memory relation, raw indices, deletion lists of terms, and normalized comparison tables on small arrays with spares. The tables may equivalently be given by small pure real formulas by the fixed-diagram and pruning argument of the ordinal-definability paper. By the short schedule lemma the tests and law on a small array are first order over \(H_\lambda\). In that lemma use the ordinal periods \(\kappa^{\omega^\alpha+1}\) at small ranks \(\alpha<\lambda\). All slot records, terms, real names, probability tables and their countable sequences have hereditary size at most \(\kappa\). An individual type or small list can therefore be transported by giving its local reading on the matched indices and using its full lift in the choice model in which it is needed. The ranks of the small memories are below \(\lambda\). In particular no agreement about the *full* width or the full cardinal schedule is assumed.
+
+In each restriction there are \(\lambda\) raw positions, \(\lambda\) distinguished samples and \(\lambda\) auxiliary copies of each admissible normalized type over each exact small closed memory, with parameters in the restriction. For the lower bound use an injection from \(\lambda\) into the appropriate supply in \(X\), using that each small specification over indices in \(X\) belongs to \(X\). The upper bound is \(|X|\). Each Boolean in the restriction has a term there by elementarity, and every small subdiagram is contained in a small one with spares. Thus the restriction is the union on terms of these small experiments.
+
+Consequently two such coded restrictions are isomorphic in \(U\), as probability algebras **with their real and board labels**. Choose a bijection of raw indices and one of distinguished samples, and proceed in order of the ranks of the remaining tags. On each exact memory transport the normalized type by the local reading, extending the raw correspondence to any spares needed. One may group by normalized type, allowing different choices of admissible presentations and supports. The transported type and its inverse are well-defined by restriction and forgetting. Pair the auxiliary fibers by their \(\lambda\)-enumerations. This is a recursion in \(U\) on wellordered sets, since all index sets and all small lists have the enumerations from §1. A subset of \(\lambda\) of size \(\lambda\) is enumerated by its increasing order. On a given union of small data use the short schedule with all declared parameters of the two presentations and extra spares. The map on terms respects the law, and the inverse does too. This gives an actual isomorphism.
+
+For the board-label assertion, a full label belonging to \(X\) has in \(X\) a description by a small pure real formula, raw parameters and memory graphs. This is the finite-tuple description lemma applied to one board. All the indices of this description belong to \(X\). Conversely each such description on the restriction gives a full supported board name in \(X\). Values of the formula at restricted real names are calculated on the small arrays by the real-formula restriction lemma, with extra temporary spares if needed. Thus the isomorphism carries precisely the label sets and their membership values, in both directions. This also shows that the isomorphism can be made with any auxiliary ordinal-coded enumerations of the small algebras and labels, by translating the enumerations.
+
+All the matching arguments in this paragraph can alternatively be carried out inside the second choice model after it is enlarged to contain the first coded restriction and its indexing data. The supply and law assertions just used are absolute from the common \(H_\lambda\) and the specified index lists. They do not ask that a first full classifier or its automorphism group be a member of the second choice model.
+
+## 4. Extending a table to the full classifier
+
+Let \(Q\) be one of the coded small restrictions from §3, with Boolean zero omitted when it is used as a forcing. Write \(B\) for the name of the range of all its board labels. Consider a table in \(U\) on the canonical real names, or on the board labels, with values in \(Q\) including zero. Assume that it respects Boolean equality. Require that every automorphism of \(Q\) in \(U\) permuting the board labels and fixing a specified countable list of Booleans and finitely many specified board labels leaves the table equivariant. It is harmless to require the automorphisms to preserve probability too.
+
+Take the ordinal code \(p\) in §1 to include the entire coded restriction, the table and the specified list and labels. Use a fresh full classifier and \(X\) in \(D_p\). By §3 identify \(Q\) with \(A_X\) there. The matching can be made inside \(D_p\): it has the first restriction's index lists, the same families of all small diagram codes and maps, and the new restriction. We can thus work in \(D_p\) with the translated table \(F\). Choose a common basic support \(d\) in \(X\) for the specified list and labels. For this use countable closure and elementarity. Any \(\gamma\in X\cap\Gamma_d\), with \(\Gamma_d=\Gamma\cap A(D,P)\) for \(d=(D,P)\), restricts to an automorphism of \(A_X\) permuting its restricted labels. Conjugating back gives an automorphism in \(U\) of the required kind. Therefore
+\[
+                F(\gamma l)=\gamma F(l)
+                         \qquad(l\in X,\ \gamma\in X\cap\Gamma_d).
+\]
+
+For an arbitrary full label \(l\) of the appropriate sort choose \(\sigma\in\Gamma_d\) with \(\sigma l\in X\), and set
+\[
+                        F^*(l)=\sigma^{-1}F(\sigma l).
+\]
+Existence is fact 2 of §2. If \(\tau\) is another choice, apply fact 3 to \(\tau\sigma^{-1}\), using \(u=F(\sigma l)\). This \(u\) belongs to \(X\), and the requisite stabilizer fixation follows from the preceding displayed equation. This proves independence. The extension is \(\Gamma_d\)-equivariant. Move any two labels into \(X\) simultaneously to check Boolean equality. The table \(F^*\) is a supported table in the **full choice classifier**. Hence it gives a board name or event name in its symmetric interpretation. For the event assertion use the supported board labels as the domain, with all of their membership coefficients. Every board of the symmetric model has a label on the relevant piece, so this is a name for a subset of the entire board sort. Equivariance under the supporting group gives a hereditarily symmetric representative by taking its orbit. The same proof works for any given finite family of tables, using a common code and support.
+
+In the real-input case \(F^*\) is itself a board label supported in \(X\), so belongs to \(X\) by fact 1. Thus \(F\) is already among the restricted board labels.
+
+For an event table we need a stronger conclusion. For any fixed first-order formula on numbers, reals and boards with the given event predicates, the Boolean values on labels in \(X\) are the same in the restriction and the full classifier. In the full classifier the value at such a tuple is a scalar Boolean with small support in \(X\). Indeed the supporting subgroup fixes the parameters, preserves the whole domain of labels, and preserves the event tables. Fact 1 puts the value in \(A_X\). Now use induction on the formula. Atomic tests agree by construction and the equality calculation of §2. At an existential statement, take the join in the restriction over its labels. If the full value were strictly larger, their positive difference would be in \(A_X\). In the full model some witness label has matrix value meeting this difference. Move the witness into \(X\) by fact 2, protecting the difference, the old tuple and the event supports. The matrix still meets the difference, contradicting the induction hypothesis. Negation and conjunction are immediate.
+
+Here the computation of a join in \(A_X\) is unchanged on passing from \(D_p\) to \(U\) for a family present in both. The order, all individual upper bounds, and the family itself are the same. For the restricted first-order calculation the domains and tables are supplied sets, so the recursion is absolute. No assertion of elementarity for forcing extensions under arbitrary changes of ground is used.
+
+## 5. Application to the relative Chang model
+
+Let \(G\) be \(Q\)-generic over \(V[g]\). Its restriction as a filter on the very same order is generic over \(U\). The probability algebra is ccc also externally by finite additivity and strict positivity. Its countable joins are absolute by closure under countable lists of ordinal indices. In \(V[g][G]\) every countable ordinal word belongs to \(U[G]\). Indeed take for each digit a countable antichain deciding it in \(V[g]\), below a condition forcing the required type if necessary. The countably many conditions and ordinal labels can be recorded by one ordinal word in \(U\), since \(Q\) has a fixed ordinal indexing. The resulting name belongs to \(U\). This proves the claim. All reals are consequently present, and each has a canonical bit-list name in \(U\).
+
+Write \(B=B^G\) for the board range. The actual class
+\[
+                      C(B)=\bigcup_\alpha L(B,{}^\omega\alpha)
+\]
+is computed correctly in \(U[G]\), with transitive parameters included. Work at the given common height if using \(V_\Theta\). Each of its sets is definable in \(U[G]\) from \(B\), finitely many individual boards and reals, ordinal parameters and finitely many countable ordinal words. This follows by unwinding the finite definition trees over the indicated bases, treating the full word spaces as definable. The old words and the ccc-names for the new individual words have the countable presentations just described. An individual board can be given by a restricted label.
+
+In particular take a board, or a finite tuple of events on \(B\), in \(C(B)\). Form in \(U\) its Boolean membership table on the real names or board labels, respectively. For precision, use a defining formula with the listed names for its parameters, and give the object the empty default when the definition is not unique or does not have the required type. Those parameters have the intended values in the given extension. The relation respects Boolean equality. Every automorphism as in §4 fixing the designated labels and the countably many coefficients of the word and real names fixes \(B\) as a range and preserves this definition. Hence the table satisfies the hypothesis of §4. This reasoning uses the ordinary forcing theorem in \(U\), with no assertion of a choice of names simultaneously for all definitions.
+
+It follows first that **all** boards of \(C(B)\) belong to \(B\). The reverse inclusion is by the transitive base. Singleton boards and boards coding arbitrary countable lists of members of \(B\) belong to \(B\) as well. To see this independently, the countable list of their label indices is an ambient ordinal word. The board with those columns is definable from the sequence of individual boards. That sequence has a name using a countable ground list of possible labels and Boolean mixing coefficients, by ccc applied to each index. Protect that countable list of labels and coefficients in §4, whose proof works verbatim for countably many labels by the same common-support argument. The singleton case uses just a real name. Thus the [relative Chang calculation](strong-coin-flipping-and-the-relative-chang-model.md) applies and gives the stated closure of \(C(B)\) under ambient countable sequences. There is no need to put the enumeration of \(B\) into that inner model.
+
+Finally take any event tuple used by a test of \(\Phi\) in \(C(B)\). By §4 its matrix on the common lower sorts agrees in Boolean value with the same matrix on the full symmetric classifier for its lifted event tuple. The latter value is one by the classifier theorem. This includes the dependent-choice test, whose witnesses are codes at the board sort. Therefore in the ambient extension
+\[
+              \mathcal P(T)^{C(B)}=B,\qquad C(B)\models\Phi.
+\]
+The board range has an external enumeration of length \(\lambda\) by its labels. The probability order has size \(\lambda\), is a probability algebra in the ambient extension by \(g\) (an arbitrary join is a countable subjoin by the usual supremum argument), and has \(\lambda\) independent raw bits. Its algebra below every positive condition is nonseparable, since a term for the condition involves a small diagram and countably many raw positions, and a fresh set of raw bits remains independent of it. Equivalently, for this last assertion use conditional expectation on the subalgebra of all independent raw bits.
+
+## 6. Scope
+
+Only the initial countably closed forcing and the probability algebra have been used over the ambient choice universe. The result also holds after a further countably closed collapse of the external size of the board family, since this leaves all the word spaces and the class \(C(B)\) unchanged. The preparation in §1 and the forcing \(Q\) are available over the **ordinary** Chang model and its successive extensions. All this avoids asking for a sharp with an arbitrary extra predicate.
+
+For the subsequent descent see [ordinary lifting](mitchell-transfer-ordinary-lifts-and-the-padded-charts.md) and [the comparison for new maps](mitchell-transfer-new-maps-by-bounded-comparison.md). The real-capture theorem under a Ramsey limit of Woodins and the corresponding question for a measurable above an increasing \(\omega\)-sequence of Woodins are distinct.

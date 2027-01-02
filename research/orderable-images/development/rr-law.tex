@@ -1,0 +1,426 @@
+\section{Local readings and the measure name}
+
+Let \(V\) be the choice ground of the unary construction,
+\(\mathcal C\) its forcing probability algebra, \(m\) its probability,
+and \(W=V[H]\) the full choice extension. The old symmetric model is
+\(M\subseteq W\). Write \(T=2^\omega\), \(K=(2^T)^M\),
+and \(\kappa=\omega_1\). The old probabilities on \(K\) and on a
+designated stream in \(T\) are \(\mu\) and \(\tau\), respectively.
+A condition of \(Q\) assigns a field and a bit to each member of an
+old real-image domain in \(\mathcal P(T)/\operatorname{Null}(\tau)\),
+with the empty domain allowed. Stronger conditions extend functions.
+We use the previously proved preservation of \(T\) and of its power
+set by \(Q\). In particular \(Q\) forces that the field space is
+\(\check K\). The events in that space can be new.
+
+We specify the two levels of forcing. The notation
+\(\|\varphi\|_{\mathcal C}\) denotes an old Boolean truth value,
+using symmetric truth when the quantifiers concern \(M\).
+Within such a formula \(q\Vdash_Q\psi\) is the forcing relation of
+\(M\), and \(\check x\) is its standard \(Q\)-name for an old object.
+An assertion about a \(Q\)-name in \(M\) can thus have an old
+Boolean truth value. Old Boolean equalities below are proved in
+\(V\) and then interpreted at \(H\). Parameter names can be
+restricted to an old Boolean condition. Enlarge their common
+support to contain a query support for that condition and give them
+fixed suitable defaults off it.
+
+\subsection{Trial readings}
+
+A closed pair \((S,p)\) has \(S\) a ground set of at most \(\kappa\)
+column labels, \(p\) supported by \(S\), and
+\(\operatorname{dom}p=L_S\). Supports and charts in the statements
+below are taken with their prescribed ground tags. We use the
+following conclusions about the construction of closed trials.
+
+\begin{enumerate}
+\item Given a fresh named physical field \(X\) and a fresh named
+array of seed fields \((Z_\alpha)_{\alpha<\kappa}\), all distinct
+and outside \(S\), write \(J=(X,(Z_\alpha)_{\alpha<\kappa})\).
+Let \(S[J]\) denote the union of \(S\) with these labels. The
+completed trial \(p^J\) extends \(p\) and is closed for \(S[J]\).
+It decides an \(S[J]\)-supported \(Q\)-predicate, including its
+instances with scalar real parameters as in the closed-pair lemma.
+These constructions commute with transporting the parameter names
+and their charts.
+\item We use the transfer theorem for an enlargement \(S\subseteq R\),
+\(q\le p\), with \((R,q)\) closed. The small trial and the large
+trial can be coupled at the same physical \(X\). Each has its
+native trial law over \(R\), and the large terminal condition
+extends the small terminal condition with old Boolean value one.
+Here native law for the small trial means the law of its fresh
+labels sampled outside \(R\), with the original small base \(S,p\).
+The comparison holds below an old \(\mathcal C_R\)-gate on which
+\(q\le p\). The transfer uses the static injection of new-key rows
+and agreement of the marks on their shared keys, including their
+bits. Coincidence of the key domains alone would be insufficient.
+\item We use change of chart at a common \(R\). In particular for
+\(\gamma\in L_R\), the charts \(F_R\) and \(\gamma F_R\) on the
+same base domain \(L_R\), with the same base assignment, admit
+the equal-key comparison. Fresh physical inputs can be held fixed.
+The reindexing of the auxiliary seeds preserves their native law
+over \(R\), and the terminal assignments are compatible with old
+Boolean value one. We also use the physical recoding version of
+transfer for splitting a field or applying a supported old symmetry
+to its physical input. The schedule comparison needed for iterated
+trials is specified separately below.
+\end{enumerate}
+
+For a nice \(Q\)-name \(\sigma\) for a subset of \(\check K\),
+supported in the old construction by \(S\), put
+\begin{align}
+ z_{S,p,\sigma}(J)
+  &=\bigl\|\exists t\in Q\
+       (t\le p^J\ \mathbin{\wedge}\
+        t\Vdash_Q\check X\in\sigma)\bigr\|_{\mathcal C},
+        \label{eq:rr-law-positive}\\
+ a_{S,p}(\sigma)
+  &=\mathbb E_m\bigl({\bf1}_{z_{S,p,\sigma}(J)}
+                      \mid\mathcal C_S\bigr).
+        \label{eq:rr-law-reading}
+\end{align}
+Here \(a_{S,p}(\sigma)\) is a \([0,1]\)-valued random variable in
+the old probability algebra, identified with its canonical real
+name. At the fresh named tuple, the decision property gives
+\[
+ z_{S,p,\sigma}(J)
+     =\|p^J\Vdash_Q\check X\in\sigma\|_{\mathcal C}.
+\]
+This definition only requires the decision property at the named
+trial. If a test on ordinary completions is used, its upper test
+asks for an extension as in \eqref{eq:rr-law-positive}, on the
+domain where the trial construction gives a condition.
+
+We recall two facts about the conditional expectation in
+\eqref{eq:rr-law-reading}. For ground sets of labels \(D,E\),
+the column algebras \(\mathcal C_D,\mathcal C_E\) are relatively
+independent over \(\mathcal C_{D\cap E}\). Also
+\(\mathcal C^{H_D}=\mathcal C_D\) for a small \(D\).
+Indeed an invariant Boolean value belongs to \(\mathcal C_U\)
+for some countable \(U\). A column permutation fixing \(D\)
+can move \(U\setminus D\) to fresh labels. The Boolean value
+belongs to both column algebras and hence to
+\(\mathcal C_{U\cap D}\) by relative independence. In the other
+direction fixing the \(D\)-fields fixes \(\mathcal C_D\)
+pointwise. In particular the Boolean in \eqref{eq:rr-law-positive}
+belongs to \(\mathcal C_{S[J]}\). The real name in
+\eqref{eq:rr-law-reading} is supported by \(S\). A permutation of
+fresh tuples fixing \(S\) gives the same conditional expectation.
+
+For clarity, if an \(S\)-supported old test on the raw tuple has
+membership Boolean \(z\) at \(J\), its old probability is
+\(\mathbb E_m({\bf1}_z\mid\mathcal C_S)\). The old frequency formula
+first gives the conditional expectation on the algebra invariant
+under finite column permutations outside \(S\), using the raw-array
+coding of fresh fields. The old probability itself is an \(S\)-supported
+real, so it is \(\mathcal C_S\)-measurable. Conditioning again
+gives the assertion. In particular let the old upper test run the marked assignment on
+a raw tuple, returning false if it fails to produce a condition
+extending \(p\), and otherwise ask for an extension forcing the
+indicated membership. Its Boolean at \(J\) is
+\eqref{eq:rr-law-positive}, hence its old raw probability is
+\eqref{eq:rr-law-reading}. Such a test can also be obtained by
+unfolding a countable query expression for \(z\) in
+\(\mathcal C_{S[J]}\) and replacing its fresh field symbols by
+input variables. At metric-limit nodes use Boolean liminf
+expressions along a subsequence with summable errors.
+
+There is a useful exact version of positivity. For disjoint fresh
+tuples \(J_n\) outside \(S\), let \(z_n=z_{S,p,\sigma}(J_n)\).
+Given \(\mathcal C_S\) they are independent and have conditional
+mean \(a=a_{S,p}(\sigma)\), by column independence and fresh
+permutations. The conditional probability of missing the first
+\(k\) trials is \((1-a)^k\). Consequently
+\[
+                    \|a>0\|_{\mathcal C}=\bigvee_{n<\omega}z_n .
+\]
+Equivalently, for \(e\in\mathcal C_S\), \(e\wedge z_0=0\) exactly
+when \(e\) forces \(a=0\). A positive reading need not give success
+at a particular specified tuple.
+
+\begin{lemma}\label{lem:rr-law-promotion}
+Let \(S\subseteq R\), let \((S,p),(R,q)\) be closed, and let
+\(e\in\mathcal C_R\) force \(q\le p\). Then \(e\) forces
+\(a_{S,p}(\sigma)=a_{R,q}(\sigma)\). If \(e\) also forces
+\(q\Vdash_Q\sigma=\rho\) for an \(R\)-supported nice name \(\rho\),
+the right-hand reading equals \(a_{R,q}(\rho)\) there.
+\end{lemma}
+\begin{proof}
+Use the coupled trials of the enlargement theorem. The comparison
+can be realized by a supported injection on seed pixels lifted to an interchange with spare columns. The two
+tuples are native arrays outside \(R\), or images of such arrays
+under a transport fixing \(R\), with the same physical input.
+On \(e\) the large condition extends the small one.
+The decision at the small trial gives equality of the two
+membership Booleans on \(e\). Relative independence gives
+\[
+ \mathbb E_m({\bf1}_{z_{S,p,\sigma}(J)}\mid\mathcal C_R)
+   =\mathbb E_m({\bf1}_{z_{S,p,\sigma}(J)}\mid\mathcal C_S),
+ \qquad S[J]\cap R=S .
+\]
+Here \(J\) is the native small array. Passing from either native
+array to its comparison copy leaves the projection to \(\mathcal C_R\)
+unchanged, since the transport fixes that algebra pointwise.
+The large-side projection is \(a_{R,q}(\sigma)\).
+Multiply by \({\bf1}_e\) and condition on \(\mathcal C_R\).
+For the last assertion every large trial on \(e\) extends \(q\).
+\end{proof}
+
+There is also a useful version for a scalar section of an
+\(S\)-supported family of predicates. For a fixed scalar \(u\),
+choose \(R\supseteq S\) supporting its real name and choose the
+native small trial outside \(R\). The closed pair of that trial
+still decides the predicate at \(u\) by the scalar-parameter
+decision lemma. Couple to an \(R\)-closed \(q\le p\) as above.
+The two decision Booleans agree in the coupling. Consequently the
+old probability of the small chart's upper test at \(u\) equals the
+large chart's reading for that section. In this calculation the
+small-side projection is taken on \(\mathcal C_R\), since the
+test includes \(u\). This gives the fixed-parameter nullity test
+used for autonomous families.
+
+We record the covariance used for names. If \(\gamma\in L_R\)
+and \(q\) is \(R\)-closed, then
+\begin{equation}
+ \gamma a_{R,\gamma^{-1}q}(\sigma)
+          =a_{R,q}(\gamma\sigma)
+ \label{eq:rr-law-covariance}
+\end{equation}
+for an \(R\)-supported \(\sigma\). The normalization of \(H_R\)
+by \(\gamma\) preserves its fixed algebra \(\mathcal C_R\), hence
+commutes with conditional expectation onto that algebra, with the
+action applied to both sides. The left side is the reading in the
+transported background chart \(\gamma F_R\). The hypothesis on
+change of chart compares its terminal condition to the one in
+the native \(F_R\) chart at a common physical input over the
+same \(q\). The two decisions agree by compatibility, giving
+\eqref{eq:rr-law-covariance}. These are identities of old names,
+also valid on transported old Boolean gates.
+
+\subsection{An internal name for the graph}
+
+\begin{proposition}\label{prop:rr-law-name}
+There is a \(Q\)-name \(\dot\nu\) in \(M\), with empty support as an
+old symmetric name after the outer name construction, for a function
+on the entire power set of \(\check K\) in the \(Q\)-extension.
+For every closed pair and supported event name as above its value
+satisfies
+\begin{equation}
+ p\Vdash_Q \dot\nu(\sigma)=\check a_{S,p}(\sigma).
+ \label{eq:rr-law-forced}
+\end{equation}
+Here and below the check on a reading denotes the \(Q\)-check name
+of its interpreted old real.
+\end{proposition}
+\begin{proof}
+Inside \(M\) a nice event name uses pairs
+\((\check x,t)\) with \(x\in K,\ t\in Q\).
+Every name for an event has this form up to forced equality,
+by taking every \(t\) that forces membership of each \(\check x\).
+The same construction works below a condition.
+The nice names form a set. For the outer construction take a set
+of hereditarily symmetric \(\mathcal C\)-names locally sufficient
+for its elements and another for \(Q\). For example, use member
+names of old symmetric names for these sets, their Boolean
+membership gates and their group orbits. Patch invalid values by
+defaults. This bounds the collection of presentations in \(V\).
+
+For a native clause take a supported \(\sigma\) from this stock
+and a closed \(p\) on its support enlargement \(S\). The clause
+is a \(Q\)-name entry with condition \(p\) and term the ordered
+pair of \(Q\)-names \((\sigma,\check a_{S,p}(\sigma))\). It is
+enough to use the following set of closed conditions in generating
+the clauses. Take a candidate \(t\) from the stock of conditions
+and a small ground \(S\) supporting \(t,\sigma\). On the old gate
+where its domain is contained in \(L_S\), fill the missing entries
+of \(L_S\) by the fixed default to obtain \(p\le t\). Include the
+clause on its validity gate. Take all \(\Gamma\)-translates of
+these gated entries in the outer name. Pair formation and the
+inner check-name operation preserve hereditary symmetry. Thus
+the resulting \(\mathcal C\)-name for a \(Q\)-name is invariant
+and has hereditarily symmetric member names. Its value \(\dot\nu\)
+belongs to \(M\).
+
+For totality, given an old nice name and any condition, choose
+\(S\) also supporting a real-image parametrization of its domain
+when that domain is nonempty. Coverage puts the domain in \(L_S\).
+The filled condition carries a clause for the given name. This
+proves density. In \(M\) the set of conditions below an entry
+for a specified nice name is a set defined from the constructed
+\(Q\)-name. Thus this density applies to generics over \(M\).
+
+For functionality suppose two translated entries have a common
+strengthening \(t\) forcing equality of their event names.
+Choose a native \(R\) containing all supports in the comparison,
+a support of the domain parametrization of \(t\), and label sets
+on which the two group elements belong to \(L_R\). Extend \(t\)
+to an \(R\)-closed \(q\). Work on the old Boolean gate giving
+these facts and the two entries, enlarging \(R\) to contain a
+query support for the gate. For an entry translated by \(\gamma\),
+pull this comparison back by \(\gamma^{-1}\).
+The pulled-back \(q\) is \(R\)-closed by chart invariance of \(L_R\).
+Lemma~\ref{lem:rr-law-promotion} promotes the native entry to
+that \(R\)-reading. Transport it forward and apply
+\eqref{eq:rr-law-covariance}. The result is the reading at \(q\)
+in the native \(R\)-chart for the translated event name. The two
+entries therefore have the same value, since \(q\) forces equality
+of their event names. This argument is local on the old gate and
+uses the group action on names and Boolean conditions. In a
+\(Q\)-generic evaluation, equality of two event names holds below
+a condition in the generic filter, so the argument proves
+functionality of the evaluated graph. Applying the same promotion
+to arbitrary strengthenings of a given closed \(p\) proves
+\eqref{eq:rr-law-forced}, also when that closed presentation was
+not used to generate the stock.
+\end{proof}
+
+Write \(\mu'=\dot\nu[G]\) in \(M[G]\) for \(Q\)-generic \(G\).
+The readings of the empty and whole events are \(0\) and \(1\).
+For countable additivity, below a condition forcing a disjoint
+sequence of events, form nice names for its terms and its union
+from a name for the sequence. They have a common old support.
+Pass densely to a closed strengthening \(p\) on an enlarged
+support \(S\). At one fresh trial \(p^J\) decides all membership
+tests and extends \(p\). The union indicator is the sum of the
+term indicators in the old probability algebra. Indeed, if every
+term is decided negatively, the forcing definition for a
+quantifier over \(\check\omega\) gives negative membership in the
+union. Disjointness gives at most one positive term. Conditional
+monotone convergence in \eqref{eq:rr-law-reading} and
+\eqref{eq:rr-law-forced} give countable additivity there and hence
+throughout the extension. For an old event its trial Boolean is
+simply \(\|X\in E\|_{\mathcal C}\). The old frequency identity
+therefore gives \(\mu'(E)=\mu(E)\) for every old event \(E\)
+in the extension.
+
+\subsection{Conditional integration and splitting}
+
+Let \(s:K\longrightarrow K^2\) be the splitting map
+\(s(f)=(u\mapsto f(0^\frown u),u\mapsto f(1^\frown u))\).
+For a name \(D\) for a subset of \(\check K^2\) use sections
+\(D_x=\{y:(x,y)\in D\}\) and \(D^y=\{x:(x,y)\in D\}\).
+Section names and names for their rational threshold tests below
+are taken canonically up to forced equality. For instance a
+threshold event has the nice name obtained from all
+\((\check x,t)\) where \(t\) forces the stated threshold formula.
+This construction has the support of the defining parameters,
+including the empty-supported name of
+Proposition~\ref{prop:rr-law-name}.
+
+We state explicitly where schedule independence enters. The
+joint schedule starts with two fresh physical fields \(X,Y\)
+and adds \(\kappa\) seed stages to the common base. The \(X\)-first
+schedule starts with \(X\) alone and completes its \(\kappa\)
+seed stages. At the cut \(\kappa\), its terminal assignment
+and its enlarged support are the base for a fresh physical \(Y\)
+and a further \(\kappa\) seed stages. Thus the latter schedule
+has order type \(\kappa+\kappa\). The \(Y\)-first schedule uses
+the opposite order. We use the preceding schedule comparison in
+the following form: over the initial closed base one can compare
+the joint schedule with each successive schedule, identifying the
+two \emph{labelled physical inputs} \(X,Y\), preserving the native
+law of each array over the initial base, and obtaining compatible
+terminal assignments almost surely. It suffices that a coupling
+have these properties conditionally on \(\mathcal C_S\). In
+particular it gives the same initial conditional expectations of
+their decisions about \((X,Y)\in D\). Here the comparison of stages can move the seed row of a matched
+key across the cut in the other schedule. Its applicability uses
+the comparison by actual key, including the flag agreement at a
+pair of possibly unequal birth ordinals. The extra physical input
+in the successive schedule arrives after the first assignment has
+closed.
+
+\begin{theorem}\label{thm:rr-law-fubini}
+In the extension, for every \(D\subseteq K^2\),
+\[
+ \mu'(s^{-1}D)
+   =\int_K\mu'(D_x)\,d\mu'(x)
+   =\int_K\mu'(D^y)\,d\mu'(y).
+\]
+\end{theorem}
+\begin{proof}
+Work below an arbitrary closed \(p\) on a support \(S\) for the
+event name, after localization if necessary. In the joint schedule
+write \(z_{\mathrm j}\) for the Boolean that the terminal condition
+forces \((\check X,\check Y)\in D\). The reading for \(s^{-1}D\)
+is
+\begin{equation}
+       \mathbb E_m({\bf1}_{z_{\mathrm j}}\mid\mathcal C_S).
+       \label{eq:rr-law-packed}
+\end{equation}
+Indeed the old splitting recoding transports a native physical
+field to the packing \(s^{-1}(X,Y)\) of two native fields over the
+same background. The packing and its two projections read each
+other by fixed prefix queries. The physical recoding comparison
+therefore identifies the inventories, matches the auxiliary
+assignments by their actual classes, and preserves the trial law.
+The packed-field test is precisely the joint membership test.
+This argument uses old recoding and marked transfer before any
+Fubini identity for the new law has been used.
+
+Take the successive \(X\)-first schedule in its own native
+presentation. Write \(J_1\) for its first array,
+\(p_1=p^{J_1}\), \(S_1=S[J_1]\), and \(z_{12}\) for the
+terminal decision Boolean about \((X,Y)\in D\).
+The fresh \(Y\) and its seed array avoid \(S_1\).
+The section name \(D_{\check X}\) is supported by \(S_1\).
+Applying \eqref{eq:rr-law-forced} at the closed pair
+\((S_1,p_1)\) gives, with old Boolean value one,
+\begin{equation}
+ p_1\Vdash_Q
+     \dot\nu(D_{\check X})=\check b,\qquad
+ b=\mathbb E_m({\bf1}_{z_{12}}\mid\mathcal C_{S_1}).
+ \label{eq:rr-law-inner}
+\end{equation}
+The inner trial for the local reading on the right is exactly
+the second schedule begun at \(p_1\), including its previously
+assigned marks. Thus \eqref{eq:rr-law-inner} conditions on the
+entire first experiment.
+
+For \(n\ge1\) and \(1\le k\le 2^n\), let \(\sigma_{n,k}\) name
+\(\{x:\dot\nu(D_x)\ge k2^{-n}\}\). This is an \(S\)-supported
+name. At the first trial, \eqref{eq:rr-law-inner} identifies its
+positive Boolean with \(\|b\ge k2^{-n}\|_{\mathcal C}\). Hence
+\(p\) forces the measure of \(\sigma_{n,k}\) to equal the old
+reading \(\mathbb E_m({\bf1}_{\{b\ge k2^{-n}\}}\mid\mathcal C_S)\).
+For every \(v\in[0,1]\),
+\[
+   0\le v-2^{-n}\sum_{k=1}^{2^n}{\bf1}_{\{v\ge k2^{-n}\}}
+           <2^{-n}.
+\]
+Apply this bound to the section function in the \(Q\)-extension
+and to \(b\) in the old algebra. The integrals of the dyadic
+simple functions agree with the corresponding conditional
+expectations, by the finitely many threshold readings. Letting
+\(n\) increase gives, below \(p\),
+\[
+ \int_K\mu'(D_x)\,d\mu'(x)
+    =\mathbb E_m(b\mid\mathcal C_S)
+    =\mathbb E_m({\bf1}_{z_{12}}\mid\mathcal C_S),
+\]
+where old reals on the right are interpreted as in
+\eqref{eq:rr-law-forced}. The last equality is the tower property
+for \(\mathcal C_S\subseteq\mathcal C_{S_1}\).
+Schedule comparison identifies this last reading with
+\eqref{eq:rr-law-packed}. Only the projection to \(\mathcal C_S\)
+is compared across schedules. The inner conditional expectation
+was computed at its own first-stage cut. Repeating the argument
+with \(Y\) first computes \(\int_K\mu'(D^y)\,d\mu'(y)\) as
+the same joint reading. Closed strengthenings with the indicated
+supports are dense, giving both identities for every event.
+\end{proof}
+
+Finally, fixed translations and coordinate permutations preserve
+the new law. No subsets of \(T\) were added, and the graph of a
+permutation of \(T\) is coded on \(T\), so the parameters of these
+maps are old. Enlarge the base to support the map \(h\) and the
+event name \(\sigma\). The old supported shear or reindexing lift
+replaces the physical \(X\) by \(h(X)\) over that base. It and
+its inverse normalize the stabilizer of the enlarged physical
+chart. The physical recoding comparison matches the trial on
+\(X\) with the trial on \(h(X)\) by reindexing the auxiliary
+seeds. The coupled assignments are compatible and the recoded
+tuple has the native law over the base. The trial decision about
+\(X\in h^{-1}\sigma\) therefore has the same initial conditional
+expectation as the one about \(X\in\sigma\). The local reading
+rule and density give the claimed invariances for all new events.

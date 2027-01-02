@@ -1,0 +1,567 @@
+\section{Adaptive block predictions}\label{ad:section}
+
+An inspection can leave a whole block \(B\) of bits hidden.
+The player might predict that the filling of \(B\) belongs to
+a specified set of marginal probability \(0.999\). We allow
+the blocks, the sets and even the probabilities to depend on
+the entire play. The probabilities may approach one with no
+uniform bound. The point is to make the fresh-filling calculation
+valid for the original board, even for tests outside the cylinder
+\(\sigma\)-algebra.
+
+Work first in the model \(M\) of Theorem~\ref{thm:consistency}.
+As in Section~\ref{c:sec:game}, each request can be any set
+of still unopened boxes. It is determined by all the previous
+requests and replies, also at a limit. The inspection stops on
+every board, with no prescribed bound on the duration.
+Write \(s(x)\) for its record on \(x\in K\), including the
+stopping decision, and \(U(x)\) for its unopened set. Put
+\[
+ R(x,z)=\bigl(x\res(T\setminus U(x))\bigr)\cup(z\res U(x)).
+\]
+The record of \(R(x,z)\) is \(s(x)\) by induction through the
+play on \(x\).
+
+\begin{theorem}[Replacement after inspection]\label{ad:replacement}
+For any inspection in \(M\) and every \(E\subseteq K\),
+\begin{equation}\label{ad:law}
+  (\mu\otimes\mu)\{(x,z):R(x,z)\in E\}=\mu(E).
+\end{equation}
+Here the doubled law is the law of the two halves of a board.
+Consequently if \(J\) is determined by the record,
+\[
+ \mu(J\cap E)=\int_J\mu\{z:R(x,z)\in E\}\,d\mu(x).
+\]
+\end{theorem}
+
+For finitely many rounds this follows already from the Fubini
+axioms, as in \cite[Lemma~10.1]{PaperIII}. At a limit the
+law on every earlier record can be correct without that
+calculation determining the probability of an arbitrary event
+of the final board. We will use the actual construction of
+\(\mu\).
+
+At the end let the player specify a family
+\(\mathcal B(x)\) of pairwise disjoint nonempty subsets of
+\(U(x)\) and guesses
+\[
+ G_B(x)\subseteq 2^B,\qquad \mu_B(G_B(x))<1
+                 \quad(B\in\mathcal B(x)),
+\]
+all determined by \(s(x)\). Here \(\mu_B\) denotes the
+marginal. Count as errors the blocks \(B\) with
+\(x\res B\notin G_B(x)\).
+
+\begin{theorem}[Many errors]\label{ad:errors}
+Let \((\sigma_i)_{i\in L}\) be a family of such strategies in
+\(M\), where \(L\) admits an orientation. For almost every board
+\(x\), simultaneously for every \(i\in L\) and every \(y\)
+differing from \(x\) on a well-orderable set of sites,
+\[
+ |\mathcal B_i(y)|=|T|
+       \quad\Longrightarrow\quad
+ \bigl|\{B\in\mathcal B_i(y): y\res B\notin G_{i,B}(y)\}\bigr|=|T|.
+\]
+If every guess has positive probability as well, the same
+conclusion holds for correct guesses.
+\end{theorem}
+
+\begin{proof}[Proof assuming Theorem~\ref{ad:replacement}]
+Fix one strategy and a subfamily of blocks selected by the
+record. Let \(E\) be the event that continuum many are selected
+and all selected guesses are right. In the notation of
+Section~\ref{c:sec:game}, fix \(W\in\mathcal W\) and
+\(p\in 2^W\). Inspect \(W\) first, then simulate the play
+on \(x[p]\), supplying the prescribed bits at sites in \(W\).
+The new rule leaves \(U(x[p])\setminus W\) unopened. Write
+\(R_p\) for its replacement map. The play on \(R_p(x,z)[p]\)
+is that on \(x[p]\).
+
+Fix \(x\). If continuum many blocks were selected, discard
+those meeting \(W\). There are only well-orderably many of
+these by first points in a well-order of \(W\). Continuum
+many remain by Lemma~\ref{lem:h2}, applied via a bijection
+with \(T\). Their guesses are tested entirely on \(z\).
+For some \(n\ge2\) infinitely many have error probability at
+least \(1/n\). Otherwise the remaining family would be a
+countable union of finite sets, which one can enumerate by
+ordering each finite set via its image in \(T\). For any
+\(k\) of the indicated blocks the probability of all correct
+answers is at most \((1-1/n)^k\). Indeed on disjoint fixed
+groups of sites we may integrate separately by the two-order
+law, embedding the groups in separate halves and using
+spreadability as in Section~\ref{sec:a9}. Iterate over this
+finite list. Thus for every \(x\),
+\[
+            \mu\{z:R_p(x,z)[p]\in E\}=0.
+\]
+Integration and \eqref{ad:law} give \(\mu(E[p])=0\).
+
+Let \(\kappa\) be the largest well-orderable cardinal
+embeddable in \(T\). For \(s\) either empty or in \(T^\kappa\)
+select the blocks missing \(\operatorname{ran}s\). The set of
+these lists is linearly orderable, by length and then first
+difference in the lexicographic order on \(T\). Its product
+with \(L\) admits an orientation. Theorem~\ref{c:th:union}
+excludes the corresponding events \(E\) simultaneously, even
+after any well-orderable change of the board.
+
+If the errors among continuum many blocks formed a well-orderable
+family, there would be at most \(\kappa\) of them. In the nonempty
+case enumerate them with repetitions over \(\kappa\), and choose
+a representative of each listed block by \(\mathsf{DC}_{\kappa}\).
+These representatives form a list \(s\) as above. Use the empty
+list for no errors. Disjointness leaves all the correct guesses
+selected, giving one of the excluded events. The size dichotomy
+now gives the conclusion. Apply it also to complementary guesses
+when these too have probability less than one.
+\end{proof}
+
+\subsection{Changing the order of requests}\label{ad:schedule}
+
+We will simulate an inspection using a different field for each
+round. To compare the resulting board with one ordinary sample,
+we need to advance some requests for the random functions.
+In particular we must recognize when a new real represents a
+class for which an earlier request already supplied a label.
+
+Work in \(V\). Take a small closed diagram, well-order the tags
+respecting their memories and enlarge each memory to all earlier
+tags by Section~\ref{sec:a4}. Write \(R_d\) for the segment
+strictly below index \(d\). Use a free experiment \(C\) of
+full width for these tags, possibly after forgetting others.
+Keep a full-width raw subarray \(A\) containing the declared
+parameters available at the start. All schedules below have
+size at most \(\lambda\). Each history is the complete
+subalgebra generated by the initial inputs and the replies
+so far. At limits take metric completions of unions.
+
+A bank for one tag specifies bit requests on real names of
+the preceding history, with indices in a ground set of size
+at most \(\lambda\) and activity conditions in that history.
+For label bits, requests coincide when the digit numbers agree
+and the representatives belong to the same class. Require
+eligibility and comparisons within the bank and with all earlier
+requests of the tag to be available before the replies. Reuse
+every old answer and count simultaneous repetitions only once,
+using first active indices in a ground well-order.
+
+Call a schedule legal if it meets these requirements and the
+distinct fresh requests in each bank have conditional fair
+product law over its preceding history. Test any fixed \(k\)
+indices on the part where they are active, eligible, fresh
+and distinct. Each pattern must have conditional probability
+\(2^{-k}\) there. This also handles indices selected in the
+history by taking deciding pieces. We allow additional banks
+of bits with no graph requirements, subject to this same law
+on all active positions. For example, on forgetting a tag one
+can retain the first occurrences of its fresh responses as
+such bits. A schedule is exhaustive if it generates \(C\)
+and serves all requests on \(T_C\). The regular schedule of
+Lemma~\ref{lem:a3} is an example. A history \(H\) is complete
+for \(R_d\) if all requests for these tags on \(T_H\) have
+been served and their graph restrictions are available in \(H\).
+
+\begin{lemma}[Insertion]\label{ad:insert}
+At any cut of an exhaustive legal schedule one may insert
+a well-ordered list of banks of tag requests, prescribed
+successively from the preceding histories with the specified
+comparisons. The fresh answers have conditional fair product
+law at each step. An exhaustive legal continuation exists,
+retaining all old occurrences with their original arguments
+and activity conditions. Any extra insertions needed for this
+are confined to the suffix after the requested list.
+
+At every history complete for \(R_d\), every supported table
+over \(R_d\) with raw parameters in \(A\) restricts to that
+history. Its readings are natural under probability isomorphisms
+preserving these parameters and the \(R_d\)-graphs there.
+\end{lemma}
+
+\begin{proof}
+\emph{Recognizable matches.}
+Suppose the distinct fresh requests of a proposed bank at
+\(H\) can be compared with each subsequent bank just before
+that bank answers. At any cut from \(H\) on, a finite list
+of proposed requests still pending in the old schedule has
+conditional fair product law. To see this, split by the first
+future bank answering any of the list and the nonempty sublist
+it answers.
+ Each piece is decided before its bank answers.
+Exhaustiveness covers the pending event and only countably
+many pieces are nonzero. Test against an arbitrary Boolean
+of the cut. Conditional on the history just after the bank,
+induction on list length gives the required factor for the
+remaining bits. The bank itself gives the factor for the
+sublist. Multiplying and summing proves the assertion.
+
+Thus one can read the proposed answers together at \(H\).
+Indeed, for any later bank, advanced bits already answered in
+the old order are fixed in its old history. Those first answered
+there are conditionally independent of its other fresh bits.
+Those still pending have fair product law even given the
+history just after the bank. This verifies the law for the
+other fresh bits after adjoining all advanced answers, first
+against finite patterns together with old history events,
+then by metric density. The recognized matches are now repeats.
+
+\emph{Limits.}
+For an increasing succession of insertions retaining the old
+occurrences, suppose the resulting union order is well founded.
+At each bank the preceding history in the union is the closure
+of the increasing earlier histories at that bank. Every required
+comparison is available once both occurrences are present.
+For a fixed list of \(k\) indices its validity events \(d_i\)
+decrease to the final validity event \(d\), since freshness
+can be lost. For any Boolean \(b\) in one of these histories
+and a specified word event \(e\) on those answers,
+\[
+ m(b\wedge d_i\wedge e)=2^{-k}m(b\wedge d_i)
+\]
+at every sufficiently late stage. The decreasing chain
+converges in measure to its meet, by the countable subjoin
+property applied to complements and approximation by finite
+subjoins. Pass to the limit, then use density in the final
+history. For the other bits the activity conditions stay fixed.
+Exhaustiveness persists. No assumption about coverage of new
+real names by the early histories was made.
+
+\emph{Order of the insertions.}
+We induct on \(d\), proving the table assertion for \(R_d\)
+and then the advance of one bank of rank \(d\) if that tag
+exists. Auxiliary insertions in the suffix go immediately
+before a bank of rank at most \(d\) and have lower rank than
+that bank. Regard such insertions as children of the bank,
+placed after its earlier children. A bank with all its descendants
+is well ordered by induction on rank, taking the children's
+lists successively and then the bank itself. For the prescribed
+list reserve a place above all ranks at the chosen cut.
+Append each requested bank there after its predecessors, with
+all auxiliary insertions beyond that place. In recursive use,
+the old bank before which a list is inserted serves as its
+parent. This gives well-founded unions throughout, of size
+at most \(\lambda\) by the same induction. The limit argument
+therefore already permits arbitrary lists of lower ranks.
+
+\emph{Completing the lower graphs.}
+Insert a regular schedule for \(R=R_d\) from any history,
+retaining all old served requests. Use strictly increasing
+regular periods and a larger regular horizon as in
+Section~\ref{sec:a3}. At each service of \(i<d\) the lower
+graphs \(R_i\) are complete. Indeed each real in the preceding
+history is present earlier by uncountable cofinality, since
+each of its bits requires just a sequence of approximants.
+Every predecessor has since been served on it. The inductive
+table assertion now gives eligibility and comparisons also
+with every old representative. Hence a bank on all present
+real names can be inserted. At the horizon \(R\) is complete.
+
+Two such continuations match from isomorphic initial histories
+preserving the raw parameters and carrying the old request
+domains and answers onto one another. At each service the
+inductive table assertion transports comparisons, and a class
+is old exactly where it meets the old domain. Match fresh
+responses by the resulting correspondence. Conditional product
+law extends the isomorphism in both directions by finite tests
+and completion. Take metric completions at limits. This
+comparison only uses the table assertions strictly below \(d\).
+
+\emph{Reading a table.}
+Suppose \(H\) is already complete for \(R\). By forgetting,
+\(C=F_R(U)\) with \(A\subseteq U\). In the given schedule
+record the discarded banks as banks of other bits, preserving
+the same histories. These other bits are not assumed to be
+the raw positions of \(U\).
+
+In the original free presentation pass to
+\(C^+=F_R(U\sqcup W\sqcup Z)\) with two fresh arrays of
+width \(\lambda\). Finish \(C\), release \(W,Z\), and continue
+the regular \(R\)-services by Lemma~\ref{lem:a4}. For the part
+through \(C\) use the given legal schedule, since it produces
+the same algebra with exactly the old \(R\)-graphs served
+on \(T_C\). We claim that \(C^+\) also has a presentation
+starting from \(H\), followed by two independent arrays
+\(B,Z\) of width \(\lambda\) over \(H\), then a regular
+completion of \(R\), with
+\begin{equation}\label{ad:inside}
+                     C\subseteq\langle H,B\rangle_R .
+\end{equation}
+The brackets denote closure by countable terms in the
+indicated inputs and graphs. This is a complete algebra since
+metric limits need only sequences and joins only countable
+subjoins.
+
+Give each bank of other bits after \(H\) a separate padding
+of \(\lambda\) bits from \(W\), with a reserve of the same
+size left over. Read its padding alongside the bank. This
+does not affect the old conditional laws since the padding
+is independent of all of \(C\), and we retain the old lists
+of arguments. Enumerate the active bits and their padding
+jointly by \(\lambda\), using a bijection decided in the old
+preceding history. The padding guarantees this size. These
+reindexed banks and the reserve, the latter read at the end
+of the old schedule, constitute \(B\).
+
+Each fixed slot of \(B,Z\) now has a deterministic bank of
+first use. The recognizable-match argument, with slots in
+place of requests, permits reading all of \(B,Z\) immediately
+after \(H\). Indeed each finite pattern in the reindexed bank
+has the same conditional mass by deciding the indices first.
+The old \(R\)-banks remain legal, with all arguments unchanged.
+Induction through the old schedule recovers every bank of
+other bits and its padding from the preceding history and
+its part of \(B\), by the inverse enumeration. The \(R\)-answers
+are graph evaluations. This proves \eqref{ad:inside} and also
+recovers \(W\). Now insert the regular completion of \(R\)
+immediately after \(H,B,Z\), as justified above. Its endpoint
+already contains \(C,W,Z\) and is closed under the \(R\)-graphs,
+so by term generation it is all of \(C^+\). This also works
+when \(R\) is empty.
+
+Let \(a\in C\) be a coefficient of the table on \(H\)-arguments.
+Its lift to \(C^+\) agrees there by Lemma~\ref{lem:a1}.
+Exchange \(B,Z\) over \(H\) and continue regularly by the
+comparison above. This automorphism preserves the \(R\)-graphs
+and parameters, hence fixes \(a\). By \eqref{ad:inside},
+\(a\in\langle H,Z\rangle_R\). A term witnessing this uses
+only countably many \(H\)-coefficients and \(Z\)-positions.
+In the original presentation the coefficients and \(a\)
+have terms over \(U\). Exchange those \(Z\)-positions with
+unused positions of \(A\), avoiding the parameters and the raw
+supports of all these terms. This fixes the \(R\)-graphs,
+the coefficients and \(a\). The new term for \(a\) uses only
+\(H\) and these graphs, so \(a\in H\). For naturality perform
+the construction on each side of a history isomorphism,
+match the independent arrays and continue regularly. Apply
+Lemma~\ref{lem:a1} on the resulting full-width presentations
+and restrict back to the histories.
+
+\emph{Advancing a rank \(d\) bank.}
+Take its distinct fresh requests. Traverse the old rank \(d\)
+banks in the suffix in order. Just before each, insert a
+regular completion of \(R_d\). All its banks have smaller
+rank. Their recursive auxiliary insertions in the suffix
+can only be before banks of rank strictly below \(d\), so
+cannot intervene between this completion and the rank \(d\)
+bank just treated. No new rank \(d\) bank has been created.
+At limits use the union argument. The table assertion just
+proved now makes every match with the proposed bank recognizable
+before the corresponding answer. Advance the bank by the first
+argument of this proof. This completes the induction. Successive
+advances at the end of the prescribed prefix and the same limit
+argument give the whole assertion.
+\end{proof}
+
+\subsection{One field for each round}
+
+\begin{proof}[Proof of Theorem~\ref{ad:replacement}]
+First use a ground bound \(\nu<\delta=(\kappa^+)^V\) on the
+number of rounds, padding by empty requests after stopping.
+Work in the forcing algebra with a small support \(D,P\) for the
+inspection, a test event \(E\) and a condition \(p\), defaulting
+off the condition as necessary. Take distinct fresh distinguished
+samples \(f,b_\xi\), \(\xi\le\nu\). It suffices to prove
+\begin{equation}\label{ad:traces}
+ m(p\wedge\val{f\in E})=
+ m(p\wedge\val{R(f,b_\nu)\in E}).
+\end{equation}
+Indeed \eqref{eq:localfrequency} identifies these with expectations
+of the two mass names against \(\ind_p\). For the second use
+Lemma~\ref{lem:a8} to split a fresh sample into the prescribed
+pair, fixing \(D,P\). We can choose the samples afresh for
+every \(p\).
+
+In a second presentation rename \(b_\xi\) as \(g_\xi\) and
+\(f\) as \(a\). Answer the inspection at \(\xi<\nu\) using
+\(g_\xi\) on the requested batch \(Q_\xi\). At each stage,
+including limits, the bits supplied so far have a common
+extension by zero on the remaining sites. The play on that
+extension reaches this history by induction. Thus the rule
+applies and gives the same next request on every extension.
+Put \(Q_\nu\) equal to the remaining sites. Write \(i(t)\) for
+the unique index with \(t\in Q_{i(t)}\). Then
+\[
+                  k(t)=g_{i(t)}(t)
+\]
+defines a board with exactly this play and \(U(k)=Q_\nu\).
+
+The membership table of \(Q_\xi\) is supported by \(D,P\)
+and \((g_\eta)_{\eta<\xi}\), including at \(\xi=\nu\).
+Use Lemmas~\ref{lem:a7}, \ref{lem:a4} and~\ref{lem:a1}
+to read this actual table over just these graphs, and at
+each regular cut complete for them with the full raw array.
+There is no need to evaluate the inspection rule in a model
+with fewer reals. Order the tags of \(D\) respecting memories,
+then the \(g_\xi\) in order and finally \(a\), using strictly
+increasing regular periods. The number of tags is at most
+\(\kappa\), so Section~\ref{sec:a3} permits this choice.
+
+Construct an isomorphism
+\[
+ F_{D\cup\{g_\xi:\xi\le\nu\}\cup\{a\}}(A)
+ \longrightarrow
+ F_{D\cup\{b_\xi:\xi\le\nu\}\cup\{f\}}(A)
+\]
+fixing the raw inputs. On the right start from an exhaustive
+regular schedule. Insert before it the following consecutive
+banks in the order of services on the left.
+ For a tag of \(D\)
+use the same graph on the transported arguments. At its cut
+the lower graphs are complete on both histories, since their
+services have been cofinal and the cut has uncountable cofinality.
+Lemma~\ref{ad:insert} transports all eligibility and comparison
+tests. Thus old classes correspond by their earlier representatives.
+
+For ordinary samples use the following requests, transporting
+the arguments and tests by the history map constructed so far.
+\[
+\begin{array}{c|c}
+ \text{request on the left}&\text{request on the right}\\ \hline
+ g_\xi(t),\ t\in Q_\xi & f(t)\\
+ g_\xi(t),\ t\notin Q_\xi & b_\xi(t)\\
+ a(t) & b_{i(t)}(t)
+\end{array}
+\]
+Only \(Q_\xi\) is needed in a service of \(g_\xi\), and
+all the \(Q_\xi\) are available at a service of \(a\).
+These earlier readings agree with every later one by restriction.
+At each address the assignment is a bijection, also on any
+Boolean part where two names agree. Hence exactly the fresh
+requests correspond. If a bank splits across tags, insert its
+parts in a fixed order using only tests from before the first
+part. Their joint conditional law is the fair product law by
+Lemma~\ref{ad:insert}. This extends the map isometrically onto
+the enlarged history. At limits take metric completions. At
+the horizon every real name in the image comes from one on the
+left. Every left request there was served, and hence every right
+request there was served as well. The image contains the raw
+inputs and is closed under all the right graphs. Term generation
+proves surjectivity.
+
+The inverse carries \(f\) to \(k\) and \(b_\xi\) to the graph
+equal to \(a\) on \(Q_\xi\) and \(g_\xi\) elsewhere. These
+are supported tables. For the forward direction conjugate an
+automorphism preserving the right graphs and \(P\) to the left.
+It preserves \(D,P\). Once the earlier \(g_\eta\) are preserved,
+so is \(Q_\xi\), and the displayed assignment gives preservation
+of \(g_\xi\). Induction and the last row give preservation of
+\(a\) as well. Thus the forward images have the required support.
+Identifying the two lists by the initial renaming, extend by
+Lemma~\ref{lem:a5}, pairing all outside distinguished samples
+identically. This gives a member of \(\Gamma\) fixing \(D,P\).
+The lifted inverse formulas still hold on all reals by uniqueness
+of the supported readings. In particular \(R(f,b_\nu)\) goes
+to \(k\) with \(a\) in place of \(g_\nu\) on \(Q_\nu\).
+Exchanging \(a,g_\nu\) fixes \(p,E\) and all the batches, and
+interchanges this board and \(k\). This proves \eqref{ad:traces}.
+
+Finally suppress empty rounds, retaining them in the simulated
+history when computing the next nonempty request or stop.
+The simulation is well defined even at limits by completing
+the current replies by zeros. Each play has fewer than
+\(\Theta=\delta\) nonempty rounds, since otherwise mapping
+a site to its round would yield a surjection onto \(\Theta\).
+The events of stopping by \(\nu\), for \(\nu<\delta\), cover
+\(K\). By Lemma~\ref{m:ord} countably many suffice up to a
+null set. Their supremum is still below \(\delta\), which
+is regular even in the full extension. Truncating there gives
+the same replacement on almost every \(x\) for all \(z\).
+This proves \eqref{ad:law}. Apply it to \(J\cap E\) and
+use preservation of the record to finish.
+\end{proof}
+
+\subsection{Which assertions transfer?}
+
+\begin{corollary}\label{ad:transfer}
+In \(\ZF+\SCFA(F)\), for a sufficiently large fixed finite
+fragment \(F\) as in Corollary~\ref{cor:level}, enlarged by
+a fixed finite amount if necessary, Theorem~\ref{ad:replacement}
+holds for the prescribed probability \(v\). So does
+Theorem~\ref{ad:errors} for every index set embeddable in
+\(K\) and admitting an orientation.
+\end{corollary}
+\begin{proof}
+We give a universal event formulation of replacement. Use
+one predicate on \(K\times T^2\) specifying for each \(x\)
+a prewellorder of the inspected sites \(D_x\subseteq T\),
+with \(D_x\) its reflexive domain. Require the relation to
+be confined to \(D_x\), total and transitive there, and each
+nonempty subset of \(D_x\) to have a least member in this
+preorder. The equivalence classes are the nonempty rounds in
+their order of occurrence.
+
+Impose the following test on every \(x,y\) and \(I\subseteq T\).
+Suppose \(I\) is an initial segment in both orders, consisting
+of whole classes, the restricted relations coincide, and
+\(x\res I=y\res I\). Then the next classes must coincide,
+taking the empty set as the next class at the end. This
+includes \(I=\varnothing\), the whole domain and cuts with
+no last class. Every terminating inspection passes this test
+after suppressing empty rounds. Indeed one can replay the
+empty rounds, since until the next nonempty request no further
+replies are received.
+
+Conversely any predicate passing the test describes an
+inspection. After a record on \(I\), use the next class on
+the board completing those replies by zeros, stopping for an
+empty next class. At unattainable records one may stop.
+Inductively every extension of the replies has exactly the
+given initial segment of classes and hence the same next class.
+At limits this follows by taking the union of the already
+matched initial segments. On each board the play therefore
+ends after the order type of its quotient. These order types
+are bounded by an ordinal by Replacement in \(\ZF\).
+
+All the tests on the predicate use only boards and lower sorts,
+including the tests on arbitrary subsets of \(D_x\). With
+this predicate and an event \(E\) supplied, the left side of
+\eqref{ad:law} is the value on the event of boards \(w\) for
+which \(w^0\) on \(D_{w^0}\), combined with \(w^1\) elsewhere,
+belongs to \(E\). Use this membership test directly in
+\eqref{eq:final}, universally supplying one correct record
+as in Theorem~\ref{th:prescription}. Equality with \(v(E)\)
+therefore gives one more \(\Pi^3_1\) assertion true in every
+classifier. Theorem~\ref{th:presentations}(a) gives the fixed
+finite enlargement. No simultaneous selection of ordinal codes
+was required.
+
+For the error assertion repeat the first proof in this section
+using Theorem~\ref{c:classifier}. Part (b) gives the size
+dichotomy on subsets of \(T\), since all individual subsets
+and the comparison maps are available in the hereditary
+structure. Part (a) gives the largest cardinal \(\kappa\)
+and the choices of representatives by coding reals as boards.
+Using one injection \(\kappa\to T\), the lists in \(T^\kappa\)
+are coded by boards. Including the empty list and pairing with
+the given index set still gives an index set embeddable in
+\(K\), so part (e) supplies exactly the union assertion used
+there. We do not have to code a family of arbitrary guesses
+as a single predicate.
+\end{proof}
+
+\begin{corollary}\label{ad:after}
+For either probability above, a record may specify any map
+on the remaining bits preserving their full marginal for that
+record. Applying this map and leaving the inspected bits fixed
+preserves the full law. The stopped reversals and hidden-bit
+experiment of \cite[Corollary~12.6 and Proposition~12.7]{PaperIII}
+consequently have their stated conclusions after inspections
+of any ordinal length.
+\end{corollary}
+\begin{proof}
+If \(H\) denotes the resulting transformation, then for fixed
+\(x\) the boards \(H(R(x,z))\) and \(R(x,z)\) have the same
+law in \(z\), because the record is unchanged. Integrate in
+\(x\) and apply replacement to \(H^{-1}E\) and \(E\).
+Replacement on any set of sites embeddable in \(T\) follows
+by performing the inspection on its copy and projecting.
+Thus for every ordinal bound the replacement hypothesis in
+both cited results holds. Autonomous completeness is supplied
+by Theorem~\ref{thm:consistency} or~\ref{th:prescription}.
+In particular the simultaneous stopped reversals preserve
+the law under the stipulated finite-report and reversal
+conditions. For the two lists of autonomous tests of matching
+probabilities at each record, an observer given the record
+and the whole success set guesses the independent fair bit
+correctly with probability \(1/2\).
+\end{proof}

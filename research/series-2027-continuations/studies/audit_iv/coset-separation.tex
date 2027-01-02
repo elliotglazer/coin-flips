@@ -1,0 +1,145 @@
+\subsection{Two extension criteria}\label{cs:twoextensions}
+
+Write \(p_\zeta:K\to K/{\sim_\zeta}\) and
+\(\chi_\zeta=(p_\zeta)_*\mu\) in \(M\). These laws are
+all images of \(\mu\), and \(\chi_\kappa=\chi\).
+
+\begin{theorem}\label{cs:types}
+Suppose \(\nu\) in \(M\) is a probability on an old
+set \(Y\), closed under well-ordered null unions.
+Theorem~\ref{cs:extendible} holds with
+\(M^{(\zeta)},\chi_\zeta\) in place of \(M^+,\chi\).
+For every \(\zeta<\kappa\), the equivalent condition in
+\(M\) is simply that \(\nu\) commute with \(\mu\).
+At \(\zeta=\kappa\), commutation with \(\chi\) is strictly
+weaker. It still implies commutation with \(\mu\) if
+\(\nu\) commutes with some probability on \(T\) vanishing
+on well-orderable sets.
+\end{theorem}
+
+\begin{proof}
+For the first claim use the same proof as
+Theorem~\ref{cs:extendible}. We spell out the dependence
+on the equivalence relation. The scalar support step
+for the old tests holds by the proof of
+Theorem~\ref{cs:editthreshold}. The conjugations moving
+ordinary names away from the remaining list fix the
+remaining distinguished graphs exactly. The fixedness
+and the localization argument use preservation of each
+class, now a \(\sim_\zeta\)-class. The fresh identity
+\eqref{cs:blockfreq} uses a matching of the actual graphs
+before passing to classes. For a small ground set \(J\)
+of indices the simultaneous tuple of row classes is a
+function of \(p_\zeta(G)\), since a change on at most
+\(\zeta\) sites makes at most \(\zeta\) changes in
+each row, even if \(|J|>\zeta\). No converse to this
+observation is needed. These facts give \eqref{cs:oldnull}
+and \eqref{cs:cover} and the same proof of uniqueness and
+the null ideal formula. For necessity the countable
+splitting into rows again passes to classes in this
+direction. The list of \(\delta\) fresh classes in the
+proof is present in \(M^{(\zeta)}\).
+
+If \(\zeta<\kappa\), apply Theorem~\ref{cs:auto} to the
+extension of \(\nu\). Restriction of the two orders to
+old tests gives commutation in \(M\) with \(\mu\).
+Indeed the two marginal laws extend the old ones and
+on an old test all old sections and their section-mass
+functions are unchanged. Conversely commutation with
+\(\mu\) gives commutation with \(\chi_\zeta\) by pullback.
+
+For the assertion with an extra probability \(\sigma\)
+on \(T\) we give a direct argument in \(M\), so that no
+commutation with \(\sigma\) on new tests is required.
+For an old test \(R\subseteq Y\times K\) repeat case 2
+of Theorem~\ref{cs:auto} with \(\nu,\mu\) in place of
+\(\beta,m\). The failure test \(U_y\) factors through the
+coset and is \(\chi\)-null there for each \(y\).
+Interchanging \(\nu\) and \(\chi\), take a single \(G\)
+outside \(U_y\) for \(\nu\)-almost every \(y\) which also
+passes \eqref{cs:autoscalar}. Now interchange \(\nu\)
+and \(\sigma\) exactly as before.
+
+For strictness we construct in \(M\) a fine ultrafilter
+on \(\mathcal W\), the well-orderable subsets of \(T\),
+closed under well-ordered intersections.
+Write \(F_D(S)\) for the complete algebra of terms
+on a small closed diagram \(D\) and a small original
+raw set \(S\) containing \(P_D\). For a small experiment
+\(H=F_D(S)\) let \(T_H\) be the name listing all reals
+given by ground sequences in \(H^\omega\).
+The common support and \(|H|\le\kappa=\kappa^\omega\)
+in the ground give \(T_H\in\mathcal W\) with Boolean
+certainty. Every automorphism takes this name to the
+corresponding name for the image algebra.
+
+For a name \(E\subseteq\mathcal W\) with small support
+\((D,P)\), allow \(\kappa\) spares in \(P\) beyond \(P_D\).
+Take \(\kappa\) original raw positions \(Q\)
+outside \(P\), and set
+\[
+             e(E)=\val{T_{F_D(P\cup Q)}\in E}.
+\]
+This Boolean belongs to \(F_D(P)\) and is independent
+of \(Q\). Indeed the scalar support argument first
+puts it in \(F_D(P\cup Q)\) by
+Lemma~\ref{lem:a7} and relative independence of disjoint
+raw extensions over this algebra. A permutation of \(Q\)
+fixes \(T_{F_D(P\cup Q)}\) as a set and extends by
+Lemma~\ref{lem:a6}. Move the countably many \(Q\)-positions
+of a term for the Boolean to disjoint positions in \(Q\).
+Relative independence over \(F_D(P)\) gives the assertion
+of membership. Now a raw permutation over \(P\) between
+two choices of \(Q\) lifts on their union and fixes this
+Boolean.
+
+In fact \(e(E)=\val{T_H\in E}\) for every sufficiently
+enlarged small experiment \(H=F_J(S)\) over \((D,P)\).
+Here take \(|S\setminus P|=\kappa\) and the individual
+spares of Lemma~\ref{lem:a6}. Choose \(Q\) disjoint from
+\(S\) and work in \(F_J(S\cup Q)\). Delay \(Q\) until
+a complete \(J\)-cut on \(S\), and then forget the tags
+of \(J\setminus D\), as in the proof of
+Lemma~\ref{lem:a6}. By Lemmas~\ref{lem:a3}
+and~\ref{lem:a4}, their tapes are now raw positions.
+If \(V_0\) is the set of those positions through the
+cut, \(H\) in the retained presentation is
+\(F_D(S\sqcup V_0)\). Indeed the completed cut contains
+all these terms, and the forgotten tapes there and
+retained graphs recover it. The canonical subexperiment
+\(F_D(P\cup Q)\) is unchanged in this presentation.
+Exchange \((S\setminus P)\sqcup V_0\) with \(Q\)
+in the retained raw positions. The resulting
+automorphism on the enlarged small experiment preserves
+the protected \(D\)-graphs and exchanges the two
+subalgebras. By Lemma~\ref{lem:a6} it lifts fixing \(E\)
+and \(F_D(P)\), proving the claim.
+
+A common enlarged experiment therefore proves independence
+of the support and respect for local equality of names.
+For \(\gamma\in\Gamma\), take this experiment for
+\(E,\gamma E\) invariant under \(\gamma,\gamma^{-1}\) as
+in Lemma~\ref{lem:a7}, adding fresh spares at each step
+of that \(\omega_1\)-stage construction. This gives
+\(e(\gamma E)=\gamma e(E)\). On a set of names for the
+power set closed under the group, assign \(E\) coefficient
+\(e(E)\) to obtain a symmetric name for the ultrafilter.
+The Boolean laws follow by using one common \(T_H\).
+In particular every internal ordinal list and its
+intersection use a common support, so this one \(T_H\)
+tests all entries and their intersection simultaneously.
+There is no bound on the length of the ordinal list.
+For fineness at any real, include the terms for its
+digits in \(H\).
+
+Let \(b\) be the resulting zero-one probability.
+Since \(\mathcal W\) is a partial image of
+\(\delta\times T^\kappa\), Corollary~\ref{cs:marked}
+gives commutation with \(\chi\). But \(b\) fails
+commutation with the stream marginal of \(\mu\), by
+the membership relation. Every fixed real belongs to
+\(b\)-almost every set and each such set is null under
+the stream marginal. Thus \(b\) extends to \(M^+\)
+and has no extension closed under well-ordered null
+unions to any \(M^{(\zeta)}\) for \(\zeta<\kappa\).
+\end{proof}

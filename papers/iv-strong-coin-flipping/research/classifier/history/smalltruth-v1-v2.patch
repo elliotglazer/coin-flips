@@ -1,0 +1,67 @@
+--- smalltruth-v1.tex
++++ smalltruth-v2.tex
+@@ -1,7 +1,7 @@
+ \section{Computing pure formulas on small experiments}\label{sec:ground}
+ 
+ In this section we work in the choice ground \(V\). Set
+-\(\HH=H_{\kappa^+}^V\), where \(\kappa=(2^{\aleph_0})^V\).
++\(\HH=H_{\delta}^V\), where \(\kappa=(2^{\aleph_0})^V\) and \(\delta=(\kappa^+)^V\).
+ This is the structure of ground sets of hereditary size at most
+ \(\kappa\). It is distinct from the structure \(H\) of
+ Theorem~\ref{thm:H}. In \(\HH\) the cardinal \(\kappa\) is
+@@ -51,7 +51,6 @@
+ many infinite columns and in column \(n\) avoid all restrictions
+ of members of the \(n\)-th set. This choice is made in \(V\).
+ For \(\beta<\alpha\),
+-
+ \[
+          t_\beta t_\alpha=t_\alpha
+ \]
+@@ -106,13 +105,8 @@
+ At a service we read the prescribed memory formulas in
+ the completed memory on the history. Real quantifiers
+ are joins over the real names there. These readings are
+-the restrictions of the full ones. For a witness in a
+-larger array move the countably many additional positions
+-of its terms into the spare array while fixing the parameters
+-and the positions of the arguments. One can also fix the
+-term for a proposed counterexample in the smaller array.
+-This is the restriction argument of Lemma~\ref{lem:a1} applied by induction on the formula.
+-The same test on one memory array with \(\kappa\) spares
++the restrictions of the full ones.
++The test on one memory array with \(\kappa\) spares
+ verifies the domain and equivalence requirements on every
+ tuple. Invariance under automorphisms fixing the memory
+ graphs and parameters is automatic for these formulas.
+@@ -149,7 +143,7 @@
+ terms by the comparison above. This proves the lemma.
+ \end{proof}
+ 
+-\subsection*{Computing truth over the small diagrams}
++\subsection{Descriptions and projections}
+ 
+ A \emph{description} consists of a small closed diagram with the
+ data of Lemma~\ref{m:shortclock}, a small raw set \(P\) with
+@@ -261,10 +255,9 @@
+ as parameters. The calculations use Lemma~\ref{m:shortclock}.
+ Negation uses complement, and disjunction uses the least
+ upper bound in \(C_s\) of the already computed values.
+-For an existential quantifier, for every \(c\in C_s\)
+-
+-Specifically, a real entry and any individual bit of a pair
+-are scalars fixed by the supporting group. A board applied
++
++Each bit of a real entry or of the first component of a pair
++is a scalar fixed by the supporting group. A board applied
+ to that real gives another such scalar. The weaker restriction
+ after Lemma~\ref{lem:a1}, applied using strong support, places
+ these readings in \(C_s\), even if their defining formulas
+@@ -283,7 +276,7 @@
+ For \(c\in C_s\) the full existential value is below \(a_s(c)\)
+ if and only if \(b_t(\varphi)\le i_e(c)\) for every such \(e\).
+ One direction uses the realization of each extension over
+-\(a_s\), the other the fact that every possible witness occurs
++\(a_s\). The other uses the fact that every possible witness occurs
+ in some extension. The upper-bound property of \(p_e\) proves
+ \eqref{eq:projection} and independence of the realization.
+ This calculation uses joins in one algebra only. Even when the

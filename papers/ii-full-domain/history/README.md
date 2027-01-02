@@ -1,6 +1,6 @@
 # Paper II source history
 
-The [current edition](../RELEASE.md) is D13, version 1.4.0. The numbering records the development of the proof, including drafts that were superseded. Earlier version labels in the notes identify the source examined at the time.
+D13 was the last 1.x edition, version 1.4.0. For [the new edition](../RELEASE.md) see [assemblies A–E](V2-SOURCES.tsv). The numbering records the development of the proof, including drafts that were superseded. Earlier version labels in the notes identify the source examined at the time.
 
 | State | Scope | Sources |
 |---|---|---|

@@ -1,0 +1,954 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.12in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\theoremstyle{plain}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Law}{\operatorname{law}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\omega}
+\newcommand{\res}{\restriction}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Auc}{\mathrm{AuC}}
+\newcommand{\Gas}{\mathrm{GAS}}
+\newcommand{\Un}{\mathsf U}
+\newcommand{\Fin}{\operatorname{Fin}}
+\newcommand{\RR}{\mathrm{RR}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\smal}{\mathcal S}
+\newcommand{\sat}[1]{[#1]}
+\newcommand{\cyl}[1]{[#1]}
+\newcommand{\Ato}{\operatorname{At}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\B}{\mathcal B}
+\newcommand{\prob}{\mathop{\rm Pr}}
+\title[Replacement and hidden branches]{Replacement and hidden branches\\ in a binary experiment}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+An inspection of a countable array of bits may read an arbitrary
+set at each finite stage, using the previous answers to choose
+the next set. We study the effect of replacing all the unread
+bits at the first limit stage. The probability is defined on
+all subsets, and tests may depend on the entire infinite record.
+We give a perfect set obstruction to failure, a criterion using
+closed subgroups of the binary cube, and results on experiments
+which leave a single branch unread. We construct a singular shift-commuting involution and show
+that no pair of Borel maps factors it through a forward inspection
+with diffuse input, even on a set of positive probability.
+The unrestricted replacement question remains open.
+\end{abstract}
+\maketitle
+
+\section{The experiment}
+
+Work in $\ZF$. Write $T=2^\omega$, $X_I=2^I$, and add bits modulo
+two. On $X_T$ assume a \emph{Fubini measure}, a countably additive
+probability on the full power set invariant under translations and
+coordinate permutations. On splitting $T$ by the first bit, both
+fields have the original law and both orders of integration give
+the joint probability for every event. We use the term \emph{raw}
+for this law and its coordinate marginals $\mu_I$, with $\tau=\mu_\omega$.
+Here $I$ is supplied with an injection into $T$.
+Whenever used, \emph{autonomous completeness} ($\Auc$) means that
+a family of null events on specified pairwise disjoint sets of
+coordinates has null union.
+
+The marginal is independent of the injection. Indeed, move one
+copy of $T$ into the first half and any desired injected copy into
+the second half. Their complements have size $|T|$, so one can
+extend the reindexing to a permutation. This proves the claim first
+for injections of $T$, then for any two placements of $I$ by putting
+them in separate halves. In the same way we may integrate over
+disjoint blocks in either order for \emph{all} tests. Independent
+arrays below always have this joint law before any indicated maps
+are applied. In particular, specifying the law at finite sets of
+positions alone would be insufficient.
+
+Except where stated otherwise $I$ is countable, with a fixed
+enumeration. At round $n<\omega$ an inspection rule requests
+$A_n\subseteq I$ disjoint from all earlier requests, and gets the
+bits of $x\in X_I$ there. The batch $A_n$ is an arbitrary function
+of the first $n$ batch and answer pairs, denoted by $r_n(x)$.
+Let $r(x)$ be the whole record, and put
+\[
+ U_n(x)=I\setminus\bigcup_{j<n}A_j(x),\qquad
+ U(x)=\bigcap_n U_n(x).
+\]
+A change on $U_n$ leaves $r_n$ unchanged. A change on $U$
+leaves $r$ unchanged. Write $x[B\gets z]$ for substitution of $z$
+at the coordinates in $B$. \emph{Replacement} means
+\begin{equation}\label{eq:repl}
+              x[U(x)\gets z]\sim\mu_I
+              \qquad (x,z\ \text{independent and raw}).
+\end{equation}
+A useful equivalent is that all the involutions
+\[
+              L_v(x)=x+v\one_{U(x)},\qquad v\in X_I,
+\]
+preserve $\mu_I$. Indeed, average the involutions over a fresh $v$.
+Conversely on the left side of \eqref{eq:repl} a shift prescribed
+by the record on $U$ is implemented by translating $z$ at fixed $x$.
+This also proves invariance for arbitrary record-dependent shifts
+on $U$ once replacement is known.
+
+\begin{lemma}\label{lem:prefix}
+For any $n<\omega$, let $K_n(x,z)=x[U_n(x)\gets z]$.
+The joint law of $(r_n(x),K_n(x,z))$ is that of $(r_n(x),x)$.
+In particular any translation supported on $U_n$ prescribed
+by $r_n$ preserves the raw law.
+\end{lemma}
+\begin{proof}
+At $n=0$ this is the definition of a fresh board. Given the
+assertion at $n$, use $K_n$ for the input. At fixed $x$ the next
+batch is prescribed. Split the fresh coordinates into this batch
+and its complement in $U_n$. One can now resample that complement
+without changing the joint law, by Fubini. This proves the step.
+For the last assertion translate the fresh coordinates at fixed $x$.
+\end{proof}
+
+A \emph{cylinder test} uses a fixed finite set of bits. We call
+a bit \emph{approximable} when it can be approximated in probability
+to arbitrary accuracy by cylinder tests. In the countable case
+this is equivalent to agreement almost surely with a bit measurable
+in the cylinder $\sigma$-algebra. Take the first tables in a fixed
+listing with summable errors, and use a default on nonconvergence.
+The reverse implication follows by closure under complements and
+countable unions. We use two results from the companion notes,
+stating the precise versions needed.
+\begin{enumerate}
+\item If the individual bits of a map between countable raw arrays
+are approximable and the image has the correct probabilities on
+cylinders, its image has the raw law on all sets
+\cite[Theorem~31]{gas}. We assume $\Auc$ when invoking this result.
+For a continuous linear isomorphism no $\Auc$ is required.
+Indeed the image law is translation invariant, and adding an
+independent raw board and integrating in both orders proves equality.
+\item A triangular bit change $x_i\mapsto x_i+f_i(x_{<i})$ in any
+specified countable well-order preserves the raw law, even for
+arbitrary $f_i$ \cite[Lemma~2]{limit}. To see this, draw the values of
+all the tables on separate coordinates. Right composition by a
+fixed such change permutes and translates table entries. Two
+independent random changes $g,h$ give $gh^{-1}$ the law both of
+$g$ and of $h^{-1}$, by integrating in opposite orders. Thus the
+table law is left invariant too. Evaluate at zero to obtain the claim.
+\end{enumerate}
+\section{Perfect sets of possible continuations}
+
+For a record $a$ through $n$ rounds define
+\[
+             \mathcal U(a)=\{U(y):r_n(y)=a\}\subseteq 2^I.
+\]
+The expression refers to actual continuations, including those
+of probability zero. A perfect set below may be taken to be the
+continuous injective image of $2^\omega$.
+
+\begin{theorem}\label{th:thin}
+Suppose that for almost every $x$ there is an $n<\omega$ such
+that $\mathcal U(r_n(x))$ contains no perfect set.
+Then replacement holds. The same criterion with
+$U(y)\cap\supp(v)$ suffices for invariance under $L_v$.
+Neither assertion needs $\Auc$.
+\end{theorem}
+
+\begin{proof}
+Fix $v$, put $M(x)=U(x)\cap\supp(v)$, and set
+\[
+           p_n(x)=\PP_z\{M(K_n(x,z))=M(x)\}.
+\]
+For fixed $n,z$ the map $T_z(x)=x+\one_{M(K_n(x,z))}$
+is a measure-preserving involution by Lemma~\ref{lem:prefix}.
+The event $T_z(x)=L_v(x)$ is preserved by both involutions.
+Integrating over $z$ therefore gives
+\[
+         \int p_n(x)f(L_v(x))\,d\mu_I(x)
+             =\int p_n(x)f(x)\,d\mu_I(x)
+\]
+for every bounded $f$. Each $p_n$ is $L_v$-invariant.
+Divide on $\{p_n\ge 1/k\}$ and let $k$ increase. Partitioning by
+the first $n$ with $p_n>0$ proves invariance off
+$B=\{x:(\forall n)\ p_n(x)=0\}$.
+
+Here is the reason a positive remainder forces perfect sets.
+Suppose $B$ has positive probability. Choose fixed finite
+deadlines $d_i$ so that $B\cap D$ has positive probability, where
+$D$ is the event that each position $i$ ever requested is
+requested by round $d_i$. Use the least deadlines with late
+probabilities smaller than a positive summable budget of total
+less than $\mu_I(B)$. Put $Q=B\cap D$ and
+\[
+                 a_n(x)=\PP_z\{K_n(x,z)\in Q\}.
+\]
+By Lemma~\ref{lem:prefix}, almost surely on $Q$ we have
+$a_n(x)>0$ for all $n$. The same assertion for all later stages
+holds under fresh completion of any fixed finite record, almost
+surely among the completions in $Q$. Indeed, start the proof
+of the lemma after the fixed record.
+
+Fix a prefix of length $n$ with $a_n>0$. We will find a perfect
+set of masks extending it. At a node of our construction having
+a prefix of length $m$ with $a_m>0$, take two independent
+completions in $Q$ satisfying the preceding positivity conditions.
+They have distinct masks almost surely. For any fixed first one
+the chance of a match on the second is zero by $p_m=0$.
+Take the first position $i$ distinguishing them. Pass on both
+sides to prefixes of length $\max(m+1,d_i+1)$. Repeat at every
+finite node.
+
+For clarity, these choices require no dependent choice. Give each
+node of $2^{<\omega}$ its own sequence of independent pairs of raw
+boards. Given the constructed prefixes through any finite level,
+use the first successful pair at each node. Fubini between levels
+and countable additivity give probability one of success at every
+node. Fix one array witnessing success.
+
+Along any branch take the union of the prescribed answers and fill
+every remaining bit with zero. Induction on the rounds shows this
+is an actual play with all the indicated prefixes. Any request
+violating a deadline would have appeared in a finite prefix, which
+is impossible. Thus the mask at $i$ is decided by the time the
+length passes $d_i$. Branches give a continuous map to masks, and
+sibling prefixes force different answers about the distinguishing
+position. This proves injectivity.
+
+Consequently for almost every $x$ in the positive set $Q$ every
+finite prefix admits a perfect set of continuation masks.
+This contradicts the hypothesis. In the version stated in
+terms of $U$, observe that the constructed branches also give a
+continuous injection to full unread sets, by the same deadlines.
+\end{proof}
+
+\begin{corollary}
+If replacement fails, there is a positive set of plays on which
+after \emph{every} finite record the realized unread set is a
+nonatom of its fresh completion law and the possible unread sets
+contain a perfect set. One can require common finite deadlines
+for this positive set.
+\end{corollary}
+\begin{proof}
+Use the positive remainder in the proof for a failing $v$.
+An atom for $U$ would be an atom for $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:free}
+The perfect set in the proof of Theorem~\ref{th:thin} can be
+chosen to be linearly independent over $\mathbb F_2$ modulo
+finite sets. Moreover one can arrange that every constructed
+play itself belongs to $B\cap D$ and that $a_n>0$ for every
+$n$ along all the constructed plays.
+\end{proposition}
+\begin{proof}
+At level $k$ split every current node at once, taking two
+independent continuations in $Q$ per node, independently across
+the finitely many nodes. Given the prefixes built so far, the
+law of each sampled mask is diffuse. Indeed an atom for its law
+conditioned on $Q$ would also be an atom for unrestricted fresh
+completion of that prefix, which $B$ excludes. No nonempty sum
+of the sampled masks is finite almost surely. For each sum hold
+all terms but one fixed and exclude the countably many finite
+translates of their sum.
+
+For each nonempty sublist choose the first position of index
+at least $k$ witnessing a nonzero sum. Advance all prefixes past
+the deadlines for these finitely many witnesses. Also require
+the new lengths to exceed $k$ and all the preceding lengths.
+Along any finite list of distinct branches, the branches are
+separate from some level onward. The witnesses at all subsequent
+levels show that the sum of the final masks is infinite.
+
+There is one more finite requirement at level $k$. For each
+sampled play and each $m\le k$, consider the masks of probability
+at least $2^{-k}$ for fresh continuation of its length-$m$
+record. There are only finitely many. The sampled mask differs
+from all of them because the sample belongs to $B$. Advance
+also past the deadlines of the first differing positions for all
+these comparisons. Every final play now has $p_m=0$ for every
+$m$, since any positive atom would eventually be excluded.
+All prefixes come from samples satisfying all the positivity
+conditions. The level construction uses the first successful
+finite tuple in an array as before. This proves all the claims.
+\end{proof}
+
+\section{Translations in closed subgroups}\label{sec:chart}
+
+Let $H$ be a closed subgroup of $X_I$. Give $H$ a probability
+$\lambda_H$ on the full power set by reading independent fair
+coordinates in order, retaining a coordinate as free if it is
+not a linear combination on $H$ of the earlier ones. Every
+assignment to the free coordinates extends uniquely to $H$.
+Existence follows by compactness of the binary tree of consistent
+finite assignments, using the first extendible successor. This is
+a linear homeomorphism from a raw cube onto $H$. Translation
+invariance and the two orders of integration show that all such
+charts give the same law.
+
+\begin{lemma}\label{lem:kernel}
+Fix $y\in X_I$ and inspect $y+k$ with $k\sim\lambda_H$.
+After finitely many rounds one can add to $k$ any vector of $H$
+specified by the current record and zero on the positions read,
+without changing the law of $k$.
+\end{lemma}
+\begin{proof}
+For fixed $A\subseteq I$, put
+$H_A=\{k\in H:k\res A=0\}$. The projection $H\res A$ is compact.
+It has a continuous linear section to $H$. Indeed choose free
+coordinates first in $A$ and then outside $A$, setting the latter
+free bits to zero. More explicitly, after prescribing $A$, go
+through the other positions, assigning zero whenever both values
+are possible. If a value is forced it is a finite linear combination
+of prescribed coordinates. Otherwise the system asking for two
+points agreeing there and differing here would be finitely
+solvable and hence solvable by binary compactness. Thus the
+assignment is linear and continuous. The resulting chart is the
+direct sum of the section and $H_A$. In this chart the two
+components have independent raw group laws by translation
+invariance and Fubini.
+
+Starting with $H$, apply the same splitting in the remaining
+kernel for the next fixed batch at each finite record. This is
+the proof of Lemma~\ref{lem:prefix} in affine subspaces.
+After $n$ rounds the fresh component has the law of
+$H_{I\setminus U_n}$, with the other component specified by
+the record. A translation of this fresh component preserves
+its law.
+\end{proof}
+
+\begin{theorem}\label{th:subgroup}
+Fix $v$ and suppose $h(x)=v\one_{U(x)}\in H$ for all $x$. Then
+for each fixed $y$ the map
+\begin{equation}\label{eq:chart}
+                 k\longmapsto k+h(y+k)
+\end{equation}
+preserves the probabilities of all cylinders in $H$.
+If for $\mu_I$-almost every $y$ each bit of $h(y+k)$ is
+approximable in the free coordinates of $k$, then under $\Auc$
+the map $L_v$ preserves $\mu_I$ on the full power set.
+\end{theorem}
+\begin{proof}
+At round $n$ seek $b\in H$ vanishing on the positions already
+read and agreeing with $v\one_{U_n}$ on the first $m$ coordinates
+of $I$. Take the largest possible $m\le n$ and the lexicographically
+least solution in the fixed enumeration. The zero vector works for
+$m=0$ and compactness gives the indicated minimum. Call the result
+$b_n$. It is determined by the finite record. By
+Lemma~\ref{lem:kernel}, $k+b_n$ has law $\lambda_H$.
+For each fixed $m$, the first $m$ flags of $U_n$ eventually agree
+with those of $U$. Then $h(y+k)$ witnesses feasibility, so $b_n$
+converges coordinatewise to $h(y+k)$. This proves the assertion
+about cylinders.
+
+Under the approximation hypothesis apply the countable stream
+result of \cite[Theorem~31]{gas} in the free coordinates of $H$.
+Thus \eqref{eq:chart} preserves $\lambda_H$ for almost every $y$
+on all sets. Take $y,k$ independent. At fixed $k$ the board $y+k$
+is raw. At fixed $y$ we have just shown that
+$y+k+h(y+k)$ has the law of $y+k$ for almost every $y$.
+Integrate in the two orders.
+\end{proof}
+
+For example, the approximation hypothesis holds if at every
+attainable prefix the projection of $H$ on the next batch is
+finite. At fixed $y$ the finite histories through each stage then
+form a finite tree of possibilities. At each node a finite list
+of bit observations separates the projected answers. Hence
+at every finite stage each unread flag is a finite test in the
+chart. The final flags are pointwise limits of these tests.
+The dependence of the decisions on the fixed external board $y$
+can be completely arbitrary.
+
+\begin{remark}
+A family of masks with infinite-dimensional span can have
+finite projections along an inspection. One can therefore use
+the relative information in the replies, even when the raw
+replies themselves are entire streams.
+\end{remark}
+\section{A single unread branch}
+
+Write $S=2^{<\omega}$ for the tree of finite binary strings,
+$\varnothing$ for its root, and $b(p)$ for the indicator of the
+branch of initial segments of $p\in T$. An inspection may specify
+digits of a path in stages, each time reading exactly the nodes now
+incompatible with the specified digits. Require that by the end
+every digit has been specified. The remaining set is the branch.
+The question for all countable inspections is equivalent to
+invariance under
+\[
+                   x\longmapsto x+b(q(x))
+\]
+for all such rules on $S$ \cite[Theorem~20]{limit}.
+
+Here is the reduction. One may first impose a finite last date for
+each position as in Theorem~\ref{th:thin}, stopping before the first
+violation. This changes the experiment with arbitrarily small
+probability. Assign distinct digit indices $j(i)$ to the original
+positions. With independent raw boards $a$ on $I$ and $u$ on
+$S$, simulate the inspection on
+\[
+         x_i=a_i+v_i\sum_{\substack{|s|=j(i)+1\\s(j(i))=1}}u_s .
+\]
+At fixed $a$, specify digit $j(i)$ to be zero on request and one
+at its last date if never requested by then. Unused indices are
+set to zero initially. A request makes all its summands readable.
+Flipping the resulting branch therefore implements $L_v$ on $x$.
+At fixed $u$, $x$ is a translate of $a$. The two orders of
+integration give the claim.
+
+\subsection*{One bit of information}
+Define the array of parities and its kernel by
+\[
+      (\partial x)_s=x_s+x_{s0}+x_{s1},\qquad
+      H=\ker\partial .
+\]
+Every $b(p)$ belongs to $H$. The coordinates
+\[
+            d=\partial x,\qquad e=x_\varnothing,\qquad
+            c_s=x_{s0}\quad(s\in S)
+\]
+form a continuous linear chart with continuous inverse. They are
+jointly raw. With $d$ fixed the variables $e,c$ are free coordinates
+for a translate of $H$.
+
+\begin{proposition}\label{prop:root}
+For a branch rule as above the branch flip preserves the raw law
+if and only if $e$ is a fair bit independent of the pair $(d,r)$
+on all sets. It is always a fair bit independent of $(d,r_n)$ for
+each finite $n$, even when $d$ is taken in its entirety.
+\end{proposition}
+\begin{proof}
+The pair $(d,r)$ determines everything off the branch and the
+identity
+\[
+ x_{q\res(j+1)}
+       =x_{q\res j}+d_{q\res j}+x_{(q\res j)\cat(1-q_j)}
+\]
+then determines the branch given $e$. The branch flip acts by
+interchanging exactly the two values of $e$ over this pair.
+At a finite stage extend the specified digits by zeros and flip
+that entire branch. This is a record-dependent translation of
+unread positions permitted by Lemma~\ref{lem:prefix}, preserving
+$d$ and toggling $e$.
+\end{proof}
+
+In particular, conditionally testing each finite part of the
+record, even with an arbitrary test of the full parity field,
+cannot detect a failure. Theorem~\ref{th:subgroup} gives a
+sufficient condition using only approximation in $e,c$ after the
+parities have been fixed.
+
+\subsection*{An independent bit at each decision}
+We give a class of branch rules which allow arbitrary tests of
+previously discarded subtrees. At each node place two independent
+channels $E_s,C_s$, where $C_s$ is one bit and $E_s$ is a finite
+or countable array of bits. All coordinates are jointly raw.
+Start with a fixed first direction. At each nonroot node $s$
+on the path choose the next direction by
+\begin{equation}\label{eq:pilot}
+                   C_{\bar s}+F_s(E),
+\end{equation}
+where $\bar s$ is the sibling of $s$, and $F_s$ is any bit
+function of the $E$-data on the cones already discarded along
+the path to $s$. At each step read the entire newly discarded cone.
+
+\begin{theorem}\label{th:pilot}
+Replacement holds for both channels together for the rule
+\eqref{eq:pilot}, without $\Auc$.
+\end{theorem}
+\begin{proof}
+Use the counterfactual directions
+$P_s=C_{\bar s}+F_s(E)$ at every nonroot node. Retain the
+unused bit $C_\varnothing$ separately. At fixed $E$ this is a
+translation and a permutation, so $E,P,C_\varnothing$ are jointly
+raw. In $P$ the path follows the indicated directions, starting
+in the prescribed child of the root.
+
+We record explicitly the law in these coordinates. The direction
+bits encountered after the fixed first step give a raw stream,
+independent of the full array of off-path labels listed by
+discarded cone and suffix within the cone. The labels outside the
+starting cone are included. This rearrangement is a homeomorphism
+since one reads only finitely many pointers to locate any one bit
+in either direction. It preserves the fair probabilities on
+cylinders by processing a finite tree level by level. For this
+particular rearrangement there is also a direct full-law proof.
+Supply independent raw labels at every level in its new order.
+At depth $m$ place the label for the path first and the other
+labels in the order of the previously discarded cones. The
+permutation to physical order is prescribed by earlier levels.
+Such successive finite permutations preserve the raw law by
+the finite-word form of the triangular argument in
+\cite[Lemma~9]{limit}. Equivalently, draw a random permutation
+at each finite history by sorting independent streams, using a
+default on ties. Right composition relabels histories and letters,
+and the inverse-law argument for triangular changes applies.
+There are only countably many possible ties to exclude.
+
+Fix a mask for the desired flip on the two channels. First flip
+the $E$-bits on the path at fixed $P$, obtaining $E'$. This
+preserves the product law. With $E'$ fixed and $q$ the path of
+$P$, recover $E$ by the same flip. The desired change of $P$ is
+\[
+          P'_s=P_s+F_s(E)+F_s(E')
+                 +\one_{\{\bar s\text{ on }q\}}v^C_{\bar s}.
+\]
+Its increment is a function of $E',q$ alone and is zero at each
+node on $q$. Thus the path stays fixed and the off-path labels
+are merely translated at fixed $E',q$. This preserves the joint
+law just established. Toggle the unused root bit if required
+and undo the chart. The result is exactly the prescribed flip
+of the two original channels on the unread branch.
+\end{proof}
+\section{Random decision tables}\label{sec:oracle}
+
+Read a branch in order starting in direction zero. At the current
+nonroot node $s$ let $y_s(x)$ be the board in the cone of its
+sibling, using suffixes as addresses. This cone has just been
+read. Choose the next direction by $C_s(y_s(x))$, where each
+$C_s$ has one bit at every possible board. Give the full array
+$C$ its raw law independently of $x$. Write $q_C(x)$ for the
+path and $L_C x=x+b(q_C(x))$.
+
+\begin{theorem}\label{th:oracle}
+The joint laws of $(C,x)$ and $(C,L_C x)$ agree on the full
+power set. In particular, for each supplied family $(D_C)_C$
+of tests on boards,
+\[
+             \PP_x\{L_C x\in D_C\}=\mu_S(D_C)
+                           \quad\text{for almost every }C.
+\]
+\end{theorem}
+\begin{proof}
+Fix $x$. At each possible node there is a single possible
+table entry, $(s,y_s(x))$. These are distinct and countable.
+One may generate the table by taking independent inputs $p$
+and $B$, with $p$ a path starting with zero and with fresh raw
+tail and $B$ a raw full table. Put $C=B$ except for
+\[
+                 C_{p\res n}(y_{p\res n}(x))=p_n
+                              \qquad (n\ge 1).
+\]
+Indeed, the path and the unused labels in the countable list
+have the raw product law by the finite-level rearrangement in
+Theorem~\ref{th:pilot}. Drawing the unused labels from $B$ at
+fixed $p$ realizes that law. The other entries are independent
+and raw.
+
+Now fix $p,B$ in this construction. The shift $x\mapsto x+b(p)$
+preserves the law of $x$ and leaves all the displayed keys
+unchanged. Hence it leaves the assembled $C$ unchanged and
+implements $L_C$. This proves the joint identity. Test also on
+each subset of the parameter space and apply Fubini to obtain
+the last assertion.
+\end{proof}
+
+The exceptional set in this assertion may depend on the family of
+tests. Removing this dependence would require a further argument.
+Selecting a witness to failure for every bad parameter would
+involve a choice principle that we have not assumed.
+
+\begin{proposition}\label{prop:nonapprox}
+For almost every $C$ the joint law of $x,q_C(x)$ on the cylinder
+$\sigma$-algebra is the product of the raw board law and the fair
+path law with first bit zero. The event $q_C(x)\res 3=000$ has
+probability $1/4$ and differs from every cylinder test with
+probability at least $1/8$. In fact the lower bound holds for any
+test ignoring just one prescribed coordinate in the cone of $01$.
+\end{proposition}
+\begin{proof}
+For fixed $x$ the successive answers are fresh fair bits.
+For independent $x,x'$ the boards $y_s(x),y_s(x')$ differ at
+every nonroot $s$ almost surely, by countably many exclusions.
+Thus the two paths use disjoint table entries. Integrating
+over $C$ proves zero variance for the probabilities of cylinder
+pairs by the second moment calculation. There are only countably
+many such tests, and agreement extends to the generated
+$\sigma$-algebra by the elementary uniqueness argument.
+
+Fix a position $i$ in the cone of $01$ and toggle its bit.
+In order that the event change, the direction at $0$ must be
+zero, which has probability $1/2$ in the tables. The two distinct
+keys at $00$ must then give opposite bits, also of probability
+$1/2$, independently. The mean influence is therefore $1/4$.
+For two independent inputs the two finite lists of keys for this
+comparison are disjoint almost surely, so the influence has zero
+variance. Fix $C$ satisfying these identities for every such $i$.
+A test ignoring $i$ gives the same answer on both inputs in a
+toggled pair. Its error is at least half the influence, by
+invariance under the fixed toggle.
+\end{proof}
+
+In particular no measurable path function of the ordinary board
+agrees with the realized path on a positive set for these $C$.
+This follows by testing the graph on longer and longer prefixes.
+\section{Writing at hidden addresses}
+
+Independently for each $i<\omega$ take a stream $s_i\in T$ and
+a table of bits $C_i:T\to 2$, all from disjoint raw arrays.
+Given arbitrary functions $f_i:T^\omega\to 2$, form $C'$ by
+\begin{equation}\label{eq:write}
+              C'_i(s_i)=f_i(s),\qquad
+              C'_i(u)=C_i(u)\quad (u\ne s_i).
+\end{equation}
+We ask for the law of $C'$ alone. The addresses are discarded.
+
+\begin{theorem}\label{th:plant}
+Suppose each $f_i$ is approximable in probability by arbitrary
+functions of finitely many \emph{whole} address streams. Then
+$C'$ has the raw law on all events, without $\Auc$.
+\end{theorem}
+\begin{proof}
+One can choose the approximations uniformly in $\ZF$.
+For each initial segment of the address sequence use the
+majority value of $f_i$ on independent fresh completions,
+settling ties by zero. This minimizes the error over that
+segment by Fubini. Take the first length reaching each prescribed
+bound. Using a summable error budget changes the whole output
+with arbitrarily small probability. We may therefore assume
+each $f_i$ depends on only finitely many whole streams.
+
+Partition the indices into finite consecutive nonempty intervals
+$V_m$ so that targets in $V_m$ use addresses only through
+$V_{m+1}$. After choosing one interval extend the next endpoint
+past all the required addresses. For each $i$ take $N_i$ candidate
+streams $a_{i,j}$, all independent and raw, with $N_i$ a power of
+two to be specified. Use $s_i=a_{i,K_i}$ where the indices $K_i$
+are independent uniform words, independent of the candidates.
+At fixed indices the selected streams have the required joint law.
+Almost surely the candidates in each row are distinct.
+
+Fix the candidate streams. The entries $b_{i,j}=C_i(a_{i,j})$
+are raw, independently of the other table entries. Write $k_m,b_m$
+for the index vector and the candidate bits on $V_m$.
+Make a finite report $J_m(k_m)$ listing, for every possible
+earlier index vector, the values of all targets in $V_{m-1}$.
+Use a constant for $m=0$. The number of possible reports is bounded
+by
+\[
+       L_m=2^{\,|V_{m-1}|\prod_{i\in V_0\cup\cdots\cup V_{m-1}}N_i}
+              \quad(m>0),\qquad L_0=1 .
+\]
+In particular $L_m$ is fixed before the $N_i$ for $i\in V_m$
+are chosen. Given the reports, the targets on $V_m$ are known
+from the earlier and current indices, using $J_{m+1}$.
+
+Fix earlier indices and a value of $J_{m+1}$. Within one nonempty
+fiber of $J_m$ let $k$ be uniform, and let $b$ be independently
+uniform over the candidate bits in the interval. Write $w=|V_m|$.
+The law of the overwritten vector of bits has density
+\[
+       d(b)=\E_k\,2^w\one\{b_{i,k_i}=f_i(s)\text{ for }i\in V_m\}
+\]
+relative to the uniform law of $b$. For two independent indices
+$k,k'$ in the fiber, the corresponding tests on $b$ use disjoint
+entries unless $k_i=k'_i$ for some $i$. The product of the
+densities has expectation one in the disjoint case and at most
+$2^w$ in every case. Hence
+\[
+        \E_b(d(b)-1)^2
+        \le 2^w\sum_{i\in V_m}\PP_{k,k'}(k_i=k'_i).
+\]
+Averaging the collision probability over the original report
+distribution gives at most $L_m/N_i$ for each $i$. Indeed on a
+fiber of probability $p$ the largest conditional mass of $k_i$
+is at most $1/(pN_i)$. The average total variation distance is
+therefore at most
+\[
+                   \tfrac12
+           \left(2^w\sum_{i\in V_m} L_m/N_i\right)^{1/2}.
+\]
+Choose the $N_i$ successively by intervals to make the sum of
+these bounds less than any specified $\eps>0$.
+
+Inside each fiber there is a permutation of the pairs $(k,b)$
+whose output bits agree with the overwritten ones except on
+the total variation fraction just estimated. For each desired
+bit vector match as many inputs prescribing it to outputs having
+it as possible. Then match the leftovers, using the given finite
+orders throughout. Use this permutation simultaneously in all
+intervals with the \emph{original} earlier indices and reports.
+
+We justify full-law preservation of the simultaneous permutations.
+Let $G_m$ be the finite group of permutations of $(k_m,b_m)$
+preserving $J_m$. If $z$ is the original array of pairs, first
+apply independent uniform $g_m\in G_m$ drawn by ranking independent
+streams. For each fixed $g$ this preserves the raw law of $z$ by
+the finite-word argument in Theorem~\ref{th:pilot}. Now hold $z$
+fixed. The reports of $gz$ are those of $z$, so applying the
+prescribed permutations to $gz$ amounts to replacing $g_m$ by
+$\psi_m(g_{<m})g_m$ for suitable functions $\psi_m$ with values
+in $G_m$. These triangular changes preserve the entire law of
+the $g_m$. For completeness, form random tables of group elements
+on all finite histories by ranking fresh streams. Right composition
+of the resulting triangular transformations by a fixed transformation
+permutes the histories and right multiplies entries, just relabeling
+their ranking streams. The inverse-law argument of Section~1
+gives left invariance. Evaluation at the identity vector gives
+exactly the asserted law of the $g_m$. Integrating over $z$ proves
+preservation, without any disintegration over the infinite report
+sequence.
+
+In the original input, the current pair is independent of earlier
+indices and the next report. Thus the failure probability in each
+interval is bounded as above. The permutation outputs together
+agree with all prescribed bits except with probability less than
+$\eps$. Put back the unchanged off-candidate entries and integrate
+over the candidates. Let $\eps$ decrease to zero.
+\end{proof}
+
+\begin{proposition}\label{prop:badwrite}
+Assume $\Auc$. There are functions $f_i$ using just
+$(s_j)_{j>i}$ for which the law in \eqref{eq:write} is singular
+to the original law.
+\end{proposition}
+\begin{proof}
+Take a fresh raw array $D_i(u)$ indexed by $i$ and sequences of
+streams $u$, and set $f_i(s)=D_i(s_{>i})$. Fix $C$.
+For each class of sequences $s$ under eventual equality, the
+event
+\[
+                (\exists s\text{ in the class})(\forall i)
+                           \ C_i(s_i)=D_i(s_{>i})
+\]
+is null in $D$. For one representative the independent fair bits
+would have to match a prescribed sequence eventually. Each other
+representative gives the same eventual requirement. Different
+classes use disjoint entries of $D$, since sharing one tail implies
+eventual equality. By $\Auc$ the union is null. Fubini now fixes
+$D$ for which almost no $C$ admits any matching sequence $s$.
+Every output in \eqref{eq:write} admits such a sequence.
+\end{proof}
+\section{Dependence on the future}\label{sec:reverse}
+
+Write $\sigma$ for the left shift of $T$. Call two streams related
+if $\sigma^m s=\sigma^n t$ for some $m,n<\omega$. The classes
+are countable. The eventually periodic streams also form a
+countable set. In this section a Borel map is given by a code,
+so that all the maps we quantify over can be indexed by reals.
+A law is \emph{diffuse} when it gives every singleton mass zero.
+
+\begin{theorem}\label{th:singular}
+Assume $\Auc$. There is an involution $G:T\to T$, commuting
+with $\sigma$ and of the form
+\[
+                 G(s)_i=s_i+K(\sigma^{i+1}s),
+\]
+which maps a $\tau$-conull set into a $\tau$-null set.
+It can moreover be chosen to have the following property for
+any one prescribed real-indexed family of pairs $(X_\alpha,S_\alpha)$
+of streams sampled from raw arrays, with $S_\alpha$ diffuse.
+Simultaneously for every $\alpha$ the pair
+$(X_\alpha,G(S_\alpha))$ has the product of the given first
+marginal and a fair stream as its law on the cylinder
+$\sigma$-algebra.
+\end{theorem}
+Here and below such a family is supplied with the sampling maps.
+We may add the pair $(s,s)$ with $s$ raw to the family.
+
+\begin{proof}
+Use one raw table $C:T\to 2$ and put
+\[
+                  F_C(s)_i=s_i+C(\sigma^{i+1}s).
+\]
+The map commutes with shift and maps each pair of immediate
+predecessors bijectively to the predecessors of its image.
+Its image is a union of whole relatedness classes. On the
+class of $s$, whenever $F_C(s)$ is not eventually periodic,
+$F_C$ is a bijection onto the class of $F_C(s)$. Indeed, if
+two related inputs have the same image, the shifts witnessing
+their relatedness must have the same length by nonperiodicity
+of that image. Then recover the preceding bits successively.
+Surjectivity on the class follows from the predecessor property.
+
+For every fixed $s$ not eventually periodic, the suffixes used
+are all distinct, so $F_C(s)$ is a raw stream. For any fixed
+target $w$ not eventually periodic, each input class has
+probability zero of mapping any member to $w$, by countable
+additivity. Eventually periodic inputs only give eventually
+periodic images. The different input classes use disjoint
+sets of table entries. Thus $\Auc$ and Fubini give
+\begin{equation}\label{eq:nullimage}
+                     \tau(\im F_C)=0
+                         \quad\text{for almost every } C .
+\end{equation}
+
+Let $A_C$ consist of the $s\notin\im F_C$ for which $F_C(s)$
+is not eventually periodic and has just one preimage. This is
+a union of classes by the class bijections just proved. Define
+$G_C$ by interchanging $A_C$ and $F_C(A_C)$ via $F_C$ and its
+inverse, and by fixing the rest. These two sets are disjoint.
+The three invariant pieces are unions of classes. Thus $G_C$
+is an involution commuting with shift. It permutes each
+predecessor pair onto the predecessor pair of its image.
+This gives the asserted form, with $K(t)=G_C(0\cat t)_0$.
+
+We prove the assertions about $A_C$ and product laws uniformly
+over the supplied family. Take independent samples
+$(x_{\alpha,j},s_{\alpha,j})$, $j<\omega$, of every pair
+on disjoint arrays, independently of $C$. Fixing any particular
+$\alpha$, almost surely all its second entries are nonperiodic
+in the sense above, in distinct classes and unrelated to the
+second entries of every other row. Indeed, freeze one second
+entry, use diffuseness and $\Auc$ on the other samples, and
+then exclude countably many exceptions in this row. Retain
+just the rows meeting these requirements. We only assert
+retention with probability one for each fixed row.
+
+Almost surely the union $D$ of the classes of \emph{all}
+sampled second entries is $\tau$-null and contains no eventually
+periodic stream. For nullity fix a fresh stream and use $\Auc$
+over the independent samples, then apply Fubini. For periodicity
+use $\Auc$ directly. With such a sample array fixed, the image
+of $F_C$ misses $D$ almost surely. Indeed, for each input
+class every one of its countably many images avoids $D$ almost
+surely, and the classes have disjoint supports in $C$.
+
+Let $R$ be the union of the classes of the second entries in
+retained rows. The streams $F_C(s_{\alpha,j})$ at retained
+samples are jointly raw, by the distinctness of all their table
+addresses. The image of the classes outside $R$ depends only
+on entries outside $R$ and is null almost surely by
+\eqref{eq:nullimage}. Freeze these outside entries. Every
+retained image avoids that null set almost surely, simultaneously
+by $\Auc$. The retained images are also almost surely all
+nonperiodic and pairwise unrelated. For the last assertion,
+separate two sample indices by disjoint binary cylinders in a
+fixed real coding of the indices. The union of the classes on
+one side is null almost surely by the preceding independent
+sample argument, and all streams on the other side avoid it by
+$\Auc$. There are only countably many separations to consider.
+Consequently all retained samples belong to $A_C$ almost surely,
+and $G_C$ agrees with $F_C$ on them.
+
+For cylinders $B,E\subseteq T$, still with the samples fixed,
+the difference
+\[
+  \frac1n\sum_{j<n}\one_B(x_{\alpha,j})
+       \left(\one_E(F_C(s_{\alpha,j}))-\tau(E)\right)
+                        \longrightarrow 0
+\]
+almost surely in each retained row. The variance is at most
+$1/n$, so use the squares and interpolate. These statements for
+$F_C$ have disjoint supports for different retained rows.
+They hold simultaneously by $\Auc$ and countable additivity.
+Replace $F_C$ by $G_C$ on the retained samples.
+
+Now reverse the order of integration. For almost every fixed
+$C$ these conclusions hold almost surely in the sample array.
+If the required product law failed in a particular row, fix that
+one row. It is retained almost surely and its empirical
+frequencies converge to its true probabilities by the same
+variance argument. This contradicts the displayed limit.
+Likewise the added raw row gives $\tau(A_C)=1$.
+Together with \eqref{eq:nullimage} this proves the theorem.
+\end{proof}
+
+The direction of the dependence in Theorem~\ref{th:singular} is
+essential to that construction. We now show that this involution
+cannot be realized through a forward inspection by any pair of
+ordinary Borel encodings, even on a set of positive probability.
+
+\begin{theorem}\label{th:decoding}
+Under $\Auc$ one can choose $G$ in Theorem~\ref{th:singular}
+so that the following holds for \emph{every} inspection on
+$\omega$ positions, every mask $v$, and all Borel maps
+$f,g:T\to T$ with $f(x)$ diffuse for raw $x$:
+\[
+                    \PP_x\big\{g(L_vx)=G(f(x))\big\}=0 .
+\]
+\end{theorem}
+\begin{proof}
+For each assignment of fixed bits on any set of positions
+consider the experiment $X$ which fills in the rest with raw
+bits. For each $f$ let $M$ be the at most countable set of atoms
+of the law of $f(X)$. When $\PP(f(X)\notin M)>0$, take the pair
+$(X,f(X))$ conditioned on this event, using the first success
+in an independent sequence. These pairs form a supplied family
+indexed by reals since the partial boards and codes for $f$ can
+be so indexed. Apply Theorem~\ref{th:singular} to this family.
+In particular at any fixed finite history of \emph{any} inspection,
+under fresh completion restricted to the nonatom part,
+$(X,G(f(X)))$ has product law on ordinary Borel sets.
+
+Fix a rule and maps as in the statement. Write
+\[
+       S=f(x),\quad Z=G(S),\quad Y=L_vx,\quad
+       Y_n=x+v\one_{U_n(x)} .
+\]
+At a record of length $n$ let $M_n$ denote the atoms of $f$
+under fresh completion of that record. Let $B_n$ denote the
+atoms for $g$ under the same fresh completion. These depend
+only on $r_n$. Under fresh completion of any fixed finite
+record the conditional board $Y$ has the ordinary Borel law
+of a fresh completion. Indeed, each later truncation $Y_m$
+has exactly the fresh law by Lemma~\ref{lem:prefix} applied
+to the continuation, and $Y_m\to Y$ coordinatewise. This
+gives agreement on cylinders and hence on the generated
+$\sigma$-algebra.
+
+Consider the event $S\notin M_n$. Fix the record through $n$
+rounds, using Lemma~\ref{lem:prefix}. The next batch is now
+fixed. If the event has positive conditional probability, then
+on this part $Z$ has fair Borel law independent in the Borel
+sense of the next answer tuple. It therefore avoids $B_{n+1}$
+almost surely. To justify the use of independence here, the graph
+of the atoms as a function of the next answer tuple $a$ is Borel.
+For each candidate $w$ the mass assigned to $\{w\}$ is the limit
+of the masses on the prefixes of $w$. Each prefix probability
+is Borel in $a$ by integration of a Borel function over the
+remaining raw positions, first on cylinders and then by the
+monotone class argument. The graph is where this limit is positive
+and has countable sections.
+
+At a fixed child record, the countable set
+$G(M_{n+1})\setminus B_{n+1}$ has probability zero under
+$g(Y)$ by the just-proved Borel law for $Y$. Thus, after
+integrating, the chance of $g(Y)=Z$ on
+$\{S\notin M_n,\ S\in M_{n+1}\}$ is zero. Since $M_0$ is
+empty, the equality has zero probability on all plays where
+$S$ ever becomes an atom.
+
+It remains to handle the plays on which $S$ never becomes an
+atom. At any fixed length-$n$ record the map $x\mapsto Y_n$
+is a fixed translation. Hence, by the product law on the
+nonatom part, for every $k$ we have
+\[
+       \PP\{S\notin M_n,\ g(Y_n)\res k=Z\res k\}\le 2^{-k}.
+\]
+For fixed $k$, $g(Y_n)\res k$ converges to $g(Y)\res k$ in
+probability. Indeed approximate these $k$ output bits of $g$
+by cylinder tests under the common ordinary input law of all
+$Y_n$ and $Y$, then use coordinatewise convergence. Let $n$
+increase and then let $k$ increase. The claimed zero probability
+follows.
+\end{proof}
+
+The last argument uses the actual Borel behavior of $g$ on the
+output board. Agreement with a Borel map almost everywhere on
+the \emph{original} raw board alone would be insufficient for this
+step. Establishing that such exceptional inputs remain negligible
+is part of the replacement problem.
+\begin{thebibliography}{9}
+\bibitem{gas} \emph{Generalized autonomous substitution for Fubini measures}.
+Companion research manuscript, December 2026.
+\bibitem{limit} \emph{Replacement at the first limit}.
+Companion research manuscript, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3691 @@
+\section{Autonomous completeness without invariance of nullity under one-bit changes}
+\begingroup
+\def\CA{\mathfrak C}
+\def\BA{\mathfrak B}
+\def\DA{\mathfrak D}
+\def\AA{\mathfrak A}
+\def\E{\mathbb E}
+\def\one{\mathbf 1}
+\def\Aut{\operatorname{Aut}}
+\subsection{The separation}\label{mk:sec:marks}
+We now change the model and the probability. In
+\eqref{eq:mt} take the identity map. A null event remains null
+after closure under finite changes, by counting edges from
+fields into the event. We give a model showing that even the
+one-bit conclusion cannot be derived from autonomous completeness
+alone. The difference concerns the law on arbitrary events.
+Every law used here still assigns the prescribed probabilities
+to all finite patterns.
+Let $T=2^\omega$ and $K=2^T$. We identify points of $K$ with
+subsets of $T$. Write $x+y$ for coordinatewise addition modulo
+two and $e_t$ for the singleton at $t\in T$.
+
+We use the same definition of Fubini measure as before. The
+sample space is $K=2^T$ and $\tau$ denotes the law on $T$ of
+the stream read at a specified countable sequence of distinct
+sites. Its restriction to the Borel sets is the fair-coin law by
+translations and finite additivity, followed by countable
+additivity. For $D\subseteq K^2$ put
+$D_x=\{y:(x,y)\in D\}$, $D^y=\{x:(x,y)\in D\}$ and use
+$s(x)=(x(0^\frown\cdot),x(1^\frown\cdot))$ for the splitting.
+A family with specified disjoint coordinate supports is
+called autonomous.
+
+\begin{theorem}\label{mk:th:marked}
+Relative to the consistency of $\ZF$ it is consistent with
+$\ZF+\mathsf{DC}$ that there is an autonomously complete Fubini
+measure $\mu'$ on $T$ and a $\mu'$-null $N\subseteq K$ admitting
+an involution $J:K\to K$ with
+\[
+         |J(x)\mathbin\triangle x|=1,\qquad
+         x\in N\ \longleftrightarrow\ J(x)\notin N .
+\]
+In particular the union of $N$ and its one-bit translates is
+all of $K$.
+\end{theorem}
+
+The construction starts with a homogeneous family of total random
+binary functions. Its symmetric model $M$ carries an autonomously
+complete Fubini measure $\mu$. In a further forcing extension
+the points of $K$ are unchanged, but there are new events. For
+$b\in B=\mathcal P(T)/\operatorname{Null}(\tau)$ we add a mark
+\[
+                u(b)=(R_b,\epsilon_b)\in K\times 2 .
+\]
+Read a real $r_b$ from a fixed countable list of bits of $R_b$.
+We will arrange that for almost all $x$ the bit $x(r_{[x]})$ is
+$\epsilon_{[x]}$. The address depends on the equivalence class
+$[x]$ in $B$. Changing that bit leaves the address and the prediction
+unchanged. Consequently
+\[
+             N=\{x:x(r_{[x]})\ne\epsilon_{[x]}\}
+\]
+is the desired event.
+
+Here and throughout, the word \emph{class} applied to a subset of
+$T$ refers to equality modulo $\tau$-null sets. No choice of
+representatives on all of $B$ is made. For a fixed small tuple of
+fields there is an algebra of classes that can be read from them by
+countable queries with real parameters. We call this algebra its
+\emph{inventory}. A normalized real code for each class in the
+inventory permits simultaneous sampling on a real-indexed board.
+The representative recovered from the code can depend on the tuple.
+
+A condition can prescribe arbitrary marks on its old domain. When
+we draw a new field $X$ we assign marks to new classes in its enlarged
+inventory. Each receives a full auxiliary field. These auxiliary
+fields in turn support further classes. We repeat the operation
+through $\omega_1$ stages. A mark bit is the value of a previously
+computed representative at a fresh stream. The calculation of a
+section of an event requires two such sequences of stages. The
+joint sampling of the two coordinates requires only one sequence.
+The main comparison matches the rows of their auxiliary fields by
+the classes for which they are used. For each pair of possible
+stages of first appearance we can freeze the two representatives
+before examining the matched rows. Autonomous completeness in $M$
+then handles every mark bit in this group at once.
+
+We give the ingredients of the original unary construction in
+Sections~\ref{mk:app:old} and~\ref{mk:app:oldauc} below. We
+first establish the necessary properties of inventories and of the
+forcing of marks. We then prove the comparison, define the new
+measure, and verify autonomous completeness and the one-bit
+counterexample.
+
+\subsection{The two forcing constructions}
+In any choice ground $V$ take $\kappa=2^{\aleph_0}$
+and $\lambda=\kappa^+$. Thus $\kappa^{\aleph_0}=\kappa$
+by pairing and $\lambda^{\aleph_0}=\lambda$ by regularity and
+boundedness. The clock for each sequence of sampling stages
+will be $\omega_1$, regardless of the value of $\kappa$.
+Form the probability algebra $\mathfrak C$
+of Section~\ref{mk:app:old}, with probability $m$ and generic filter
+$H$. Its columns $F_i$, $i\in I$, are total binary functions on the
+final real set. Here $|I|=\kappa^+$, and \emph{small} means of size
+at most $\kappa$ in $V$. Let $W=V[H]$. The symmetric model
+$M$ is between $V$ and $W$. All conditional expectations on
+$\mathfrak C$ and constructions of its automorphisms take place
+in $V$.
+
+For a ground set $S\subseteq I$ let $\mathfrak C_S$ denote the
+column subalgebra and $A_S$ the full pointwise stabilizer of its
+field names. Put
+\[
+ \mathcal G_S=\{\gamma\in\operatorname{Aut}(\mathfrak C,m):
+      \gamma F_i=F_i\ (i\notin S),\
+      \gamma A_S\gamma^{-1}=A_S\},
+\]
+\[
+ \Gamma=\bigcup_{S\ {\rm small}}\mathcal G_S,\qquad
+ H_S=\Gamma\cap A_S.
+\]
+A support for an old name is a small $S$ for which $H_S$ fixes
+that name. We use semantic invariance for names with hereditarily
+symmetric members, replacing such a name by the union of its orbit
+under the supporting group. These supports are distinct from the
+sets of coordinates supporting events. A ground list of at most
+$\kappa$ supports has a common small enlargement.
+
+The following consequences of the original construction will be
+used repeatedly. First, $M$ has all reals of $W$ and contains every
+sequence in $W$ of length at most $\kappa$ of elements of $M$.
+Indeed for each position of a sequence name use a maximal antichain
+on the part where the name admits a symmetric value. The ranks of
+the witnesses can be bounded in the ground by Collection applied
+to the least possible ranks on the relevant Boolean pieces. Choose
+symmetric witnesses on the antichain, default elsewhere, and mix.
+Each antichain is countable. The supports of all the witnesses and
+mixing Booleans therefore have a common small enlargement. This
+produces the desired symmetric sequence wherever all entries belong
+to $M$. In particular $M$ satisfies dependent choice, and each
+$\mathfrak C_S$ for small $S$ has at most $\kappa$ canonical
+Boolean bit names for reals
+in $V$. Its real set $T_S$ in the extension is well-orderable
+in $M$ by the list of evaluations.
+
+Second, the old law and its marginals have null ideals closed under
+well-ordered unions. Give the ordinal-indexed sequence of events a
+common support and use one column outside it. By the frequency
+formula each null event is avoided with old Boolean value one.
+This holds simultaneously for all ground ordinal indices. Applying
+the formula to the union proves the assertion. The same argument
+can be used below a condition by including its query support and
+defaulting to empty events outside that condition.
+
+Finally we will integrate over any finite splitting into disjoint
+parts of a tagged board. To justify this, pack each part into a
+separate copy of $T$, filling the unused positions by independent
+bits. A marginal on any injected set of positions agrees with the
+corresponding reading there. To compare two such readings, first
+place both boards in one half of a split board. The complements
+now both contain a copy of $T$, so that a prescribed identification
+of the selected positions extends to a permutation by
+Cantor--Bernstein. Apply the old splitting and permutation
+identities. This also proves the asserted marginal rule for arbitrary
+fixed subsets by using the corresponding inclusion.
+
+\subsubsection{The forcing of marks}
+In $M$ let $Q$ consist of the partial functions
+\[
+                    p:B\rightharpoonup K\times 2
+\]
+whose domains are empty or surjective images of $T$. Order them by
+extension, with the stronger condition smaller. The union of two compatible conditions is a condition, as is
+the union of a countable pairwise compatible list. For a countable list one uses countable choice in $M$ to take the
+parametrizations, and a fixed surjection from $T$ onto
+$\omega\times T$. Thus $Q$ is countably closed. Every single
+class can be put into the domain, so for a $Q$-generic $G$ over
+$M$ the union $u=\bigcup G$ is total on the old $B$.
+
+For clarity, countable closure and $\mathsf{DC}$ in $M$ suffice
+for both preservation of the reals and $\mathsf{DC}$ in $M[G]$.
+For a name for a real, successively decide its digits and take a
+lower bound. For a serial relation on a nonempty named set,
+successively strengthen the condition and choose a member name
+forced to continue the finite list already constructed. The
+forcing definition of existence supplies the dense extensions,
+and member names from a fixed set suffice. Apply $\mathsf{DC}$
+to this serial construction in $M$. A lower bound forces the
+resulting sequence of names to work. We will prove the stronger
+preservation of $\mathcal P(T)$ after establishing the inventory
+lemmas.
+
+\subsection{Packing and reindexing fresh unary fields}
+\label{mk:sec:rr-mark-reindexing}
+
+For a small ground list \(R\) of distinct labels put \(P_R=R\times T\). All cells of a raw tuple
+are indexed by this tagged set.
+
+\begin{lemma}\label{mk:lem:rr-mark-absolute-pack}
+For each nonempty \(R\) as above one can fix a bijection
+\(e_R:P_R\to T\) whose definition and inverse commute with passage
+between the intermediate real sets of the unary tower. If \(j\)
+is a fresh label outside \(R\), there is an involution in \(\Gamma\)
+fixing all fields outside \(R\cup\{j\}\) and satisfying
+\[
+  (\eta F_j)(e_R(i,u))=F_i(u),\qquad
+  (\eta F_i)(u)=F_j(e_R(i,u))\quad(i\in R).
+\]
+\end{lemma}
+
+\begin{proof}
+In the ground model fix distinct real tags \(a_i\) for \(i\in R\)
+and one \(i_0\in R\). Interleave \(a_i,u\) to inject \(R\times T\)
+into \(T\), and inject \(T\) in the other direction by
+\(u\mapsto(i_0,u)\). Use the Cantor--Bernstein bijection obtained
+from the forward iterates of the part of the first domain outside
+the second image. Its tests for membership in the two images just
+read the row label or look up the even subsequence in the fixed tag
+table. The partial inverses use the odd subsequence and the row
+coordinate. Membership in the union of the iterates is existence of
+a finite backward chain ending outside the second image. Every step
+and its terminal test are absolute between intermediate extensions.
+Thus evaluation of \(e_R\) and its inverse at arguments available in
+an intermediate real set uses only that real set. This remains true
+locally on each Boolean event of membership in an earlier real set.
+In particular, for fixed \(i\), \(u\) and \(e_R(i,u)\) enter the
+tower at the same stage.
+
+In the original tower construction, at every fresh round interchange
+the cell \((j,e_R(i,u))\) with \((i,u)\), transporting the real
+arguments by the automorphism of the preceding algebra. The lookup
+in the ground table commutes with this transport. Stage preservation
+makes the interchange a bijection of the named fresh cells. A
+variable inverse row label is a name for a ground label and can also
+be treated on its Boolean pieces. The conditional fair product
+extends the preceding automorphism. Take the induced isomorphism of
+metric completions at limits. The resulting full-field identities
+are those displayed in the lemma. Applying them twice fixes every
+field, hence fixes the algebra that the fields generate. The images
+and inverse images of the affected fields under these identities are
+fixed by \(A_{R\cup\{j\}}\), which fixes the tag table. Therefore
+the involution normalizes this stabilizer and belongs to \(\Gamma\).
+\end{proof}
+
+For \(x\in2^{P_R}\), set
+\(\operatorname{pack}_R(x)(e_R(i,u))=x(i,u)\).
+The old raw law on \(2^{P_R}\) is the pullback of \(\mu\) by this
+packing. Changing the packing by an internal position bijection
+preserves this law. A finite collection of such arrays can be
+regarded as one larger tagged list. Packing, fixed coordinate
+permutations and the old splitting and Fubini theorems identify its
+law with the iterated full laws of the arrays. More explicitly, pack
+each component into a separate \(T\)-board and combine these boards
+by iterated binary splitting. The resulting packing differs from
+that of the larger list by a permutation of \(T\).
+
+We recall the one-field substitution argument used in passing from
+ground packings to internal maps. If \(U:K\to K\) is a \(D\)-supported
+\(\mu\)-preserving bijection and \(j\notin D\), there is
+\(\sigma\in H_D\) sending \(F_j\) to \(U(F_j)\) and fixing all
+other field labels. In fact every old Boolean value has the form
+\(c_E=\|F_j\in E\|\), with \(E\) supported away from \(j\).
+Replace \(F_j\) by a variable in a countable Boolean query expression
+for the value, taking Boolean liminf along summably accurate
+subsequences at metric limits. The remaining columns support \(E\).
+If \(m\) denotes the probability on \(\mathfrak C\), the old frequency
+identity gives \(m(c_E)=\int\mu(E)\,dm\). Apply this also to
+symmetric differences. It follows that
+\(c_E\mapsto c_{U^{-1}[E]}\) is well defined, preserves the Boolean
+operations and the metric, and has the inverse given by \(U^{-1}\).
+In detail, write an arbitrary real name as \(v=g(F_j)\)
+by combining the bit representations into one map \(g:K\to T\)
+supported away from \(j\). The map on Booleans sends \(v\) to
+\(g(U(F_j))\). For \(i\ne j\) use the test \(x\mapsto F_i(g(x))\),
+and for \(i=j\) use \(x\mapsto x(g(x))\). The first test transports
+the argument in \(F_i\), while the second also substitutes \(U(F_j)\)
+in place of the field.
+This proves the full-field identities. Strong support for masks
+makes \(U(F_j)\) and \(U^{-1}(F_j)\) invariant under
+\(A_{D\cup\{j\}}\). The two field identities therefore give both
+normalizer inclusions for this stabilizer, proving membership in
+\(\Gamma\).
+
+\begin{proposition}\label{mk:prop:rr-mark-row-lift}
+Let the row labels of \(R\) be disjoint from \(D\), and let
+\(h:P_R\to P_R\) be an internal \(D\)-supported bijection.
+There is \(\gamma\in H_D\) fixing every field outside \(R\) and
+satisfying
+\[
+                 (\gamma F_i)(u)=F_k(v)
+                 \quad\text{if }h(i,u)=(k,v).
+\]
+One may also XOR the right side with a specified \(D\)-supported bit
+mask on \(P_R\). For a \(D\)-supported injection
+\(h:P_{R_0}\to P_{R_1}\) with both lists disjoint from \(D\), the
+same identities hold on \(R_0\) using the union of the lists and
+one additional fresh row as the allowed affected rows. Pullback by
+this injection takes the full raw law of the target to the full raw
+law of the source.
+\end{proposition}
+
+\begin{proof}
+For a bijection conjugate its position map by \(e_R\) on \(T\).
+Pullback of a single board by the resulting permutation, followed
+if prescribed by XOR with the packed mask, is a \(D\)-supported
+\(\mu\)-preserving bijection of \(K\). Apply one-field substitution
+on a spare label \(j\), then conjugate that automorphism by the
+involution of Lemma~\ref{mk:lem:rr-mark-absolute-pack}. The involution
+fixes the support \(D\) and hence the given map and mask.
+Conjugation gives the required action on the entire functions
+\(F_i\), and fixes the temporary label \(j\).
+
+For the injection take an arena consisting of \(R_0\cup R_1\) and a
+fresh row. The complements of the source positions and of their
+prescribed images both contain the fresh row. Each complement
+injects into \(T\) by packing the arena. Composing with the injection
+of \(T\) into the other complement's spare row gives injections in
+both directions. The Cantor--Bernstein construction on these
+injections gives a \(D\)-supported bijection of the complements.
+Complete \(h\) with it and apply the bijection case. The marginal on
+an arbitrary nonempty sublist in this arena has its full raw law:
+pack that sublist separately, then split it from the remaining
+boards as above. The same marginal statement for projected target
+inputs therefore follows from invariance under the completed
+permutation. The empty sublist has the one-point law.
+\end{proof}
+
+The formula in the proposition is an identity of functions evaluated
+at the displayed \(u\). Applying \(\gamma\) to a Boolean query
+\(F_i(u)\) also transports the argument to \(\gamma u\).
+
+Here is the fresh-tuple form of the frequency test. Let a native
+tuple indexed by \(R\) be disjoint from an old support \(D\) of
+an event \(E\subseteq2^{P_R}\). If a Boolean condition \(a\) has
+its support in \(D\), then
+\[
+       m\bigl(a\wedge\|(F_i)_{i\in R}\in E\|\bigr)
+                =\int \mathbf1_a\,\mu(\operatorname{pack}_R[E])\,dm .
+\]
+Indeed the packing involution fixes \(a,E\), and on an additional
+fresh label the equality is the old conditional frequency identity.
+In particular agreement throughout \(a\) with the event, or with
+its complement, forces its old raw probability to be respectively
+one or zero on \(a\). Conversely a probability forced to be one
+on \(a\) gives agreement there. The support can be enlarged to
+include any additional parameters while keeping the tested rows
+fresh.
+
+\begin{lemma}\label{mk:lem:rr-mark-frozen-twins}
+Suppose a fresh tuple \(J=(F_i)_{i\in R}\) is disjoint from \(D\).
+A scalar real parameter \(t\) and a Boolean condition \(a\) may
+use its columns. There are a fresh twin tuple \(J'\) and an
+involution \(g\in H_D\) fixing \(t,a\), such that \(gJ\) agrees
+with \(J'\) outside a single internally well-orderable set of
+tagged positions. One can freeze any given small node containing
+the parameters.
+\end{lemma}
+
+\begin{proof}
+Choose a ground set \(H\) of size at most \(\kappa\) containing
+\(R,D\), the requested node's column support, and the supports of
+\(a\) and the bits of \(t\). Take distinct twins outside \(H\).
+Start the query schedule at \(\mathfrak C_H\); the real set
+\(T_H=T_{\mathfrak C_H}\) has a ground well-ordered enumeration of
+names of length at most \(\kappa\). Evaluating this enumeration
+well-orders its range in \(M\) by least indices. Every original row
+in \(R\) has been assigned exactly \(T_H\) in this history.
+Release the twin rows on \(T_H\) by one old query round. Now both
+members of each pair have the same assigned domain. Fix the
+resulting base pointwise. At subsequent synchronous rounds in all
+columns, transpose paired labels at the fresh cells and transport
+their arguments, using pure argument transport in the other rows.
+Within each pair the assigned domains remain equal and are
+preserved by the base automorphism. The fresh conditional product
+and fair-schedule theorem give the full automorphism, with
+\[
+            (gF_i)(u)=
+            \begin{cases}
+               F_i(u),&u\in T_H,\\
+               F_{i'}(u),&u\notin T_H
+            \end{cases}
+\]
+and the reverse formula for its twin \(i'\). Here \(g\) fixes \(T_H\)
+and \(\mathfrak C_H\). It is an involution by the field identities.
+For the small set consisting of \(H\) and the twin labels, its
+full stabilizer fixes \(T_H\) and all ingredients of the displayed
+pastes. Hence \(g\) normalizes this stabilizer, fixes the other
+rows, and belongs to \(\Gamma\). It fixes the fields in \(D\).
+The one cache \(R\times T_H\) has an internal well-order by the
+given enumerations.
+\end{proof}
+
+For later use we give the precise effect of this cache on private
+query expressions. A well-orderable edit of a tuple means an edit
+on a jointly well-orderable subset of its tagged board. A fixed
+coordinate injection pulls back every such edit to a well-orderable
+edit, by restriction of the injection. Fixed XOR preserves the
+disagreement set. Splicing a pair by the same fixed mask before and
+after the edits gives a subset of the union of the two original
+tagged disagreement sets.
+
+\begin{lemma}\label{mk:lem:rr-mark-atom-cache}
+Let \(Y,Y'\) be old field arrays on the same tagged board and suppose
+they agree outside a well-orderable set \(N\). For a countable
+well-founded private query expression in \(Y\), scalar parameters
+and a stream \(r\) of law \(\tau\), its class in
+\(\mathcal P(T)/\operatorname{Null}(\tau)\) has an expression over
+\(Y'\) with additional scalar parameters. One may retain any common
+background fields. In particular the two inventories agree. For the
+original expression itself to agree almost surely, it suffices that
+\(Y\) and \(Y'\) also agree on the positive-mass atoms of the
+tagged address at every query node, with addresses computed in the
+original expression.
+\end{lemma}
+
+\begin{proof}
+For any one address function \(v(r)\), its mass on \(N\) is carried
+by its positive-mass atoms there. To see this, restrict the law to a
+hypothetical positive atomless remainder of \(N\), normalize, and
+push the restriction along a well-order of \(N\). The law of two
+independent such readings has full Fubini, by restriction and
+pushforward of two independent old streams. Take the least ordinal
+initial segment of positive mass and normalize on it. Every strict
+initial segment now has mass zero. Each of the two strict orderings
+of two independent samples consequently has probability zero by
+Fubini, and so does equality by atomlessness. This is impossible.
+The positive atoms of a probability on the tagged board form a
+countable set: at each positive threshold there are only finitely
+many, which may be sorted using the ground row tags and lexicographic
+order of reals.
+
+At each query node record the positive atoms in \(N\) and the
+original bits at those positions. The countably many lists can be
+coded into a real, using the row tags and the old countable choice
+available in \(M\). In the expression over \(Y'\), test the argument
+against that node's list, return the recorded bit on a match, and
+read \(Y'\) otherwise. On original arguments this gives the
+original answer almost surely. Induct up the countable
+well-founded expression, retaining one conull set for the bits
+of each real argument and the countably many nodes. Thus the
+spelling represents the same class. Reversing \(Y,Y'\) proves the
+inventory equality. Under the stated agreement at all positive
+atoms the original expression performs the same computation almost
+surely without inserting the records. In particular, when an
+automorphism fixes a real recording these atoms, their queried
+values and the scalar inputs, this last assertion applies to its
+well-orderably edited image wherever the two arrays agree at the
+recorded atoms.
+\end{proof}
+
+For example a query constantly at \(u_0\) reads \(Y_i(u_0)\) on
+every stream. An edit of that one cell can change its class. The
+normalized-code theorem handles this atomic part by coding its
+actual value at an earlier level. On the surviving part of a new
+query the address avoids every constant address up to a null set;
+the proof of Lemma~\ref{mk:lem:rr-mark-atom-cache} then shows that it
+misses the entire well-orderable cache almost surely. In invoking
+the simultaneous comparison lemma for a normalized decoder we use the separate
+theorem that validity and the normalized code of each \emph{fixed
+class} are preserved under such edits. Inventory equality alone
+would give no identification of the two code names. The decoded
+representatives in a fixed legal code then agree as
+\(\tau\)-classes; subsequent evaluation of their bits at designated
+mark streams is handled by the sampling argument.
+
+To apply these facts to a supported comparison involving a
+sample-dependent scalar \(t\), first freeze \(t\) and the Boolean
+condition by Lemma~\ref{mk:lem:rr-mark-frozen-twins}, for all raw
+columns in the comparison together. If the position injections or
+splice masks are given by a \(D\)-supported table at \(t\), the
+involution fixes the selected maps. Their pullbacks and splices of
+the transported tuples differ jointly on well-orderable sets from
+the corresponding readings of the fresh twins. On the twins,
+Proposition~\ref{mk:prop:rr-mark-row-lift} applies with the support of
+\(t\) included in the background. Thus the twin reading is an
+exact transported native chart, and the preceding edit and
+normalized-code assertions apply when passing back to the original
+reading. Together with fresh-tuple frequency, these are the inputs
+to the simultaneous comparison lemma for scalar-indexed tests. This
+order permits \(t\) to use any of the original raw columns.
+
+\subsection{Inventories of measure classes}\label{mk:sec:rr-inventory}
+
+In the choice ground \(V\)
+give the indices in a tuple of size at most \(\kappa\)
+distinct ground real tags.  Use the same tags when transporting
+the tuple.  Also fix real tags for the countable ordinals and ground
+cofinal ladders at their limits.  We use countable dependent choice
+in \(M\).  In particular a supremum in a probability algebra is a
+countable subjoin, by approximating the supremal mass of finite joins.
+
+For a ground set \(S\) of at most \(\kappa\) ordinary columns, start
+\(A_0(S)\subseteq B\) with the coded Borel classes.  For a
+subalgebra \(A\), let \(T(A)\) consist of streams modulo almost sure
+equality whose bit events belong to \(A\).  At a successor adjoin
+\(F_s(p)\) for \(s\in S\), \(p\in T(A_\alpha(S))\), and take the
+metric closure of the generated algebra.  Here \(F_s(p)\) is evaluated
+pointwise in the stream argument \(r\), so its class is independent of
+the representative of \(p\).  At a limit close the increasing union.
+Put \(L_S=A_{\omega_1}(S)\).  An element of each stage has a
+countable well-founded expression of the indicated rank in \(r\),
+real parameters, Borel operations and queries to the tagged fields.
+Indeed, each metric approximation uses countably many generators,
+and a subsequence with summable errors gives a pointwise expression.
+The converse follows by induction.  At \(\omega_1\) each countable
+set of ranks is bounded.  This syntax also defines \(L(\mathbf F)\)
+at an arbitrary tuple of fields.
+
+We use the old column subalgebras \(\mathfrak C_H\), the one-query-round
+theorem over a progressive base with its previously assigned arguments,
+and localized fresh-column frequency.  In particular, if \(w\) is
+the stream on specified distinct ground sites of a fresh column \(k\),
+\(E\) is a real event supported away from \(k\), and a Boolean \(d\)
+is supported away from \(k\), then
+\[
+ m\bigl(d\wedge\|w\in E\|\bigr)
+       =\mathbb E_{\mathfrak C}({\bf1}_d\,\tau(E)).
+\]
+Apply the column identity to the inverse image under the stream
+readout.  We use the separate tuple sampling and reindexing lifts
+for jointly fresh fields.  For small ground \(H\), the reals
+\(T_H\) of \(\mathfrak C_H\) form a well-orderable set in \(M\).
+Every forcing Boolean and real has a countable column-query code.
+
+\subsubsection{Query tails above a partially assigned base}
+
+\begin{lemma}\label{mk:lem:rr-tail-faces}
+Over a progressive base \(D\), write \(D^P_0=D\), query the labels
+in \(P\) on all current reals at each successor, and complete the
+union at limits.  Retain the base assignments in every system.
+For \(U=R\cup V\), \(B=R\cap V\) and \(\beta\le\alpha\le\omega_1\),
+\[
+ D^R_\alpha\perp_{D^R_\beta} D^U_\beta,\qquad
+ D^R_\alpha\perp_{D^B_\alpha} D^V_\alpha .
+\]
+In particular the intersection in the second formula is \(D^B_\alpha\).
+\end{lemma}
+
+\begin{proof}
+Use the conditional-atoms lemma of the unary tower.  If real names
+\(p,q\) belong to relatively independent algebras over \(D'\), their
+equality Boolean is covered by countably many \(\|p=z=q\|\) for
+\(D'\)-real names \(z\).  Indeed the product of their conditional
+standard Borel distributions charges the diagonal only at common
+atoms, which have measurable finite lexicographic lists at each
+positive mass threshold.  This calculation takes place in \(V\).
+
+Induct on the rounds.  Initial domains are the same for a given
+label wherever it is retained.  If a current \(R\)-argument matches
+a \(U\)-argument assigned at an earlier round \(\beta\), the first
+inductive formula and conditional atoms localize the match to
+\(D^R_\beta\)-names.  It was therefore assigned on those same pieces
+in \(R\).  A named match needs only countably many pieces by the
+countable chain condition.  The new \(R\)-coordinates thus have
+the fair product law given the full predecessor, with their finite
+cylinder law prescribed over the \(R\)-predecessor.  This proves the
+first formula at the successor, using transitivity for earlier
+\(\beta\).
+
+For the second formula, an equality between two fresh indices on the
+two sides requires the same label in \(B\).  By conditional atoms
+over \(D^B_\alpha\) the equal arguments are locally common real names.
+New common coordinates remain new on the applicable pieces in both
+larger systems by the first formula for the corresponding inclusions.
+Given the full predecessor and the common fresh cube, the remaining
+slots in finite cylinders on the two sides are disjoint.  Averaging
+over the private bits on the \(R\)-side gives a function of
+\(D^R_\alpha\) and the common cube, since on the part where an argument
+is common the countably many common-name matches suffice to read its
+bit.  The same holds on the \(V\)-side.  The common cube has its
+prescribed conditional law over \(D^B_\alpha\) even given the full
+predecessor.  Adjoining it therefore preserves the prior independence
+over the common face.  The two conditional averages factor as required.
+Pass from cylinders to the generated algebras by metric approximation.
+At limits use \(L^2\) approximation and convergence of conditional
+expectations onto increasing closed subalgebras.  Finally a bit in
+both faces agrees with its projection on the common face.
+\end{proof}
+
+\subsubsection{A normalized code and a representative}
+
+Suppress \(S\) in \(A_\alpha(S)\).  Write \(o_\alpha(p)\) for the
+join of \([p=q]\) for all constant \(q\) and all
+\(q\in T(A_\beta)\), \(\beta<\alpha\), where \([p=q]\) denotes the
+class of the equality event.  On this part the query bit at \(p\)
+is already in \(A_\alpha\), by a countable subjoin.
+
+\begin{lemma}\label{mk:lem:rr-query-cube}
+On any \(A_\alpha\)-piece on which the \(m\) arguments in a finite
+list are off their respective \(o_\alpha(p)\) and the labelled pairs
+\((s,p(r))\) are distinct, the conditional probability of each
+prescribed pattern of their bits given \(A_\alpha\) is \(2^{-m}\).
+\end{lemma}
+
+\begin{proof}
+Test against an earlier event.  Include in a small ground \(H\)
+the set \(S\), the supports of the real parameters of the expressions
+for the tests and arguments, and the parameters of countably many
+earlier witnesses realizing the relevant old-part subjoins.  Include
+the support of any positive Boolean localizing a purported inequality.
+Take a stream probe \(w\) fresh over this base.  Above
+\(\mathfrak C_H\vee w\), query the \(S\)-labels in synchronous rounds.
+Their initial assigned domain is \(T_H\).
+
+Every Boolean of the round-\(\beta\) algebra can be read by an
+\(A_\beta\)-expression in the free probe, using scalar coefficients
+from \(\mathfrak C_H\).  At the base this is Borel reading of a single
+stream and countably many \(\mathfrak C_H\)-coefficients.  At a
+successor unfold a countable sequence of cylinder approximations
+and the expressions for their argument bits.  At a limit take a
+subsequence with summable errors.  All coefficients from the frozen
+algebra appearing anywhere in the resulting tree can be cached in
+one real, together with any required frozen real constants.
+Conversely a stage-respecting expression with scalar parameters in
+\(\mathfrak C_H\) evaluates at \(w\) in the corresponding round.
+
+It follows that the probe Boolean for \(o_\alpha(p)\) is precisely
+the part where \(p(w)\) hits a previously assigned argument.  For
+one inclusion use the chosen countable subjoin.  For the reverse
+inclusion, localize a match to \(T_H\) or to an earlier round to
+countably many names.  The preceding reading gives a constant or an
+earlier expression \(q\) for each match, with coefficients supported
+away from \(w\).  The event \([p=q]\setminus o_\alpha(p)\) is null,
+so fresh frequency makes its probe Boolean zero.  Equality between
+two current arguments is read in the predecessor as well.  The
+one-query-round theorem now gives the finite-pattern identity at
+\(w\).  A positive Boolean forcing a strict inequality for the
+corresponding \(\tau\)-integrals could have been
+included in \(H\) and used to multiply both sides of the probe
+identity, contradicting localized frequency.  This works for every
+earlier test.
+\end{proof}
+
+Call a tagged tuple \emph{admissible} when the conditional identities
+of Lemma~\ref{mk:lem:rr-query-cube} hold in its hierarchy at every
+countable stage. This is a predicate in \(M\), quantified over bits,
+finite lists, and the specified subalgebras. It holds for native
+tuples. Use no valid codes and fixed defaults on nonadmissible
+inputs in probability tests. In particular the normalization to
+follow is applied only on its proved domain.
+
+\begin{proposition}\label{mk:prop:rr-normal}
+For admissible tuples there is a uniform injection \(b\mapsto c_S(b)\) from \(L_S\) into
+\(T\) and a decoder assigning an actual representative
+\(H_S(c_S(b),\cdot)\) of \(b\).  Both are equivariant under transport
+of the tagged tuple.  If each field is edited on a well-orderable
+set, the inventories, the codes of their elements and the classes
+of their decoded representatives remain identical.
+\end{proposition}
+
+\begin{proof}
+We construct a code and a lift at each stage.  Fix the ordinary
+codings of real numbers, finite lists, and countable sequences by
+streams.  At the base code a Borel class by its masses on the
+intersections with all prefix cylinders.  These determine the class,
+since finite cylinder functions are dense on the coded Borel algebra.
+The cylinder conditional means converge to its indicator almost
+surely, giving a specified lift by thresholding the limit superior
+at \(1/2\).  At any constructed stage, an \(A_\alpha\)-random
+stream is coded by the sequence of codes of its bit events and
+lifted by the sequence of their representatives.
+
+At a successor take a presentation of \({\bf1}_b\) as a Borel
+function of countably many earlier bits and countably many queries
+\(F_{s_j}(p_j)\).  Move the already assigned parts of the queries to
+the earlier data.  At fixed earlier data introduce one independent
+formal fair sign for each distinct fresh pair \((s_j,p_j(r))\).
+Coincident pairs use the same sign.  The countable-list interpretation
+has the conditional integration formula of Lemma~\ref{mk:lem:rr-query-cube}.
+The cylinder formula with any earlier test extends to bounded
+Borel functions by the monotone class theorem, encoding the
+earlier data and the equality pattern as countably many bits.
+Expand the resulting bit function in the orthonormal Walsh characters
+on finite subsets of these distinct labelled signs.  Include the
+coefficient at the empty subset.
+
+For each integer \(n\ge1\) retain all label sets and signed
+coefficients of absolute value at least \(1/n\).  There are at most
+\(n^2\), by Bessel's inequality.  Order each finite set of labels
+and each retained list using the actual real tags and addresses in
+lexicographic order, with length tags to distinguish finite lists.
+These lists are \(A_\alpha\)-random reals.  To see measurability,
+enumerate finite subsets of the given query positions, collapse
+any equal labels in the earlier data, and compute coefficients by
+ordinary integration against a countable fair product, using the
+first occurrence of a label for its formal sign.  This is Borel
+in the encoded earlier data.  Sorting the finite threshold lists
+removes the dependence on the initial enumeration.
+
+If two presentations give the same \(b\), combine their countable
+lists.  The conditional integral of the squared difference in this
+joint formal cube is zero almost surely, because its total integral
+is the actual squared \(L^2\) distance.  Uniqueness of Walsh
+coefficients gives identical threshold lists almost surely, since
+unused signs only add zero coefficients.  Conversely the lists determine
+the bit in \(L^2\) by completeness of the finite Walsh characters.
+The sequence of their earlier-stage codes is thus an injection,
+independent of any choice of presentation.
+
+Lift the coefficient lists at the previous stage and evaluate their
+finite character sums using the tagged fields at the lifted actual
+addresses.  The sums converge in \(L^2\) to \({\bf1}_b\) because the
+conditional Parseval tails tend to zero and are bounded by one.
+Choose successively the least increasing threshold indices giving
+squared errors below \(2^{-k}\) at step \(k\), and include the chosen
+indices in the code.  The errors are determined by the class and
+the lists.  Along these indices the sums converge almost surely.
+Thresholding the limit superior at \(1/2\) gives the desired
+representative.  Use fixed defaults for malformed lists.  If a
+literal countable roster of field tags is needed in the decoder,
+include the tags of positive occurrence probability at every
+position of the lifted lists.  The distribution of a tag is
+concentrated on these countably many atoms, since the tag set is
+well-orderable and the stream law has well-ordered null completeness.
+Use their threshold-by-mass finite listings, and a default off the
+roster.  Apply this convention recursively to the countably many
+earlier codes.
+
+At a countable limit use the conditional expectations of
+\({\bf1}_b\) on the stages of the specified cofinal ladder.  Each
+expectation in \([0,1]\) is coded by the earlier codes of its rational
+level sets.  The projections converge in \(L^2\) by density, so
+their sequence determines \(b\).  Lift the rational level sets
+and again include the least indices giving summable squared errors.
+The resulting limit gives a representative.  Finally record the
+least stage of appearance, with its ground ordinal tag, and the
+code there.  All constructions take place on sets.  A fixed valid
+code, including its recovery indices, decodes by a countable
+well-founded query computation in the fields with free stream argument.
+
+We check admissibility and stability under well-orderable edits
+together. Suppose the unedited tuple is admissible and argue by
+induction on the stage.  The old-part
+suprema only use the earlier algebras.  On a fresh part an argument
+misses the edited sites of its field almost surely because its equality
+with each single edited address has zero probability there, and
+well-ordered null completeness applies.  On the old part the
+possibly changed answer is still an earlier bit by the countable
+subjoin, in both systems.  Thus the successor algebras are equal. Each specified finite list
+of fresh signs in the edited tuple agrees almost surely on its
+fresh part with the corresponding list in the original tuple.
+Their conditional pattern identities persist. At limits the algebras
+are defined by metric closure, so the edited tuple is admissible.
+The converse follows by symmetry.
+For a fixed element of this common algebra use its presentation
+in earlier bits and fresh signs only.  The earlier bits have the
+same codes and the fresh signs agree almost surely, so uniqueness
+gives the same normalized lists, recovery indices and decoded class.
+The limit procedure depends only on the earlier algebras and codes.
+All choices in a normalized code use the specified chart and the
+class itself, which also proves equivariance.
+\end{proof}
+
+\subsubsection{Intersection and coverage}
+
+\begin{proposition}\label{mk:prop:rr-inventory-intersection}
+For small ground sets of columns \(R,V\) one has
+\(L_R\cap L_V=L_{R\cap V}\).
+\end{proposition}
+
+\begin{proof}
+Take two expression names and a positive Boolean \(d\) on which their
+classes agree.  Freeze \(\mathfrak C_H\) with \(R,V\subseteq H\)
+and with \(d\) and all scalar parameters supported there.  Adjoin
+an independent stream probe \(w\) and use
+\(D=\mathfrak C_H\vee w\).  By localized frequency the evaluation
+bits at \(w\) agree below \(d\).  Multiplied by \(d\), they belong to
+the respective tail algebras over \(D\), since the expressions use
+only their indicated columns and \(d\) is frozen.  By
+Lemma~\ref{mk:lem:rr-tail-faces} their common value belongs to the
+\(R\cap V\) tail.  Unfold its countable query code in those fields
+with coefficients in \(D\).  Read each coefficient by Borel
+operations on \(w\) and countably many \(\mathfrak C_H\)-bits.
+Caching the latter in a real \(z\) gives an expression with free
+input \(r\) agreeing with the original bit below \(d\) at \(w\).
+The expressions and \(z\) are supported away from the probe column,
+so the converse frequency test gives equality of classes below \(d\).
+This proves one inclusion.  The reverse follows by syntax.
+\end{proof}
+
+\begin{proposition}\label{mk:prop:rr-inventory-coverage}
+If an old map \(a:T\to B\) has a name supported by \(S\),
+then \(a[T]\subseteq L_S\).  Thus \(L_S\) is the union of the
+ranges of the old real-parameter maps supported by \(S\).
+\end{proposition}
+
+\begin{proof}
+Work with a real name \(t\), a symmetric name for a real event
+\(E\), and a positive Boolean \(d\) forcing \([E]=a(t)\).
+One may localize and take such a representative by the symmetric
+forcing theorem, without choosing representatives for the range.
+Choose \(k\) outside \(S\) and the supports of \(E,t,d\) and write
+\(w=(F_k(v_n))_{n<\omega}\) at distinct ground sites \(v_n\).
+Put \(e=\|w\in E\|\).  Choose a small ground \(H\) avoiding \(k\)
+that contains \(S\), those supports and every column other than
+\(k\) in one countable query code for \(e\).  Include supports
+for the Boolean \(d\) and every bit of \(t\), so they are fixed
+over \(\mathfrak C_H\).
+
+Pair \(H\setminus S\) with a fresh list \(H'\), and \(k\) with
+another fresh \(k'\).  Over \(\mathfrak C_H\) release \(H'\) on
+\(T_H\).  Also expose the \(k,k'\)-bits on the same ground sites
+\(v_n\).  This gives a progressive base \(D=D_*\vee w\) where
+\(D_*\) contains \(\mathfrak C_H\), the counterpart caches, and the
+\(k'\)-stream, and omits \(k\).  Indeed the full \(H'\)-round is a
+query round over \(\mathfrak C_H\) and the additional ground-site
+coordinates may be selected at their original stage.  They are
+independent fresh bits over the first base.  The assigned domains
+are now equal in each pair.
+
+There is an involution \(g\) fixing \(D\) pointwise and exchanging
+the paired labels beyond their assigned domains.  Run synchronous
+rounds on the paired columns, interleaving the other columns fairly
+by pure transport.  On the missing part the interchange permutes
+the conditional fair coordinates.  Equal initial domains and
+synchronous release preserve consistency with earlier assignments.
+The full-field formulas exchange the \(H\)-pairs off \(T_H\) and
+the probe columns off \(\{v_n:n<\omega\}\).  They fix the unpaired
+fields.  Every automorphism fixing the small tuple of involved labels
+fixes these masks and the displayed images and inverse images of
+the labels.  Hence \(g\) normalizes that tuple's full stabilizer
+and belongs to the unary symmetry group.  It fixes \(S,t,d,w\),
+so below \(d\) the classes of \(gE\) and \(E\) agree.
+
+The probe is fresh for both representatives.  An element of the
+old group fixing \(H\cup H'\) fixes all \(gF_i\) for \(i\in H\),
+since their formulas use only these labels and \(T_H\).
+Conjugation by \(g\) therefore puts this element in the stabilizer
+of \(H\), which fixes \(E\).  Thus \(gE\) has support \(H\cup H'\),
+using graph normalization if needed.  This support omits \(k\).
+Localized frequency gives \(d\wedge e=d\wedge ge\).
+
+The left side is read in the \(H\cup\{k\}\) tail over \(D\).
+Applying \(g\) to the countable expression for \(e\) reads the right
+side in the \(S\cup H'\cup\{k'\}\) tail.  On the old
+domain a swapped query uses its cached graph named over \(D\),
+and elsewhere it uses its counterpart.  Membership of a current
+argument in that base-named domain, and the value there, are read
+in the current tail algebra by matches to base real names, localized
+to countably many pieces by the countable chain condition.  This
+includes the exceptions on the probe sites.
+
+The common label set of these tails is exactly \(S\).
+Lemma~\ref{mk:lem:rr-tail-faces} puts \(d\wedge e\) in the \(S\)-tail
+over \(D\).  Unfold a code in this tail.  Each \(D\)-coefficient
+is a Borel reading of \(w\) and countably many \(D_*\)-coefficients,
+since \(D=D_*\vee w\) is generated by those two sources.  Put the
+latter coefficients and required real constants in a single real
+\(z_*\), whose support omits \(k\).  The resulting \(S\)-expression
+in \(z_*,r\) agrees below \(d\) with membership in \(E\) at \(w\).
+The converse frequency test proves below \(d\) that it represents
+\(a(t)\).  Conversely the evaluation map on real expression codes,
+with default zero on invalid syntax, is supported by \(S\) and has
+range \(L_S\).
+\end{proof}
+
+\subsubsection{Static tests of codes}
+
+\begin{lemma}\label{mk:lem:rr-static}
+Let \(D_0\) be a small background support and let \(P(t,J)\) be
+an old relation supported by \(D_0\), where \(t\) is a real and
+\(J\) is a tagged tuple of at most \(\kappa\) fields.  Suppose its
+truth is preserved by the well-orderable edits of the tuple in
+the frozen twin-swap lemma.  For an independent native tuple \(Y\)
+put \(p(t)=\Pr_Y(P(t,Y))\).  At a named tuple \(J\) of distinct
+columns fresh for \(D_0\) one has, simultaneously for every \(t\),
+\[
+       P(t,J)\ \Longleftrightarrow\ p(t)=1,\qquad
+       \neg P(t,J)\ \Longleftrightarrow\ p(t)=0 .
+\]
+The graph of \(p\) has support \(D_0\).
+\end{lemma}
+
+\begin{proof}
+Covariance of the old law gives the support of \(p\).  Take any
+name \(t\) and a positive Boolean \(d\) forcing \(P(t,J)\).  The
+support of \(t\) may meet \(J\).  Freeze \(D_0,t,d\) in a small
+base, including the tuple labels to be moved.  By the frozen
+twin-swap lemma replace \(J\) by a tuple of fresh twins outside a
+well-orderable cache while keeping \(D_0,t,d\) fixed.  Edit invariance
+gives \(P(t,Y)\) below \(d\) at the genuine fresh twins.  Localized
+tuple frequency yields
+\(\mathbb E({\bf1}_d(1-p(t)))=0\), hence \(d\) forces \(p(t)=1\).
+Apply the same argument to \(\neg P\).  This treats every possible
+name for a witness to failure of simultaneous agreement.
+\end{proof}
+
+For example decode two specified real codes in charts obtained from
+a jointly fresh tuple by background-supported coordinate injections.
+Test validity and equality of their \emph{classes}, treating invalid
+codes separately.  Under a fixed injection a well-orderable exceptional
+set pulls back to a well-orderable set.  The exception for a splice
+of two tuples along a fixed mask is contained in the union of the
+two exceptional parts.  Thus Proposition~\ref{mk:prop:rr-normal} makes
+these tests eligible for Lemma~\ref{mk:lem:rr-static}.  The real
+parameter may encode both codes and an index specifying the injection
+or mask.  A block of a partition of the physical positions can be
+specified by any member of the block.  This gives simultaneous tests
+on all such splices and, by applying the same comparison to a prefix
+projection, on the corresponding prefix-code pairs.  Existence of a
+corresponding prefix code is then read by projection of this single
+static relation.  The classes may vary with the tuple, and decoded
+point values may vary on null sets.
+
+In particular suppose the positions of a fresh source tuple with
+background \(S\) inject into those of a fresh target tuple with
+background \(V\supseteq S\), by a \(V\)-supported injection.  The
+separate tuple lift gives the reindexed source its native law.  At
+the target sample the source decoding map on real codes is supported
+by \(V\) together with the target labels.  Hence all of its values
+are in the target inventory by Proposition~\ref{mk:prop:rr-inventory-coverage}.
+On valid source codes the unique corresponding target code is given
+by the background-supported relation testing probability one of
+class equality.  For the intersection with the frozen inventory,
+start with independent source columns outside \(V\).  Apply the
+injection lift fixing \(V\) to the equality
+\(L(S,\text{source})\cap L_V=L_S\).
+Composition of the code correspondences follows by evaluation at a
+common fresh larger tuple and uniqueness of the normalized code.
+The class comparison after a background-supported fixed XOR uses
+its lift in the same way.
+
+\subsection{Closed conditions and preservation of the board}
+\label{mk:sec:decision}
+
+A \emph{closed pair} consists of a small $S\subseteq I$ in the
+ground and an old name for a condition $p$ supported by $S$ with
+$\operatorname{dom}p=L_S$. We work on an old Boolean gate where
+the stated requirements hold. Whenever a support is chosen it
+includes the support of that gate. Assertions about the relation
+$p\Vdash_Q\varphi$ are old assertions about the forcing relation
+in $M$.
+
+\begin{lemma}\label{mk:lem:closedpairs}
+Every condition can be extended to one in a closed pair, with
+the support containing any prescribed small set of labels.
+Let $(S,p)$ be closed and let a formula of the forcing language of
+$Q$ have old parameter names supported by $S$. Then $p$ decides
+the formula. It also decides each instance of the formula with
+an additional parameter $\check t$ for $t\in T$, simultaneously
+for all $t$.
+\end{lemma}
+\begin{proof}
+For density choose old names for the condition and for a
+parametrization of its domain if nonempty, and take a common
+enlarged support $S$. By Proposition~\ref{mk:prop:rr-inventory-coverage}
+the domain is contained in $L_S$. Fill the remaining points of
+$L_S$ with the constant pair consisting of the zero field and the
+bit zero. This gives a supported condition as required.
+
+For decision, suppose a positive old Boolean $a$ witnesses failure.
+By localizing on a positive part, fix names for a real $t$ if
+necessary and for two conditions $q_0,q_1\le p$ forcing opposite
+answers. Include parametrizations of the domains in the supports
+$S_i\supseteq S$ of $q_i$. The domains are then contained in
+$L_{S_i}$. Freeze a small node containing both supports, the
+Boolean $a$ and the scalar $t$. Apply Lemma~\ref{mk:lem:rr-mark-frozen-twins}
+to the columns in $S_0\setminus S$, with $S$ protected, taking
+the twin labels $J$ outside this node. For $S_0=S$ use the identity
+and $J=\varnothing$. The resulting $g\in H_S$ fixes $a,t,p$ and
+the given supported parameters. The domain of $gq_0$ is contained
+in the inventory on the transported $S_0$-tuple. By invariance under
+well-orderable edits this inventory is $L_{S\cup J}$. Therefore
+\[
+    \operatorname{dom}(gq_0)\cap\operatorname{dom}q_1
+       \subseteq L_{S\cup J}\cap L_{S_1}=L_S
+\]
+by Proposition~\ref{mk:prop:rr-inventory-intersection}. On this
+domain both extend $p$. Their union is a condition below both,
+contradicting the opposite decisions on $a$. The scalar was allowed
+to use any column of the original tuple, so this rules out even
+a name for a counterexample to simultaneous decision.
+\end{proof}
+
+\begin{corollary}\label{mk:cor:samecube}
+$Q$ adds no subsets of $T$. In particular $K$ and $B$ are unchanged,
+as are the permutations of $T$ and partitions of $T$.
+\end{corollary}
+\begin{proof}
+For a name $\sigma$ for a subset of $T$ use a closed pair
+supporting the name. The set
+$\{t\in T:p\Vdash_Q\check t\in\sigma\}$ belongs to $M$ and is
+forced by $p$ to equal $\sigma$, since all reals are old and $p$
+decides every instance. Such conditions are dense. Relations on
+$T$ are coded by subsets of $T$, and the partition into equivalence
+classes is recovered from its relation. The quotient $B$ here uses
+the old probability $\tau$ on the unchanged power set.
+\end{proof}
+
+We emphasize that the small supports in Lemma~\ref{mk:lem:closedpairs}
+are used in the ground proof. Density means that given any interpreted
+condition and the requisite old names one can find a strengthening
+of the indicated form. No enumeration of the column family in $M$
+is required. In particular if a predicate on conditions is definable
+in $M$ and is verified on such a strengthening below every condition,
+the resulting dense subset of $Q$ belongs to $M$.
+
+\subsection{Sampling schedules and transfer}
+\label{mk:sec:rr-mark-schedules}
+
+Throughout this section all probabilities are those of the
+original model \(M\).
+A closed pair \((S,p)\) consists of a small original support \(S\) and
+an \(S\)-supported condition \(p\) of domain \(L_S\). Conditions are
+ordered by extension of partial functions. We construct larger
+conditions and compare their decisions. The probability \(\mu'\) in
+the marked extension is defined from these decisions in the law
+section.
+
+\paragraph{Inputs from the original model.}
+We specify the forms of the preceding results used below.
+A tuple consists of at most \(\kappa\) tagged columns.
+We use ground injections of their labels into \(T\), with distinct
+tags for the parts of a schedule. Positions of tuples, and pairs of
+such a position with a real, can be packed into \(T\). A tuple of
+independent fields has the corresponding old raw law on all sets.
+We use both orders of integration on fixed subboards, old autonomous
+completeness, and closure under well-ordered unions of old null sets.
+
+\begin{enumerate}
+\item For frozen fields of support \(S\) and a tuple \(J\), the
+inventory \(L(S,J)\) has normalized real codes, injective on the
+valid codes, with a chosen literal representative for each evaluation.
+The evaluation and its representative are functions of the indicated
+fields and the code. Syntax uses countably many column labels per
+expression. An inclusion of tuples includes their inventories,
+although the normalized name of a class can change. Under a
+well-orderable edit of the tagged raw positions, validity and decoded
+classes are unchanged, and the old and new representatives agree
+modulo \(\tau\). Tables and evaluations are given uniformly in the
+tuple and its ground tags.
+\item We use the simultaneous comparison result with \emph{all} real
+parameters simultaneously. For a supported predicate on fresh fields
+invariant under well-orderable edits, the relation on scalar
+parameters at a native fresh tuple is the supported table defined
+by old probability one. The resulting universally quantified
+assertion transfers to a conull set of raw inputs. Parameters can
+code stages, chart names, and finite lists of scalar codes. This
+applies to comparison of classes, including comparison between a
+tuple and a fixed reindexed reading of it. No assertion of literal
+static representatives or static sampled bits is used.
+\item A fixed injection of the physical positions of a fresh tuple
+into another tuple, supported by the frozen background, has the
+old reindexing lift, using spare columns as needed. The same applies
+to a fixed supported XOR on the physical reading. We use coverage of
+every supported map \(T\to B\) by the inventory of its support, and
+intersection of inventories on independent fresh supports over their
+common frozen support. Under a supported change of background
+presentation by a normalizer, these coverage and intersection
+statements transport with the original action. The assertion about
+XOR concerns the actual mask on positions, including positions that
+a later query may sample with a singular law.
+\item At a closed native enlargement whose support contains the names
+in a predicate, the closed-pair decision result applies, including
+its scalar-parameter form. We use the old frequency formula for a
+supported old test. Its raw probability over a frozen support is the
+conditional expectation of its native membership Boolean on the
+algebra of that support. Thus a conull supported test holds at
+native tuples with old Boolean value one, and conversely. In particular,
+when the first part of a tuple is declared frozen at a native outer
+reading, one may apply the original results again over that enlarged
+support.
+\end{enumerate}
+
+\paragraph{The schedules.}
+A stage starts by releasing its specified physical fields, if any.
+Let \(J_{<\alpha}\) denote all physical fields released through this
+step and all seed fields \(Z_\xi\) with \(\xi<\alpha\). The chart at
+this point is \(L(S,J_{<\alpha})\). At stage \(\alpha\) we assign
+exactly the classes of this inventory outside \(L_S\) and all earlier
+inventories. Only \emph{after} determining this set and its
+representatives do we read \(Z_\alpha\). The full chart uses the
+released physical fields and all the seeds.
+The following schedules will be compared.
+\begin{enumerate}
+\item In one wave there are \(\omega_1\) stages. The field \(X\) is
+released at zero. A tuple such as \((X_1,X_2)\) may instead be
+released together there, using the fixed split identification.
+\item In two waves there are \(\omega_1+\omega_1\) stages. Release \(X_1\)
+at zero and \(X_2\) at \(\omega_1\). In either wave each stage has its
+own seed board. Upon reaching the end of the first wave, its full
+inventory and assignments can serve as the frozen pair for the
+second wave at a native first reading.
+\end{enumerate}
+The old regularity of \(\omega_1\) suffices for exhaustion. In a chart
+at the end of a wave every expression uses only countably many seed
+labels from that wave, bounded in its copy of \(\omega_1\). Thus the
+union of the inventories through the wave already contains its full
+inventory. This argument is used at the boundary \(\omega_1\) before
+releasing \(X_2\), and again at the final boundary. At a countable limit of
+local stages inside a wave, new classes can first appear at the
+limit itself.
+
+\begin{lemma}\label{mk:lem:rr-mark-birth}
+For either schedule there are fixed supported sets \(C_\alpha\subseteq
+T\) of birth codes and fixed bijections
+\[
+        a_\alpha:C_\alpha\times T\longrightarrow T .
+\]
+At a native tuple, and on one conull set of old raw inputs, the
+birth evaluations \(f_{\alpha,c}(J)\), \(c\in C_\alpha\), list each
+new class exactly once. A full code outside the frozen inventory
+has a unique static pair \((\alpha,c)\) naming its birth.
+\end{lemma}
+
+\begin{proof}
+Use the normalized prefix code of a class at the first stage where it
+appears. Validity, equality to any frozen code, and equality to any
+earlier prefix code are comparisons of decoded classes. Apply the simultaneous comparison lemma to the parameters of these comparisons, including the stage
+tags. This gives the tables for valid codes and their incidences.
+Removing the earlier and frozen codes in those tables gives the
+\(C_\alpha\). Applying the same comparison to a full code and a
+prefix code gives the last assertion by exhaustion and injectivity.
+In each use the simultaneous assertion is obtained at the native
+tuple before transfer to raw probability.
+
+Here is a uniform way to see that the allocator can use the whole
+seed board. At a physical release use a newly released raw field
+\(U\). At a successor without such a release use the preceding seed
+\(U=Z_{\alpha-1}\), which no previously assigned class needed.
+For \(t\in T\) take the class of
+\[
+              r\longmapsto U(\langle t,r\rangle)
+\]
+using a fixed pairing of reals. For a fixed \(t\) and any earlier
+code, freeze the fields used by the earlier literal representative.
+The expected \(\tau\)-mass of disagreement is \(1/2\) and its second
+moment is \(1/4\), by two independent probes at almost surely
+distinct addresses. The same calculation separates the classes
+for different \(t\). At a limit of countable cofinality without a release,
+take a specified increasing cofinal list of preceding seed stages
+\(\xi_n\), using a ground ladder. On a fixed positive prefix cell
+\(D_n\) of a disjoint list use \(Z_{\xi_n}(\langle t,r\rangle)\).
+Give a fixed value off the cells. Against any earlier representative
+one of these cells uses a later independent seed, giving
+disagreement of mass \(\tau(D_n)/2\) on that cell almost surely.
+Two different \(t\)'s are separated on one cell as well. These are
+inventory expressions. All of the moment tests above are first
+made for fixed scalar values, including the earlier codes. They use
+the ordinary old integral with a frozen prefix. The tests comparing their classes to other
+codes are stable under well-orderable edits since, on each cell,
+the address map is injective in \(r\). The simultaneous comparison lemma therefore
+gives the map from \(t\) to the normalized birth code simultaneously
+and supplies an injection \(T\to C_\alpha\). In the other direction
+\(C_\alpha\subseteq T\). Pairing reals and applying the explicit
+Cantor--Bernstein construction to the two injections gives the
+displayed bijection by a fixed prescription. In particular no
+unused seed positions have to be recovered in a reverse comparison.
+\end{proof}
+
+Call a tuple \emph{legal} if its prefix and full inventories are
+admissible, all code validities and all class comparisons within
+and between the frozen, prefix and full inventories agree with
+the preceding fixed tables, and the birth rows enumerate the
+nonfrozen full classes bijectively. These are structural conditions.
+They are unchanged by editing a well-orderable set of tagged
+positions and hold at native tuples and on a conull set of raw
+tuples by the preceding lemma and simultaneous comparison.
+They impose no further test on the assigned fields, sampled bits
+or forcing decisions.
+
+For every \(c\in C_\alpha\) evaluate \(D_{\alpha,c}\) from
+\(J_{<\alpha}\) alone. Use the empty set as a default if this
+prefix is inadmissible or the code fails there. Use the same
+prefix rule for the corresponding class, with the zero class as
+default. Both evaluations are thus functions of the prefix on
+the whole space, even at inputs where the completed chart fails
+legality. This convention will be needed when conditioning on a
+prefix in the proof of autonomous completeness.
+
+Let \(\rho_{\alpha,c}=a_\alpha(\{c\}\times T)\) inside \(Z_\alpha\).
+Read a full field \(R_{\alpha,c}\) there with its \(T\)-labels.
+Take its designated stream \(r_{\alpha,c}\) from a fixed enumerated
+sequence of distinct positions, using the same sequence in every
+row. For the prefix representative \(D_{\alpha,c}(J)\) define
+\[
+ p_J(f_{\alpha,c}(J))=
+ \big(R_{\alpha,c}(J),\,
+       \mathbf 1_{D_{\alpha,c}(J)}(r_{\alpha,c}(J))\big).
+\]
+The tags, code tables and allocators use only the frozen fields
+and the fixed ground calendar. They do not consult the values stored in the frozen
+assignment. Copy \(p\) literally on \(L_S\). On legal charts this is a function
+on the full inventory by the birth lemma. Its domain is a real image,
+and the graph is an old set defined from the tuple and frozen data.
+It extends \(p\) in \(Q\). At a native tuple it is closed on the
+support obtained by adjoining the tuple. A probability test of the
+completed assignment may use a fixed default off the conull legal
+event. For the two-wave
+schedule the first-wave assignment is already complete on its own
+inventory. With the first tuple fixed, the remaining raw positions
+have the independent old law. The second wave uses precisely the
+remaining classes, not a second assignment to first-wave keys.
+
+\paragraph{Transport of codes.}
+For an injection \(i\) of source positions into target positions
+write \(i^*J\) for the reading on the source. A prescribed XOR, when
+present, is attached to this physical reading. Seed readings retain
+their bits. Suppose \(S\subseteq S^{+}\) are the frozen supports and
+\(i\) is supported by \(S^{+}\). Source and target may be prefix or
+full charts. Write \(f_c\) and \(g_d\) for their normalized class
+evaluations. Let \(V_s,V_t\) be the respective fixed sets of
+valid codes. Define the graph of \(\Phi_i\) by
+\begin{equation}
+ \Phi_i(c)=d
+ \quad\Longleftrightarrow\quad
+ c\in V_s,\quad d\in V_t,\quad
+ \Pr_J\big\{f_c(i^*J)=g_d(J)\big\}=1 .
+ \label{mk:eq:rr-mark-code-transfer}
+\end{equation}
+
+\begin{lemma}\label{mk:lem:rr-mark-code-transfer}
+The table in \eqref{mk:eq:rr-mark-code-transfer} is a supported
+injection, defined on all valid source codes. It gives actual class
+equality for all codes at once on a conull event. It respects prefix
+inclusions and composition. At a fresh target the source inventory
+read along \(i\) meets \(L_{S^{+}}\) precisely in \(L_S\).
+\end{lemma}
+
+\begin{proof}
+At a native target the reindexing lift gives a transported copy of
+the source chart. The map from scalar source codes to its evaluated
+classes, with a default at invalid codes, is supported by \(S^{+}\)
+and the target tuple. By inventory coverage each of its values has
+a target code. The normalized decoder gives uniqueness. The simultaneous comparison lemma for the single relation with both code parameters turns
+this assertion into \eqref{mk:eq:rr-mark-code-transfer}, including totality of its supported table.
+Injectivity follows from injectivity of both decoders. This reasoning
+also shows how to form the table uniformly for an already constructed
+supported injection, without choosing witnesses at different inputs.
+
+For composition compare the three actual evaluations at a native
+reading or on their common conull event. The intermediate reading
+has the old raw law by fixed reindexing, and the target code is
+unique. Prefix inclusion is the case of the inclusion of raw
+positions with its change of normalized name. For intersection,
+start with an independent copy of the source. The original
+intersection theorem gives \(L(S,\mathrm{source})\cap L_{S^{+}}=L_S\).
+Apply the lift over \(S^{+}\), using spare columns. It preserves the
+frozen inventories setwise and takes the source to the reading in
+question. The same argument works for the supported physical XOR.
+This last step requires the relative lift over the enlarged frozen
+support. For a change of frozen-field presentation, take a normalizer
+on the frozen columns extended to fix the fresh columns. It must
+normalize the support stabilizer also after the fresh tuple is
+adjoined. The scalar evaluation map for each presentation is then
+supported in the other. Coverage in both directions identifies the
+enlarged inventories as well as the frozen inventories. Static
+comparison of the codes gives \eqref{mk:eq:rr-mark-code-transfer} for the two presentations.
+\end{proof}
+
+\begin{proposition}[Schedule transfer]\label{mk:prop:rr-mark-schedule-transfer}
+Compare a source schedule at \((S,p)\) with a target schedule at
+\((S^{+},q)\), \(S\subseteq S^{+}\), \(q\) extending \(p\).
+Prescribe a \(S^{+}\)-supported injection on the total physical inputs,
+with an optional supported physical XOR. There is a fixed
+\(S^{+}\)-supported injection \(h\) of the entire source raw board into
+the target raw board, extending the physical position map. On
+reading the target raw board \(J\), almost surely
+\begin{equation}
+                          p_{h^*J}\subseteq q_J .
+ \label{mk:eq:rr-mark-condition-transfer}
+\end{equation}
+For the same frozen pair and an invertible physical identification
+the injections for the two directions are inverse bijections, and
+the sampled conditions agree almost surely. Different release orders
+for the same physical inputs are allowed. In the same-base conclusion
+one may also compare the native and transported charts under
+\(\gamma\in\mathcal G_S\) with the same assignment on the common
+frozen inventory.
+\end{proposition}
+
+\begin{proof}
+For the transported case, the normalizer argument of
+Lemma~\ref{mk:lem:rr-mark-code-transfer} gives the same inclusions and
+code comparison in both directions. In what follows use that version
+whenever the two presentations of the background differ.
+
+Reserve the physical positions first. Recursively suppose \(h\)
+has been assigned on the source seeds before \(\alpha\). Restrict
+it to the source prefix, including just the physical fields released
+there. Apply \eqref{mk:eq:rr-mark-code-transfer} from this prefix to the \emph{full} target chart.
+For \(c\in C_\alpha\) the resulting full code is nonfrozen by the
+intersection assertion. Its static target birth is some
+\((\beta,d)\). On the row \(\rho_{\alpha,c}\) send position \(z\)
+to position \(z\) in the target row \(\rho_{\beta,d}\), using their
+given identifications with \(T\). Distinct source keys have distinct
+target rows. At the same stage use injectivity of \eqref{mk:eq:rr-mark-code-transfer}, and across
+stages use its coherence with prefix inclusion and uniqueness of
+birth. Target seed rows are separate from the physical positions.
+At limits take the union of the maps. This recursion is in \(M\).
+It uses supported probability tables, tags and allocators, all fixed
+before the target input is drawn. There is no requirement that the
+target birth ordinals arising in one source stage be bounded below
+the end of the target schedule.
+
+The resulting map respects class evaluations simultaneously. Its
+full pullback has the source raw law. The full fields recorded at
+matched keys, including their designated streams, agree literally.
+Frozen values agree because \(q\) extends \(p\), and new source keys
+do not meet the additional frozen domain. We verify the bits below.
+
+When the backgrounds and frozen data agree, run the construction
+with the inverse physical identification to obtain \(h'\). To prove
+\(h'h\) is the identity, induct on \emph{source} birth. It is the
+identity on the source prefix by induction, with the physical XOR
+cancelled. A source birth code maps to a target full code, named there
+by its target birth. Mapping this name back agrees by composition
+and prefix coherence with decoding the original source code on the
+identity prefix. It therefore returns to the original birth row,
+with identical within-row labels. This proves the induction step
+even if the target birth is later than the source birth. Interchange
+the schedules to obtain \(hh'=\mathrm{id}\). The allocators exhaust
+the seed positions, so these identities hold on the entire boards.
+
+For \eqref{mk:eq:rr-mark-condition-transfer}, fix a pair of ordinals \((\alpha,\beta)\). In the target
+board take the union \(G_{\alpha,\beta}\) of the target rows matched
+to source births at \(\alpha\) and target births at \(\beta\).
+This is a fixed set of positions. The source representatives for
+these keys use \(h[P_{<\alpha}]\), where \(P_{<\alpha}\) is the set
+of source prefix positions. By injectivity this image is disjoint from
+\(G_{\alpha,\beta}\). The target representatives use their prefix
+before reading \(Z_\beta\), also disjoint from \(G_{\alpha,\beta}\).
+The simultaneous class equalities already proved imply that for
+almost every exterior of this group \emph{all} the resulting pairs
+of literal representatives have \(\tau\)-null symmetric difference.
+Indeed the asserted equalities for these pairs depend on the
+exterior alone. Freeze one such exterior. For each matched row
+a bit discrepancy now requires its designated stream to belong
+to one fixed \(\tau\)-null set. The discrepancy events have
+specified pairwise disjoint supports in \(G_{\alpha,\beta}\).
+Old autonomous completeness makes their union null. Integrate by
+old Fubini and take the well-ordered union over the ordinal pairs,
+using the lexicographic well-order on the product of the two stage
+ordinals. This proves \eqref{mk:eq:rr-mark-condition-transfer}. The reverse construction gives equality
+in the invertible case. The two birth ordinals specify a single exterior on which both
+representatives can be frozen.
+\end{proof}
+
+\paragraph{Consequences for local readings.}
+A forced decision by the smaller condition persists at the larger
+one in \eqref{mk:eq:rr-mark-condition-transfer}, with its physical argument read through the prescribed
+map. Hence enlargement preserves the probability of any decided
+membership test at the same physical input, including with fixed
+scalar parameters. The same-base comparison identifies alternate
+taggings and split presentations and allows a supported permutation
+or XOR of the physical field. In the latter case \eqref{mk:eq:rr-mark-condition-transfer} with equality
+compares the two conditions, while the old marginal of the transformed
+physical input is the original one. For covariance under an original
+support action, transport the event name, frozen condition, and
+background fields together. The old action transports the probability
+tables in \eqref{mk:eq:rr-mark-code-transfer} and the forcing decisions. Alternate tags or allocators
+for that transported chart are then covered by same-base transfer.
+On an old Boolean gate \(e\) in the enlarged frozen algebra on which
+\(q\) extends \(p\), apply \eqref{mk:eq:rr-mark-condition-transfer} locally on \(e\). The fixed position
+map has a relative lift taking a native source tuple over that
+support to the comparison copy and fixing the frozen probability
+algebra pointwise. Thus the old conditional expectations of the two
+decision Booleans on that algebra agree on \(e\). If the source test
+has only \(S\)-supported parameters, relative independence of a native
+source tuple outside the enlarged support identifies its projection
+there with the original projection over \(S\). With an extra scalar
+parameter supported only in the enlargement, the comparison uses the
+enlarged algebra for both projections.
+
+For a name of an event on two boards, compare the one-wave chart
+on the split physical input with the two-wave chart. They have the
+same frozen pair and an invertible identification of the physical
+positions, so the decision probabilities agree by the proposition.
+Use the same shifted ground ladders at local limit stages and
+the same prescription for the witness fields in each version of
+the second wave. Use the same field labels there whether the first-wave
+fields are called prefix fields or frozen parameters. Normalization
+uses the list of field symbols. The completed first assignment tells
+the second wave which keys to skip. Apply the simultaneous comparison lemma to the
+whole two-wave calendar over \(S\). On one conull event all scalar
+code comparisons agree with the joint table. By Fubini almost every
+first tuple has a conull section of this single event. At each such
+tuple the second-wave probabilities of all those comparisons equal
+the corresponding entries of the joint table, simultaneously in
+their codes. This holds at native first tuples by the old frequency
+formula. The real-to-code maps in Lemma~\ref{mk:lem:rr-mark-birth} and
+the fixed Cantor--Bernstein rule give the same allocations at this
+cut. If the tags change at the cut, compare the presentations over
+the completed first support.
+
+The two-wave probability is an old iterated integral. Freeze the
+entire first physical board and its first-wave seeds, then integrate
+over the second physical board and its seeds. At a native first
+reading the inner chart is the one-wave chart over the completed
+first pair. One can retain its ground tags on both sides of the
+comparison. One can also rerun the same-base comparison over
+that enlarged frozen support. In particular it is the old local
+formula there for the section name with the first input supplied
+as parameter. Passing this identification from native first readings
+to old probability uses fresh sampling of the old assertion about
+the inner integral. Reversing which physical input is released
+first gives the other order. The law section uses the closed-pair
+decision theorem to identify these local readings with integrals
+in the marked extension.
+
+\subsection{Local readings and the measure name}\label{mk:sec:law}
+
+Corollary~\ref{mk:cor:samecube} gives the field space \(\check K\)
+in the marked extension. The events in that space can be new.
+
+We specify the two levels of forcing. The notation
+\(\|\varphi\|_{\mathfrak C}\) denotes an old Boolean truth value,
+using symmetric truth when the quantifiers concern \(M\).
+Within such a formula \(q\Vdash_Q\psi\) is the forcing relation of
+\(M\), and \(\check x\) is its standard \(Q\)-name for an old object.
+An assertion about a \(Q\)-name in \(M\) can thus have an old
+Boolean truth value. Old Boolean equalities below are proved in
+\(V\) and then interpreted at \(H\). Parameter names can be
+restricted to an old Boolean condition. Enlarge their common
+support to contain a query support for that condition and give them
+fixed suitable defaults off it.
+
+\subsubsection{Trial readings}
+
+A closed pair \((S,p)\) has \(S\) a ground set of at most \(\kappa\)
+column labels, \(p\) supported by \(S\), and
+\(\operatorname{dom}p=L_S\). Supports and charts in the statements
+below are taken with their prescribed ground tags. We use the
+following conclusions about the construction of closed trials.
+
+\begin{enumerate}
+\item Given a fresh named physical field \(X\) and a fresh named
+array of seed fields \((Z_\alpha)_{\alpha<\omega_1}\), all distinct
+and outside \(S\), write \(J=(X,(Z_\alpha)_{\alpha<\omega_1})\).
+Let \(S[J]\) denote the union of \(S\) with these labels. The
+completed trial \(p^J\) extends \(p\) and is closed for \(S[J]\).
+It decides an \(S[J]\)-supported \(Q\)-predicate, including its
+instances with scalar real parameters as in the closed-pair lemma.
+These constructions commute with transporting the parameter names
+and their charts.
+\item We use the transfer theorem for an enlargement \(S\subseteq R\),
+\(q\le p\), with \((R,q)\) closed. The small trial and the large
+trial can be coupled at the same physical \(X\). Each has its
+native trial law over \(R\), and the large terminal condition
+extends the small terminal condition with old Boolean value one.
+Here native law for the small trial means the law of its fresh
+labels sampled outside \(R\), with the original small base \(S,p\).
+The comparison holds below an old \(\mathfrak C_R\)-gate on which
+\(q\le p\). The transfer uses the static injection of new-key rows
+and agreement of the marks on their shared keys, including their
+bits. Coincidence of the key domains alone would be insufficient.
+\item We use change of chart at a common \(R\). In particular for
+\(\gamma\in\mathcal G_R\), the charts \(F_R\) and \(\gamma F_R\) on the
+same base domain \(L_R\), with the same base assignment, admit
+the equal-key comparison. Fresh physical inputs can be held fixed.
+The reindexing of the auxiliary seeds preserves their native law
+over \(R\), and the terminal assignments are compatible with old
+Boolean value one. We also use the physical recoding version of
+transfer for splitting a field or applying a supported old symmetry
+to its physical input. The schedule comparison needed for iterated
+trials is specified separately below.
+\end{enumerate}
+
+For a nice \(Q\)-name \(\sigma\) for a subset of \(\check K\),
+supported in the old construction by \(S\), put
+\begin{align}
+ z_{S,p,\sigma}(J)
+  &=\bigl\|\exists t\in Q\
+       (t\le p^J\ \mathbin{\wedge}\
+        t\Vdash_Q\check X\in\sigma)\bigr\|_{\mathfrak C},
+        \label{mk:eq:rr-law-positive}\\
+ a_{S,p}(\sigma)
+  &=\mathbb E_m\bigl({\bf1}_{z_{S,p,\sigma}(J)}
+                      \mid\mathfrak C_S\bigr).
+        \label{mk:eq:rr-law-reading}
+\end{align}
+Here \(a_{S,p}(\sigma)\) is a \([0,1]\)-valued random variable in
+the old probability algebra, identified with its canonical real
+name. At the fresh named tuple, the decision property gives
+\[
+ z_{S,p,\sigma}(J)
+     =\|p^J\Vdash_Q\check X\in\sigma\|_{\mathfrak C}.
+\]
+This definition only requires the decision property at the named
+trial. If a test on ordinary completions is used, its upper test
+asks for an extension as in \eqref{mk:eq:rr-law-positive}, on the
+domain where the trial construction gives a condition.
+
+We recall two facts about the conditional expectation in
+\eqref{mk:eq:rr-law-reading}. For ground sets of labels \(D,E\),
+the column algebras \(\mathfrak C_D,\mathfrak C_E\) are relatively
+independent over \(\mathfrak C_{D\cap E}\). Also
+\(\mathfrak C^{H_D}=\mathfrak C_D\) for a small \(D\).
+Indeed an invariant Boolean value belongs to \(\mathfrak C_U\)
+for some countable \(U\). A column permutation fixing \(D\)
+can move \(U\setminus D\) to fresh labels. The Boolean value
+belongs to both column algebras and hence to
+\(\mathfrak C_{U\cap D}\) by relative independence. In the other
+direction fixing the \(D\)-fields fixes \(\mathfrak C_D\)
+pointwise. In particular the Boolean in \eqref{mk:eq:rr-law-positive}
+belongs to \(\mathfrak C_{S[J]}\). The real name in
+\eqref{mk:eq:rr-law-reading} is supported by \(S\). A permutation of
+fresh tuples fixing \(S\) gives the same conditional expectation.
+
+Let \(E\) be an \(S\)-supported old test on a raw tuple with
+position set \(A\), and put \(z=\|J\in E\|\) for its membership
+Boolean at a native fresh tuple. For every \(e\in\mathfrak C_S\)
+the fresh-tuple identity gives
+\[
+     m(e\wedge z)=\int{\bf1}_e\,\mu_A(E)\,dm .
+\]
+The old probability \(\mu_A(E)\) is an \(S\)-supported real and
+therefore \(\mathfrak C_S\)-measurable. The identity characterizes
+it as \(\mathbb E_m({\bf1}_z\mid\mathfrak C_S)\).
+
+In particular let the old upper test run the marked assignment on
+a raw tuple, returning false if it fails to produce a condition
+extending \(p\), and otherwise ask for an extension forcing the
+indicated membership. Its Boolean at \(J\) is
+\eqref{mk:eq:rr-law-positive}, hence its old raw probability is
+\eqref{mk:eq:rr-law-reading}. Such a test can also be obtained by
+unfolding a countable query expression for \(z\) in
+\(\mathfrak C_{S[J]}\) and replacing its fresh field symbols by
+input variables. At metric-limit nodes use Boolean liminf
+expressions along a subsequence with summable errors.
+
+There is a useful exact version of positivity. For disjoint fresh
+tuples \(J_n\) outside \(S\), let \(z_n=z_{S,p,\sigma}(J_n)\).
+Given \(\mathfrak C_S\) they are independent and have conditional
+mean \(a=a_{S,p}(\sigma)\), by column independence and fresh
+permutations. The conditional probability of missing the first
+\(k\) trials is \((1-a)^k\). Consequently
+\[
+                    \|a>0\|_{\mathfrak C}=\bigvee_{n<\omega}z_n .
+\]
+Equivalently, for \(e\in\mathfrak C_S\), \(e\wedge z_0=0\) exactly
+when \(e\) forces \(a=0\). A positive reading need not give success
+at a particular specified tuple.
+
+\begin{lemma}\label{mk:lem:rr-law-promotion}
+Let \(S\subseteq R\), let \((S,p),(R,q)\) be closed, and let
+\(e\in\mathfrak C_R\) force \(q\le p\). Then \(e\) forces
+\(a_{S,p}(\sigma)=a_{R,q}(\sigma)\). If \(e\) also forces
+\(q\Vdash_Q\sigma=\rho\) for an \(R\)-supported nice name \(\rho\),
+the right-hand reading equals \(a_{R,q}(\rho)\) there.
+\end{lemma}
+\begin{proof}
+Use the coupled trials of the enlargement theorem. The comparison
+can be realized by a supported injection on seed pixels lifted to an interchange with spare columns. The two
+tuples are native arrays outside \(R\), or images of such arrays
+under a transport fixing \(R\), with the same physical input.
+On \(e\) the large condition extends the small one.
+The decision at the small trial gives equality of the two
+membership Booleans on \(e\). Relative independence gives
+\[
+ \mathbb E_m({\bf1}_{z_{S,p,\sigma}(J)}\mid\mathfrak C_R)
+   =\mathbb E_m({\bf1}_{z_{S,p,\sigma}(J)}\mid\mathfrak C_S),
+ \qquad S[J]\cap R=S .
+\]
+Here \(J\) is the native small array. Passing from either native
+array to its comparison copy leaves the projection to \(\mathfrak C_R\)
+unchanged, since the transport fixes that algebra pointwise.
+The large-side projection is \(a_{R,q}(\sigma)\).
+Multiply by \({\bf1}_e\) and condition on \(\mathfrak C_R\).
+For the last assertion every large trial on \(e\) extends \(q\).
+\end{proof}
+
+There is also a useful version for a scalar section of an
+\(S\)-supported family of predicates. For a fixed scalar \(u\),
+choose \(R\supseteq S\) supporting its real name and choose the
+native small trial outside \(R\). The closed pair of that trial
+still decides the predicate at \(u\) by the scalar-parameter
+decision lemma. Couple to an \(R\)-closed \(q\le p\) as above.
+The two decision Booleans agree in the coupling. Consequently the
+old probability of the small chart's upper test at \(u\) equals the
+large chart's reading for that section. In this calculation the
+small-side projection is taken on \(\mathfrak C_R\), since the
+test includes \(u\). This gives the fixed-parameter nullity test
+used for autonomous families.
+
+We record the covariance used for names. If \(\gamma\in\mathcal G_R\)
+and \(q\) is \(R\)-closed, then
+\begin{equation}
+ \gamma a_{R,\gamma^{-1}q}(\sigma)
+          =a_{R,q}(\gamma\sigma)
+ \label{mk:eq:rr-law-covariance}
+\end{equation}
+for an \(R\)-supported \(\sigma\). The normalization of \(H_R\)
+by \(\gamma\) preserves its fixed algebra \(\mathfrak C_R\), hence
+commutes with conditional expectation onto that algebra, with the
+action applied to both sides. The left side is the reading in the
+transported background chart \(\gamma F_R\). The hypothesis on
+change of chart compares its terminal condition to the one in
+the native \(F_R\) chart at a common physical input over the
+same \(q\). The two decisions agree by compatibility, giving
+\eqref{mk:eq:rr-law-covariance}. These are identities of old names,
+also valid on transported old Boolean gates.
+
+\subsubsection{An internal name for the graph}
+
+\begin{proposition}\label{mk:prop:rr-law-name}
+There is a \(Q\)-name \(\dot\nu\) in \(M\), with empty support as an
+old symmetric name after the outer name construction, for a function
+on the entire power set of \(\check K\) in the \(Q\)-extension.
+For every closed pair and supported event name as above its value
+satisfies
+\begin{equation}
+ p\Vdash_Q \dot\nu(\sigma)=\check a_{S,p}(\sigma).
+ \label{mk:eq:rr-law-forced}
+\end{equation}
+Here and below the check on a reading denotes the \(Q\)-check name
+of its interpreted old real.
+\end{proposition}
+\begin{proof}
+Inside \(M\) a nice event name uses pairs
+\((\check x,t)\) with \(x\in K,\ t\in Q\).
+Every name for an event has this form up to forced equality,
+by taking every \(t\) that forces membership of each \(\check x\).
+The same construction works below a condition.
+The nice names form a set. For the outer construction take a set
+of hereditarily symmetric \(\mathfrak C\)-names locally sufficient
+for its elements and another for \(Q\). For example, use member
+names of old symmetric names for these sets, their Boolean
+membership gates and their group orbits. Patch invalid values by
+defaults. This bounds the collection of presentations in \(V\).
+
+For a native clause take a supported \(\sigma\) from this stock
+and a closed \(p\) on its support enlargement \(S\). The clause
+is a \(Q\)-name entry with condition \(p\) and term the ordered
+pair of \(Q\)-names \((\sigma,\check a_{S,p}(\sigma))\). It is
+enough to use the following set of closed conditions in generating
+the clauses. Take a candidate \(t\) from the stock of conditions
+and a small ground \(S\) supporting \(t,\sigma\). On the old gate
+where its domain is contained in \(L_S\), fill the missing entries
+of \(L_S\) by the fixed default to obtain \(p\le t\). Include the
+clause on its validity gate. Take all \(\Gamma\)-translates of
+these gated entries in the outer name. Pair formation and the
+inner check-name operation preserve hereditary symmetry. Thus
+the resulting \(\mathfrak C\)-name for a \(Q\)-name is invariant
+and has hereditarily symmetric member names. Its value \(\dot\nu\)
+belongs to \(M\).
+
+For totality, given an old nice name and any condition, choose
+\(S\) also supporting a real-image parametrization of its domain
+when that domain is nonempty. Coverage puts the domain in \(L_S\).
+The filled condition carries a clause for the given name. This
+proves density. In \(M\) the set of conditions below an entry
+for a specified nice name is a set defined from the constructed
+\(Q\)-name. Thus this density applies to generics over \(M\).
+
+For functionality suppose two translated entries have a common
+strengthening \(t\) forcing equality of their event names.
+Before closing the condition choose a native \(R\) containing all
+supports in the comparison, a support of the domain parametrization
+of \(t\), label sets on which the two group elements belong to
+\(\mathcal G_R\), and a query support for the old gate asserting
+validity of the entries and their comparison at \(t\).
+Fill \(t\) on \(L_R\) to obtain an \(R\)-closed \(q\).
+All further gates computed from these \(H_R\)-supported data
+lie in \(\mathfrak C_R\). For an entry translated by \(\gamma\),
+pull this comparison back by \(\gamma^{-1}\).
+The pulled-back \(q\) is \(R\)-closed by chart invariance of \(L_R\).
+Lemma~\ref{mk:lem:rr-law-promotion} promotes the native entry to
+that \(R\)-reading. Transport it forward and apply
+\eqref{mk:eq:rr-law-covariance}. The result is the reading at \(q\)
+in the native \(R\)-chart for the translated event name. The two
+entries therefore have the same value, since \(q\) forces equality
+of their event names. This argument is local on the old gate and
+uses the group action on names and Boolean conditions. In a
+\(Q\)-generic evaluation, equality of two event names holds below
+a condition in the generic filter, so the argument proves
+functionality of the evaluated graph. Applying the same promotion
+to arbitrary strengthenings of a given closed \(p\) proves
+\eqref{mk:eq:rr-law-forced}, also when that closed presentation was
+not used to generate the stock.
+\end{proof}
+
+Write \(\mu'=\dot\nu[G]\) in \(M[G]\) for \(Q\)-generic \(G\).
+The readings of the empty and whole events are \(0\) and \(1\).
+For countable additivity, below a condition forcing a disjoint
+sequence of events, form nice names for its terms and its union
+from a name for the sequence. They have a common old support.
+Pass densely to a closed strengthening \(p\) on an enlarged
+support \(S\). At one fresh trial \(p^J\) decides all membership
+tests and extends \(p\). The union indicator is the sum of the
+term indicators in the old probability algebra. Indeed, if every
+term is decided negatively, the forcing definition for a
+quantifier over \(\check\omega\) gives negative membership in the
+union. Disjointness gives at most one positive term. Conditional
+monotone convergence in \eqref{mk:eq:rr-law-reading} and
+\eqref{mk:eq:rr-law-forced} give countable additivity there and hence
+throughout the extension. For an old event its trial Boolean is
+simply \(\|X\in E\|_{\mathfrak C}\). The old frequency identity
+therefore gives \(\mu'(E)=\mu(E)\) for every old event \(E\)
+in the extension.
+
+\subsubsection{Conditional integration and splitting}
+
+Let \(s:K\longrightarrow K^2\) be the splitting map
+\(s(f)=(u\mapsto f(0^\frown u),u\mapsto f(1^\frown u))\).
+For a name \(D\) for a subset of \(\check K^2\) use sections
+\(D_x=\{y:(x,y)\in D\}\) and \(D^y=\{x:(x,y)\in D\}\).
+Section names and names for their rational threshold tests below
+are taken canonically up to forced equality. For instance a
+threshold event has the nice name obtained from all
+\((\check x,t)\) where \(t\) forces the stated threshold formula.
+This construction has the support of the defining parameters,
+including the empty-supported name of
+Proposition~\ref{mk:prop:rr-law-name}.
+
+We state explicitly where schedule independence enters. The
+joint schedule starts with two fresh physical fields \(X,Y\)
+and adds \(\omega_1\) seed stages to the common base. The \(X\)-first
+schedule starts with \(X\) alone and completes its \(\omega_1\)
+seed stages. At the cut \(\omega_1\), its terminal assignment
+and its enlarged support are the base for a fresh physical \(Y\)
+and a further \(\omega_1\) seed stages. Thus the latter schedule
+has order type \(\omega_1+\omega_1\). The \(Y\)-first schedule uses
+the opposite order. We use the preceding schedule comparison in
+the following form: over the initial closed base one can compare
+the joint schedule with each successive schedule, identifying the
+two \emph{labelled physical inputs} \(X,Y\), preserving the native
+law of each array over the initial base, and obtaining compatible
+terminal assignments almost surely. It suffices that a coupling
+have these properties conditionally on \(\mathfrak C_S\). In
+particular it gives the same initial conditional expectations of
+their decisions about \((X,Y)\in D\). Here the comparison of stages can move the seed row of a matched
+key across the cut in the other schedule. Its applicability uses
+the comparison by actual key, including the flag agreement at a
+pair of possibly unequal birth ordinals. The extra physical input
+in the successive schedule arrives after the first assignment has
+closed.
+
+\begin{theorem}\label{mk:thm:rr-law-fubini}
+In the extension, for every \(D\subseteq K^2\),
+\[
+ \mu'(s^{-1}D)
+   =\int_K\mu'(D_x)\,d\mu'(x)
+   =\int_K\mu'(D^y)\,d\mu'(y).
+\]
+\end{theorem}
+\begin{proof}
+Work below an arbitrary closed \(p\) on a support \(S\) for the
+event name, after localization if necessary. In the joint schedule
+write \(z_{\mathrm j}\) for the Boolean that the terminal condition
+forces \((\check X,\check Y)\in D\). The reading for \(s^{-1}D\)
+is
+\begin{equation}
+       \mathbb E_m({\bf1}_{z_{\mathrm j}}\mid\mathfrak C_S).
+       \label{mk:eq:rr-law-packed}
+\end{equation}
+Indeed the old splitting recoding transports a native physical
+field to the packing \(s^{-1}(X,Y)\) of two native fields over the
+same background. The packing and its two projections read each
+other by fixed prefix queries. The physical recoding comparison
+therefore identifies the inventories, matches the auxiliary
+assignments by their actual classes, and preserves the trial law.
+The packed-field test is precisely the joint membership test.
+This argument uses old recoding and marked transfer before any
+Fubini identity for the new law has been used.
+
+Take the successive \(X\)-first schedule in its own native
+presentation. Write \(J_1\) for its first array,
+\(p_1=p^{J_1}\), \(S_1=S[J_1]\), and \(z_{12}\) for the
+terminal decision Boolean about \((X,Y)\in D\).
+The fresh \(Y\) and its seed array avoid \(S_1\).
+The section name \(D_{\check X}\) is supported by \(S_1\).
+Applying \eqref{mk:eq:rr-law-forced} at the closed pair
+\((S_1,p_1)\) gives, with old Boolean value one,
+\begin{equation}
+ p_1\Vdash_Q
+     \dot\nu(D_{\check X})=\check b,\qquad
+ b=\mathbb E_m({\bf1}_{z_{12}}\mid\mathfrak C_{S_1}).
+ \label{mk:eq:rr-law-inner}
+\end{equation}
+The inner trial for the local reading on the right is exactly
+the second schedule begun at \(p_1\), including its previously
+assigned marks. Thus \eqref{mk:eq:rr-law-inner} conditions on the
+entire first experiment.
+
+For \(n\ge1\) and \(1\le k\le 2^n\), let \(\sigma_{n,k}\) name
+\(\{x:\dot\nu(D_x)\ge k2^{-n}\}\). This is an \(S\)-supported
+name. At the first trial, \eqref{mk:eq:rr-law-inner} identifies its
+positive Boolean with \(\|b\ge k2^{-n}\|_{\mathfrak C}\). Hence
+\(p\) forces the measure of \(\sigma_{n,k}\) to equal the old
+reading \(\mathbb E_m({\bf1}_{\{b\ge k2^{-n}\}}\mid\mathfrak C_S)\).
+For every \(v\in[0,1]\),
+\[
+   0\le v-2^{-n}\sum_{k=1}^{2^n}{\bf1}_{\{v\ge k2^{-n}\}}
+           <2^{-n}.
+\]
+Apply this bound to the section function in the \(Q\)-extension
+and to \(b\) in the old algebra. The integrals of the dyadic
+simple functions agree with the corresponding conditional
+expectations, by the finitely many threshold readings. Letting
+\(n\) increase gives, below \(p\),
+\[
+ \int_K\mu'(D_x)\,d\mu'(x)
+    =\mathbb E_m(b\mid\mathfrak C_S)
+    =\mathbb E_m({\bf1}_{z_{12}}\mid\mathfrak C_S),
+\]
+where old reals on the right are interpreted as in
+\eqref{mk:eq:rr-law-forced}. The last equality is the tower property
+for \(\mathfrak C_S\subseteq\mathfrak C_{S_1}\).
+Schedule comparison identifies this last reading with
+\eqref{mk:eq:rr-law-packed}. Only the projection to \(\mathfrak C_S\)
+is compared across schedules. The inner conditional expectation
+was computed at its own first-stage cut. Repeating the argument
+with \(Y\) first computes \(\int_K\mu'(D^y)\,d\mu'(y)\) as
+the same joint reading. Closed strengthenings with the indicated
+supports are dense, giving both identities for every event.
+\end{proof}
+
+Finally, fixed translations and coordinate permutations preserve
+the new law. No subsets of \(T\) were added, and the graph of a
+permutation of \(T\) is coded on \(T\), so the parameters of these
+maps are old. Enlarge the base to support the map \(h\) and the
+event name \(\sigma\). The old supported shear or reindexing lift
+replaces the physical \(X\) by \(h(X)\) over that base. It and
+its inverse normalize the stabilizer of the enlarged physical
+chart. The physical recoding comparison matches the trial on
+\(X\) with the trial on \(h(X)\) by reindexing the auxiliary
+seeds. The coupled assignments are compatible and the recoded
+tuple has the native law over the base. The trial decision about
+\(X\in h^{-1}\sigma\) therefore has the same initial conditional
+expectation as the one about \(X\in\sigma\). The local reading
+rule and density give the claimed invariances for all new events.
+
+\subsection{Autonomous completeness of the marked law}
+\label{mk:sec:rr-mark-auc}
+
+We distinguish the forcing support in the original column action
+from the coordinate support of an event on a board.
+
+Fix a closed pair \((S,p)\), so that \(p\in Q\) has domain \(L_S\).
+The sampling chart has raw input
+\[
+                  J=(X_J,(Z^J_\alpha)_{\alpha<\omega_1}).
+\]
+Write \(A\) for the tagged disjoint union of the physical \(X\)-board
+and all the seed boards. Use the fixed packing \(A\cong T\) from the
+schedule construction. Write \(\mu_A\) for the old raw law on
+\(2^A\) and \(\mu_A^n\) for the joint law of \(n\) independent raw
+inputs. All integrals below are old full Fubini integrals. For
+\(P\subseteq A\) define
+\[
+   V_P(J,L)(a)=
+   \begin{cases}
+      J(a),&a\in P,\\
+      L(a),&a\notin P .
+   \end{cases}
+\]
+For fixed \(P\), interchanging two donor boards on \(P\) preserves
+their full joint law. Indeed it is a fixed permutation of positions
+on the packed board. The same argument applies to finitely many
+donors, with a different fixed permutation of the donors on each
+piece of a partition of \(A\). In particular these substitutions can
+be used with arbitrary old events.
+
+Use the normalized chart evaluations from the preceding construction.
+For a legal birth code \(c\) at \(\alpha\), let \(f_{\alpha,c}(J)\in B\)
+be its class and \(D_{\alpha,c}(J)\subseteq T\) its chosen
+representative. Both use only \(J_{<\alpha}=(X_J,(Z^J_\xi)_{\xi<\alpha})\).
+The static birth codes enumerate exactly the classes newly assigned
+at \(\alpha\). Their disjoint seed rows are denoted by
+\(\rho_{\alpha,c}\subseteq A\), with the fixed identification of each
+row with \(T\). The field \(R_{\alpha,c}(J)\) read there supplies a
+designated stream \(r_{\alpha,c}(J)\) of law \(\tau\). The bit stored
+by \(p_J\) at this class is
+\(\mathbf 1_{D_{\alpha,c}(J)}(r_{\alpha,c}(J))\).
+Here \(p_J\) is the completed chart condition extending \(p\).
+Write \(f_{*,e}(J)\) for the evaluation of normalized code \(e\) on
+the full inventory \(L(S,X_J,Z^J_{<\omega_1})\). In probability tests
+one may give full evaluations on invalid charts a fixed default.
+Prefix evaluations always retain their prefix-only defaults.
+We use the legality predicate whenever a conclusion requires a
+chart condition.
+
+We recall how the simultaneous comparison and fresh-sampling results will be
+used. A scalar parameter may encode finitely many reals and a stage
+ordinal, using the fixed ground tags. An \(S\)-supported test of raw
+tuples with such a parameter, invariant under well-orderable edits of
+the tagged fields, agrees at native fresh tuples, simultaneously for
+all parameter values, with the test that its old probability is one.
+This applies to legality, actual equality of decoded \(\tau\)-classes,
+and equality of a full evaluation with a prefix evaluation. The
+representative as a literal subset of \(T\) need only agree modulo
+\(\tau\)-null sets under these edits.
+
+We also use these tests with \(J\) and \(V_{P(t)}(J,L)\), where the
+mask is given by an \(S\)-supported scalar-indexed family. Editing
+\(J,L\) on a well-orderable set edits the splice on a subset of the
+same set of tagged positions. For each fixed \(t\), the splice
+has the old raw law by reindexing, so it is legal almost surely.
+Simultaneous comparison applied to this edit-invariant predicate
+gives legality at the native pair for every \(t\) at once. On
+each such literal splice the birth rows assign one pair in
+\(K\times2\) to each new class, the domain is the full real-image
+inventory, and the assignment copies \(p\) on \(L_S\). Thus the
+splice determines a \(Q\)-condition extending \(p\). The assigned
+pairs can change under edits. This argument transports neither
+their literal values nor any forcing decision.
+
+Once such an assertion has been proved at a native tuple
+simultaneously for all scalar parameters, the universally quantified
+assertion is a single \(S\)-supported old event. Fresh sampling gives
+it probability one. This order of quantification will be used even
+when a block or a class code can be found only after the tuple is seen.
+
+\begin{lemma}\label{mk:lem:rr-mark-three-donors}
+Fix an old mask \(P\) and two valid full codes \(e,d\) for the same
+chart. If
+\[
+       f_{*,e}(J)=f_{*,d}(V_P(J,L))
+                   \quad\text{for }\mu_A^2\text{-almost all }(J,L),
+\]
+then \(e=d\).
+\end{lemma}
+
+\begin{proof}
+Take three independent donors \(J,L,N\) and put \(U=V_P(J,L)\),
+\(V=V_P(J,N)\). The pairs \((J,V)\) and \((U,V)\) both have the law
+of \((J,U)\). On \(P\) each pair reads a common donor, and off \(P\)
+it reads two distinct donors. The donor permutations just described
+give the identities of full laws. Hence, on one conull event,
+\[
+              f_{*,e}(J)=f_{*,d}(V)=f_{*,e}(U),
+              \qquad f_{*,e}(J)=f_{*,d}(U).
+\]
+Since \(U\) has the raw law and the full decoder is injective on a
+conull set of legal charts, \(e=d\).
+\end{proof}
+
+Suppose \(p\) forces that the null events under consideration are
+assigned pairwise disjoint coordinate supports. An event with empty
+support is either empty or the whole board, so any such null event
+is empty. Index the remaining events by their distinct supports and
+complete these to a partition by adding singleton blocks with empty
+events. The partition relation on \(T\) is coded by a subset of
+\(T\), and \(Q\) preserves \(\mathcal P(T)\). Working densely, take
+the partition relation to be a fixed old relation and take a closed
+pair as above supporting it and the name of the assignment.
+It suffices to work below each such pair. Denote the partition by
+\(\mathcal P\), the block containing \(t\) by \(C(t)\), and the event
+name assigned to \(C\) by \(\dot E_C\). Take the canonical nice
+name consisting of \((\check x,t)\) for \(t\leq p\) forcing
+membership of \(\check x\) in the event at \(\check C\). This gives
+one family without choosing separate names. Thus \(p\) forces that each
+\(\dot E_C\) is \(\mu'\)-null and is supported on \(C\).
+
+We enlarge the physical blocks to disjoint supports on the raw
+board. At stage \(\alpha\), let \(P_C^\alpha\) consist of the
+physical positions in \(C\) and the seed rows already allocated to
+\(C\) at stages \(\xi<\alpha\). For each static birth code \(c\)
+at \(\alpha\), allocate its row \(\rho_{\alpha,c}\) to \(C\) if
+\begin{equation}
+   \mu_A^2\bigl\{(J,L):
+         f_{\alpha,c}(J)=f_{\alpha,c}(V_{P_C^\alpha}(J,L))
+                  \bigr\}=1.                                      \label{mk:eq:allocate}
+\end{equation}
+The equality concerns the actual class in \(B\). These definitions
+are recursions in \(M\) using old probabilities and the fixed-base
+chart. The relation \((t,a)\mapsto\mathbf 1_{P_{C(t)}^\alpha}(a)\)
+is \(S\)-supported at each step. Its dependence on \(t\) is through
+the block. The same statements hold at limits by taking the unions
+of the earlier allocations.
+
+\begin{lemma}\label{mk:lem:rr-mark-disjoint-owners}
+At each stage a row is allocated to at most one block. Consequently
+the final sets \(I_C\), consisting of the physical part \(C\) and all
+rows allocated to \(C\), are pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+Assume disjointness through the stages preceding \(\alpha\).
+Suppose \(c\) satisfies \eqref{mk:eq:allocate} for distinct \(C,D\). Take
+independent \(J,L,N\), put \(U=V_{P_C^\alpha}(J,L)\) and
+\(V=V_{P_D^\alpha}(U,N)\). Applying \eqref{mk:eq:allocate} twice, the second time
+to the independent pair \((U,N)\), gives
+\(f_{\alpha,c}(J)=f_{\alpha,c}(V)\) almost surely. On
+\(P_D^\alpha\) the field \(V\) reads \(L\), by the inductive
+disjointness, and elsewhere it reads \(N\). Thus \(V\) has the full
+raw law independently of \(J\). Fubini now gives a unique
+\(b\in B\) with \(\mu_A\{J:f_{\alpha,c}(J)=b\}=1\). Indeed, one
+may fix a donor whose equality section has measure one, and two
+different values have disjoint sections.
+
+For this stage form the function on scalar codes giving that unique
+value when it exists, with value \(0_B\), the null class, otherwise.
+This is an \(S\)-supported old function from \(T\) to \(B\).
+Full inventory coverage places its range in \(L_S\). But a valid
+birth code represents a class outside \(L_S\) on a conull set of
+charts. This contradiction proves the successor assertion. Unions
+at limits preserve disjointness.
+\end{proof}
+
+Write \(V_C=V_{I_C}(J,L)\). For a code allocated to a block at its
+birth, denote that unique block by \(C_{\alpha,c}\). This is a
+partial function of the static data. It requires no choice of a
+point of the block.
+
+\begin{lemma}\label{mk:lem:rr-mark-compatible-splices}
+For \(\mu_A^2\)-almost all \((J,L)\), simultaneously for every
+\(C\in\mathcal P\), the conditions \(p_J\) and \(p_{V_C}\) have a
+common extension in \(Q\).
+\end{lemma}
+
+\begin{proof}
+First consider the class comparisons at a native pair \(J,L\).
+Full code \(e\) has a static birth record whenever it decodes outside
+\(L_S\). To see this, compare its evaluation to each prefix birth
+code, using the single scalar test of equality indexed by
+\((e,\alpha,c)\). Completeness of the schedule gives one such pair
+\((\alpha,c)\) for each nonbase full code, and injectivity at birth
+gives uniqueness. Base membership may likewise be tested by equality
+with a normalized base code. The simultaneous comparison lemma gives precisely the
+same records on all the splices, even for a block indexed by a real
+depending on \(J,L\).
+
+If a nonbase class occurs in the domains of both \(p_J\) and
+\(p_{V_C}\), take its full codes \(e,d\) there. The static test of
+cross-chart equality gives probability one in the hypothesis of
+Lemma~\ref{mk:lem:rr-mark-three-donors} for the fixed values of the
+parameters \(t,e,d\), where \(C=C(t)\). Hence \(e=d\), and the birth
+record is the same \((\alpha,c)\) in the two charts. Their equal
+birth evaluations use only the prefix through \(J_{<\alpha}\).
+On this prefix the final mask \(I_C\) has exactly the restriction of
+\(P_C^\alpha\). Applying the simultaneous comparison lemma to the equality of the
+birth evaluations gives \eqref{mk:eq:allocate}, so \(C=C_{\alpha,c}\). The whole
+raw row for this class is retained literally in \(V_C\). Base
+classes have the same pair assigned by \(p\).
+
+It remains to compare the bits on the retained rows. Conversely, for
+every allocated \(c\), condition \eqref{mk:eq:allocate} and the simultaneous comparison lemma imply
+at the native pair that
+\[
+   [D_{\alpha,c}(J)]_\tau
+      =[D_{\alpha,c}(V_{C_{\alpha,c}})]_\tau .
+\]
+This holds simultaneously for every allocated code. By fresh
+sampling, the simultaneous comparisons and the preceding
+identification of all shared classes hold on a conull set of pairs.
+For a fixed stage \(\alpha\), the displayed comparisons involve
+only the two preceding raw prefixes. Thus for almost every pair
+of these prefixes all the sets
+\[
+    D_{\alpha,c}(J)\mathbin{\triangle}
+    D_{\alpha,c}(V_{C_{\alpha,c}})
+\]
+are \(\tau\)-null at once, for every allocated \(c\) of this stage.
+Fix such past data. A discrepancy at \(c\) requires
+\(r_{\alpha,c}(J)\) to lie in the displayed set. This is an old
+null event in \(Z^J_\alpha\), supported on the designated stream
+positions in \(\rho_{\alpha,c}\). These supports are disjoint.
+Old autonomous completeness shows that the union of these events is
+null with the past fixed. Integrate over the past by old Fubini.
+The old well-ordered null-union property applied over
+\(\alpha<\omega_1\) excludes discrepancies at all stages at once.
+
+On this conull event both components of a pair assigned to a shared
+key agree. Legality holds simultaneously for the splices by the
+scalar-indexed fresh column test above. For each \(C\) the union
+\(p_J\cup p_{V_C}\) is therefore an old function. Its domain is a
+union of two real images and hence a real image, so it is the required
+extension for this block.
+\end{proof}
+
+\begin{proposition}\label{mk:prop:rr-mark-auc}
+The marked law \(\mu'\) satisfies autonomous completeness.
+\end{proposition}
+
+\begin{proof}
+For each block \(C\) define an old test \(H_C\) on raw inputs \(V\).
+It holds if \(p_V\) is a legal chart condition extending \(p\) and
+there is some \(q\leq p_V\) in \(Q\) such that
+\(q\Vdash\check{X_V}\in\dot E_C\). This is an old family by the
+forcing theorem in \(M\).
+
+For each fixed \(C=C(t)\) we have \(\mu_A(H_C)=0\). Indeed a
+native completed chart decides the membership predicate with the
+scalar parameter \(t\). Its existential test then has the same value
+as that decision. To identify the probability, enlarge the frozen
+support to include a support of \(t\) and extend \(p\) to a closed
+condition there. The local marked law at this extension gives zero
+by the forced nullity of \(\dot E_C\). The support-enlargement part
+of schedule transfer couples the original chart to the enlarged one
+at the same physical input, with compatible assignments almost
+surely. Their scalar decisions therefore agree. This argument is
+for a fixed \(t\) and requires no family of chosen extensions.
+
+Define an old event on raw inputs by
+\[
+   G_C=\bigl\{J:\mu_A\{L: H_C(V_{I_C}(J,L))\}>0\bigr\}.
+\]
+It has coordinate support \(I_C\), since keeping the reading on
+\(I_C\) fixes the whole integrand as a function of \(L\).
+For each fixed \(C\) the splice has law \(\mu_A\). Fubini and
+\(\mu_A(H_C)=0\) give \(\mu_A(G_C)=0\). The \(G_C\) form an
+old family indexed by the blocks themselves. Old autonomous
+completeness, applied on the packed raw board to the disjoint
+\(I_C\), gives \(\mu_A(\bigcup_{C\in\mathcal P}G_C)=0\).
+
+By Lemma~\ref{mk:lem:rr-mark-compatible-splices} and old Fubini, for
+almost every \(J\) there is a conull section of fillers \(L\) on
+which compatibility holds for every block. We can also require of
+\(J\) the native trial decision property for the union predicate
+and for every scalar membership predicate with parameter \(t\).
+This simultaneous property has full old probability by fresh
+sampling. Suppose \(p_J\) forces membership of \(\check{X_J}\) in
+the union. Since \(Q\) preserves \(T\), some stronger condition
+forces membership in \(\dot E_{C(t)}\) for an old \(t\). Indeed
+extensions deciding an old value of a witness are dense below a
+condition forcing its existence. As \(p_J\) already decides this
+scalar predicate, \(p_J\) itself forces that membership.
+
+For every filler in the conull section, the common extension with
+\(p_{V_{C(t)}}\) now forces \(\check{X_{V_{C(t)}}}\in\dot E_{C(t)}\).
+Both physical inputs agree literally on \(C(t)\), and \(p\) forces
+autonomy on that block. Thus \(H_{C(t)}(V_{C(t)})\) holds on the
+whole section, giving \(J\in G_{C(t)}\). The marked chart's positive
+readings of the union consequently have old probability zero.
+The local formula for \(\mu'\) gives the asserted nullity below
+\(p\). Density of the closed pairs proves the proposition.
+\end{proof}
+
+\subsection{The exceptional event}
+\label{mk:sec:rrmarkfinal}
+
+The following is the point where full fields in the sampled marks
+serve a purpose even though the final statement uses only a single
+stream of each mark.
+
+\begin{proof}[Proof of Theorem~\ref{mk:th:marked}]
+The probability $\mu'$ constructed in
+Proposition~\ref{mk:prop:rr-law-name} is countably additive and extends
+$\mu$ on the old events. Its invariance and Fubini identities were
+proved in Section~\ref{mk:sec:law}. Proposition~\ref{mk:prop:rr-mark-auc}
+gives autonomous completeness. By Corollary~\ref{mk:cor:samecube} the
+induced stream law is precisely the old $\tau$, so the class
+$[x]$ in the definition of $N$ uses the right probability.
+
+Fix any closed pair $(S,p)$. At its native trial with physical
+field $X$ the class $[X]$ lies outside $L_S$. Indeed, for each
+fixed valid frozen code $c$ with representative $D_c$, let
+$Y$ be an old raw field. The old expectation of
+$\tau(Y\triangle D_c)$ is $1/2$, and the second moment is $1/4$.
+For the second identity, integrate over two independent stream
+arguments. They differ almost surely and the two distinct bits of
+$Y$ are independent and fair. Thus $\tau(Y\triangle D_c)=1/2$
+almost surely. Equality of classes is invariant under well-orderable
+edits. Lemma~\ref{mk:lem:rr-static} excludes the equality $[X]=[D_c]$
+simultaneously for all valid frozen codes. This step is needed since
+the original condition may have assigned its old marks arbitrarily.
+
+The class $[X]$ is in the first inventory, using the query at the
+input itself. Hence it receives a mark at stage zero. Freeze the
+physical input in the old probability calculation. Its first-stage
+code and representative are determined before the first seed is
+read. The selected representative $D$ satisfies
+$\tau(D\triangle X)=0$. With this input fixed the stream $r$
+of the designated row in the seed has law $\tau$, so that
+\[
+                   \mathbf1_D(r)=X(r)
+                   \qquad\text{almost surely}.
+\]
+Fubini and the native frequency test carry the identity to the named
+trial. The completed assignment forces that the mark for $[X]$ is
+exactly the pair assigned there. Thus the trial condition forces
+$\check X\notin N$ with old Boolean value one. The local reading
+formula gives $p\Vdash_Q\mu'(N)=0$. Closed conditions as above
+are dense.
+
+Now $J(x)=x+e_{r_{[x]}}$ is an involution, since every singleton
+is $\tau$-null. The mark is unchanged and the tested bit is
+reversed. This proves the assertions about $N$.
+All constructions use set forcing and symmetric names over a
+choice ground available by passage to $L$. The argument is a
+relative consistency proof formalizable with the forcing relations,
+without a transitive-model assumption.
+\end{proof}
+
+
+\subsection{The original unary construction}\label{mk:app:old}
+We prove the construction over a choice ground $V$ satisfying
+\begin{equation}
+  \kappa=2^{\aleph_0},\quad \kappa^{\aleph_0}=\kappa,\quad
+ \lambda=\kappa^+,\quad \lambda^{\aleph_0}=\lambda.
+ \label{mk:eq:cardinals}
+\end{equation}
+All probability-algebra constructions, conditional expectations,
+and selections of names take place in $V$. Choice is not assumed
+in the final symmetric model.
+
+A probability algebra has a strictly positive countably additive
+probability $m$. Embeddings preserve probability and arbitrary
+Boolean suprema. We use measure-metric completion at limits,
+with $d(c,d)=m(c\mathbin\triangle d)$.
+These completions preserve complete embeddings. Indeed every
+supremum in a probability algebra is the supremum of a countable
+subfamily, and its finite partial suprema converge in measure.
+For a complete subalgebra $\BA$ of a forcing probability algebra,
+$T_\BA$ denotes its canonical name for the reals of the
+$\BA$ extension. This is a named set, rather than a selection of
+representatives for real names.
+
+We write $\BA*\dot{\mathbb B}_P$ for the probability algebra
+obtained by adjoining conditionally independent fair bits indexed
+by a $\BA$-named set $P$. Its probability integrates the conditional
+product probability over $\BA$. To see this directly, take
+$\BA$-names for elements of the internal fair product algebra,
+identified under equality with Boolean value one. They form a
+set up to this equivalence by mixing member names on antichains.
+Namewise operations and integration of the internal masses give
+a probability algebra. The integrated mass is strictly positive
+for a nonzero element, and countable additivity follows by
+simultaneous disjointness and integration of increasing finite
+sums. Arbitrary suprema follow by countable subjoins as above.
+The base embeds by switching between zero and one on base events.
+
+Boolean combinations of finitely many cylinders with named
+indices and base coefficients are dense. Indeed choose a name
+for a cylinder approximation within $\epsilon$, decide its
+finite shape on a maximal antichain, and keep enough pieces to
+lose less than $\epsilon$ in mass. This gives error at most
+$2\epsilon$. Indices need only be present on the piece where
+they are used. When comparing with another realization, split by
+equalities between the finitely many indices. Agreement of the
+conditional pattern probabilities gives an isometry on this
+dense algebra and hence on its completion.
+
+\subsubsection{A tower of total random functions}
+
+Fix a ground set $I$ of cardinality $\lambda$.
+Construct $(\CA_{I,\alpha})_{\alpha\le\omega_1}$ as follows.
+At stage zero the probability algebra is trivial.
+Having constructed stage $\alpha$, put
+\begin{equation}
+ N_{I,\alpha}
+  =T_{\CA_{I,\alpha}}\setminus
+        \bigcup_{\beta<\alpha}T_{\CA_{I,\beta}},
+ \qquad
+ \CA_{I,\alpha+1}
+   =\CA_{I,\alpha}*\dot{\mathbb B}_{I\times N_{I,\alpha}}.
+ \label{mk:eq:tower}
+\end{equation}
+The bit at $(i,r)$ is declared to be $F_i(r)$.
+Earlier values are retained. At limits use measure-metric
+completion of the increasing union.
+Write $\CA_I=\CA_{I,\omega_1}$.
+In Boolean-algebra calculations, $F_i(r)$ also denotes
+the Boolean value $\|F_i(r)=1\|$.
+
+\begin{lemma}\label{mk:lem:total}
+Every $F_i$ is a total function on $T_{\CA_I}$.
+The algebra $\CA_I$ has cardinality at most $\lambda$.
+For the full set $I$ it is isomorphic as a probability algebra
+to $\mathbb B_\lambda$.
+\end{lemma}
+\begin{proof}
+A real name uses countably many Boolean values, and each
+Boolean value in a metric completion uses countably many
+earlier values. Since $\operatorname{cf}(\omega_1)>\omega$,
+every final real name belongs to a bounded stage. It receives
+its value in every column at a later stage, proving totality.
+
+If an algebra has size at most $\theta$ and
+$\theta^{\aleph_0}=\theta$, its metric completion and its
+set of real names have size at most $\theta$.
+The same bound applies after adjoining at most $\theta$
+named fair coordinates: finite cylinders generate the
+extension and metric completion adds at most $\theta$
+elements. Induction with $\theta=\lambda$ proves the bound.
+
+For the full tower, $N_{I,\alpha}$ is forced nonempty at every
+$\alpha<\omega_1$. At stage zero take the zero real. For a successor
+take the stream on countably many distinct columns at the previous
+fresh real. It is conditionally fair over the previous algebra,
+so misses each earlier real name with Boolean value one, hence
+misses their entire named set by taking the join of the zero
+values. At a countable limit use one fresh bit at each stage
+of an increasing cofinal sequence. For any earlier real name
+agreement at $n$ subsequent positions has probability $2^{-n}$
+by successive conditioning. This again gives a fresh real.
+By the preceding cardinal bound and the countable chain condition,
+$I\times N_{I,\alpha}$ therefore has forced size $\lambda$. Choose
+a named bijection with $\lambda$ at each stage. This exhibits
+the tower as the successive adjunction of $\lambda$ independent
+bits per stage. At limits finite cylinders are dense, giving
+the ordinary product on $\lambda\times\omega_1$ slots.
+\end{proof}
+
+For each $R\subseteq I$ one can construct the analogous
+tower with just the columns in $R$. We next identify it
+as a subalgebra of $\CA_I$.
+
+\begin{lemma}[Conditional atoms]\label{mk:lem:atoms}
+Suppose $\DA_0,\DA_1$ are relatively independent complete
+subalgebras over $\BA$. If $u$ is a $\DA_0$-real name and
+$v$ a $\DA_1$-real name, there are $\BA$-real names $z_n$
+such that
+\begin{equation}
+ \|u=v\|\le\bigvee_{n<\omega}
+                  \|u=z_n=v\|.
+ \label{mk:eq:atoms}
+\end{equation}
+In particular, the intersection of their named real sets
+is $T_\BA$.
+\end{lemma}
+\begin{proof}
+For each finite binary word $s$ take the conditional expectations
+$p_s=\E(\one_{\{u\supseteq s\}}\mid\BA)$ and
+$q_s=\E(\one_{\{v\supseteq s\}}\mid\BA)$.
+All sum identities hold simultaneously. At each threshold $1/k$,
+the tree of $s$ with $p_s\ge 1/k$ has at most $k$ branches.
+List the branches lexicographically with defaults, by testing
+for arbitrarily long extensions at the successive nodes.
+These lists give $\BA$-real names. At each level $n$, the event
+$u=v$ with $p_{u\res n}<1/k$ has probability at most $1/k$,
+by relative independence and
+$\sum_{|s|=n,\ p_s<1/k}p_sq_s\le1/k$. Take the increasing union
+over levels. Thus up to a null event equality has
+$\lim_n p_{u\res n}>0$, and then $u$ belongs to one of the
+displayed lists. This proves \eqref{mk:eq:atoms}.
+\end{proof}
+
+\begin{proposition}[Column subalgebras]\label{mk:prop:columns}
+For every $R\subseteq I$ there are canonical compatible
+embeddings $\CA_{R,\alpha}\subseteq\CA_{I,\alpha}$,
+respecting the $R$-field values, such that
+\begin{equation}
+ \CA_{R,\alpha}\perp_{\CA_{R,\beta}}\CA_{I,\beta}
+       \qquad(\beta\le\alpha\le\omega_1).
+ \label{mk:eq:reflection}
+\end{equation}
+Consequently
+$T_{\CA_R}\cap T_{\CA_{I,\beta}}=T_{\CA_{R,\beta}}$.
+Every Boolean value of $\CA_R$ has a countable
+well-founded query code using columns from $R$, and
+therefore belongs to $\CA_D$ for some countable
+$D\subseteq R$. If $|R|\le\kappa$, then
+$|\CA_R|\le\kappa$.
+\end{proposition}
+\begin{proof}
+Construct the embeddings and prove \eqref{mk:eq:reflection}
+simultaneously. A real new to the $R$-tower at stage
+$\alpha$ cannot occur in an earlier $I$-stage:
+the inductive independence and Lemma~\ref{mk:lem:atoms}
+would put it in the corresponding earlier $R$-stage.
+Thus the new $R$ queries are actual fresh coordinates
+of the $I$-tower. Their index set is named over
+$\CA_{R,\alpha}$, and their fair product law holds
+given $\CA_{I,\alpha}$.
+Selecting these coordinates gives the next $R$-stage
+and
+$\CA_{R,\alpha+1}\perp_{\CA_{R,\alpha}}\CA_{I,\alpha}$.
+Transitivity with earlier instances of
+\eqref{mk:eq:reflection} proves the successor step.
+Independence passes to metric limits by $L^2$
+approximation. The construction is natural under
+inclusion of column sets. Lemma~\ref{mk:lem:atoms}
+gives the real-set assertion, including its local
+Boolean versions.
+
+Unfold a Boolean value into its countably many
+cylinder approximations. Unfold each real argument
+into its Boolean bits, which occur at earlier stages.
+This gives a well-founded, countably branching
+expression tree with countably many nodes.
+It uses only countably many columns.
+The embeddings just constructed identify its value
+with the value in that countable column submodel.
+The cardinal bound follows from the argument of
+Lemma~\ref{mk:lem:total}, now using $\kappa^{\aleph_0}=\kappa$
+and $\omega_1\le\kappa$.
+\end{proof}
+
+\begin{remark}\label{mk:rem:fieldgeneration}
+An automorphism fixing the full labels $F_i$, $i\in R$,
+fixes $\CA_R$ pointwise. Induct on the $R$-tower:
+once earlier arguments are fixed, their field values
+are fixed, and metric limits are fixed.
+In particular, the full family of field labels
+separates automorphisms of $\CA_I$.
+\end{remark}
+
+\subsubsection{Reordering the queries}
+
+\begin{definition}
+A \emph{progressive subsystem} is an increasing
+family $\BA_\alpha\subseteq\CA_{I,\alpha}$,
+continuous in the measure metric at limits, with
+$\BA_0$ trivial, such that $\BA_{\alpha+1}$
+is generated by $\BA_\alpha$ and a
+$\BA_\alpha$-named set $Q_\alpha$ of actual
+original fresh query coordinates. Their arguments
+are $\BA_\alpha$-reals.
+Put $\BA=\BA_{\omega_1}$ and let $D_i(\BA)$
+be the named union of the argument sets selected
+for column $i$.
+\end{definition}
+
+Equal arguments denote the same coordinate; no
+choice of representatives is made. Column
+subalgebras are progressive by
+Proposition~\ref{mk:prop:columns}.
+
+\begin{lemma}\label{mk:lem:progressive}
+For a progressive subsystem,
+\begin{equation}
+ \BA_\alpha\perp_{\BA_\beta}\CA_{I,\beta}
+       \quad(\beta\le\alpha\le\omega_1),
+ \qquad
+ T_\BA\cap T_{\CA_{I,\beta}}=T_{\BA_\beta}.
+ \label{mk:eq:progressivereflection}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The selected new coins are conditionally fair
+and independent given $\CA_{I,\alpha}$, with
+index set named over $\BA_\alpha$.
+The proof of \eqref{mk:eq:reflection} applies
+without change. Apply Lemma~\ref{mk:lem:atoms}
+to obtain the second assertion.
+\end{proof}
+
+\begin{theorem}[One query round]\label{mk:thm:round}
+If $\BA$ is progressive and $J\subseteq I$, then
+\[
+ \BA'=\left\langle\BA,\,
+         \{F_i(r):i\in J,\ r\in T_\BA\}\right\rangle
+\]
+is progressive. With
+\[
+ P=\{(i,r):i\in J,\ r\in T_\BA\setminus D_i(\BA)\},
+\]
+it is, over $\BA$, exactly the conditional
+random extension $\BA*\dot{\mathbb B}_P$.
+\end{theorem}
+\begin{proof}
+Let
+$N_\alpha=T_{\BA_\alpha}\setminus
+ \bigcup_{\beta<\alpha}T_{\BA_\beta}$.
+By \eqref{mk:eq:progressivereflection}, these
+are original fresh arguments at stage $\alpha$.
+Replace the selected set by
+\[
+                 Q'_\alpha=Q_\alpha\cup(J\times N_\alpha).
+\]
+This is named over the preceding enlarged
+algebra and defines a progressive subsystem.
+Its final algebra is the stated $\BA'$.
+An original fresh coordinate cannot be selected
+later than its argument's birth stage, so the
+missing set $P$ is the disjoint union of
+$P_\alpha=(J\times N_\alpha)\setminus Q_\alpha$.
+
+We check the product law over the whole $\BA$,
+including its future selected coins.
+Let $u$ specify $k$ distinct $P_\alpha$
+coordinates with indices named over
+$\BA_\alpha$. More precisely restrict first to the event
+in $\BA_\alpha$ where these indices are present in $P_\alpha$
+and distinct, multiplying both sides of the formulas below by
+its indicator inside the expectations. For bounded $\BA$-measurable
+$f$ and bounded $\CA_{I,\alpha}$-measurable $v$,
+\eqref{mk:eq:progressivereflection} gives
+\[
+ \E(fvu)=\E\bigl(\E(f\mid\BA_{\alpha+1})vu\bigr).
+\]
+The $P_\alpha$ coordinates are independent
+of $\CA_{I,\alpha}$ and the disjoint
+$Q_\alpha$ coordinates generating
+$\BA_{\alpha+1}$ over $\BA_\alpha$.
+Consequently
+\begin{equation}
+ \E(fvu)
+   =2^{-k}\E\bigl(\E(f\mid\BA_{\alpha+1})v\bigr)
+   =2^{-k}\E(fv).
+ \label{mk:eq:roundlaw}
+\end{equation}
+Earlier missing coordinates belong to
+$\CA_{I,\alpha}$. Applying
+\eqref{mk:eq:roundlaw} successively proves the
+product law for every finite list of birth
+stages.
+
+This suffices for arbitrary named finite
+cylinders in $P$. A $\BA$-named birth stage
+has countably many possible values, by the
+c.c.c. On a piece where an index lies in a
+set named at an earlier stage, a maximal
+antichain in the quotient supplies countably
+many earlier names for that index.
+Apply \eqref{mk:eq:roundlaw} to these names
+and multiply by the Boolean pieces in $\BA$.
+Further subdividing by distinctness deals
+with possible equal arguments. Summing the
+pieces gives the conditional fair product
+formula for every named finite cylinder.
+\end{proof}
+
+\begin{corollary}[Fair schedules]\label{mk:cor:schedule}
+Start at any progressive subsystem and perform
+query rounds, taking metric completions at
+limits. If the schedule has uncountable
+cofinality and every column is queried
+cofinally often, its final algebra is
+$\CA_I$, with the original fields.
+\end{corollary}
+\begin{proof}
+Along this construction the selected sets
+increase. At a limit take their unions at
+each original stage and complete in measure.
+This is again progressive.
+Every final real name is present at a
+bounded schedule stage. Every column is
+queried later, so the final algebra is
+closed under every $F_i$ on its reals.
+Induction on \eqref{mk:eq:tower} shows that
+such an algebra contains $\CA_I$.
+\end{proof}
+
+In lifting an automorphism through a query
+round we require it to preserve the named
+sets of already assigned arguments.
+Theorem~\ref{mk:thm:round} then permits pure
+transport of fresh indices, or transport
+followed by translation by a mask named
+over the target base. All schedules used
+below preserve each earlier stage; their
+assigned domains are the initial assigned
+domains together with unions of real sets
+at earlier query rounds. This verifies the
+required preservation in each application.
+
+\begin{lemma}[Lifting a column-subalgebra automorphism]
+\label{mk:lem:baselift}
+Every $\tau\in\Aut(\CA_R,m)$ has a lift
+$\widehat\tau\in\Aut(\CA_I,m)$ fixing all
+fields outside $R$. For $i\in R$, put
+$f_i=F_i\restriction T_{\CA_R}$. Then
+\begin{equation}
+ \widehat\tau F_i
+       =F_i+\overline{\tau f_i+f_i},
+ \label{mk:eq:baselift}
+\end{equation}
+where the bar denotes zero extension from
+$T_{\CA_R}$. If $\tau f_i=f_i$, the lift
+fixes the full field $F_i$.
+\end{lemma}
+\begin{proof}
+Start a fair schedule at $\CA_R$.
+Its assigned domains are $T_{\CA_R}$ for
+columns in $R$ and empty otherwise.
+The automorphism $\tau$ preserves these
+domains. Lift it through every round by
+pure transport of fresh indices and extend
+at metric limits. The inverse construction
+uses $\tau^{-1}$.
+Corollary~\ref{mk:cor:schedule} identifies the
+limit with an automorphism of $\CA_I$.
+On $T_{\CA_R}$ the image of $F_i$ is
+$\tau f_i$; off that set pure transport
+retains its field label. This proves
+\eqref{mk:eq:baselift} and the other assertions.
+\end{proof}
+
+\subsubsection{The symmetric group and strong supports}
+
+Let $A=\Aut(\CA_I,m)$ and define, for
+$R\subseteq I$,
+\[
+ A_R=\{\theta\in A:\theta F_i=F_i\ (i\in R)\},
+\]
+where equality of function names means
+forced equality at the top condition.
+Put
+\begin{equation}
+ \mathcal G_R=\{\theta\in A:
+       \theta F_i=F_i\ (i\notin R),\
+       \theta A_R\theta^{-1}=A_R\},
+ \qquad
+ \Gamma=\bigcup_{R\in[I]^{\le\kappa}}\mathcal G_R.
+ \label{mk:eq:group}
+\end{equation}
+For $|S|\le\kappa$, let $H_S=\Gamma\cap A_S$.
+
+\begin{lemma}\label{mk:lem:normal}
+The set $\Gamma$ is a group, and the $H_S$
+generate a countably complete normal filter.
+The lift in Lemma~\ref{mk:lem:baselift} belongs
+to $\mathcal G_R$.
+\end{lemma}
+\begin{proof}
+Each $\mathcal G_R$ is a subgroup. If $R\subseteq T$,
+\[
+ A_T=A_R\cap\bigcap_{i\in T\setminus R}A_{\{i\}}.
+\]
+An element of $\mathcal G_R$ normalizes $A_R$ and
+fixes each extra field, so it normalizes
+$A_T$ and belongs to $\mathcal G_T$. Thus the union
+in \eqref{mk:eq:group} is directed and is a group.
+If $\theta\in \mathcal G_R$, take $T=R\cup S$.
+Then $\theta$ normalizes $H_T$ and
+$H_T\subseteq H_S$, proving normality of
+the generated filter. Countable unions of
+supports have size at most $\kappa$, proving
+countable completeness.
+
+Every element of $A_R$ fixes $\CA_R$
+pointwise by Remark~\ref{mk:rem:fieldgeneration}.
+It therefore fixes the masks in
+\eqref{mk:eq:baselift} and their zero extensions.
+Both the lift and its inverse send fields
+in $R$ to function names fixed by $A_R$.
+These two inclusions show that the lift
+normalizes $A_R$, as required.
+\end{proof}
+
+\begin{lemma}\label{mk:lem:hs}
+The resulting symmetric model $M$ satisfies
+$V\subseteq M\subseteq V[H]$, has all the
+reals of $V[H]$, and contains every $F_i$.
+\end{lemma}
+\begin{proof}
+Apply the verification of the symmetric-name interpretation
+in Section~\ref{sec:a7} to the group and normal filter just
+obtained. It gives $M\models\ZF$.
+Every Boolean value and real name has a
+countable column query code. If its columns
+are in $R$, then $H_R$ fixes its Boolean
+values pointwise. Its canonical bit name
+is therefore hereditarily symmetric.
+
+For precision, canonical real names are
+Boolean bit sequences, and the action on
+these names is literal. Form the graph
+name of $F_i$ using all canonical real
+names and their Boolean membership values.
+An element of $H_{\{i\}}$ permutes this
+graph literally, since it fixes the
+function in the forcing semantics.
+Its member names are pairs of hereditarily
+symmetric reals and bits. Thus the graph
+is hereditarily symmetric.
+
+More generally, a semantically invariant
+name with hereditarily symmetric member
+names can be replaced by the union of its
+orbit under its supporting subgroup.
+The replacement has the same forced
+interpretation, is literally invariant,
+and has hereditarily symmetric members by
+normality. We use this normalization for
+graph names below. Names needed only below
+a condition can be given a default value
+off that condition, adding its countable
+column support.
+\end{proof}
+
+\begin{lemma}[Closing a support]\label{mk:lem:closure}
+For $\theta\in A$, a set $S\subseteq I$
+of size at most $\kappa$, and at most
+$\kappa$ prescribed Boolean values, there
+is $R\supseteq S$, $|R|\le\kappa$, containing
+the prescribed values in $\CA_R$, such that
+$\theta\CA_R=\CA_R$.
+\end{lemma}
+\begin{proof}
+Choose $R_0$ containing $S$ and countable
+supports of the prescribed values.
+Since $|\CA_{R_\alpha}|\le\kappa$, one can
+choose $R_{\alpha+1}\supseteq R_\alpha$ of
+size at most $\kappa$ with
+\[
+ \theta[\CA_{R_\alpha}]
+       \cup\theta^{-1}[\CA_{R_\alpha}]
+                  \subseteq\CA_{R_{\alpha+1}}.
+\]
+Do this for $\alpha<\omega_1$, taking unions
+at limits, and let $R=\bigcup_{\alpha<\omega_1}R_\alpha$.
+Every Boolean value of $\CA_R$ has a countable
+query code whose columns lie in $R$.
+They are bounded in this $\omega_1$-sequence,
+so the value belongs to some $\CA_{R_\alpha}$.
+Both its image and inverse image therefore
+belong to $\CA_R$. This proves the equality.
+\end{proof}
+
+\begin{theorem}[Strong support for masks]\label{mk:thm:strong}
+Suppose a total function name $a:T_{\CA_I}\to2$
+is fixed by $H_S$, $|S|\le\kappa$.
+Then it is fixed by every automorphism in $A_S$.
+\end{theorem}
+\begin{proof}
+Fix $\theta\in A_S$, a real name $u$, and
+$c=\|a(u)=1\|$.
+Lemma~\ref{mk:lem:closure} gives $R\supseteq S$
+with $\theta\CA_R=\CA_R$ containing $c$ and
+all the Boolean bits of $u$.
+The restriction $\tau=\theta\restriction\CA_R$
+fixes $F_i\restriction T_{\CA_R}$ for each
+$i\in S$, since $\theta$ fixes the full field
+and preserves the base real set.
+By Lemmas~\ref{mk:lem:baselift} and \ref{mk:lem:normal},
+$\tau$ lifts to $\gamma\in \mathcal G_R\cap A_S\subseteq H_S$.
+Thus $\gamma a=a$, and $\gamma$ agrees with
+$\theta$ on $u$ and $c$. Hence
+\[
+ \theta c=\gamma c
+     =\|a(\gamma u)=1\|
+     =\|a(\theta u)=1\|.
+\]
+This holds for every real name $u$, and
+therefore says exactly that $\theta a=a$.
+\end{proof}
+
+The use of $\kappa$-sized supports occurs in
+Lemma~\ref{mk:lem:closure}: the entire algebra
+$\CA_{R_\alpha}$ can have size $\kappa$.
+The closure length is $\omega_1$, so
+countable query codes are bounded in the
+final union.
+
+\subsubsection{Realizing every supported shift}
+
+\begin{lemma}[A local query flip]\label{mk:lem:flip}
+Let $\BA$ be progressive, let $u$ be a
+$\BA$-real name, and suppose $q\in\BA$
+forces $u\notin D_j(\BA)$.
+There is a probability-preserving involution
+of $\CA_I$ fixing $\BA$ pointwise and all
+fields other than $F_j$, with
+\[
+                F_j\longmapsto F_j+\one_q\one_{\{u\}}.
+\]
+\end{lemma}
+\begin{proof}
+Start at $\BA$ and query column $j$ once.
+On $q$ flip its new coordinate $u$, and
+do nothing off $q$. This is an involution
+of the conditional cube over $\BA$.
+Continue a fair schedule by pure transport.
+Where the mask is nonzero its argument has
+already been assigned, so the mask vanishes
+on every later new $j$-domain.
+The base and its assigned domains are fixed;
+later domains are unions of stage real sets.
+Thus the lifts are compatible and have the
+displayed full-field identity.
+\end{proof}
+
+\begin{lemma}[A relative Bernoulli extension]\label{mk:lem:bernoulli}
+Let $\BA\subseteq\DA$ be probability algebras.
+Suppose a group $G$ acts on $\DA$, fixes
+$\BA$ pointwise, and has fixed algebra $\BA$.
+Let $P\subseteq J\times T_\DA$ be a
+$G$-stable named index set, with $J$ ground
+and fixed by the action, such that
+$(i,u)\in P$ implies $u\notin T_\BA$.
+Lift $G$ to $\DA*\dot{\mathbb B}_P$ by
+pure transport of indices. Its fixed
+algebra remains $\BA$.
+\end{lemma}
+\begin{proof}
+Finite convex averages of the $G$ action approximate
+$\E(\,\cdot\mid\BA)$ on any finite list of bounded indicators.
+Take a sequence of such convex averages for which the sum of
+the squared norms approaches its infimum. Each midpoint is an
+allowed convex average. The parallelogram identity therefore
+makes the sequence Cauchy in the finite direct sum, and its
+limit is a vector of bounded functions by Section~\ref{sec:a1}.
+The same identity gives uniqueness of the minimizer in the closed
+convex hull. Its translates are minimizers, so it is invariant.
+Its rational level sets lie in the fixed algebra. Integrals on
+all base events have stayed unchanged, which identifies the limit
+as the required vector of conditional expectations.
+
+For real names $u,v$ outside $T_\BA$, apply
+such averages to the finite family
+$\one_{\{v\restriction n=t\}}$, $t\in2^n$.
+The averaged probabilities of prefix
+agreement with $u$ approach
+\[
+ \sum_{t\in2^n}
+ \E\!\left[
+  \E(\one_{\{u\restriction n=t\}}\mid\BA)
+  \E(\one_{\{v\restriction n=t\}}\mid\BA)
+ \right].
+\]
+The maximum of the first conditional probabilities over all
+words of length $n$ tends to zero almost surely. Otherwise the
+threshold tree in Lemma~\ref{mk:lem:atoms} has an infinite branch of
+positive conditional mass on a positive piece of the base. The
+corresponding base name agrees with $u$ on a positive piece,
+contradicting $u\notin T_\BA$. Thus the displayed sum tends to
+zero since the second conditional probabilities sum to one. For
+an index present only on an event $q$ use
+$\E(\one_q\one_{\{u\res n=t\}}\mid\BA)$, and likewise for the
+other index. The same threshold proof works since $u$ is forced
+outside $T_\BA$ on $q$. Summing over any finite list of pairs
+and using a common convex average now gives one $g\in G$ making
+the total probability of collisions between the first indices
+and the transported second indices as small as desired.
+
+Let $f$ be a bounded finite cylinder in the
+new cube, centered over $\DA$.
+Choose $g$ so that its finitely many indices
+and those of $gf$ collide only on an event
+of arbitrarily small measure.
+Off that event the two cubes are conditionally
+independent over $\DA$ and both functions
+have conditional mean zero.
+Thus $|\langle f,gf\rangle|$ is arbitrarily small.
+
+If $z$ is invariant, its conditional expectation
+onto $\DA$ lies in $L^2(\BA)$. Subtract it.
+Approximate the remaining invariant vector
+by bounded centered finite cylinders.
+Since $\langle z,gz\rangle=\|z\|_2^2$ for
+every $g$, the preceding estimate forces
+$z=0$. This proves the assertion.
+\end{proof}
+
+\begin{lemma}[Relative fixed algebra]\label{mk:lem:fixed}
+If a progressive $\BA$ is closed under every
+$F_i$, $i\ne j$, on its own real names,
+there is a subgroup of $A$ fixing $\BA$
+pointwise and all those field labels whose
+fixed algebra in $\CA_I$ is exactly $\BA$.
+\end{lemma}
+\begin{proof}
+Start a fair schedule at $\BA$, alternating
+$j$-rounds and other-column rounds.
+At a $j$-round add all the local flips of
+Lemma~\ref{mk:lem:flip} at its missing coordinates,
+including Boolean-conditioned flips.
+Averaging the flips of a finite cylinder
+gives conditional expectation onto the
+preceding algebra. By density, these flips
+have no additional invariant elements.
+
+At an other-column round retain the
+preceding group, lifted by pure transport.
+Every new argument is outside $T_\BA$:
+the other-column values on $T_\BA$ are
+already in $\BA$. Theorem~\ref{mk:thm:round}
+also shows they cannot be missing independent
+coordinates. Lemma~\ref{mk:lem:bernoulli}
+therefore retains fixed algebra $\BA$.
+
+Each flip introduced at a round fixes the
+preceding algebra pointwise and lifts to the
+whole schedule. On subsequent fresh cubes
+it acts by pure transport, since its
+exceptional argument is already assigned
+where the flip is active. Earlier generators
+preserve every subsequent stage. At a limit,
+an invariant vector has all its earlier
+conditional expectations in $L^2(\BA)$,
+so it belongs there by metric convergence.
+The final algebra is $\CA_I$ by
+Corollary~\ref{mk:cor:schedule}.
+\end{proof}
+
+\begin{theorem}[Supported shears]\label{mk:thm:shear}
+If $a:T_{\CA_I}\to2$ is fixed by $H_S$ and
+$j\notin S$, there is an involution
+$\sigma\in \mathcal G_{S\cup\{j\}}\subseteq\Gamma$
+such that
+\begin{equation}
+              \sigma F_j=F_j+a,\qquad
+              \sigma F_i=F_i\quad(i\ne j).
+ \label{mk:eq:shear}
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{mk:thm:strong}, $a$ is fixed
+by $A_S$. Let $\BA$ be progressive and
+closed under all non-$j$ fields.
+For a $\BA$-real $u$, the subgroup of
+Lemma~\ref{mk:lem:fixed} fixes $u$ and $a$,
+since it fixes every field in $S$.
+Its fixed algebra is $\BA$, so
+$\|a(u)=1\|\in\BA$.
+These Boolean values assemble to a
+$\BA$-name $a_\BA$ for the restriction
+of $a$ to $T_\BA$. The restrictions agree
+under inclusion.
+
+Use the following schedule. Start at
+$\CA_{I\setminus\{j\}}$. In every cycle,
+close the other columns for $\omega_1$
+rounds and then query $j$ once. Repeat
+$\omega_1$ cycles, also performing the
+closure after limit cycles. This is a
+fair schedule of uncountable cofinality.
+
+Start its automorphism with the identity
+on $\CA_{I\setminus\{j\}}$.
+At a closed stage $\BA$, extend the preceding
+automorphism $\sigma_\BA$ through the
+new $j$-cube by
+\begin{equation}
+ F_j(u)\longmapsto
+      F_j(\sigma_\BA u)+a_\BA(\sigma_\BA u).
+ \label{mk:eq:targetshift}
+\end{equation}
+This transports the indices and translates
+by a mask over the target base, so preserves
+the conditional fair product law.
+Already assigned $j$-domains are unions
+of earlier stage real sets, all preserved
+by the partial automorphisms.
+Compatibility of the restrictions of $a$
+preserves the previously established
+identities. During other-column closure
+lift by pure transport, and take compatible
+isometries at limits.
+Each stage maps onto itself. The final map
+is therefore an automorphism satisfying
+\eqref{mk:eq:shear} on all final real names.
+Its construction did not assume that it
+fixed $a$.
+
+Now it fixes every field in $S$, so
+Theorem~\ref{mk:thm:strong} gives $\sigma a=a$.
+Hence $\sigma^2$ fixes every field and is
+the identity by Remark~\ref{mk:rem:fieldgeneration}.
+Both the image and inverse image of each
+field in $S\cup\{j\}$ are fixed by
+$A_{S\cup\{j\}}$, using the strong support
+of $a$. Thus $\sigma$ normalizes that
+stabilizer and belongs to $\mathcal G_{S\cup\{j\}}$.
+\end{proof}
+
+\subsubsection{The frequency measure}
+
+\begin{lemma}[Permutations and splitting]\label{mk:lem:samplingautos}
+The group $\Gamma$ contains the finite column
+permutations. If $J\subseteq I$ is countably
+infinite and $\rho:J\times2\to J$ is a
+bijection, it also contains an automorphism
+$\tau$, fixing columns outside $J$, with
+\begin{equation}
+        (\tau F_i)(b^\frown x)=F_{\rho(i,b)}(x)
+                  \quad(i\in J).
+ \label{mk:eq:splittingauto}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Column permutations lift at every original
+stage by permuting the fresh column labels
+and transporting the arguments.
+For \eqref{mk:eq:splittingauto}, membership
+of $x$ and $b^\frown x$ in any intermediate
+real set is equivalent. Thus
+$(i,b^\frown x)\mapsto(\rho(i,b),x)$
+permutes the fresh coordinates on $J$
+at every original stage. Lift by this
+permutation and transport, completing
+at limits. The inverse identity is
+$\tau^{-1}F_{\rho(i,b)}(x)=F_i(b^\frown x)$.
+For both transformations, the changed
+fields and the fields appearing in their
+images and inverse images lie in a
+countable set $J$. They normalize $A_J$
+and belong to $\mathcal G_J$.
+\end{proof}
+
+From now on $K=(2^T)^M$ and every power
+set under discussion is the internal
+power set of the symmetric model.
+
+\begin{proposition}[Total frequency measure]\label{mk:prop:frequency}
+There is a countably additive probability
+$\mu$ on $\Pow^M(K)$ whose graph belongs
+to $M$. It satisfies the full two-order
+Fubini and canonical splitting identity
+in the definition.
+\end{proposition}
+\begin{proof}
+Let $E$ be an event name with support $S$,
+$|S|\le\kappa$. For $i\notin S$, put
+$X_i=\one_{\|F_i\in E\|}$, and choose
+distinct $i_n\in I\setminus S$.
+Finite column permutations fixing $S$
+give exchangeability. Write
+$v=\E(X_i^2)$ and $c=\E(X_iX_j)$ for
+distinct $i,j\notin S$.
+If $\sum_i a_i=0$ and only finitely many
+coefficients are nonzero, then
+\begin{equation}
+ \left\|\sum_i a_iX_i\right\|_2^2
+                    =(v-c)\sum_i a_i^2.
+ \label{mk:eq:exchange}
+\end{equation}
+Consequently the averages
+$A_n=n^{-1}\sum_{k<n}X_{i_k}$ have an
+$L^2$ limit $p_E$, independent of the
+chosen fresh sequence, with
+$\|A_n-p_E\|_2^2=(v-c)/n$.
+The estimate along $n=k^2$, followed by
+interpolation between successive squares,
+also gives almost-sure convergence.
+
+Let $\mathcal I_S$ be the complete algebra
+fixed by the finite column permutations
+fixing $S$ pointwise. The limit is invariant.
+For $b\in\mathcal I_S$, all
+$\E(\one_bX_i)$, $i\notin S$, are equal.
+Thus
+\begin{equation}
+             p_E=\E(X_i\mid\mathcal I_S)
+                         \qquad(i\notin S).
+ \label{mk:eq:conditionalfrequency}
+\end{equation}
+Enlarging $S$ does not change the limit:
+use the same sequence outside the larger
+support.
+
+Define $\mu(E)=p_E[H]$.
+This is local in names. If $b$ forces
+$E=E'$, include the countable column
+support of $b$ in a common support and
+use the same averaging sequence.
+Then $b$ forces $p_E=p_{E'}$.
+A countable disjoint sequence of internal
+events has a common support of size at
+most $\kappa$. Conditional monotone
+convergence in \eqref{mk:eq:conditionalfrequency}
+gives countable additivity.
+Normalization is immediate.
+
+Every $\gamma\in\Gamma$ changes at most
+$\kappa$ initial fields. Choose a sequence
+avoiding those fields and supports of
+both $E$ and $\gamma E$. It follows that
+\begin{equation}
+                         \gamma p_E=p_{\gamma E}.
+ \label{mk:eq:covariance}
+\end{equation}
+The measure graph is therefore invariant
+under $\Gamma$ and has hereditarily
+symmetric constituents. Use the graph
+normalization of Lemma~\ref{mk:lem:hs}.
+There is a set of names sufficient for
+this construction: normalize internal
+subsets of the fixed name for $K$ using
+its member names and Boolean membership
+values, and take their group orbits.
+The locality just proved makes the
+resulting graph functional.
+This proves $\mu\in M$.
+Uniform simple approximation also shows
+that for any internal $g:K\to[0,1]$,
+the corresponding empirical averages
+converge in $L^2$ to $\int g\,d\mu$.
+
+Now let $D\subseteq K^2$ have support $S$.
+Choose two disjoint fresh sequences
+$(i_n)$ and $(j_m)$ and put
+\[
+                 Y_{nm}=\one_{\|(F_{i_n},F_{j_m})\in D\|}.
+\]
+The array is separately exchangeable.
+Averaging each index gives the conditional
+expectation onto the fixed algebra of the
+finite permutations of that sequence.
+These two group actions commute, so
+their fixed-space projections commute.
+The empirical integral formula identifies
+the two iterated limits with
+\begin{equation}
+       \int\mu(D_f)\,d\mu(f),
+       \qquad
+       \int\mu(D^g)\,d\mu(g).
+ \label{mk:eq:iterated}
+\end{equation}
+They are therefore equal.
+
+The diagonal averages
+$n^{-1}\sum_{k<n}Y_{kk}$ have the same limit.
+Equation~\eqref{mk:eq:exchange}, applied to
+distinct pairs, makes them $L^2$-Cauchy.
+Their limit is fixed by either finite
+permutation group, since such a permutation
+changes only finitely many diagonal
+summands. Testing against vectors fixed
+by both actions identifies it with the
+product of the two fixed-space projections.
+
+Choose a countably infinite set $J$
+disjoint from $S$ and use
+Lemma~\ref{mk:lem:samplingautos}.
+Its splitting automorphism fixes $D$
+and transforms the averages defining
+$p_{s^{-1}D}$ into averages of distinct
+pairs of fresh columns. Covariance
+\eqref{mk:eq:covariance} fixes their limit,
+since the ground-defined operation $s$
+commutes with the action.
+The preceding diagonal argument identifies
+that limit with both expressions in
+\eqref{mk:eq:iterated}. This proves the full
+splitting and Fubini identity.
+\end{proof}
+
+\begin{theorem}[Full invariance]\label{mk:thm:haar}
+The probability in Proposition~\ref{mk:prop:frequency}
+is a Fubini measure on the real index set.
+\end{theorem}
+\begin{proof}
+Let $a\in K$ have support $S$ and
+$E\subseteq K$ have support $U$.
+Choose $j\notin S\cup U$.
+Theorem~\ref{mk:thm:shear} gives
+$\sigma\in\Gamma$ with
+$\sigma F_j=F_j+a$ and the other fields
+fixed. It fixes $a$, and it fixes $E$
+because $\sigma\in H_U$.
+By covariance it fixes both $p_E$ and
+$p_{E+a}$. Put $d=p_E-p_{E+a}$.
+This is $\mathcal I_{S\cup U}$-measurable.
+Writing $X_j=\one_{\|F_j\in E\|}$,
+\eqref{mk:eq:conditionalfrequency} gives
+\[
+ \E(d\,p_E)
+   =\E(dX_j)
+   =\E(d\,\sigma X_j)
+   =\E(d\,p_{E+a}).
+\]
+The middle equality uses preservation
+of probability and $\sigma d=d$.
+Thus $\E(d^2)=0$, which proves
+$\mu(E+a)=\mu(E)$.
+
+It remains to obtain every internal
+coordinate permutation, not just the
+ground permutations used in sampling.
+Let $h:K\to K$ be any internal group
+automorphism and apply full self-Fubini
+to the set
+\[
+                         D=\{(f,g):f+h(g)\in E\}.
+\]
+Integrating first in $f$ gives $\mu(E)$
+by translation invariance. Integrating
+first in $g$ gives $\mu(h^{-1}E)$,
+again by translation invariance.
+Hence $h_*\mu=\mu$. Every internal
+permutation of $T$ induces such a group
+automorphism. The splitting identity is
+already proved, so all the requirements
+are satisfied.
+\end{proof}
+\subsection{Autonomous completeness in the original model}\label{mk:app:oldauc}
+\begin{theorem}\label{mk:thm:oldauc}
+The constructed Fubini measure $\mu$ is autonomously complete.
+In particular, in $M$,
+\[
+ \bigl(\forall C\in\mathcal P\;\mu(E_C)=0\bigr)
+   \quad\Longrightarrow\quad
+ \mu\left(\bigcup_{C\in\mathcal P}E_C\right)=0.
+\]
+There is no countability or well-orderability hypothesis on
+$\mathcal P$.
+\end{theorem}
+
+The argument takes place in the choice ground $V$ of the
+construction. Write $\kappa=(2^\omega)^V$ in cardinal notation, $|I|=\kappa^+$, and
+$\CA_\alpha=\CA_{I,\alpha}$ for the original random tower,
+with $\CA=\CA_{I,\omega_1}$ its final probability algebra.
+The total sampling columns are $F_i:T\to2$, $i\in I$.
+Here $T$ indexes the \emph{coins}, whereas $I$ indexes
+the \emph{sampling columns}. A forcing support $S\subseteq I$
+is distinct from the coin support $C\subseteq T$ of an event.
+
+Recall the results just proved.
+Progressive subalgebras admit the query reordering of
+Theorem~\ref{mk:thm:round} and the fair schedules of Corollary~\ref{mk:cor:schedule}.
+Every Boolean value and real name has a countable column
+query code. Put
+\[
+ A_S=\{\theta\in\operatorname{Aut}(\CA,m):
+                   \theta F_i=F_i\ (i\in S)\},
+ \qquad H_S=\Gamma\cap A_S.
+\]
+The symmetric filter uses $|S|\le\kappa$.
+Theorem~\ref{mk:thm:strong} says that an $H_S$-supported binary function on
+$T$ is fixed by the full group $A_S$.
+The same assertion holds for binary relations on $T$:
+use the fixed interleaving bijection $T^2\cong T$.
+
+We will also use a consequence of the frequency formula in
+Proposition~\ref{mk:prop:frequency}. If an event name $E$ has support $R$,
+$k\notin R$, and $\mu(E)=0$ is forced, then
+\begin{equation}
+                         \|F_k\in E\|=0.
+ \label{mk:eq:fresh}
+\end{equation}
+Indeed the formula identifies the real name for $\mu(E)$
+with $\E(\one_{\|F_k\in E\|}\mid\mathcal I_R)$.
+Its being zero implies that the nonnegative indicator has
+integral zero. Strict positivity of the forcing probability
+then gives \eqref{mk:eq:fresh}.
+
+\subsubsection{Interchanging two columns on a new block}
+
+For a progressive algebra $\BA$, let $D_i(\BA)$ be the
+named set of arguments whose queries in column $i$ have
+already been selected.
+
+\begin{lemma}\label{mk:lem:oldaucfixed}
+Let $J=\{j,k\}$ and let $\BA$ be progressive and closed under
+all $F_i$, $i\notin J$, on its own real names.
+There is a subgroup of $\operatorname{Aut}(\CA,m)$ fixing
+$\BA$ pointwise and every such field label, whose fixed
+algebra is exactly $\BA$.
+\end{lemma}
+\begin{proof}
+Use the proof of the relative fixed-algebra lemma,
+Lemma~\ref{mk:lem:fixed}, with simultaneous $J$-rounds
+in place of single-column rounds. At each $J$-round introduce
+the local flips in both columns, including conditioned flips.
+Averaging these flips on a finite cylinder gives its
+conditional expectation onto the preceding algebra.
+Thus these rounds introduce no additional invariant elements.
+
+At a round querying the other columns, every missing argument
+is outside $T_\BA$, since $\BA$ is already closed under those
+fields. The relative Bernoulli lemma, Lemma~\ref{mk:lem:bernoulli}, preserves fixed algebra $\BA$ under pure transport of
+these indices. All earlier generators preserve the subsequent
+stages, and the fixed-algebra assertion passes to metric limits
+by conditional expectation. A fair schedule gives the whole
+algebra $\CA$.
+\end{proof}
+
+\begin{lemma}[Interchange on a fresh block]\label{mk:lem:swap}
+Let $\sim$ be an equivalence relation on $T$ whose name is
+fixed by $H_S$, where $|S|\le\kappa$.
+Fix distinct $j,k\notin S$, $\alpha<\omega_1$, and a
+$\CA_\alpha$-real name $r$. Put
+\[
+ U_\alpha=\bigcup_{\beta<\alpha}T_{\CA_\beta},
+ \qquad
+ q=\|[r]_\sim\cap U_\alpha=\varnothing\|.
+\]
+There is an involution $\sigma\in H_S$ fixing $r$ and $q$,
+fixing every field outside $\{j,k\}$, and interchanging
+$F_j$ and $F_k$ precisely on the named set
+\[
+ B=\begin{cases}
+       [r]_\sim,&\text{on }q,\\
+       \varnothing,&\text{off }q.
+    \end{cases}
+\]
+In particular, on $q$, $\sigma F_j$ agrees with $F_k$ on
+$[r]_\sim$.
+\end{lemma}
+\begin{proof}
+Strong support makes $\sim$ invariant under $A_S$.
+Start with the progressive algebra $\CA_\alpha$ and close
+all columns outside $J=\{j,k\}$ for $\omega_1$ query rounds.
+Call the resulting progressive algebra $\BA$.
+It contains $r$ and the name for $U_\alpha$, and
+\begin{equation}
+                      D_j(\BA)=D_k(\BA)=U_\alpha.
+ \label{mk:eq:assigned}
+\end{equation}
+No new $j$- or $k$-queries were selected during the closure.
+
+The group from Lemma~\ref{mk:lem:oldaucfixed} fixes $r$, $U_\alpha$,
+and $\sim$, the last because it fixes all fields in $S$.
+It therefore fixes $q$, so $q\in\BA$.
+For every $\BA$-real name $u$, the same argument shows
+$\|r\sim u\|\in\BA$. Consequently $B\cap T_\BA$ is
+$\BA$-named. More generally, for every later progressive
+algebra $\DA$ containing $\BA$ and closed under all non-$J$
+fields, $B\cap T_\DA$ is $\DA$-named. These restrictions
+are compatible.
+
+Start the automorphism as the identity on $\BA$.
+Alternate closure under the non-$J$ fields with simultaneous
+$J$-rounds, repeating for $\omega_1$ cycles and taking
+metric limits. Before each $J$-round the two assigned
+domains are equal: this holds by \eqref{mk:eq:assigned}
+initially and is preserved by simultaneous rounds.
+On a fresh pair of coordinates at argument $u$, transport
+the argument by the current base automorphism and interchange
+the two labels exactly when the transported argument belongs
+to the target-base restriction of $B$.
+This is a permutation of the conditional fair coordinates.
+It extends the earlier map: the initial assigned domain
+misses $B$, and at later rounds the already assigned domains
+are preserved unions of earlier-stage real sets.
+During other-column closure use pure transport.
+
+The one-round product theorem gives measure-preserving
+isomorphisms at every step. The fair-schedule theorem
+identifies their limit with an automorphism $\sigma$ of
+$\CA$. With $b=\one_B$ its full-field identities are
+\begin{equation}
+ \sigma F_j=(1-b)F_j+bF_k,\qquad
+ \sigma F_k=(1-b)F_k+bF_j,\qquad
+ \sigma F_i=F_i\quad(i\notin J).
+ \label{mk:eq:swap}
+\end{equation}
+The construction fixes $\BA$ pointwise, hence fixes $r$ and
+$q$. It fixes every field in $S$, so strong support gives
+$\sigma(\sim)=\sim$. Therefore $\sigma b=b$.
+Equation~\eqref{mk:eq:swap} now implies that $\sigma^2$ fixes
+every field; the fields generate the algebra, so
+$\sigma^2=1$.
+
+It remains to check membership in the actual symmetric
+group. Choose countable column supports for $r$ and $q$,
+and include them with $S\cup J$ in a set $R$ of size
+at most $\kappa$. Every element of $A_R$ fixes $b$,
+by strong support of $\sim$ and pointwise fixation of
+the Boolean codes of $r,q$. Thus all the images and
+inverse images of fields in $R$ in \eqref{mk:eq:swap}
+are fixed by $A_R$.
+It follows that $\sigma$ normalizes $A_R$.
+It fixes fields outside $R$, so $\sigma\in \mathcal G_R\subseteq\Gamma$.
+Since it fixes the fields in $S$, it belongs to $H_S$.
+\end{proof}
+
+\subsubsection{Autonomous completeness}
+
+\begin{proof}[Proof of Theorem~\ref{mk:thm:oldauc}]
+Choose names for $\mathcal P$ and $(E_C)_{C\in\mathcal P}$
+with a common forcing support $S$, $|S|\le\kappa$.
+We may work with names forced at the top condition to satisfy
+the hypotheses. The general case reduces to this by
+localizing to a condition, adding its countable support,
+and using the singleton partition with empty events off
+that condition.
+
+Write $r\sim u$ when $r,u$ belong to the same block.
+Its binary-relation name has support $S$, so it is fixed
+by $A_S$. The whole assignment $C\mapsto E_C$ is fixed
+by $H_S$; we do not assert that this higher-rank assignment
+is fixed by $A_S$.
+
+Fix $j\notin S$. We prove
+\begin{equation}
+                \left\|F_j\in\bigcup_{C\in\mathcal P}E_C\right\|=0.
+ \label{mk:eq:avoid}
+\end{equation}
+For $\alpha<\omega_1$ and a $\CA_\alpha$-real name $r$,
+let $q=q_{\alpha,r}$ be the condition in
+Lemma~\ref{mk:lem:swap}. Choose a countable column support
+$D$ for $r$ and a column
+$k\notin S\cup D\cup\{j\}$.
+The event $E_{[r]_\sim}$ has support $S\cup D$.
+Its measure is forced to be zero, so \eqref{mk:eq:fresh} gives
+\begin{equation}
+                          \|F_k\in E_{[r]_\sim}\|=0.
+ \label{mk:eq:sample}
+\end{equation}
+
+Apply Lemma~\ref{mk:lem:swap} to obtain $\sigma\in H_S$.
+This automorphism fixes the assignment and $r$, and hence
+fixes $E_{[r]_\sim}$. On $q$, its image of $F_j$ agrees
+with $F_k$ on $[r]_\sim$. The event is supported on that
+block, so, writing $c=\|F_j\in E_{[r]_\sim}\|$, we get
+\[
+ q\wedge\sigma c
+   =q\wedge\|F_k\in E_{[r]_\sim}\|=0.
+\]
+Since $\sigma q=q$ and $\sigma^2=1$, this yields
+\begin{equation}
+             q_{\alpha,r}\wedge\|F_j\in E_{[r]_\sim}\|=0.
+ \label{mk:eq:local}
+\end{equation}
+
+Every nonempty block has a first stage at which it meets
+the real set of the original tower. Indeed all final reals
+occur at stages below $\omega_1$. If that first stage is
+$\alpha$, any $r$ in its intersection with $T_{\CA_\alpha}$
+satisfies $q_{\alpha,r}$. Therefore the Boolean value in
+\eqref{mk:eq:avoid} is the supremum, over $\alpha<\omega_1$
+and canonical $\CA_\alpha$-real names $r$, of the left
+side of \eqref{mk:eq:local}. Every term is zero, so the
+supremum is zero.
+This is a supremum in the complete forcing algebra.
+It does not assume closure of the final measure's null
+ideal under arbitrary unions.
+
+Finally the union event has forcing support $S$.
+Its frequency formula, applied to \eqref{mk:eq:avoid}, gives
+\[
+ \mu\left(\bigcup_{C\in\mathcal P}E_C\right)
+   =\E\left(
+       \one_{\|F_j\in\bigcup_C E_C\|}
+        \,\middle|\,\mathcal I_S\right)=0.
+\]
+All choices of names and sampling columns above take place
+in $V$. No choice of representatives for $\mathcal P$ is
+made inside $M$.
+\end{proof}
+
+\subsection{The obstruction to strong coin flipping and the choice of a law}
+\label{ma:section}
+
+Continue in the marked extension \(M[G]\) of
+Theorem~\ref{mk:th:marked}. Throughout this section \(M\) is the
+unary symmetric model. Write \(b(x)=[x]\) for the quotient map
+\(K\to B\), and \(u(c)=(R_c,\epsilon_c)\) for the generic mark.
+An \emph{old} parameter belongs to \(M\). By
+Corollary~\ref{mk:cor:samecube} all reals, boards and elements of
+\(B\) are old. A definition of a law, however, has to apply to
+the new events as well.
+
+\subsubsection*{Maps involving the quotient}
+
+\begin{lemma}\label{ma:quotient}
+For every ordinal \(\alpha\), all subsets of \(\alpha\times T\)
+in \(M[G]\) are old. Every function from \(\alpha\times T\) to
+\(B\) there is old and has range contained in a proper old subset
+of \(B\) which is a surjective image of \(T\).
+There is no injection from \(B\) into \(K\) in \(M[G]\).
+\end{lemma}
+
+\begin{proof}
+First consider any old map \(a:T\to B\), with a support \(S\).
+By Proposition~\ref{mk:prop:rr-inventory-coverage} its range lies
+in \(L_S\). For a fresh label \(i\) we have
+\(b(F_i)\notin L_S\), as in the proof of
+Theorem~\ref{mk:th:marked}. Indeed, the distance in the measure
+algebra of a random board from any fixed class has first and
+second moments \(1/2\) and \(1/4\). Equality with a specified
+class is unchanged by well-orderable edits.
+Lemma~\ref{mk:lem:rr-static} rules out equality simultaneously
+for all real codes of the frozen inventory. Thus every old real
+image in \(B\) is proper.
+
+Take a name for a subset of \(\alpha\times T\) and pass densely
+to a closed pair \((S,p)\) supporting the name.
+For each ordinal \(\xi<\alpha\), Lemma~\ref{mk:lem:closedpairs}
+decides all instances of membership at \((\xi,t)\), since the
+ordinal is fixed by every support action. The same \(p\) works
+for all \(\xi\). The old forcing relation gives the subset
+decided by \(p\), as in Corollary~\ref{mk:cor:samecube}.
+
+For a name \(\dot a\) for a map into \(B\), close similarly.
+We claim \(p\) forces its range into \(L_S\).
+Otherwise strengthen to \(q\) deciding
+\(\dot a(\xi,t)=c\notin L_S\) for old \(\xi,t,c\).
+Choose a small \(S_0\supseteq S\) supporting \(c,q\) and a
+parametrization of the domain of \(q\). Coverage applied also to
+the constant map with value \(c\) puts both \(c\) and the entire
+domain of \(q\) in \(L_{S_0}\).
+Work on an old positive Boolean condition witnessing these data.
+Freeze this condition, \(t\) and the labels in \(S_0\) in a
+small column algebra. Apply
+Lemma~\ref{mk:lem:rr-mark-frozen-twins} to \(S_0\setminus S\)
+while protecting \(S\). Its involution \(g\) fixes \(p,\dot a\),
+the Boolean condition and the two arguments. It takes
+\(L_{S_0}\) to \(L_{S\cup J}\) for a fresh set \(J\) of twin
+labels, by invariance under well-orderable edits.
+Proposition~\ref{mk:prop:rr-inventory-intersection} gives
+\[
+                         L_{S_0}\cap L_{S\cup J}=L_S.
+\]
+Hence \(q,gq\) agree on their common domain and are compatible.
+Yet \(c\ne gc\), contradicting their decisions at \((\xi,t)\).
+
+Fix an old surjection \(z:T\to L_S\). The relation
+\(a(\xi,t)=z(t')\) is old by the first assertion and a pairing
+of reals. It recovers \(a\), proving the claim about maps.
+
+Finally suppose a closed \(p\) forces that an \(S\)-supported
+name \(\dot j\) is an injection \(B\to K\). Take distinct fresh
+labels \(i,k\), and write \(c_l=b(F_l)\). Extend \(p\) to
+\(p_l\) on \(L_{S\cup\{l\}}\) by the constant mark
+\((\mathbf 0,0)\) on the new domain, for \(l=i,k\).
+These conditions are compatible by inventory intersection, and
+\(c_i\ne c_k\) by freshness over \(S\cup\{k\}\).
+Each \(p_l\) decides all tests \(t\in\dot j(c_l)\), identifying
+a board with its set of ones.
+
+If the decisions differ, fix a witnessing old Boolean condition
+and real name \(t\). Freeze both and the two labels in a small
+column algebra. Use the frozen twin lemma twice, transporting
+\(i\) and \(k\) separately to the \emph{same} fresh label \(m\),
+each time protecting \(S\). Both transports fix the Boolean
+condition, \(t,p,\dot j\). They take the respective \(c_l\) to
+\(c_m\) since the edits are well-orderable, hence \(\tau\)-null.
+They take the respective \(p_l\) to the very same \(p_m\) by
+invariance of the inventories and constancy of the added mark.
+This would give opposite decisions by \(p_m\). Thus all scalar
+decisions agree. Since the reals are unchanged, \(p_i\cup p_k\)
+forces equality of the two images, a contradiction.
+\end{proof}
+
+\subsubsection*{Definability from old parameters}
+
+Call a normalized finitely additive translation-invariant
+probability on all subsets of \(K\) an invariant mean.
+
+\begin{theorem}\label{ma:means}
+In \(M[G]\), every nonempty family of invariant means definable
+from old parameters admits a surjection onto \(K\).
+In particular no such family is a surjective image of
+\(\alpha\times T\) for any ordinal \(\alpha\).
+No invariant mean is definable from old parameters.
+\end{theorem}
+
+\begin{proof}
+Fix a formula defining such a family \(\mathcal V\), with old
+parameters, and work densely below a closed pair \((S,p)\)
+supporting the parameters and forcing nonemptiness and the
+stated properties. Write \(L=\operatorname{dom}p=L_S\).
+
+Every invariant mean gives \(b^{-1}(L)\) mass zero. Indeed, in
+\(M\) one can find arbitrarily large finite families of disjoint
+translates of \(L\). Given finitely many shifts \(b_j\), the
+forbidden shifts for a further translate form
+\(\bigcup_j(b_j+L+L)\). When nonempty this is an old real image,
+by pairing and finite tagging, and hence misses a class by
+Lemma~\ref{ma:quotient}. Lift the finitely many shifts through
+\(b\). The translates of \(b^{-1}(L)\) remain disjoint in the
+extension, giving the assertion by finite additivity.
+
+For an old \(D\subseteq K\) put
+\[
+          E_D(u)=\{x:b(x)\notin L,\ R_{b(x)}\in D\}.
+\]
+Partition the mark fields into three cells by reading two fixed
+ground positions and using the prefixes \(0,10,11\).
+Let \(D_0,D_1,D_2\) be their complements.
+For any \(v\in\mathcal V\) we have
+\(\sum_{j<3}v(E_{D_j}(u))=2\).
+For each of the three cells, \(p\) decides the assertion
+\[
+           (\exists v\in\mathcal V)\quad v(E_{D_j}(u))>1/2.
+\]
+Indeed the canonical \(Q\)-name for \(u\) is fixed by the old
+support action, since that action transports conditions and
+their entries together. Lemma~\ref{mk:lem:closedpairs} applies
+to the formula using this name, the defining parameters and \(L\).
+Thus some fixed \(D=D_j\) has the displayed assertion forced by \(p\).
+
+For \(y\in K\) put
+\(C_y=\{R:(\forall t\in T)\ R(0^\frown t)=y(t)\}\).
+There is an old bijection \(h\) of \(K\) taking \(C_y\) onto \(D\).
+Both sets and both complements contain copies of \(K\).
+For \(C_y\) use the other half of the field, and for its complement
+fix a different first half. For the prefix cells and their
+complements keep the inspected bits fixed in the desired part
+and use a copy of \(T\) avoiding those two positions.
+Apply Cantor--Bernstein on the two parts separately.
+
+Now use an automorphism \(\sigma\) of \(Q\) in \(M\), applying
+\(h\) to the field of each mark outside \(L\) and leaving the
+rest unchanged. This action fixes \(p\) and every check name.
+The filters \(G\) and \(\sigma[G]\) give the same extension,
+so the family defined from the old parameters is identical.
+For \(p\in G\), applying the assertion about \(D\) to
+\(\sigma[G]\) gives
+\[
+             (\exists v\in\mathcal V)\quad v(E_{C_y}(u))>1/2 .
+\]
+This applies to every \(y\), since every board is old.
+The events \(E_{C_y}(u)\) are disjoint, so a single \(v\) can
+witness this inequality for at most one \(y\).
+Send \(v\) to that \(y\) when it exists and to the zero board
+otherwise. This gives the surjection without a simultaneous
+choice of witnesses. The claim holds densely.
+Composition with \(b\) and Lemma~\ref{ma:quotient} give the second
+assertion. A definable mean would give a definable singleton.
+\end{proof}
+
+\begin{corollary}\label{ma:noscfa}
+The marked model satisfies \(\neg\Phi\). In particular
+\(\SCFA(F)\) fails there for the fragment of
+Corollary~\ref{cor:level} and for every stronger ground theory.
+\end{corollary}
+\begin{proof}
+Under \(\Phi\), Theorem~\ref{th:prescription} and
+\eqref{eq:final} define an invariant mean without parameters.
+Indeed the prescribed rational cuts determine a unique value
+for every event, and Separation gives the graph.
+This contradicts Theorem~\ref{ma:means}.
+\end{proof}
+
+\subsubsection*{Singular extensions with a common exceptional event}
+
+\begin{theorem}\label{ma:many}
+In \(M[G]\) there is a family \((\nu_f:f\in\mathcal F)\) of
+pairwise mutually singular Fubini probabilities with autonomous
+completeness on \(K\), indexed by the old set
+\(\mathcal F=(K^B)^M\). All extend the same old probability
+\(\mu\) and have the same exceptional null event \(N\) and
+one-bit involution \(J\) from Theorem~\ref{mk:th:marked}.
+The family does not inject into \(K\).
+\end{theorem}
+
+\begin{proof}
+Let \(v_n\) be the sites used for the designated stream of a
+mark. Fix in \(M\) an injection \((t,n)\mapsto a_{t,n}\) of
+\(T\times\omega\) into \(T\) avoiding them. For example, digit
+\(2j\) of every address can be \(1-v_j(2j)\), with the odd digits
+coding \((t,n)\). Define a board \(D(R)\) by
+\[
+         D(R)(t)=1
+         \quad\Longleftrightarrow\quad
+         (\forall n)\ R(a_{t,2n})=0 .
+\]
+For each \(y\in K\) there is an old involution \(h_y\) of \(K\)
+fixing the designated stream and satisfying
+\(D(h_y(R))=D(R)+y\). Indeed, the streams zero on even digits
+and the remaining streams each admit a bijection with \(T\),
+using the free odd digits and Cantor--Bernstein. Fix one bijection
+between the two sets and interchange them by it and its inverse.
+Use this interchange on the row \((a_{t,n}:n<\omega)\) just
+when \(y(t)=1\), leaving all other positions fixed. This gives
+the involutions uniformly.
+
+Pack two elements of \(B\) by prefixing their representatives
+with \(0\) and \(1\), respectively, and taking the class of the
+union. This gives a bijection \(\iota:B^2\to B\), with inverse
+coordinates \(\pi_0,\pi_1\). In fact for every \(E\subseteq T\)
+the image \(j^\frown E\) under either prefix has \(\tau\)-mass
+\(\tau(E)/2\). Read the first bit and the remaining stream
+on separate boards by the old splitting and permutation identities.
+Thus both packing and taking sections respect null equivalence.
+
+Write \(\nu=\dot\nu[G]\) for the constructed law, and put
+\[
+                 d_u(a,x)=D(R_{\iota(a,b(x))}).
+\]
+We first show that whenever \(A\subseteq B\) is an image of
+\(\alpha\times T\), for any ordinal \(\alpha\),
+\begin{equation}\label{ma:read}
+        \nu\{x:(\forall a\in A)\ d_u(a,x)=\mathbf 0\}=1.
+\end{equation}
+By Lemma~\ref{ma:quotient} we may enlarge \(A\) to an old real
+image. Work densely at a closed pair \((S,p)\) supporting its
+parametrization and the fixed data. Then \(A\subseteq L_S\).
+At a native first trial with physical field \(X\) we have
+\(b(X)\notin L_S\). Every class \(\iota(a,b(X))\), \(a\in A\),
+is in the first inventory by coverage applied to the
+parametrization with \(X\) adjoined. It lies outside \(L_S\)
+since \(\pi_1[L_S]\subseteq L_S\) by coverage on the frozen
+inventory parametrization. Thus these classes all receive
+stage-zero marks.
+
+On the old seed board \(Z_0\), the events
+\(D(R_{0,c})(t)=1\), for \(c\in C_0,\ t\in T\), are null
+and have pairwise disjoint supports. Each prescribes infinitely
+many fair bits, and the allocator separates different codes.
+Old autonomous completeness gives simultaneous avoidance.
+The fresh-tuple identity transfers this single old test to
+the native trial. Its completed condition therefore forces
+the test in \eqref{ma:read} at \(X\). The nice name for the event
+obtained from the forcing relation has the specified support.
+The reading formula \eqref{mk:eq:rr-law-forced} now gives
+\eqref{ma:read} by density.
+
+For \(f\in\mathcal F\) let \(\sigma_f\) be the old involution
+of \(Q\) sending a mark at \(c\) to
+\((h_{f(\pi_0(c))}(R_c),\epsilon_c)\), preserving all domains.
+Put \(\nu_f=\dot\nu[\sigma_f[G]]\). The evaluations form a
+family by Replacement using the old index set and name.
+Every transformed generic gives the same extension and leaves
+the designated streams and prediction bits unchanged.
+Theorem~\ref{mk:th:marked} and the extension of \(\mu\) on old
+events therefore give the asserted common properties.
+Applying \eqref{ma:read} in the transformed generic gives
+\begin{equation}\label{ma:joint}
+         \nu_f\{x:(\forall a\in A)\ d_u(a,x)=f(a)\}=1 .
+\end{equation}
+Indeed \(A\) is still an image of the indicated form, and the
+transformation adds \(f(a)\) to \(d_u(a,x)\). For \(f\ne g\)
+take \(A\) to be a singleton witnessing the difference.
+The respective events of full measure are disjoint.
+The map \(f\mapsto\nu_f\) is thus injective. The old set
+\(\mathcal F\) contains a copy of \(B\), using functions with
+a single fixed nonzero value at just one input. The last
+assertion follows from Lemma~\ref{ma:quotient}.
+\end{proof}
+
+The restriction on \(A\) in \eqref{ma:joint} matters.
+For each \(f\in\mathcal F\) there is no board \(x\) satisfying
+the equations for all \(a\in B\). Given \(x,f\) and a condition
+\(p\), choose \(a\notin\pi_0[\operatorname{dom}p]\),
+possible by Lemma~\ref{ma:quotient}. The key \(\iota(a,b(x))\)
+is free. Prescribe a mark there whose field gives a reading
+different from \(f(a)\), for instance by forcing disagreement
+at one address row. This is dense for each old \(x,f\), and
+every board is old.
+
+\endgroup

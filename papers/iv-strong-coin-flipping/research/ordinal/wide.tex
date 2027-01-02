@@ -1,0 +1,96 @@
+\subsection*{Parameters in a well-ordered union of real images}
+
+\begin{theorem}\label{c:wide}
+In $M$, let $S$ be a well-ordered union of sets each of which
+is empty or a surjective image of $T$. Every countably additive
+probability $\nu$ on $\Pow(S)$ commutes with $\tau$ and with
+$\mu$. One need not be given simultaneous parametrizations.
+The same conclusion holds for $\tau$ and $v$ under
+$\ZF+\SCFA(F)$ for a sufficiently large fixed finite fragment
+$F$ of $\ZFC$.
+\end{theorem}
+\begin{proof}
+Write $m$ for the board law in either case. Read an array
+$(x_{\alpha n})_{\alpha<\omega_1,n<\omega}$ of streams on
+disjoint lists of positions. We first establish the following
+single test. For every $R\subseteq T^2$, almost surely
+\begin{equation}\label{c:wide-array}
+ \forall y\in T\ \exists\beta<\omega_1\ \forall\alpha\ge\beta\
+ \lim_{N\to\infty}\frac1N\sum_{n<N}\ind_R(x_{\alpha n},y)
+              =\tau\{x:(x,y)\in R\},
+\end{equation}
+where $\alpha$ ranges below $\omega_1$.
+
+In the classifier use a support for $R$ and its section
+probabilities. Each array of distinct original raw bits off that
+support satisfies \eqref{c:wide-array} with Boolean value one,
+by the second limit in the proof of Lemma~\ref{c:lem:central}.
+Indeed a name for $y$ uses at most countably many rows in the
+retained presentation. To get the assertion for the marginal,
+take countably many disjoint such arrays outside a support also
+containing the event in \eqref{c:wide-array} and its probability.
+Apply Lemma~\ref{c:lem:row} with each \emph{entire array} as
+one observation, reindexing its bits by $\omega_1\le\kappa$.
+The limiting frequency is one, so the marginal probability is one.
+
+Transfer this assertion by Theorem~\ref{th:presentations}(a)
+together with the requirements of Corollary~\ref{cor:level}.
+Supply a well-order of a subset of $T$ of type $\omega_1$,
+with simultaneous injections of its proper initial segments
+into $\omega$. Existence of such data holds in $M$ by ground
+codes. It is a lower assertion since countability, the order,
+the injections and well-foundedness are tested with boards.
+The address list and $R$ likewise have board codes. With the
+common correct record, the section values and then the
+probability of \eqref{c:wide-array} are read by successive
+lower substitutions as in Theorem~\ref{c:classifier}. This
+requires only a fixed finite enlargement. The injections also
+bound countable sequences of countable ordinals below $\omega_1$,
+by taking the union of their initial segments, and give the
+$\omega_1$ case of Lemma~\ref{c:lem:ulam} in either setting.
+
+Now fix $E\subseteq T\times S$. Almost surely the eventual
+row limit in \eqref{c:wide-array} is correct for \emph{every}
+section $E_s=\{x:(x,s)\in E\}$. Indeed for a fixed nonempty
+piece of the union use any one parametrization by $T$. The
+resulting conull assertion for the whole piece refers only
+to that piece and $E$, so intersect these assertions by
+well-ordered completeness. Also require the correct row limit
+at every row for $g(x)=\nu\{s:(x,s)\in E\}$. This holds by
+independence of the streams, the variance bound $1/N$ at
+length $N$, summation at square lengths, interpolation and
+well-ordered completeness again. Fix such an array.
+The least cutoff for $E_s$ has a distribution on $\omega_1$
+under $\nu$, hence is bounded almost surely by the preceding
+paragraph. At a row $\alpha$ beyond this bound, bounded
+convergence gives
+\[
+ \int_S\tau(E_s)\,d\nu(s)=
+ \lim_{N\to\infty}\frac1N\sum_{n<N}g(x_{\alpha n})
+ =\int_T g\,d\tau .
+\]
+
+For the board assertion use the null-section criterion in
+the proof of \cite[Theorem~21.3]{PaperIII}. Suppose
+$m(N_s)=0$ for $s\in S$. On disjoint blocks of one board read
+whole boards $(z_t)_{t\in T}$. For fixed $s$ the event
+$\{\exists t\ z_t\in N_s\}$ is null by $\au$, and a single
+successful row certifies it. By \cite[Theorem~21.1]{PaperIII},
+almost surely
+\[
+                \tau\{t:z_t\in N_s\}=0\qquad(s\in S).
+\]
+Indeed apply that theorem on each piece using a real
+parametrization and taking as the random set of rows the
+singleton of a $\tau$-sample. It has null point probabilities.
+Intersect the intrinsic assertions over the pieces as before.
+For each such array, commutation just proved gives
+$\int_T \nu\{s:z_t\in N_s\}\,d\tau(t)=0$.
+Integrate in the array and reverse the order with $\tau$,
+which is permissible since both laws are sampled from $m$.
+Each fixed row has law $m$. Thus
+$\nu\{s:z\in N_s\}=0$ for $m$-almost every $z$.
+The criterion now gives commutation. Its proof uses only
+empirical averages on disjoint blocks, not an indexing
+assumption on $S$.
+\end{proof}

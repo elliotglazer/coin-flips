@@ -1,0 +1,291 @@
+\section{The obstruction to strong coin flipping and the choice of a law}
+\label{ma:section}
+
+Continue in the marked extension \(M[G]\) of
+Theorem~\ref{mk:th:marked}. Throughout this section \(M\) is the
+unary symmetric model. Write \(b(x)=[x]\) for the quotient map
+\(K\to B\), and \(u(c)=(R_c,\epsilon_c)\) for the generic mark.
+An \emph{old} parameter belongs to \(M\). By
+Corollary~\ref{mk:cor:samecube} all reals, boards and elements of
+\(B\) are old. A definition of a law, however, has to apply to
+the new events as well.
+
+\subsection*{Maps involving the quotient}
+
+\begin{lemma}\label{ma:quotient}
+For every ordinal \(\alpha\), all subsets of \(\alpha\times T\)
+in \(M[G]\) are old. Every function from \(\alpha\times T\) to
+\(B\) there is old and has range contained in a proper old subset
+of \(B\) which is a surjective image of \(T\).
+There is no injection from \(B\) into \(K\) in \(M[G]\).
+\end{lemma}
+
+\begin{proof}
+First consider any old map \(a:T\to B\), with a support \(S\).
+By Proposition~\ref{mk:prop:rr-inventory-coverage} its range lies
+in \(L_S\). For a fresh label \(i\) we have
+\(b(F_i)\notin L_S\), as in the proof of
+Theorem~\ref{mk:th:marked}. Indeed, the distance in the measure
+algebra of a random board from any fixed class has first and
+second moments \(1/2\) and \(1/4\). Equality with a specified
+class is unchanged by well-orderable edits.
+Lemma~\ref{mk:lem:rr-static} rules out equality simultaneously
+for all real codes of the frozen inventory. Thus every old real
+image in \(B\) is proper.
+
+Take a name for a subset of \(\alpha\times T\) and pass densely
+to a closed pair \((S,p)\) supporting the name.
+For each ordinal \(\xi<\alpha\), Lemma~\ref{mk:lem:closedpairs}
+decides all instances of membership at \((\xi,t)\), since the
+ordinal is fixed by every support action. The same \(p\) works
+for all \(\xi\). The old forcing relation gives the subset
+decided by \(p\), as in Corollary~\ref{mk:cor:samecube}.
+
+For a name \(\dot a\) for a map into \(B\), close similarly.
+We claim \(p\) forces its range into \(L_S\).
+Otherwise strengthen to \(q\) deciding
+\(\dot a(\xi,t)=c\notin L_S\) for old \(\xi,t,c\).
+Choose a small \(S_0\supseteq S\) supporting \(c,q\) and a
+parametrization of the domain of \(q\). Coverage applied also to
+the constant map with value \(c\) puts both \(c\) and the entire
+domain of \(q\) in \(L_{S_0}\).
+Work on an old positive Boolean condition witnessing these data.
+Freeze this condition, \(t\) and the labels in \(S_0\) in a
+small column algebra. Apply
+Lemma~\ref{mk:lem:rr-mark-frozen-twins} to \(S_0\setminus S\)
+while protecting \(S\). Its involution \(g\) fixes \(p,\dot a\),
+the Boolean condition and the two arguments. It takes
+\(L_{S_0}\) to \(L_{S\cup J}\) for a fresh set \(J\) of twin
+labels, by invariance under well-orderable edits.
+Proposition~\ref{mk:prop:rr-inventory-intersection} gives
+\[
+                         L_{S_0}\cap L_{S\cup J}=L_S.
+\]
+Hence \(q,gq\) agree on their common domain and are compatible.
+Yet \(c\ne gc\), contradicting their decisions at \((\xi,t)\).
+
+Fix an old surjection \(z:T\to L_S\). The relation
+\(a(\xi,t)=z(t')\) is old by the first assertion and a pairing
+of reals. It recovers \(a\), proving the claim about maps.
+
+Finally suppose a closed \(p\) forces that an \(S\)-supported
+name \(\dot j\) is an injection \(B\to K\). Take distinct fresh
+labels \(i,k\), and write \(c_l=b(F_l)\). Extend \(p\) to
+\(p_l\) on \(L_{S\cup\{l\}}\) by the constant mark
+\((\mathbf 0,0)\) on the new domain, for \(l=i,k\).
+These conditions are compatible by inventory intersection, and
+\(c_i\ne c_k\) by freshness over \(S\cup\{k\}\).
+Each \(p_l\) decides all tests \(t\in\dot j(c_l)\), identifying
+a board with its set of ones.
+
+If the decisions differ, fix a witnessing old Boolean condition
+and real name \(t\). Freeze both and the two labels in a small
+column algebra. Use the frozen twin lemma twice, transporting
+\(i\) and \(k\) separately to the \emph{same} fresh label \(m\),
+each time protecting \(S\). Both transports fix the Boolean
+condition, \(t,p,\dot j\). They take the respective \(c_l\) to
+\(c_m\) since the edits are well-orderable, hence \(\tau\)-null.
+They take the respective \(p_l\) to the very same \(p_m\) by
+invariance of the inventories and constancy of the added mark.
+This would give opposite decisions by \(p_m\). Thus all scalar
+decisions agree. Since the reals are unchanged, \(p_i\cup p_k\)
+forces equality of the two images, a contradiction.
+\end{proof}
+
+\subsection*{Definability from old parameters}
+
+Call a normalized finitely additive translation-invariant
+probability on all subsets of \(K\) an invariant mean.
+
+\begin{theorem}\label{ma:means}
+In \(M[G]\), every nonempty family of invariant means definable
+from old parameters admits a surjection onto \(K\).
+In particular no such family is a surjective image of
+\(\alpha\times T\) for any ordinal \(\alpha\).
+No invariant mean is definable from old parameters.
+\end{theorem}
+
+\begin{proof}
+Fix a formula defining such a family \(\mathcal V\), with old
+parameters, and work densely below a closed pair \((S,p)\)
+supporting the parameters and forcing nonemptiness and the
+stated properties. Write \(L=\operatorname{dom}p=L_S\).
+
+Every invariant mean gives \(b^{-1}(L)\) mass zero. Indeed, in
+\(M\) one can find arbitrarily large finite families of disjoint
+translates of \(L\). Given finitely many shifts \(b_j\), the
+forbidden shifts for a further translate form
+\(\bigcup_j(b_j+L+L)\). When nonempty this is an old real image,
+by pairing and finite tagging, and hence misses a class by
+Lemma~\ref{ma:quotient}. Lift the finitely many shifts through
+\(b\). The translates of \(b^{-1}(L)\) remain disjoint in the
+extension, giving the assertion by finite additivity.
+
+For an old \(D\subseteq K\) put
+\[
+          E_D(u)=\{x:b(x)\notin L,\ R_{b(x)}\in D\}.
+\]
+Partition the mark fields into three cells by reading two fixed
+ground positions and using the prefixes \(0,10,11\).
+Let \(D_0,D_1,D_2\) be their complements.
+For any \(v\in\mathcal V\) we have
+\(\sum_{j<3}v(E_{D_j}(u))=2\).
+For each of the three cells, \(p\) decides the assertion
+\[
+           (\exists v\in\mathcal V)\quad v(E_{D_j}(u))>1/2.
+\]
+Indeed the canonical \(Q\)-name for \(u\) is fixed by the old
+support action, since that action transports conditions and
+their entries together. Lemma~\ref{mk:lem:closedpairs} applies
+to the formula using this name, the defining parameters and \(L\).
+Thus some fixed \(D=D_j\) has the displayed assertion forced by \(p\).
+
+For \(y\in K\) put
+\(C_y=\{R:(\forall t\in T)\ R(0^\frown t)=y(t)\}\).
+There is an old bijection \(h\) of \(K\) taking \(C_y\) onto \(D\).
+Both sets and both complements contain copies of \(K\).
+For \(C_y\) use the other half of the field, and for its complement
+fix a different first half. For the prefix cells and their
+complements keep the inspected bits fixed in the desired part
+and use a copy of \(T\) avoiding those two positions.
+Apply Cantor--Bernstein on the two parts separately.
+
+Now use an automorphism \(\sigma\) of \(Q\) in \(M\), applying
+\(h\) to the field of each mark outside \(L\) and leaving the
+rest unchanged. This action fixes \(p\) and every check name.
+The filters \(G\) and \(\sigma[G]\) give the same extension,
+so the family defined from the old parameters is identical.
+For \(p\in G\), applying the assertion about \(D\) to
+\(\sigma[G]\) gives
+\[
+             (\exists v\in\mathcal V)\quad v(E_{C_y}(u))>1/2 .
+\]
+This applies to every \(y\), since every board is old.
+The events \(E_{C_y}(u)\) are disjoint, so a single \(v\) can
+witness this inequality for at most one \(y\).
+Send \(v\) to that \(y\) when it exists and to the zero board
+otherwise. This gives the surjection without a simultaneous
+choice of witnesses. The claim holds densely.
+Composition with \(b\) and Lemma~\ref{ma:quotient} give the second
+assertion. A definable mean would give a definable singleton.
+\end{proof}
+
+\begin{corollary}\label{ma:noscfa}
+The marked model satisfies \(\neg\Phi\). In particular
+\(\SCFA(F)\) fails there for the fragment of
+Corollary~\ref{cor:level} and for every stronger ground theory.
+\end{corollary}
+\begin{proof}
+Under \(\Phi\), Theorem~\ref{th:prescription} and
+\eqref{eq:final} define an invariant mean without parameters.
+Indeed the prescribed rational cuts determine a unique value
+for every event, and Separation gives the graph.
+This contradicts Theorem~\ref{ma:means}.
+\end{proof}
+
+\subsection*{Singular extensions with a common exceptional event}
+
+\begin{theorem}\label{ma:many}
+In \(M[G]\) there is a family \((\nu_f:f\in\mathcal F)\) of
+pairwise mutually singular Fubini probabilities with autonomous
+completeness on \(K\), indexed by the old set
+\(\mathcal F=(K^B)^M\). All extend the same old probability
+\(\mu\) and have the same exceptional null event \(N\) and
+one-bit involution \(J\) from Theorem~\ref{mk:th:marked}.
+The family does not inject into \(K\).
+\end{theorem}
+
+\begin{proof}
+Let \(v_n\) be the sites used for the designated stream of a
+mark. Fix in \(M\) an injection \((t,n)\mapsto a_{t,n}\) of
+\(T\times\omega\) into \(T\) avoiding them. For example, digit
+\(2j\) of every address can be \(1-v_j(2j)\), with the odd digits
+coding \((t,n)\). Define a board \(D(R)\) by
+\[
+         D(R)(t)=1
+         \quad\Longleftrightarrow\quad
+         (\forall n)\ R(a_{t,2n})=0 .
+\]
+For each \(y\in K\) there is an old involution \(h_y\) of \(K\)
+fixing the designated stream and satisfying
+\(D(h_y(R))=D(R)+y\). Indeed, the streams zero on even digits
+and the remaining streams each admit a bijection with \(T\),
+using the free odd digits and Cantor--Bernstein. Fix one bijection
+between the two sets and interchange them by it and its inverse.
+Use this interchange on the row \((a_{t,n}:n<\omega)\) just
+when \(y(t)=1\), leaving all other positions fixed. This gives
+the involutions uniformly.
+
+Pack two elements of \(B\) by prefixing their representatives
+with \(0\) and \(1\), respectively, and taking the class of the
+union. This gives a bijection \(\iota:B^2\to B\), with inverse
+coordinates \(\pi_0,\pi_1\). In fact for every \(E\subseteq T\)
+the image \(j^\frown E\) under either prefix has \(\tau\)-mass
+\(\tau(E)/2\). Read the first bit and the remaining stream
+on separate boards by the old splitting and permutation identities.
+Thus both packing and taking sections respect null equivalence.
+
+Write \(\nu=\dot\nu[G]\) for the constructed law, and put
+\[
+                 d_u(a,x)=D(R_{\iota(a,b(x))}).
+\]
+We first show that whenever \(A\subseteq B\) is an image of
+\(\alpha\times T\), for any ordinal \(\alpha\),
+\begin{equation}\label{ma:read}
+        \nu\{x:(\forall a\in A)\ d_u(a,x)=\mathbf 0\}=1.
+\end{equation}
+By Lemma~\ref{ma:quotient} we may enlarge \(A\) to an old real
+image. Work densely at a closed pair \((S,p)\) supporting its
+parametrization and the fixed data. Then \(A\subseteq L_S\).
+At a native first trial with physical field \(X\) we have
+\(b(X)\notin L_S\). Every class \(\iota(a,b(X))\), \(a\in A\),
+is in the first inventory by coverage applied to the
+parametrization with \(X\) adjoined. It lies outside \(L_S\)
+since \(\pi_1[L_S]\subseteq L_S\) by coverage on the frozen
+inventory parametrization. Thus these classes all receive
+stage-zero marks.
+
+On the old seed board \(Z_0\), the events
+\(D(R_{0,c})(t)=1\), for \(c\in C_0,\ t\in T\), are null
+and have pairwise disjoint supports. Each prescribes infinitely
+many fair bits, and the allocator separates different codes.
+Old autonomous completeness gives simultaneous avoidance.
+The fresh-tuple identity transfers this single old test to
+the native trial. Its completed condition therefore forces
+the test in \eqref{ma:read} at \(X\). The nice name for the event
+obtained from the forcing relation has the specified support.
+The reading formula \eqref{mk:eq:rr-law-forced} now gives
+\eqref{ma:read} by density.
+
+For \(f\in\mathcal F\) let \(\sigma_f\) be the old involution
+of \(Q\) sending a mark at \(c\) to
+\((h_{f(\pi_0(c))}(R_c),\epsilon_c)\), preserving all domains.
+Put \(\nu_f=\dot\nu[\sigma_f[G]]\). The evaluations form a
+family by Replacement using the old index set and name.
+Every transformed generic gives the same extension and leaves
+the designated streams and prediction bits unchanged.
+Theorem~\ref{mk:th:marked} and the extension of \(\mu\) on old
+events therefore give the asserted common properties.
+Applying \eqref{ma:read} in the transformed generic gives
+\begin{equation}\label{ma:joint}
+         \nu_f\{x:(\forall a\in A)\ d_u(a,x)=f(a)\}=1 .
+\end{equation}
+Indeed \(A\) is still an image of the indicated form, and the
+transformation adds \(f(a)\) to \(d_u(a,x)\). For \(f\ne g\)
+take \(A\) to be a singleton witnessing the difference.
+The respective events of full measure are disjoint.
+The map \(f\mapsto\nu_f\) is thus injective. The old set
+\(\mathcal F\) contains a copy of \(B\), using functions with
+a single fixed nonzero value at just one input. The last
+assertion follows from Lemma~\ref{ma:quotient}.
+\end{proof}
+
+The restriction on \(A\) in \eqref{ma:joint} matters.
+For each \(f\in\mathcal F\) there is no board \(x\) satisfying
+the equations for all \(a\in B\). Given \(x,f\) and a condition
+\(p\), choose \(a\notin\pi_0[\operatorname{dom}p]\),
+possible by Lemma~\ref{ma:quotient}. The key \(\iota(a,b(x))\)
+is free. Prescribe a mark there whose field gives a reading
+different from \(f(a)\), for instance by forcing disagreement
+at one address row. This is dense for each old \(x,f\), and
+every board is old.

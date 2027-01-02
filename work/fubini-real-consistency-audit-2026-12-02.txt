@@ -1,0 +1,174 @@
+PROGNOSTIC ANALYSIS: FUBINI MEASURES ON THE REAL INDEX SET
+Final in-turn proof audit, 2 December 2026
+
+Artifact
+--------
+outputs/prognostics-real-index-2026-12-02/fubini-real-consistency.tex
+outputs/prognostics-real-index-2026-12-02/fubini-real-consistency.pdf
+
+TeX SHA256:
+060FE4910BCDF8671CB33C42B5BA09D5D6A6B5E3E4E2713701EEF90870555549
+PDF SHA256:
+D3120A136FD40BFB4B2EB329939B7D73DD740E510504C5A8293EB31DA6D66673
+
+Status
+------
+The focused manuscript presents a complete proof. No remaining
+mathematical gap was found in this audit. This is an authoring-agent
+audit, not an independent referee report or a machine-checked proof.
+The historical 86-page notebook is superseded as the main deliverable.
+
+Requested conclusion
+--------------------
+For G omega_2-random over L, construct a symmetric model M of ZF with
+  L[G restriction omega_1] subset M subset L[G],
+  (2^omega)^M = (2^omega)^(L[G]).
+Inside M there is a countably additive probability on EVERY internal
+subset of K=(2^(2^omega))^M. It is invariant under every internal
+pointwise translation and every internal permutation of 2^omega.
+The prefix splitting bijection K -> K^2 identifies its pushforward
+with both iterated integrals for EVERY internal D subset K^2.
+This is the convention of a Fubini measure on the real INDEX set.
+It is not merely a total probability on the real sample space.
+The proof gives ordinary relative consistency from Con(ZF).
+
+Mathematical checks
+-------------------
+1. Total tower and ambient forcing (2.1).
+   At omega_1, countable Boolean/real-name codes are bounded in stage.
+   Every column is therefore total on the final real set. Cardinality
+   remains at most lambda=omega_2. Condition any positive event onto
+   the initial lambda-random subalgebra: its conditional density has
+   countable coordinate support, leaving lambda independent fair bits
+   in the normalized principal ideal. Thus all principal ideals have
+   Maharam type lambda, and Maharam classification identifies the whole
+   tower with lambda-random forcing.
+
+2. Column deletion and reordering (2.2--3.4).
+   Conditional atoms prove the local Boolean intersection statement
+   for real sets of relatively independent algebras. This prevents
+   an argument new in a selected subsystem from being old in the
+   ambient tower. The one-round product law is checked over the ENTIRE
+   selected subsystem, including its future selected coins, using
+   reflection and conditional expectation. General adaptive indices
+   are reduced by c.c.c. antichains to countably many birth stages and
+   earlier names. Equality and distinctness are localized on Boolean
+   pieces; no uncountable union of null sets is discarded.
+   Fair schedules of uncountable cofinality recover the original tower.
+
+3. Lifting and the actual normal filter (3.5--4.2).
+   Lifts preserve the named sets of already assigned arguments.
+   These sets are initial domains plus unions of earlier round real
+   sets, and each partial automorphism preserves those stages.
+   Arbitrary automorphisms of C_R lift, including when |R|=omega_1.
+   Their correction masks are zero-extended from T_(C_R).
+   The group is the directed union of L_R, where L_R fixes outside
+   fields and normalizes the FULL stabilizer A_R. Normality is proved
+   for every element of this group, not only the sampling symmetries.
+   Countable support unions remain of size omega_1.
+   Canonical real names and full Boolean-valued graph names handle
+   literal hereditary symmetry. Orbit normalization handles semantic
+   invariance; names valid below a condition are patched off it.
+   The symmetric-model theorem supplies all of ZF.
+
+4. Strong support (4.3--4.4).
+   Close a support under theta and theta inverse for omega_1 stages,
+   absorbing images of the ENTIRE algebra C_R at each successor.
+   Its size is at most omega_1. Countable query codes are bounded
+   in this closure, giving theta C_R = C_R.
+   For a supported binary function a, include both the tested real
+   name u and c=||a(u)=1|| in this invariant subalgebra. Lift the
+   restriction of theta to a group member agreeing on u and c.
+   This proves invariance of a under the full field stabilizer A_S.
+   No analogous unsupported claim is made for arbitrary events E.
+
+5. Descent and every internal translation (5.1--5.4).
+   Local flips and conditional Bernoulli extensions establish the
+   relative fixed algebra for any progressive base closed under all
+   non-j fields. The Bernoulli argument uses the minimum-norm vector
+   in a convex orbit, not an amenability assumption. Conditional
+   atomlessness makes the collision probabilities small; weighted
+   subprobability kernels treat conditionally present indices.
+   Strong support then makes each restriction of a a name over a
+   non-j-closed base. The reordered schedule permits compatible
+   target-base translations at every new j-cube.
+   The construction does NOT assume in advance that the resulting
+   automorphism fixes a. That follows afterward from strong support,
+   yielding an involution in the actual group Gamma.
+
+6. Total internal measure and full self-Fubini (6.1--6.2).
+   Exchangeable empirical averages have a common L2 limit and
+   almost-sure convergence, independent of the fresh sample sequence.
+   Conditional expectation gives countable additivity. Local equality
+   of names gives a well-defined graph; covariance and a bounded set
+   of normalized event names put the graph in the symmetric model.
+   For arbitrary internal D subset K^2, the two finite-permutation
+   groups commute, so the two conditional-expectation projections
+   commute. The empirical integral formula identifies both orders.
+   Diagonal pair averages have the same limit. The countable splitting
+   automorphism realizes the canonical prefix splitting law.
+   This argument is for all internal subsets, not only rectangles
+   or a product sigma-algebra.
+   The empirical-integral statement explicitly uses g:K -> [0,1],
+   providing the uniform external bound required for L2 convergence.
+
+7. Full Haar and permutation invariance (6.3).
+   Choose a shifted column outside the supports of both a and E.
+   Its supported shear fixes E, a, and the frequency names. Pairing
+   the difference of the two frequency limits with that column shows
+   its L2 norm is zero, proving mu(E+a)=mu(E).
+   Full self-Fubini applied to {(f,g): f+h(g) in E} gives invariance
+   under every internal group automorphism h of K. Thus all internal
+   coordinate permutations preserve the measure, without having to
+   realize each such permutation as a forcing automorphism.
+
+8. Prescribed extension and consistency (Section 7).
+   W=L[G restriction omega_1] satisfies the cardinal arithmetic used
+   in the construction. The remaining random forcing over W and the
+   constructed algebra both have homogeneous Maharam type omega_2.
+   A ground isomorphism therefore places the symmetric model inside
+   the specified L[G], retaining W and all final reals.
+   All choices, Hilbert-space arguments and name selections occur
+   in the choice ground. They are not assumed in M.
+   The relative-consistency argument uses forcing and symmetric
+   names, with no countable-transitive-model hypothesis.
+
+Scope and old obstruction
+-------------------------
+The former model L(P(omega_1)^(L[G])) is not identified with this model.
+Its measure obstruction does not transfer to the larger internal
+power set in this construction. No external total measure on the
+outer choice universe is claimed. No dependent-choice strength beyond
+what is proved in the manuscript is included in the theorem.
+
+References checked
+------------------
+Fremlin, Measure Theory, Chapter 33 (331I--331L), Maharam classification:
+https://www1.essex.ac.uk/maths/people/fremlin/chap33.pdf
+Fremlin, Chapter 55 (551Q, 552P), conditional random forcing:
+https://www1.essex.ac.uk/maths/people/fremlin/chap55.pdf
+Karagila, Lecture Notes: Forcing & Symmetric Extensions,
+Section 10.3, Theorem 10.17, version dated 24 August 2026:
+https://karagila.org/files/Forcing-2023.pdf
+The PP-versus-AC paper and the requested prior chat were consulted
+earlier for symmetric forcing context; the final proof uses the
+normal-filter symmetric-model theorem directly.
+
+Artifact validation
+-------------------
+Tectonic compilation succeeded. PDF: 10 letter-size pages, 116096 bytes.
+No overfull, underfull or undefined-reference warnings were found.
+No candidate/pending/unproved status remains in the focused source.
+All final pages were rendered at scale 1500 and individually inspected
+in batches:
+tmp/pdfs/fubini-iterated-construction-2026-12-02/consistency-final-01.png
+through consistency-final-10.png.
+No clipping, overlapping equations or unreadable layout was found.
+Mathematical review and visual review were separate checks.
+
+After the final [0,1]-valued wording correction, the PDF was rebuilt
+and all ten pages rendered again as consistency-final-bounded-01.png
+through consistency-final-bounded-10.png. Pages 1--8 have identical
+rendered image hashes to the previously reviewed pages. The new
+pages 9--10 were visually inspected and are clean. The hashes at
+the top of this audit identify this final corrected build.

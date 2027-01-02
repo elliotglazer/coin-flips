@@ -1,0 +1,162 @@
+\subsection{The length of the admitted coset lists}\label{cs:width}
+
+For a nonempty set \(X\) write \(h(X)\) for its Hartogs number
+and \(\Theta(X)\) for the least nonzero ordinal which is not
+a surjective image of \(X\). The two quotients used above
+can have different Hartogs numbers even on exactly the same
+set of boards.
+
+\begin{theorem}\label{cs:widths}
+For a ground cardinal \(\kappa\le\theta<\lambda\) allow
+\(|L|\le\theta\) in the filter of Section~\ref{cs:model}
+and call the resulting model \(M_\theta\).
+These models increase with \(\theta\), with
+\(M_\kappa=M\) and \(M_\delta=M^+\).
+For every ordinal \(\xi\) and every \(\eta<\delta\) they
+have exactly the same subsets of \(\xi\times T^\eta\).
+The conclusions of Theorem~\ref{cs:main} and
+Proposition~\ref{cs:mt} hold for \(M_\theta\) whenever
+\(\theta\ge\delta\).
+
+In \(M_\theta\) the following equalities hold, with the
+cardinal arithmetic on the right computed in \(V\).
+\begin{align*}
+              h(K)&=(2^\kappa)^+,\\
+       h(K/{=_{\tau}})&=(\theta^\omega)^+,\\
+         h(K/{\sim})=\Theta(K)&=(\theta^\kappa)^+ .
+\end{align*}
+\end{theorem}
+\begin{proof}
+The filters are nested. Protecting at most \(\kappa\) cosets
+requires only the old support obtained by adjoining the
+corresponding ordinary tags. For every larger bound the
+proofs above use only closure under unions of \(\kappa\) supports,
+the availability of \(\lambda\) fresh tags outside one support,
+and permission to include a new list of \(\delta\) cosets.
+The real-table proof also applies to the coefficients of a
+single relation on \(\xi\times T^\eta\), separately at each
+ground ordinal below \(\xi\), with the same supporting
+\(A(D,P)\) throughout. This gives one old name for the whole
+relation.
+
+In particular every ordinal list of boards is old. On its old
+support \(D,P\) pad \(P\) by \(\kappa\) spares. Each board
+table is determined by its restriction to \(F_D(P)\) by
+Lemmas~\ref{lem:a7} and~\ref{lem:a1}. This has at most
+\(\kappa\) Booleans and real names, hence there are at most
+\(2^\kappa\) different tables in the ground. When arguing below
+a condition, include that condition in the support and use a
+fixed default off it. Distinct entries forced on that condition
+must give different tables. Conversely the old ground power set
+of \(\kappa\) embeds in \(K\) by using the ground reals as
+positions. This proves the first equality.
+
+Fix a ground list of \(\theta\) different distinguished
+indices and take its sequence of cosets as in
+\eqref{cs:cosets}. For each ground word of length \(\kappa\)
+in \(\theta\), put representatives of the indicated cosets on
+\(\kappa\) disjoint rows of the board, using the ground reals
+as row indices. Fill the rest with zeros. Representatives for
+one word exist by short closure. The resulting \(\sim\)-class
+is independent of those choices, since the union of the
+\(\kappa\) well-orderable edit sets has size at most \(\kappa\)
+in \(W\), hence is well-orderable in \(M_\theta\) by short
+closure. Distinct words give distinct classes by
+\eqref{co:distance}. We therefore have an injection of the
+ground cardinal \(\theta^\kappa\) into \(K/{\sim}\).
+No choices over all words were made.
+
+For words of length \(\omega\), use instead the rows of
+sites \(1^n0^\frown t\), \(t\in T\), where \(1^n0\)
+denotes the finite prefix. At row \(n\) the discrepancy
+between different letters contributes \(2^{-n-1}/2\)
+to the \(\tau\)-distance by \eqref{co:distance}. Indeed
+the tail marginal is \(\tau\) by taking the corresponding
+countable sites of a board, and translations of the first
+\(n+1\) bits distribute each tail event equally among the
+prefixes. This gives an injection of the ground
+\(\theta^\omega\) into \(K/{=_{\tau}}\).
+
+For the matching upper bound on \(K/{=_{\tau}}\), suppose
+an injection from an ordinal has support \(H(D,P,L)\).
+Choose in the ground, for each index \(\alpha\), an old name
+\(x_\alpha\) for a representative, with small support
+\(J_\alpha,S_\alpha\) extending \(D,P\). This is possible by
+mixing on countable antichains since every individual board
+is old. Put
+\[
+ D_\alpha=D\cup(J_\alpha\cap L),\qquad
+ P_\alpha=P\cup P_{D_\alpha},
+\]
+padding \(P\) first with \(\kappa\) common spare positions
+outside all the declared parameters of \(D\cup L\).
+All these small sets may be padded further as needed in
+the comparison with private copies, keeping the displayed
+\(D_\alpha,P_\alpha\) as their common part.
+
+Repeat the comparison in Lemma~\ref{co:short} separately for
+each \(\alpha\), this time copying over \(D_\alpha,P_\alpha\).
+Use new auxiliary tags outside this base and pair every
+distinguished tag in \(L\setminus J_\alpha\) identically.
+Thus the copying automorphism fixes every distinguished
+graph in \(L\), and fixes the proposed injection. The copy
+represents the same class. With a raw stream \(r_\alpha\)
+fresh over the two supports, \eqref{co:meet} gives
+\[
+       \val{r_\alpha\in x_\alpha}\in
+       F_{D_\alpha}(P_\alpha\cup\operatorname{pos}(r_\alpha)).
+\]
+Choose one countable term for this Boolean and denote the raw
+bits of \(r_\alpha\) by formal variables. Across all terms
+there are at most \(\theta\) other available symbols, from
+\(D\cup L\), \(P\) and the declared parameters of \(D\cup L\).
+Thus there are at most \(\theta^\omega\) term codes in the
+ground. Equal codes for two indices give equal Booleans at
+every common fresh raw stream, by separate raw renamings fixing
+the respective supports. Applying Lemma~\ref{c:lem:row} to the
+discrepancy on a countable list of such streams contradicts
+injectivity. This use of separate variables avoids requiring
+one stream fresh over the entire injection.
+
+Finally we bound the length of a surjective image of \(K\).
+Suppose \(p:K\onto\xi\) is supported by \(H(D,P,L)\). As before,
+choose old names \(x_\alpha\) with \(p(x_\alpha)=\alpha\)
+and supports \(J_\alpha,S_\alpha\) extending \(D,P\), for
+\(\alpha<\xi\). Use the same \(D_\alpha,P_\alpha\) as above.
+Record the actual indices in \(J_\alpha\cap L\).
+Over this common part and \(D,P\) name the remaining tags
+and raw positions of the support by ordinals below \(\kappa\),
+with the declared parameters of \(D_\alpha\) retained
+literally. Record the small diagram, its memories and
+declarations, and the board table on the small algebra.
+This takes at most \(\theta^\kappa\) codes.
+Indeed the literal extra indices form a list of length at most
+\(\kappa\) from a set of size at most \(\theta\).
+The remaining information has at most \(2^\kappa\)
+possibilities by the count of tables in Section~\ref{sec:a5}.
+For each memory use its local tables on the padded raw set
+and its deletion-list terms. There are only \(\kappa\) names
+and Booleans on each small algebra. The readings on the full
+algebras are determined by Lemma~\ref{lem:a1}.
+
+Equal codes give an isomorphism of the two small diagrams
+over the recorded common data. Extend the raw correspondence
+to a permutation fixing \(P\), acting identically outside
+a small set. Matching the diagram tags with the recorded
+memories and types gives an isomorphism over the full raw
+array by the small matching in Lemma~\ref{lem:a5}. It carries
+one board table to the other by naturality and uniqueness of
+the lifted table. Extend by that same lemma, pairing all
+distinguished samples outside both diagrams identically.
+Only small sets of distinguished samples can move, the graph
+images and inverse images are supported, and every sample
+in \(L\) is fixed. Thus the resulting member of
+\(H(D,P,L)\) fixes \(p\), contradicting different prescribed
+values at the two boards.
+
+This proves \(|\xi|^V\le(\theta^\kappa)^V\).
+An injection of a nonzero ordinal into \(K/{\sim}\) gives a
+surjection from \(K\) by taking the corresponding index and
+defaulting elsewhere. The earlier lower bound now gives both
+remaining equalities.
+\end{proof}

@@ -1,0 +1,75 @@
+\subsection{Uniqueness using invariance alone}\label{cs:invariance}
+
+For a site set \(I\), a balanced injection is an injection
+\(I\to I\) whose image has complement in bijection with \(I\).
+A law on \(2^I\) is invariant under such injections if every
+restriction along them has the original law.
+
+\begin{theorem}\label{cs:invariantonly}
+Work in \(M^{(\zeta)}\) where \(\omega\le\zeta<\kappa\).
+Let \(I=T\) or let \(I\) be a well-orderable set with
+\(\zeta<|I|\le\kappa\). The marginal of the frequency law on
+\(2^I\) is the unique translation-invariant total probability
+which is invariant under balanced injections and whose null
+ideal is closed under unions indexed by \(\delta\).
+In particular in the countable-edit model over a CH ground
+the two invariances alone give uniqueness, both on \(K\) and
+on \(2^{\omega_1}\).
+\end{theorem}
+\begin{proof}
+Write \(m_I\) for this marginal. Use the identity embedding
+for \(I=T\) and for a well-orderable set transfer to a ground
+cardinal and use a ground injection \(I\to T\).
+All injections used to take the marginal give the same law
+for well-orderable \(I\), by permutations and splitting.
+The marginal has both invariances, and its null ideal is
+closed under well-ordered unions by the ordinal argument
+of Section~\ref{cs:model}. Write \(\nu\) for a proposed law.
+
+For every \(m_I\)-null \(N\) saturated under edits on at
+most \(\zeta\) sites we have \(\nu(N)=0\).
+Indeed repeat Lemma~\ref{cs:avoid} with \(\delta\) distinct
+fresh samples restricted to \(I\), using their
+\(\sim_\zeta\)-classes there.
+Their class list belongs to \(M^{(\zeta)}\) by the
+definition of its support filter. Every \(x\in2^I\) has an
+old name with a small ordinary support, by transfer along
+the embedding into \(T\). Outside those at most \(\kappa\)
+indices, the fresh test is on the inverse image of \(N+x\)
+under restriction to \(I\); it is null. Thus the hits among
+the \(\delta\) translates are bounded for each \(x\).
+The distribution under \(\nu\) of the bound is concentrated
+on countably many ordinals by the stated null closure,
+so all late translates are \(\nu\)-null. This proves the
+claim by translation invariance.
+
+Take an arbitrary \(m_I\)-null event \(A\). Fix disjoint
+copies of \(I\) indexed by \(\zeta^+\) inside \(I\), each
+by a balanced injection. For \(T\) use fixed distinct ground
+reals as first row labels, with an unused row. For a ground
+cardinal use ordinary cardinal arithmetic. For \(x\in 2^I\)
+let \(x_\alpha\) be the corresponding restrictions. Put
+\[
+ N=\{x:\{\alpha<\zeta^+:x_\alpha\in A\}
+                                \text{ is unbounded in }\zeta^+\}.
+\]
+This event is \(m_I\)-null by well-ordered null closure.
+A change on at most \(\zeta\) sites alters only boundedly
+many rows, since \(\zeta^+\) is regular in \(W\). Thus \(N\)
+is saturated and the preceding argument gives \(\nu(N)=0\).
+The bound on the indices of the hits, defaulted to zero
+on \(N\), is again almost surely bounded under \(\nu\).
+Hence every sufficiently late row has hit probability zero.
+Invariance under the balanced injections gives \(\nu(A)=0\).
+
+For any event \(E\) the frequencies of \(E\) on the first
+countably many rows converge to \(m_I(E)\) almost surely
+under \(m_I\), by pairwise independence and the square-length
+estimate. They therefore converge to the same constant
+\(\nu\)-almost surely. Under \(\nu\) the expectation of every
+finite average is \(\nu(E)\), proving equality.
+When \(\kappa=\omega_1\) we have \(\delta=\omega_2\).
+The proof of Lemma~\ref{c:lem:ulam} works in \(M^{(\omega)}\)
+using the same ground injections and \(\mathsf{DC}_{\omega_1}\).
+The null closure hypothesis is then automatic.
+\end{proof}

@@ -1,0 +1,96 @@
+\subsection{Old representatives of new functions}\label{cs:representatives}
+
+Write \(\mu\) for the original frequency probability and \(\mu^+\)
+for its extension in Theorem~\ref{cs:main}.
+
+\begin{proposition}\label{cs:oldmaps}
+For every nonempty \(Y\in M\) and every function \(F:K\to Y\)
+in \(M^+\), there is a function \(F_0:K\to Y\) in \(M\) such that
+\[
+                    \mu^+\{x:F(x)\ne F_0(x)\}=0.
+\]
+In particular the inclusion of the old events induces an
+isomorphism of the old probability algebra onto the new one.
+\end{proposition}
+\begin{proof}
+Use old hereditarily symmetric names for \(Y\) and for a default
+element \(y_*\). Work on a Boolean piece forcing \(y_*\in Y\)
+and the function assertion in the enlarged model. Such pieces
+suffice since all members of \(Y\) have old names. Include the
+piece in the ordinary support data. Off it replace \(Y\) by
+\(\{\varnothing\}\), \(y_*\) by \(\varnothing\) and \(F\) by
+the constant function with this value. Thus the assertions
+hold with Boolean value one.
+
+Take \(H(D,P,L)\) supporting \(F\), with \(D,P\) supporting
+\(Y,y_*\) in the original sense. Choose a distinguished
+sample \(f\) outside \(D\cup L\), identifying a sample with
+its index when specifying supports. There is a single old
+name \(y\) such that \(\val{y=F(f)}=1\). Indeed the pieces
+where a member name in the old name for \(Y\) agrees with
+\(F(f)\) have join one. Refine to a maximal antichain and
+mix the witnessing names on it. The antichain is countable,
+so the pieces and all chosen names have a common small
+ordinary support \(J,Q\), which we enlarge to contain \(D,P\)
+and \(f\). In particular \(y\) is hereditarily symmetric for
+the old filter. Every member of \(H(D,P,L)\) fixing \(f\)
+fixes \(y\) up to Boolean equality one.
+
+Put \(D'=D\cup(J\cap L)\) and extend \(P\) to \(P'\) by
+the declared parameters of these extra ordinary samples.
+These additions are small, \(D'\) is closed, and \(f\notin D'\).
+Let \(\Delta=\Gamma\cap A(D',P')\). We claim that
+\[
+       \val{\sigma y=y}=1\quad
+       \text{for every \(\sigma\in\Delta\) fixing \(f\)}.
+\]
+In fact let \(B_\sigma\) be the set of distinguished indices
+whose graphs are moved by \(\sigma\). It has size at most
+\(\kappa\), and \(B_\sigma\cap L\) misses \(J\). By
+Lemma~\ref{lem:a8} take
+\(\gamma\in\Gamma\cap A(J,Q)\) swapping these latter indices
+with distinct distinguished indices outside
+\(J\cup L\cup B_\sigma\) and fixing all other distinguished
+graphs. For each \(i\in L\), \(\gamma^{-1}g_i\) is now fixed
+by \(\sigma\). Thus \(\gamma\sigma\gamma^{-1}\) fixes
+\(D,P,f\) and every graph in \(L\) exactly. It fixes \(y\)
+by the enlarged support. Since \(\gamma\) itself fixes the
+old name \(y\), the claim follows. No fixation by \(\sigma\)
+of the other raw coordinates of \(Q\) is required.
+
+The local form of the claim is
+\[
+             \val{\sigma f=f}\le\val{\sigma y=y}
+                      \qquad(\sigma\in\Delta).
+\]
+To see this directly, suppose it fails on a positive piece
+\(c\). If \(\sigma\) fixes every Boolean below \(c\), it
+acts identically on names there by induction on rank.
+Otherwise take a nonfixed \(a\le c\). By preservation of
+measure \(w=a\setminus\sigma^{-1}a\) is positive and
+disjoint from \(\sigma^{-1}w\). Exchange
+\(\sigma^{-1}w,w\) by \(\sigma,\sigma^{-1}\), respectively,
+fixing the complement. The resulting involution is in
+\(\Gamma\), since its images are mixtures with the small
+supports of the pieces added, and it can move only
+distinguished samples already moved by \(\sigma\). It fixes
+\(D',P'\) and fixes \(f\) globally since \(\sigma f=f\)
+on \(w\). Its action on names agrees on \(w\) with that of
+\(\sigma\), contradicting the claim.
+
+Form the old name for the orbit of the pair \((f,y)\)
+under \(\Delta\). It is supported by \(D',P'\) and consists
+of pairs of old names. Applying the local inequality to
+\(\sigma^{-1}\tau\) for \(\sigma,\tau\in\Delta\) shows that
+the orbit is a partial function, including on every Boolean
+piece where two first coordinates agree. Complete it on \(K\)
+by \(y_*\) to obtain an old function \(F_0\) with the same
+support. Then \(\val{F_0(f)=F(f)}=1\). The disagreement
+event has support \(H(D',P',L)\) with \(f\) still fresh.
+The converse in \eqref{cs:fresh} proves its nullity.
+
+Taking \(Y=2\) gives surjectivity on probability algebras.
+The inclusion preserves Boolean operations and measure,
+and is injective modulo nullity because \(\mu^+\) extends
+\(\mu\).
+\end{proof}

@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fin}{\mathrm{fin}}
+\title{Prognostic analysis\\[4pt]\large The Pasting Axiom}
+\author{}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the symmetric model $M$, a bijection preserves the total field
+measure if at each input its output differs on finitely many coins
+from a fixed product of marginal-preserving block involutions. This
+Pasting Axiom implies the one-coin involution theorem and
+Generalized Autonomous Substitution by simultaneous first-return
+reversal. The input may select the
+comparison product from any specified well-ordered family. For
+coherent pastings the exceptional set may consist of finitely
+many whole blocks of arbitrary size. A
+real-indexed family of translations already gives a counterexample
+to the corresponding unrestricted selection rule. We also prove in
+$\mathsf{ZF}$ that autonomous pasting implies autonomous
+completeness for a total Fubini measure on the real-indexed cube.
+Consequently no such measure satisfies unrestricted uniform coherent
+pasting.
+\end{abstract}
+
+\section{An internal axiom}
+Put $T=2^\omega$ and $K=2^T$. Work in $\mathsf{ZF}$. A Fubini measure
+is a countably additive probability $\mu$ on $\mathcal P(K)$ invariant
+under translations and coordinate permutations, whose split into two
+copies of $K$ computes both iterated integrals on every subset of
+$K^2$. Write $x=_{\fin}y$ if $x$ and $y$ differ on finitely many
+coordinates of $T$.
+
+\medskip
+\noindent\textbf{The Pasting Axiom.}
+Let $(P_j)_{j\in J}$ be a partition of $T$ and let
+$h_j:2^{P_j}\to2^{P_j}$ be a specified marginal-preserving involution
+for each $j$. Define the autonomous product $H$ by
+$(Hx)|_{P_j}=h_j(x|_{P_j})$. For any bijection $F:K\to K$,
+\[
+              (\forall x\in K)\ F(x)=_{\fin}H(x)
+              \quad\Longrightarrow\quad F_*\mu=\mu .
+\]
+The exceptional coordinates can depend on all of $x$. No enumeration
+of $J$, common finite bound, or choice of exceptional coordinates
+is part of the data.
+
+\begin{theorem}
+The Pasting Axiom holds in $M$.
+\end{theorem}
+\begin{proof}
+The autonomous pasting theorem in $M$ gives $H_*\mu=\mu$. Set
+$G=F\circ H^{-1}$. For every $y$, the map $G$ sends $y$ to a finite
+modification of itself. The orbits of finite words in the fixed
+single-coordinate flips are exactly the finite-modification
+classes. The finite-word orbit theorem in $M$ says that any internal
+bijection moving each input inside its orbit preserves the full
+field measure \cite{uniform}. Hence $G_*\mu=\mu$ and $F=G\circ H$
+has the asserted law.
+\end{proof}
+
+To state this as a literal restriction of Uniform Pasting, retain
+its block maps $S_j$, their pointwise marginal-preserving exterior
+sections, and the coherence identities $S_A S_B=S_{A\triangle B}$
+for masks $A,B\subseteq J$. Require in addition that some autonomous
+product $H$ as above satisfy $S_J(x)=_{\fin}H(x)$ for every $x$.
+On a fixed mask $A$ let $H_A$ use $h_j$ on $A$ and the identity
+elsewhere. The disagreement of $S_Ax$ and $H_Ax$ is contained in
+the disagreement of $S_Jx$ and $Hx$. Coherence makes $S_A$ a
+bijection, so the theorem gives $(S_A)_*\mu=\mu$ for every $A$.
+This restricted axiom, with coherence retained, suffices for all
+the consequences below.
+
+For a one-coin involution $F$, take $H$ to be the identity. In the
+coherent formulation use singleton blocks, activating the flip at
+$t$ precisely on inputs where $F$ changes $t$. This condition is
+unchanged by the active flip because $F^2=\mathrm{id}$. Each masked
+map performs $F$ or the identity, and the masks compose by symmetric
+difference. In particular if $F$ exchanges $E$ and $K\setminus E$,
+then $\mu(E)=1/2$.
+
+\section{Autonomous pasting implies autonomous completeness}
+Call a family of events autonomous when it is given disjoint
+coordinate supports. Autonomous completeness says that a union
+of autonomous null events is null. The autonomous special case of
+either axiom in the preceding section is sufficient for this.
+
+\begin{lemma}\label{small}
+Every image of $T$ in $K$ is $\mu$-null.
+\end{lemma}
+\begin{proof}
+Write the image as $\{v_t:t\in T\}$. Fix an injection assigning
+distinct positions $q=q(n,m,s,t)\in T$ to $n<m<\omega$ and
+$s,t\in T$, using, for example, binary prefixes and interleaving.
+At this position prescribe the bits of masks $d_n,d_m$ by
+\[
+           d_n(q)=0,\qquad d_m(q)=1+v_s(q)+v_t(q)\pmod 2.
+\]
+Set each unspecified bit to zero. Then $v_s+d_n$ differs from
+$v_t+d_m$ at $q$. The countably many translates of the image by
+the $d_n$ are disjoint and have equal measure.
+\end{proof}
+
+\begin{theorem}\label{auc}
+Suppose every autonomous product of specified marginal-preserving
+block involutions preserves $\mu$. Then $\mu$ is autonomously
+complete.
+\end{theorem}
+\begin{proof}
+Take null events $N_j$ supported on disjoint $P_j\subseteq T$.
+Discard empty supports, whose null events are empty. Alongside
+a source field $x\in K$, provide two auxiliary fields
+$u_t,v_t\in K$ for each physical coordinate $t\in T$. All these
+coordinates fit in one copy of $T$, by
+$T\sqcup(T\times 2\times T)\cong T$. Use the field law under this
+identification. Its fixed-coordinate marginals are the usual ones:
+in two independent copies exchange the indicated coordinates,
+using the permutation symmetry of the split field \cite{greedy}.
+
+There exists $r\in K$ such that the event
+\[
+                     D_r=\{\exists t\in T\ \ v_t=r\}
+\]
+is null in this enlarged field. Indeed, choose $r$ in a separate
+independent copy of $K$. For each fixed enlarged configuration the
+possible $r$ form a null set by Lemma~\ref{small}. Both orders of
+integration are available for this event, giving the assertion for
+almost every $r$. Fix one.
+
+There is an involution $I$ of $K^2$ interchanging
+$K\times\{r\}$ and its complement. The complement injects into
+$K$ by $K^2\cong K$, and $K$ injects into the complement by
+$u\mapsto(u,r+\mathbf1)$. Cantor--Bernstein gives a bijection
+between the two pieces. Use it in one direction and its inverse
+in the other.
+
+Enlarge each physical block $P_j$ to include both auxiliary fields
+at every $t\in P_j$. Leave its source coordinates fixed. If $N_j$
+occurs in the source, apply $I$ to $(u_t,v_t)$ for every $t\in P_j$.
+Otherwise fix its entire enlarged block. This is an involution
+and it preserves its block marginal, since it is the identity
+off the marginal-null pullback of $N_j$. The enlarged blocks are
+disjoint; any remaining coordinates can form an identity block.
+The autonomous pasting hypothesis makes their product $H$ preserve
+the enlarged field law.
+
+Both $D_r$ and $H^{-1}D_r$ are therefore null. If any $N_j$
+occurs outside $D_r$, every $t$ of that nonempty block has
+$v_t\ne r$ before the transformation and $v_t=r$ afterwards.
+Consequently the pullback of $\bigcup_jN_j$ is contained in
+$D_r\cup H^{-1}D_r$. Its source marginal gives
+$\mu(\bigcup_jN_j)=0$. No transversal of the supports was used.
+\end{proof}
+
+\section{First returns and the obstruction to full pasting}
+\begin{theorem}[Generalized Autonomous Substitution]\label{substitution}
+Assume the Pasting Axiom. Let $(A_j)_{j\in J}$ and $(B_j)_{j\in J}$
+be autonomous families with $\mu(A_j)=\mu(B_j)$ for every $j$.
+For every $D\subseteq 2^J$,
+\[
+  \mu\{x:(\mathbf1_{A_j}(x))_{j\in J}\in D\}
+  =\mu\{x:(\mathbf1_{B_j}(x))_{j\in J}\in D\}.
+\]
+\end{theorem}
+\begin{proof}
+Put the two families on separate copies of the field. In each
+trial use both copies, and provide countably many disjoint trial
+slots by $T\times 2\times\omega\cong T$. The two-copy Fubini
+law and coordinate permutation symmetry give each finite list
+of slots its finite product law. The enlarged block for $j$
+contains its $A_j$-support in every first copy and its $B_j$-support
+in every second copy. These blocks are disjoint even when the
+original supports of the two families overlap. Write $a_{j,k}$
+and $b_{j,k}$ for the two outcomes in slot $k$. For each fixed
+$j$ the pairs are identically distributed and independent across
+slots. Their equal success probabilities imply
+\[
+ \mathbb P(a_{j,k}-b_{j,k}=1)=\mathbb P(a_{j,k}-b_{j,k}=-1).
+\]
+The row's first positive return time
+$m_j=\min\{m\ge1:\sum_{k<m}(a_{j,k}-b_{j,k})=0\}$ is finite
+almost surely. If the increments vanish identically this is
+immediate. Otherwise ignoring zero increments gives a recurrent
+symmetric walk. On the event $m_j=m$ reverse the first $m$ whole
+trial slots in the row, fixing the row if there is no return.
+On a return the reversed partial sums are the negatives of the
+original partial sums read backwards. Thus each finite-return
+stratum is invariant under its fixed coordinate permutation.
+Countable additivity proves that the row reversal is a
+marginal-preserving involution.
+
+Their simultaneous reversal is exactly an autonomous product, so
+the new axiom preserves its full law. Theorem~\ref{auc} makes
+all rows return simultaneously almost surely. For $m_j=1$ the
+first two outcomes agree. For $m_j>1$ the first and last increments
+of the excursion have opposite signs and hence
+$b_{j,m_j-1}=a_{j,0}$. The reversed $B$-vector has its original law and equals
+the original $A$-vector almost surely. This proves the formula.
+\end{proof}
+
+Taking $B_j$ to be the heads event of the transversal coin of
+block $j$ gives the fair-experiment substitution principle.
+Taking every $B_j$ empty and testing whether any event succeeds
+recovers autonomous completeness from the null-event case.
+
+\begin{corollary}
+No total Fubini measure on the real-indexed cube satisfies full
+Uniform Pasting.
+\end{corollary}
+\begin{proof}
+Full Uniform Pasting includes autonomous pasting and hence implies
+autonomous completeness by Theorem~\ref{auc}. The greedy subcube
+construction \cite[Theorem 1]{greedy} then gives coherent singleton
+involutions on a fixed countable pool. Each exterior section fixes
+or transposes its bit. Their full pasting sends a conull set into
+its null complement, contradicting Uniform Pasting.
+\end{proof}
+\section{Selecting the comparison product}
+
+The same axiom permits the choice of autonomous product to depend
+on the entire sample.
+
+\begin{lemma}\label{ordinal}
+For any function $a:K\to\theta$ into an ordinal, there is a
+countable $C\subseteq\theta$ such that $\mu(a^{-1}C)=1$.
+\end{lemma}
+\begin{proof}
+Put $\nu=a_*\mu$. The positive point masses form a countable set.
+For each $n\ge1$ there are at most $n$ points of mass at least
+$1/n$, and each such finite set has its ordinal order.
+If the remaining set has positive mass, restrict to its preimage
+and normalize. Two independent draws from the restricted probability
+still satisfy both orders of Fubini, by restriction to a rectangle.
+Let $\beta\le\theta$ be the least ordinal whose initial segment
+$[0,\beta)$ has positive mass under the new law. Restrict there
+and normalize again. Each singleton has mass zero, so every
+$[0,\xi]$ with $\xi<\beta$ has mass zero. For two independent
+draws $u,v$ from this law, integrating $\mathbf1_{\{u<v\}}$
+first in $u$ gives zero, and integrating first in $v$ gives one.
+\end{proof}
+
+\begin{lemma}\label{partial}
+Under the Pasting Axiom, if an injection $g:D\to K$
+satisfies $g(x)=_{\fin}x$ on its domain, then
+$\mu(g[B])=\mu(B)$ for every $B\subseteq D$.
+\end{lemma}
+\begin{proof}
+Keep an independent field $z\in K$ and designate one of its bits
+as a tag. In $K^2$, exchange the tagged copies
+$B\times\{z:z(t)=0\}$ and $g[B]\times\{z:z(t)=1\}$ by applying
+$g$ or $g^{-1}$ and flipping the tag. Fix all other points. This
+involution changes only finitely many physical bits at each input.
+Identify the doubled field with the original cube. The axiom with
+identity comparison preserves its law. The two exchanged sets
+have respective masses $\mu(B)/2$ and $\mu(g[B])/2$.
+\end{proof}
+
+\begin{theorem}\label{wellordered}
+In $M$, let $(H_\alpha)_{\alpha<\theta}$ be a specified
+well-ordered family of autonomous products of marginal-preserving
+block involutions. Let $F:K\to K$ be injective. Suppose that for
+almost every $x$ some $\alpha<\theta$ satisfies
+$F(x)=_{\fin}H_\alpha(x)$. Then $\mu(F[B])=\mu(B)$
+for every $B\subseteq K$, and $F_*\mu=\mu$.
+More generally the same conclusion follows from the Pasting Axiom
+in $\mathsf{ZF}$.
+\end{theorem}
+\begin{proof}
+On the conull set of covered inputs choose the least witnessing
+ordinal. Give the remaining inputs the extra value $\theta$.
+By Lemma~\ref{ordinal}, countably many witness fibers $D_\alpha$
+cover a conull set $D$. On $H_\alpha[D_\alpha]$, the injection
+$F\circ H_\alpha^{-1}$ satisfies Lemma~\ref{partial}.
+Each $H_\alpha$ preserves $\mu$ by autonomous pasting. Hence $F$
+preserves the mass of every subset of each $D_\alpha$. Its images
+of these fibers are disjoint. Countable additivity gives
+$\mu(F[B\cap D])=\mu(B\cap D)$ for every $B$. In particular
+$F[D]$ is conull, so injectivity puts $F[K\setminus D]$ in a
+null set. The image formula follows, and $F[K]$ has measure one.
+\end{proof}
+
+For coherent block maps, it suffices to check the comparison on
+the full mask $J$, using products over the given partition.
+For every mask $A$, restricting each comparison product to $A$
+restricts its disagreement with the pasted map to the blocks in
+$A$. The same conull set of inputs therefore works for every mask.
+Taking a one-element family recovers the original axiom for bijections.
+
+There is also a conditional version. On two independent fields
+let $(y,x)\mapsto(y,F_y(x))$ be an internal map. If for almost
+every $y$ its section meets the hypotheses of
+Theorem~\ref{wellordered}, it preserves the joint law. Indeed,
+apply the theorem in $x$ to each section of an arbitrary event
+and integrate in $y$. The available well-ordered family may
+depend on $y$.
+
+The index order matters. In the greedy example the coherent full
+map $S$ acts on a fixed countably infinite pool $D\subset T$.
+For $s\in2^D$ let $H_s$ translate by $s$ on $D$ and fix every
+other bit. Each $H_s$ is an autonomous product on singleton
+blocks. At every input, $S(x)=H_{s(x)}(x)$ with
+$s(x)=(S(x)+x)|_D$. Yet $S$ sends a conull set into its null
+complement. Thus even exact comparison with a real-indexed
+family of translations can fail if the choice uses the whole input.
+
+\section{Finitely many exceptional blocks}
+
+Here is a weakening stated in the original language of coherent
+pasting. Let $(P_j)_{j\in J}$ partition $T$. Each $S_j$ is an
+involution changing only $P_j$, with a marginal-preserving
+section at every fixed exterior. Write $S_A$ for the map that
+uses the $P_j$-output of $S_j(x)$ for $j\in A$ and keeps the
+other blocks of $x$. Assume $S_AS_B=S_{A\triangle B}$.
+
+\medskip
+\noindent\textbf{Pasting with finitely many exceptional blocks.}
+Suppose there is a well-ordered family $(H_\alpha)_{\alpha<\theta}$
+of autonomous products on this partition such that for almost
+every $x$ there is an $\alpha$ for which
+\[
+  D_\alpha(x)=
+  \{j\in J:(S_Jx)|_{P_j}\ne(H_\alpha x)|_{P_j}\}
+  \quad\hbox{is finite}.
+\]
+Then every $S_A$ preserves $\mu$. The exceptional blocks may have
+arbitrary cardinality. The partition itself need not be well-orderable.
+
+\begin{theorem}
+Pasting with finitely many exceptional blocks holds in $M$.
+\end{theorem}
+\begin{proof}
+First fix one $\alpha$, and write $H=H_\alpha$. Denote its autonomous
+map on block $j$ by $H_j$, extended by the identity elsewhere.
+We claim that every partial injection $g$ moving each point by a
+finite word in the two families $(S_j)$ and $(H_j)$ preserves
+the mass of all subsets of its domain.
+
+To prove the claim, take the tagged doubled field from
+Lemma~\ref{partial}. On each original block use $S_j$ when the
+tag is zero and $H_j$ when it is one. Use the tag flip on its own
+singleton block and leave all other auxiliary coordinates fixed.
+These form one family of block involutions. For each fixed
+exterior, the tag selects a marginal-preserving section on the
+original block. The finite-word orbit theorem of $M$ applies
+to this family. That theorem does not assume coherence
+\cite[finite-word orbit bijections]{uniform}.
+For every subset $B$ of the domain of $g$, exchange the tagged
+copies of $B$ and $g[B]$ just as in Lemma~\ref{partial}.
+Each exchange belongs to a finite-word orbit. Switch the tag as
+needed to apply the letters of a witnessing word in order, then
+set the final tag by a flip if needed. The inverse uses the
+reversed word. Thus the tagged exchange preserves measure, which
+proves the claim.
+
+Fix a mask $A$. On any input $x$ with $D_\alpha(x)$ finite, put
+$L=A\cap D_\alpha(x)$. The two maps agree on the blocks of
+$A\setminus L$. Hence $S_{A\setminus L}x=H_{A\setminus L}x$ and
+\[
+                 S_Ax=S_L\,S_{A\setminus L}x
+                      =S_L\,H_L\,H_Ax .
+\]
+Both $S_L$ and $H_L$ are finite words. Thus $S_A\circ H_A^{-1}$
+on the image of this set of inputs under $H_A$ satisfies the
+claim. Since autonomous pasting preserves the law under $H_A$,
+$S_A$ preserves the mass of each subset of this set of inputs.
+Apply Lemma~\ref{ordinal} to the least successful comparison
+index on the conull covered set, as in Theorem~\ref{wellordered}.
+The corresponding domains partition a conull set, and coherence
+makes $S_A$ an involution, so their images are disjoint. Countable
+additivity gives the conclusion.
+\end{proof}
+
+An identity comparison admits every one-coin involution. A single
+autonomous comparison with no exceptional blocks admits simultaneous
+first-return reversal and yields autonomous completeness by
+Theorem~\ref{auc}. The greedy construction rules out replacing
+finite exceptions by countably many even for a single identity
+comparison. Every disagreement there lies in the same countable pool.
+
+\begin{thebibliography}{9}
+\bibitem{uniform}\href{../prognostics-uniform-pasting-2026-12-04/uniform-pasting.pdf}
+{Uniform coherent pasting: partial results}, finite-word orbit theorem
+and Theorem 7.7.
+\bibitem{greedy}\href{greedy-counterexample.pdf}{A counterexample
+to uniform coherent pasting}, Theorem 1 and the coordinate-splitting
+argument.
+\end{thebibliography}
+\end{document}

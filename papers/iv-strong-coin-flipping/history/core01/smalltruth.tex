@@ -1,0 +1,306 @@
+\section{Computing pure formulas on small experiments}\label{sec:ground}
+
+In this section we work in the choice ground \(V\). Set
+\(\HH=H_{\delta}^V\), where \(\kappa=(2^{\aleph_0})^V\) and \(\delta=(\kappa^+)^V\).
+This is the structure of ground sets of hereditary size at most
+\(\kappa\). It is distinct from the structure \(H\) of
+Theorem~\ref{thm:H}. In \(\HH\) the cardinal \(\kappa\) is
+definable as the least ordinal equipotent with the set of reals.
+Indeed the set and a witnessing bijection both belong to \(\HH\).
+We impose no regularity assumption on \(\kappa\).
+
+Use the pure language, with no probability tests or event
+predicates. A context is a finite list of real and pair variables,
+where a pair belongs to \(2^\kappa\times K^\kappa\). Atoms read
+individual bits and apply a specified board of a pair to a real.
+Allow negation, ground disjunctions and existential quantification
+of the last variable of an extended context. We always interpret
+well-founded ground codes. Board variables can use the first
+board of a pair padded by zeros. A real formula over a specified
+support uses its bits and graphs as constants and quantifies only
+over reals. A code is small if it belongs to \(\HH\).
+Use abstract indices below \(\kappa\) for tags and raw positions
+after renumbering, keeping the two sorts of indices separate.
+
+\subsection{Computations in the ground structure}
+
+\begin{lemma}\label{m:shortclock}
+For a small diagram on \(\kappa\) raw positions, with the
+requisite spares, the canonical law on terms can be computed
+within \(\mathcal H\) provided the declared comparisons
+are given by small pure real formulas on their memories
+and parameters, and the exclusion lists by small lists of
+terms. This computation, including admissibility of such
+data, is first-order over \((\mathcal H,\in)\).
+\end{lemma}
+\begin{proof}
+First shorten the service schedule. For \(\alpha<\delta\)
+put, using ordinal powers,
+\[
+                  t_\alpha=\kappa^{\,\omega^\alpha+1}.
+\]
+
+These ordinals have cardinality \(\kappa\) and cofinality
+\(\operatorname{cf}(\kappa)>\omega\).
+The size follows by induction on the exponent, since the powers
+of \(\omega\) used here have size at most \(\kappa\) and ordinal
+products use Cartesian products of carriers. The last factor
+\(\kappa\) gives the cofinality. To see the strict inequality,
+a countable cover of \(2^\omega\) by sets of size less than
+\(\kappa\) is impossible. Divide the digits into countably
+many infinite columns and in column \(n\) avoid all restrictions
+of members of the \(n\)-th set. This choice is made in \(V\).
+For \(\beta<\alpha\),
+\[
+         t_\beta t_\alpha=t_\alpha
+\]
+by addition of the exponents. Use \(t_\alpha\) as period
+at rank \(\alpha\) and \(t_{\operatorname{ht}(D)}\) as
+horizon, where the height is the supremum of the successor
+ranks. For \(u=t_\alpha(\xi+1)\) and \(\beta<\alpha\)
+the two facts we need are
+\[
+   \operatorname{cf}(u)=\operatorname{cf}(\kappa)>\omega,\qquad
+   \sup_{\nu<u}t_\beta(\nu+1)=t_\beta u=u.
+\]
+They hold at the horizon as well.
+
+Here is why the free law of Lemma~\ref{lem:a3} permits these periods.
+On one axis of its comparison use this schedule and on the
+other an ordinary schedule. For the induction on memory
+height allow either kind of axis, and truncate an axis at
+a service cut above the retained ranks. The horizon and
+each upper cut have uncountable cofinality, so a countable
+term in the history occurs earlier. The lower services
+are cofinal there, so every memory is complete on the
+corresponding request rectangle. This applies also to the
+meet of two rectangles for one tag. Forgetting to the
+memory keeps the physical slots in their cells, so the
+induction on that memory gives the same canonical inclusions
+as in the ordinary comparison. The common representative
+lemma applies to the meet and gives a least request pair
+for each request, piecewise. The bank size calculation
+depends on the number of physical positions present, and
+uses no comparison of the \emph{cardinalities} of two
+periods. Thus reading by strips gives the two one-dimensional
+laws as in the free law. This comparison allows all the
+ordinary widths up to \(\lambda\) in its induction even
+though here we only use the short axis at width \(\kappa\).
+In particular calendars with equal cardinalities of
+successive periods cause no change to the law.
+
+In the short computation itself, every history has at most
+\(\kappa\) slots, by induction using
+\(\kappa^{\aleph_0}=\kappa\) and the size of the schedule.
+A probability algebra of the independent slots can be
+presented by countable Boolean codes modulo null equality.
+The codes, their probabilities, the equivalence relation,
+the algebra and its real names all have small codes. For
+example one may complete the finite cylinder algebra by
+Cauchy sequences in the measure metric. All its countable
+sequences belong to \(\mathcal H\). Joins of families of
+size at most \(\kappa\) are computed as least upper bounds
+in the algebra.
+
+At a service we read the prescribed memory formulas in
+the completed memory on the history. Real quantifiers
+are joins over the real names there. These readings are
+the restrictions of the full ones.
+The test on one memory array with \(\kappa\) spares
+verifies the domain and equivalence requirements on every
+tuple. Invariance under automorphisms fixing the memory
+graphs and parameters is automatic for these formulas.
+
+In detail, realization of a real formula on the large memory
+array commutes with its graph-preserving automorphisms over
+the indicated parameters, by induction. For parameters and
+arguments on the smaller array, transport an additional real
+witness into the latter by a raw permutation, fixing the
+positions of the arguments and those of a proposed nonzero
+lower bound for the difference of the two existential values.
+The induction hypothesis then contradicts that difference.
+Here the larger value restricts to the smaller algebra by
+Lemma~\ref{lem:a1}. All Boolean connectives commute with
+the complete inclusion. This is the induction step justifying
+the quantifier calculation even inside the data of a tag.
+
+For clarity, the service enumerations themselves have
+small codes. On the real names of the history, record the
+Boolean values of eligibility, earlier representation
+and equality of requests. A bit request is either a
+binary argument or a label class together with a digit
+number. Record the slot of each new bit request by an
+ordinal name below the bank size defined exactly on its
+fresh eligible part. Check that on joint domains equality
+of slots holds exactly on equality of bit requests, and
+that the join of the assignments to each slot is one.
+These names and tables have size at most \(\kappa\). The usual fresh enumeration supplies such
+a table. Thus the whole run, including its \(\kappa\)
+or fewer intermediate tables, admits a code in
+\(\mathcal H\). All the checks described are quantifications
+over this structure, including over codes for countable
+sequences. Any successful run gives the canonical law on
+terms by the comparison above. This proves the lemma.
+\end{proof}
+
+\subsection{Descriptions and projections}
+
+A \emph{description} consists of a small closed diagram with the
+data of Lemma~\ref{m:shortclock}, a small raw set \(P\) with
+\(\kappa\) spares beyond the declared parameters, and a finite
+tuple of real and pair names. The names are specified bit by bit
+and graph by graph by small pure real formulas over the support
+\(D,P\). A realization uses the actual graphs and raw bits
+of a copy of the support. Given those, the formulas specify
+hereditarily symmetric names, since their Boolean tables
+respect equality and are fixed by the supporting group.
+Write \(C_s=F_D(P)\) for the algebra of a description \(s\).
+We may use terms modulo equality as its elements.
+An extension \((t,e)\) adds tags or raw positions or tuple
+entries. The injections \(e\) of the old tag and raw indices
+into the new ones are part of the data. They preserve the old
+descriptions, including the exact memories. External coordinates
+of pair variables retain their indices \(i<\kappa\). We get
+a complete embedding \(i_e:C_s\to C_t\) on terms. For a
+realization over an old one the corresponding embeddings
+\(a_s,a_t\) into \(B\) satisfy \(a_t i_e=a_s\).
+
+To realize a diagram, a copied tag must have exactly the
+specified memory and full semantic type, with its actual
+declared raw parameters included amongst those specified.
+The code is allowed to pad the declared support. Enlarging
+a support changes no request on any permitted array because
+the full tables agree, and hence restrict equally there.
+In particular one can describe an existing tag with more raw
+parameters than its original declaration used.
+
+An extension naming an additional variable adds the last
+entry in the context. The elements of \(C_s\) can be taken
+to be equivalence classes of countable terms modulo zero
+symmetric-difference mass in the small calculation. Thus
+the data of an extension and the graph of \(i_e\) are small,
+and the tests for them are first-order over \(\HH\). For
+\(e:s\to t\) put
+\[
+ p_e(a)=\bigwedge\{c\in C_s:a\le i_e(c)\}\qquad(a\in C_t).
+\]
+This is the least such \(c\) by completeness. Equivalently,
+\(p_e(a)\le c\) exactly when \(a\le i_e(c)\). In particular
+\[
+ p_e(i_e(c)\wedge a)=c\wedge p_e(a),
+\]
+by comparing both sides with any upper bound \(d\in C_s\)
+using \(a\le i_e(\neg c\vee d)\). This operation is a Boolean
+projection to upper bounds, distinct from conditional expectation.
+
+\begin{lemma}\label{m:smalltruth}
+Every finite tuple of names of the indicated sorts has a
+description. Any extension of a description can be realized
+over a fixed realization of its old data. For a pure formula
+\(\varphi\) in the tuple variables, its Boolean value at
+a realization is the image of a single \(b_s(\varphi)\in C_s\).
+These values are determined by a fixed recursion over the
+descriptions, using only quantifiers over \(\mathcal H\)
+and references to the code of \(\varphi\) and the preceding
+values.
+\end{lemma}
+\begin{proof}
+First consider a pure real formula over a fixed diagram and
+parameter list. It can be replaced by a small one on that
+diagram. At a disjunction, take an array on the parameters
+and \(\kappa\) further raw positions. There are only
+\(\kappa\) finite tuples of real names there. For each tuple
+keep countably many disjuncts giving the same join, possible
+by ccc. Keep the union of these lists and renumber it.
+Restriction and raw permutation extend the equality to the
+entire experiment. Apply this argument recursively, with
+negation and real quantification unchanged. Every retained
+node has at most \(\kappa\) children, and each occurrence
+is at finite distance from the root. The resulting formula
+has hereditary size at most \(\kappa\).
+
+Theorem~\ref{th:fixed} uses the pure real language directly.
+Its alternating argument matches raw lists and tests graph
+applications without any probability tests. This matters
+here since the general elimination of such tests can introduce
+a pair quantifier. Apply that theorem and the preceding
+reduction first to
+the comparison data over each memory and then to the tuple
+entries over their common support. We may pad the parameter
+lists in this application by \(\kappa\) additional positions
+each, and finally add \(\kappa\) spares beyond all declared
+data. This padding changes neither a tag's memory nor its full
+table.
+Only \(\kappa\) positions are needed altogether. For the
+exclusion lists take terms. This supplies the descriptions.
+Conversely, over an actual copy of a support, assign distinct
+unused original raw positions to the new ones. In dependency
+order realize each new tag by the supply of auxiliary tags
+of its exact type over its prescribed memory. Lemma~\ref{m:shortclock}
+and restriction ensure that the stated tests really give
+admissible types there. For fresh ordinary samples one may
+use unused distinguished tags. Also any further tuple of
+names over the full forcing occurs in some extension of
+the given description, by applying the first argument to
+a larger support and keeping each old description unchanged.
+
+For any realization the Boolean value in question belongs
+to the copy of \(C_s\), by strong support and restriction of
+scalars. We show how to compute it independently of the
+realization. Atomic formulas use the given real descriptions.
+For these calculations take \(\kappa\) temporary spare
+positions beyond \(P\), evaluate the formulas there and
+restrict the resulting scalar back to \(C_s\). This is
+necessary, for instance, if a description uses all of \(P\)
+as parameters. The calculations use Lemma~\ref{m:shortclock}.
+Negation uses complement, and disjunction uses the least
+upper bound in \(C_s\) of the already computed values.
+
+Each bit of a real entry or of the first component of a pair
+is a scalar fixed by the supporting group. A board applied
+to that real gives another such scalar. The weaker restriction
+after Lemma~\ref{lem:a1}, applied using strong support, places
+these readings in \(C_s\), even if their defining formulas
+use all the indices in \(P\). Strong support applies to the
+value of a general pure formula on a fixed tuple for the same
+reason. The readings commute with the group by induction, with
+quantifiers ranging over invariant sets of names.
+
+For an existential quantifier we obtain the rule
+\begin{equation}\label{eq:projection}
+ b_s(\exists v\,\varphi)
+    =\bigvee_{e:s\to t}p_e\bigl(b_t(\varphi)\bigr)
+\end{equation}
+where \(e\) ranges over extensions naming one additional entry
+of the specified sort. Indeed, let \(a_s\) be any realization.
+For \(c\in C_s\) the full existential value is below \(a_s(c)\)
+if and only if \(b_t(\varphi)\le i_e(c)\) for every such \(e\).
+One direction uses the realization of each extension over
+\(a_s\). The other uses the fact that every possible witness occurs
+in some extension. The upper-bound property of \(p_e\) proves
+\eqref{eq:projection} and independence of the realization.
+This calculation uses joins in one algebra only. Even when the
+set of extensions lies outside \(\HH\), the upper-bound test
+is a first-order quantification over the individual extension
+codes in \(\HH\), relative to the preceding values.
+\end{proof}
+
+\begin{corollary}\label{m:prune}
+Every pure ground formula in such a context is equivalent on
+all tuples of names to one of hereditary size at most \(2^\kappa\)
+in \(V\). The calculation of Lemma~\ref{m:smalltruth} for the
+smaller formula, including all its subformulas on all descriptions,
+has the same size bound.
+\end{corollary}
+\begin{proof}
+There are at most \(2^\kappa\) descriptions, since every
+element of \(\HH\) can be coded by a pointed membership
+relation on a subset of \(\kappa\). At a disjunction keep
+countably many disjuncts giving the join for each description
+and take their union. The lemma proves correctness for all
+realizations. Renumber the retained disjuncts at each node.
+Every occurrence lies at finite distance from the root, so
+the resulting tree has size at most \(2^\kappa\), as does the
+table of its values. This bound uses neither constructibility
+nor \(2^\kappa=\kappa^+\).
+\end{proof}

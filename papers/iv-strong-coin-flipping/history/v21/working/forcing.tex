@@ -1,0 +1,172 @@
+\subsection*{Boolean calculations with local power sets}
+
+Here is the forcing fact used to work in a coded ground. In this
+argument \(\ZFC^-\) includes full Separation, Collection and the
+well-ordering principle. All cardinal and rank bounds on names are
+internal to the ground. The assertions about models of axiom
+schemes are understood instance by instance.
+
+\begin{lemma}\label{zc:forcing}
+Let \(C\models\ZFC^-\) and, in \(C\), let \(B\) be a complete
+Boolean algebra, \(\Gamma\) a group of automorphisms of \(B\)
+and \(\mathcal F\) a normal filter of subgroups. For a \(C\)-generic
+filter \(g\) let \(W\) and \(M\) be the interpretations of all
+names and of the hereditarily symmetric names, respectively.
+Then \(W\models\ZFC^-\) and \(M\models\ZF^-\) with Collection.
+Both have the ground ordinals, and \(M\) is transitive relative
+to \(W\).
+
+If \(B\) is ccc, every Boolean has supporting stabilizer and
+\(\mathcal F\) is closed under intersections of at most \(\kappa\)
+members for an infinite cardinal \(\kappa\), then every sequence
+in \(W\) of length at most \(\kappa\) of elements of \(M\) belongs
+to \(M\).
+
+Suppose \(\mu\) is an infinite ground cardinal bounding
+\(|B|\) and \(|\Gamma|\), and \(\Pow^C(\mu)\) exists. For
+\(a\in M\) of size at most \(\mu\) in \(W\), the power set of
+\(a\) exists in \(M\) and has size at most
+\(|\Pow^C(\mu)|^C\) in \(W\). The corresponding assertion for
+\(W\) requires no group bound. Thus a finite sequence of ground
+power sets gives the corresponding local power sets in both
+interpretations.
+\end{lemma}
+
+\begin{proof}
+Within \(C\) each name has a set of subnames, obtained by
+iterating the domain operation through the finite depths and
+taking a union. Well-founded recursion on these sets is available
+by Collection and Separation. This gives atomic Boolean values
+and the action on names. The predicate for hereditary symmetry
+tests the stabilizers throughout this set, including the name
+itself. For a fixed formula, calculate existential values over
+either class of names by taking the join of the subset of \(B\)
+defined by
+\[
+          \exists \sigma\ \bigl(\sigma\text{ in the class}
+                    \ \land\ b=\val{\varphi(\sigma,\vec\tau)}\bigr).
+\]
+The earlier formula value in this definition is given by induction.
+Separation gives the set of values and Collection gives a set
+of witnesses covering the values. No rank level containing all
+candidate names is needed. The atomic calculations give
+substitution of equals by induction on names, and the formula
+calculation preserves it. Equivariance follows by the same
+inductions and normality.
+
+For a possibly externally ill-founded \(C\), use classes of
+names modulo Boolean equality in \(g\), reading membership by
+the atomic value. For each ground family \(A\subseteq B\), the
+conditions below \(\neg\bigvee A\) or below some member of \(A\)
+are dense. Thus a ground join belongs to \(g\) exactly when one
+term does. Induction on the actual formulas gives the truth
+lemma for both interpretations. In particular the members of
+the class of \(\tau\) are represented by entries of its domain
+whose coefficients belong to \(g\). This proves relative
+transitivity and, by the equality recursion, Extensionality.
+All inductions on arbitrary name ranks take place in \(C\).
+
+Here are the axiom checks. Below a condition forcing
+\(\tau\ne\varnothing\), take a subname of least name rank
+whose membership in \(\tau\) is possible there. Strengthen to
+force membership. No entry of that subname can then belong to
+\(\tau\), by minimality. This proves Foundation by density.
+Check names give the empty set and Infinity. Pairing and union
+use the two-entry name and the name obtained by multiplying
+successive coefficients and joining at repetitions. These
+operations commute with the action. Separation intersects the
+old coefficients with the formula values. For Collection take
+for each domain member a set of witnesses covering the
+existential values. Collect these sets in \(C\) and, in the
+symmetric case, close their union under the common stabilizer of
+the inputs. Listing the resulting names with coefficient one
+gives a collecting set. Unwanted entries can be removed by
+Separation. In \(W\) the ground well-order of the domain of a
+name gives a well-order of its value by first occurrences. The
+evaluation map on the domain is represented by the pairs of
+each checked index with its entry. Ground ordinal well-orders
+remain well-orders, by the ordinal recursion for check names.
+Conversely induction in \(C\) bounds the forced rank of each
+name's value by its checked name rank. Any ordinal it names
+therefore belongs to a checked ordinal and is a ground ordinal
+by the join test.
+
+For the sequence assertion let \(\dot f\) be a full name of the
+given sequence. For each ground index \(i\), form the join of
+conditions on which \(\dot f(\check i)\) equals some hereditarily
+symmetric name. Below the join take a maximal antichain of
+such conditions, by scanning a well-order of \(B\). Collect
+witnesses and choose one on each piece. Mix the names on that
+antichain, with the empty name elsewhere. The antichain is
+countable. The mixed name is hereditarily symmetric since we
+can fix all the chosen names and the Boolean pieces. The same
+holds for the entire sequence by closure of \(\mathcal F\).
+Each join belongs to \(g\) by hypothesis, so the sequence is
+correct at every index.
+
+For the power set assertion choose a hereditarily symmetric
+name \(\tau\) of \(a\). There is \(p\in g\) and a full name
+\(\dot f\) such that \(p\) forces its domain to be \(\check\mu\)
+and its range to cover \(\tau\). Allow an extra dummy entry for
+the empty set. In \(C\), for each \(\xi<\mu\) and positive
+\(q\le p\) for which this is possible, choose \(0<r\le q\)
+and \(\sigma\in\operatorname{dom}\tau\) with
+\[
+          r\le \tau(\sigma)\wedge
+                      \val{\dot f(\check\xi)=\sigma}.
+\]
+These choices are dense witnesses wherever the corresponding
+value is in \(\tau\). Restrict \(\tau\) to the orbit of the
+chosen entries under its own stabilizer, leaving the old
+coefficients. The restricted name \(\tau_0\) is hereditarily
+symmetric, its domain has size at most \(\mu\), and it equals
+\(\tau\) below \(p\). The orbit may move \(p\), which causes
+no problem since all entries were already in the name.
+
+On this domain collect every hereditarily symmetric coefficient
+table bounded by \(\tau_0\). These tables form a set by coding
+their graphs in \(\Pow^C(\mu)\). Listing all of them with
+coefficient one gives a name fixed by the stabilizer of
+\(\tau_0\). For any hereditarily symmetric \(\eta\) the table
+\[
+         \sigma\longmapsto
+              \tau_0(\sigma)\wedge\val{\sigma\in\eta}
+\]
+has the common support and reads the intersection with
+\(\eta\). Thus the list gives exactly the required power set.
+Counting its domain in the ground gives the stated bound in
+\(W\). The full calculation uses the trivial group.
+\end{proof}
+
+In particular, whenever \(\Pow(\kappa)\) is available,
+the sets of hereditary size at most \(\kappa\) form a set.
+Collapse all well-founded extensional relations with marked point
+on subsets of \(\kappa\), using Replacement on this set of codes.
+For \(H\) in the symmetric interpretation use \(T\) as carrier
+instead and code the relations using \(T\times T\into T\).
+This calculation does not use a rank segment \(V_\alpha\).
+
+One may also thin names hereditarily. If \(p\) forces that
+\(\operatorname{tc}(\{\tau\})\) has size at most \(\mu\), use
+the same selection, with the enumerating name now covering
+that transitive closure. If a single enumeration has not been
+chosen, first take a maximal antichain below \(p\) deciding
+witnessing names and mix in the full calculus. This does not
+require the enumeration to be symmetric. Induct in \(C\) on
+name rank. Below each chosen \(r\) the same hereditary bound
+holds for \(\sigma\), so replace it by a name of no larger
+rank equal to it below \(r\), with at most \(\mu\) subnames
+including itself. Give the replacement coefficient \(r\).
+Close these weighted entries under the stabilizer of \(\tau\)
+and join coefficients at repetitions. Every added entry implies
+membership in \(\tau\) on its own piece by equivariance.
+Density still gives equality below \(p\). Collection and Choice
+suffice to choose the replacements, and the union of the sets
+of subnames has size at most \(\mu\). If the coefficients also
+have a common transitive envelope of size \(\mu\), the name as
+an ordinary set has hereditary size at most \(\mu\).
+For the full extension by a subalgebra of size at most \(\kappa\),
+renumber its carrier by an ordinal at most \(\kappa\). Taking
+\(\mu=\kappa\) gives ground names of hereditary size at most
+\(\kappa\) for all members of the intermediate
+\(H_{\kappa^+}\).

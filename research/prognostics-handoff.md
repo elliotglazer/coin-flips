@@ -1,0 +1,10 @@
+# Earlier arguments on coin flipping
+
+This is an editorial guide to the December mathematics used in Papers II–IV. The [source inventory](series/ORIGINS.tsv) records the files in the public selection. The [release guide](series/README.md) gives the scope of each paper and a list of omissions.
+
+* The [spreadability attempt](../work/spreadability-attempt-2026-12-02.txt) and [null-reflection reduction](../outputs/prognostics-spreadability-2026-12-01/null-reflection-reduction.tex) analyze how the zero class behaves under a change of sites. The [later review notes](prognostics-review-notes.md) are a labeled reconstruction. The full-domain theorem uses the hypotheses of [Paper II](../papers/ii-full-domain/PROJECT.md). The trichotomy question in that reconstruction has different hypotheses.
+* Compare the [initial group calculation](../notes/weak-partition-and-circle-measure.tex) with [binary expansion](orderable-images/binary-expansion-and-rotations.tex) and the resulting [volume proof](../papers/ii-full-domain/volume.tex).
+* The [substitution drafts](prognostics-revisions/README.md) led to the [generalized substitution argument](orderable-images/generalized-autonomous-substitution.tex). The [turn to arbitrary experiments](../papers/iii-autonomous-completeness/RESEARCH.md) keeps the supports explicit.
+* The [classifier drafts](classifiers/) include failed and revised arguments. Compare the December [consistency manuscript](../papers/fubini-consistency-20261222/fubini-consistency.tex), [universal statement](orderable-images/a-universal-sentence-for-the-real-classifier-model.tex) and [bounded Zermelo study](canonical-n/vp-symmetric/scfa-bounded-zermelo-and-local-collection.md) with the actual transfer in [Paper IV](../papers/iv-strong-coin-flipping/bounded.tex).
+
+The earlier studies retain their historical assumptions. Assertions using a canonical model, full grounds or capture should be read with the conditional statements in [Part IV](../papers/iv-strong-coin-flipping/PROJECT.md).

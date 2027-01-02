@@ -1,0 +1,235 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.1in,headheight=14pt]{geometry}
+\usepackage{mathtools,amssymb,amsthm,xcolor}
+\definecolor{links}{HTML}{155275}
+\usepackage[hypertexnames=false,colorlinks,allcolors=links]{hyperref}
+\hypersetup{pdftitle={An ideal for continuum many unopened boxes}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\I}{\mathcal I}
+\newcommand{\W}{\mathcal W}
+\newcommand{\wo}{\mathrm{wo}}
+\newcommand{\res}{\mathord{\upharpoonright}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\IV}{\textup{IV}}
+\newcommand{\CC}{\textup{CC}}
+\title{An ideal for continuum many unopened boxes}
+\date{Research note, 1 January 2027}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+In the countably closed model constructed from CH and a Ramsey
+limit of Woodin cardinals, all winning events for the box game
+belong to a single proper ideal. The ideal is closed under unions
+indexed by any set admitting choice on pairs. No bound on the
+size of the index set is needed. The proof transfers an assertion
+about arbitrary families before descent to the original universe.
+\end{abstract}
+\maketitle
+
+Write $T=2^\omega$, $K=2^T$ and let $\W$ consist of the
+well-orderable subsets of $T$. Identify a board with its set of
+ones and add boards modulo two. For an event $E\subseteq K$ set
+\[
+ E^{\wo}=\{x\in K:\exists y\in E\ (x\triangle y\in\W)\}.
+\]
+Call $L$ \emph{oriented} if there is a function choosing an
+element of every two-element subset of $L$. Every linearly
+orderable set is oriented. We refer to the two sources below
+as \IV\ and \CC.
+
+\begin{theorem}\label{ideal}
+Assume CH and a Ramsey limit of Woodin cardinals. The
+countably closed inner model $D$ of \CC, Theorem~1.1, can be
+chosen so that the following holds in $D$. With $v$ the
+prescribed probability of \IV, equation~(13), put
+\[
+              \I=\{E\subseteq K:v(E^{\wo})=0\}.
+\]
+This is a proper translation-invariant ideal containing all
+singletons and closed under unions indexed by any oriented
+set. It is the largest translation-invariant ideal contained in
+the $v$-null ideal and closed under unions indexed by linearly orderable sets.
+Every winning event in the game of guessing continuum many
+unopened boxes belongs to $\I$.
+\end{theorem}
+
+The ordinary null ideal would fail. Prescribe the bits on a
+fixed countably infinite set $W$ in every possible way. Each
+cylinder has probability zero, but these cylinders cover $K$,
+and their index set $2^W$ is linearly orderable.
+
+\section*{The transfer to the class}
+
+Let $p\in 2^W$ with $W\in\W$. Write $x[p]$ for $x$ overwritten
+by $p$ on $W$, and $E[p]=\{x:x[p]\in E\}$.
+
+\begin{lemma}\label{transfer}
+Let $S$ be the real-classifier model of \CC, Lemma~2.3.
+Suppose $P\in S$ is a transitive model of ZF with the same
+reals and boards as $S$, satisfying dependent choice for
+relations on subsets of $K$. Then in $P$, for every oriented
+$L$ and family $(E_i:i\in L)$ of events,
+\begin{equation}\label{union}
+   \bigl(\forall i\in L\ \forall W\in\W\ \forall p\in 2^W
+                 \quad v(E_i[p])=0\bigr)
+   \ \Longrightarrow\
+      v\left(\left(\bigcup_{i\in L} E_i\right)^{\wo}\right)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \IV, Theorem~17.4 in $S$. This is the full classifier
+result. The three-sort consequence in \IV, Theorem~23.1(e)
+only states the result for indices embeddable in $K$.
+
+First $v^P(E)=v^S(E)$ for every event $E\in P$.
+By \IV, Lemma~12.3, take a correct computation record in $P$.
+The verification of this record quantifies only over the
+integers, reals and boards once the record is given. It therefore
+passes unchanged to $S$. With that record the rational tests in
+\IV, equation~(13), have the same absoluteness. By uniqueness of
+the computation and \IV, Theorem~10.1, these values are precisely
+the distinguished classifier probabilities in $S$.
+
+A wellordering on a subset of $T$ is coded by a board, by
+interleaving pairs of reals. All subsets tested for least
+elements are shared. Hence $\W$ is the same in the two models,
+as are the partial assignments $p$. Overwriting, saturation and
+the union of a given family are absolute. A supplied orientation
+in $P$ is still an orientation in $S$. Thus the hypothesis
+of \eqref{union} holds in $S$ for the given family. Apply the
+classifier result there and read the conclusion back in $P$.
+\end{proof}
+
+Apply Lemma~\ref{transfer} to $P=D_\Theta(B)$ of \CC, \S7,
+where $\Theta$ here denotes the auxiliary height.
+Immediately after Lemma~7.1 one has $P\in S$ and
+$\Pow(T)^P=B=\Pow(T)^S$. The hypothesis on dependent choice
+follows from \CC, \S8. In \CC, \S9 the diagram factors
+$Y_\alpha$ are elementary in $P$. Hence they all satisfy
+\eqref{union}, universally closed over the set $L$, its
+orientation and the family. This is one first-order assertion
+with the prescription for $v$ substituted.
+
+Include this assertion among the requirements on the factors
+in \CC, Definition~2.2, when choosing the name of the diagram.
+The construction of Proposition~2.4 just verified the extra
+requirement. The collapse and forcing reduction of \CC, \S10
+preserve the assertion by set satisfaction, exactly as for the
+internal choice bound. Elementary direct limits and the final
+elementary union give \eqref{union} in $D$. This argument does
+not require a code for $L$ by a set of boards.
+
+\section*{The ideal and the game}
+
+\begin{proof}[Proof of Theorem~\ref{ideal}]
+Work in $D$ from now on. Taking a one-element family in
+\eqref{union} and using $E[p]\subseteq E^{\wo}$ gives
+\[
+ E\in\I\quad\Longleftrightarrow\quad
+          v(E[p])=0\quad(W\in\W,\ p\in 2^W).
+\]
+Now \eqref{union} gives the desired closure. Downward closure
+and properness are immediate, and saturation commutes with
+translation. Every singleton satisfies the test, since outside
+$W$ arbitrarily many distinct fair bits remain. Here we use
+the fact that $T$ is not well-orderable, and the fair finite
+marginals and translation invariance from \IV.
+
+To see maximality, put $h(T)$ equal to the least ordinal not
+injecting into $T$. Order $\bigcup_{\alpha<h(T)}T^\alpha$ by
+length and then lexicographically. This is a linear order, and
+the ranges of its elements exhaust $\W$. In any competing
+ideal containing $E$ the union
+\[
+         E^{\wo}=\bigcup_{\alpha<h(T),\,s\in T^\alpha}
+                     (E+\mathbf1_{\operatorname{ran}s})
+\]
+must belong to the ideal, hence must be null. Thus $E\in\I$.
+
+A strategy may inspect sets of sites in successive rounds,
+using the entire previous history, until it stops. At the end
+it designates unopened sites $U(x)$ with predicted bits $q(x)$.
+Changing bits only on $U(x)$ leaves $U$ and $q$ unchanged,
+by induction through the stopping stage. Let $E$ consist of the
+boards with $|U(x)|=|T|$ on which the disagreement bit is constant.
+This includes winning by guessing all designated bits, and for
+$q=0$ it gives the monochromatic version of the game.
+
+Fix $W,p$ as above. From each $x\in E[p]$ draw an edge to
+$x+\mathbf1_{\{t\}}$ for every $t\in U(x[p])\setminus W$.
+Every source has infinite outdegree. Each target $y$ has at
+most one predecessor. Indeed, on $y[p]$ the predictions and
+designated sites are unchanged, and the unique dissenting
+disagreement bit identifies $t$. The finite-change transport
+identity of \IV, Theorem~23.1(c), therefore gives, for every
+positive integer $n$,
+\[
+   n\,v(E[p])\le\int\deg^+\,dv=\int\deg^-\,dv\le1.
+\]
+Thus $E\in\I$. This is the argument of \IV, Lemma~17.3.
+\end{proof}
+
+\section*{Consequences for strategies and ordered images}
+
+\begin{corollary}
+For any fixed oriented family of strategies in $D$, outside a
+single event in $\I$ the following holds for every strategy in
+the family, even after any well-orderable change of the board.
+If continuum many sites are designated, continuum many predictions
+are correct and continuum many are incorrect.
+\end{corollary}
+\begin{proof}
+Take the saturation of the union of the exceptional events.
+It still belongs to $\I$ by idempotence. A well-orderable class
+of correct or of incorrect guesses could be flipped to obtain
+an exception without changing the predictions. The two changes
+together have well-orderable support. Every subset of $T$ that
+is not well-orderable has size $|T|$ by the size dichotomy of
+\IV, Theorem~23.1(b).
+\end{proof}
+
+\begin{corollary}
+In $D$ the range of any map from an oriented set to $K$ belongs
+to $\I$. In particular no linearly orderable set maps onto $K$,
+and the surjective Kinna--Wagner principle $\mathsf{KWP}_1^*$
+fails.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{ideal} to the family of singletons of the
+values of the map. For any ordinal $\eta$, every subset of
+$\Pow(\eta)$ is linearly orderable by comparing distinct sets at
+their least point of disagreement. Thus no partial map from
+$\Pow(\eta)$ can have range $K$.
+\end{proof}
+
+Without the index restriction the conclusion is false. For each
+board $y$ take the strategy which guesses $y$ everywhere without
+opening a box. These winning events cover $K$. For the
+monochromatic game instead index by all continuum-sized
+$U\subseteq T$ and open just $T\setminus U$. Every board has a
+continuum-sized color class, since $T$ is not well-orderable
+and the size dichotomy applies.
+
+The closure assertion is internal to $D$. In the ambient choice
+universe even the singletons can be wellordered to cover all
+boards of $D$. The proof for arbitrarily large oriented families
+uses the particular construction of $D$. It leaves open whether
+the same conclusion follows from the strong coin flipping axiom
+alone.
+
+\begin{thebibliography}{CC}
+\bibitem[IV]{IV}
+\textit{Strong coin flipping and its consistency},
+fourth paper in the series on prognostics, version 1.0.0, 1 January 2027.
+\bibitem[CC]{CC}
+\textit{Strong coin flipping and dependent choice in a countably closed
+inner model}, research draft, 1 January 2027.
+\end{thebibliography}
+\end{document}

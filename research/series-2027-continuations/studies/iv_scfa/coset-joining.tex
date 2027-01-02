@@ -1,0 +1,194 @@
+\subsection{A probability with no old restriction}
+\label{cs:joining}
+
+The dependence on the list in Theorem~\ref{cs:stabilization}
+is necessary even for probabilities commuting with themselves.
+We identify a board with a field of streams \(y:T\to T\)
+by a fixed ground coding. A well-orderable set of stream
+sites uses only a well-orderable set of bit sites.
+
+\begin{theorem}\label{cs:newlaw}
+In \(M^+\) there is a probability \(\beta\) on all subsets
+of \(K\) with the following properties.
+\begin{enumerate}
+\item It is closed under well-ordered null unions and
+commutes both with itself and with \(\mu^+\).
+\item It agrees with \(\mu^+\) on all unions of
+\(\sim\)-classes. On each fixed well-orderable set of sites
+its marginal is prescribed and independent of the entire
+complement in both integration orders.
+\item It is singular to \(\mu^+\), and its restriction
+to \(\mathcal P(K)^M\) does not belong to \(M\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix a ground set \(L_*\subseteq I\) of size \(\delta\).
+Read \(g_i\) as the pair of stream fields
+\((h_i(t),b_i(t))_{t\in T}\) by disjoint ground coordinates.
+With Boolean value one each \(h_i\) is injective and their
+ranges for different \(i\) are disjoint.
+Indeed for two independent prescribed stream fields the
+first range misses any fixed stream almost surely by
+autonomous completeness. Hence it is \(\tau\)-null
+almost surely by interchange. Freeze the first field and
+apply autonomous completeness again to the second.
+For a single field apply this to the two halves given by
+each digit of \(t\). The fresh identities for one and two
+ordinary samples give the claims for each ground index
+or pair, hence simultaneously with Boolean certainty.
+
+For \(J\in\mathcal J_*=[L_*]^{\le\kappa}\cap V\)
+let \(m_J\) in \(M\) be the law of the following output.
+Draw \(t\sim\tau\) and \(y\sim\mu\) independently,
+and in \(y\) replace
+\begin{equation}\label{cs:plant}
+              y(h_i(t))\ \longleftarrow\ b_i(t)
+                            \qquad(i\in J).
+\end{equation}
+Use the original board if two requested sites coincide.
+The law depends only on \(q_J=(p(g_i):i\in J)\), since
+changing representatives changes the recipe only for a
+\(\tau\)-null set of \(t\)'s. Indeed each row exception is
+\(\tau\)-null, and closure under well-ordered null unions
+suffices even without simultaneous enumerations.
+For arbitrary coset tuples admitting representatives, use
+this same prescription with its collision convention.
+For tuples without joint representatives use \(\mu\).
+This defines an old function of the tuple.
+
+Each \(m_J\) is an old image of \(\mu\), by packing its two
+inputs. By Theorem~\ref{cs:extendible} and
+Corollary~\ref{cs:products}, its extension \(m_J^+\)
+uses the same rule with \(\mu^+\), and commutes with
+itself and \(\mu^+\). The list of all these extended
+probabilities in the ground order of \(\mathcal J_*\)
+is in \(M^+\), by \eqref{cs:cosets} and uniqueness.
+This step uses only the cosets, with individual short lists
+of representatives available for the verification.
+
+\paragraph{Invisibility of added coordinates.}
+For any \(E\subseteq K\) with support \(H(D,P,L)\) in
+\(M^+\) and \(J\in\mathcal J_*\) containing \(D\cap L_*\),
+we claim
+\begin{equation}\label{cs:stable}
+        m_{J\cup H}^+(E)=m_J^+(E)
+   \qquad(H\in\mathcal J_*,\ H\cap J=\varnothing).
+\end{equation}
+Enlarge the long list to include \(L_*\), and put \(J\)
+in the ordinary support. Denote the resulting ordinary
+data by \(d\) and remove the ordinary indices from the
+long list as usual. In particular \(H\) is disjoint from
+the ordinary data.
+
+Both sides of \eqref{cs:stable} can be computed on
+the same old set \(B_H(E)\), using the notation of
+Theorem~\ref{cs:extendible} relative to \(d\).
+Indeed \(d_H\) supports both old laws, and this set
+is the old test obtained with \(d_H\) as ordinary data.
+By \eqref{cs:oldfix} and the local orbit argument there
+is an old \(d\)-supported family \(A(z)\), \(z\in Z^H\),
+with \(A(q_H)=B_H(E)\) in Boolean certainty.
+
+In \(M\) replace the additional \(H\)-list of cosets by
+a random \(z\sim\chi_H\) from \eqref{cs:blockfreq}.
+Write \(m_{J,z}\) for the old law with these extra cosets
+in \eqref{cs:plant}. For every old family \(A(z)\),
+\[
+     \int m_{J,z}(A(z))\,d\chi_H(z)
+                   =\int m_J(A(z))\,d\chi_H(z).
+\]
+To see this, generate the extra fields as disjoint rows
+of a single new prescribed matrix and use these actual
+representatives. Move the independent stream \(t\) to the
+outside. For fixed \(t\), all the newly read streams
+\((h_i(t),b_i(t))_{i\in H}\) occupy a fixed well-orderable
+set of sites, and \(z\) is a function of the exterior,
+by filling these sites with zeros. The read streams have
+their full prescribed law independently of that exterior.
+Almost surely the new addresses are distinct and avoid
+the old ones, by well-ordered null closure.
+Fix the addresses. The new independent streams \(b_i(t)\)
+then simply refill a fixed set of slots of the original
+\(y\) with its prescribed marginal. The result before the
+\(J\)-replacements still has law \(\mu\), as required.
+Here all splittings, including at possibly uncountable
+well-orderable sets, are the full prescribed section
+identities.
+
+Restricting the family to any event of \(z\), with empty
+sets elsewhere, gives equality of the integrands
+\(\chi_H\)-almost surely. For the family above the exceptional
+event is supported by \(d\). Thus \eqref{cs:blockfreq}
+gives equality at the actual \(q_H\) with Boolean certainty,
+proving \eqref{cs:stable}.
+
+\paragraph{Taking eventual values.}
+In \(M^+\) define \(\beta(E)\) as the eventual value of
+\(m_J^+(E)\) under inclusion of \(J\in\mathcal J_*\).
+Equation~\eqref{cs:stable} gives existence. The same bound
+works on a whole ordinal list of events and its union by
+using one common support. Hence \(\beta\) is countably
+additive and closed under well-ordered null unions.
+The same simultaneous agreement holds for the integrals
+of any ordinal list of bounded real functions, by including
+all their rational cuts.
+
+For a joint test \(R\) put \(f_J(x)=m_J^+(R_x)\)
+and \(f(x)=\beta(R_x)\).
+For any probability \(\rho\) closed under well-ordered
+null unions, \(f_J=f\) \(\rho\)-almost surely for all
+sufficiently large \(J\).
+Indeed the sets where agreement holds at every larger
+index increase to the entire space, so the first-index
+argument of Theorem~\ref{cs:stabilization} applies.
+Taking \(\rho=\beta\), and using simultaneous agreement
+on the list \(f_J\), gives eventually
+\[
+             \int f\,d\beta
+                =\int f_J\,d\beta
+                =\int f_J\,dm_J^+.
+\]
+The same applies in reverse order, proving self-commutation.
+For \(\rho=\mu^+\) the first equality with \(\rho\)
+as the outer law and the eventual agreement on the
+opposite section integral prove commutation with \(\mu^+\).
+
+Every rule \eqref{cs:plant} changes only a well-orderable
+set, so the quotient assertion follows. For any fixed
+well-orderable set of stream sites the rule almost surely
+misses all of them, by injectivity of the \(h_i\)'s,
+nullity of well-orderable sets under \(\tau\), and
+well-ordered null closure. Thus for \(m_J^+\) the original
+bits on any such fixed set are independent of the entire
+modified exterior in both orders, by the prescribed
+splittings and interchange with \(t\).
+The argument for commutation just given passes the two
+section identities to \(\beta\), using the fixed
+prescribed marginal as \(\rho\).
+
+\paragraph{Separating the old tests.}
+For each individual ground \(i\in I\) use the old event
+\[
+        N_i=\{y:\exists t\in T\quad y(h_i(t))=b_i(t)\}.
+\]
+It is \(\mu\)-null by autonomous completeness on the
+pairwise disjoint stream blocks at the sites \(h_i(t)\).
+For \(i\in L_*\) it has \(\beta\)-mass one, by taking
+\(i\in J\). For \(i\notin L_*\) it has \(\beta\)-mass
+zero, since every replacement avoids the entire range
+of \(h_i\). This gives singularity.
+
+If the restriction to the old events were old on any
+positive piece, take an ordinary support for that
+restriction and the piece. Exchange a fresh index in
+\(L_*\) with a fresh one outside, fixing that support.
+This exchanges the two old tests whose required masses
+on the piece are one and zero, a contradiction.
+No list of their individual representatives in \(M^+\)
+was used.
+\end{proof}
+
+In particular \(\beta\) cannot be translation invariant.
+Indeed averaging a translation against \(\mu^+\) and
+interchanging would then give \(\beta=\mu^+\).

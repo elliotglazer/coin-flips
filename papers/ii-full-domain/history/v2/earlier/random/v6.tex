@@ -1,0 +1,401 @@
+\subsection{An example on any infinite well-ordered cardinal}\label{re:example}
+
+In a choice model let $m_\theta$ be fair product probability on
+the Baire sets of $2^\theta$ and $\mathbb B_\theta$ its measure
+algebra. We use the usual product on the finite two-point
+factors \cite[254F, 254J]{re:Fremlin}. Completing the measure
+gives the same algebra. Every class has a Baire representative,
+and finite unions of cylinders are dense in the measure metric.
+This metric is complete, since a Cauchy sequence has a subsequence
+with summable successive errors and its lower limit represents
+the limit. Arbitrary joins reduce to countable joins by taking
+finite subunions approaching the supremum of their measures.
+Forcing uses the nonzero elements, ordered by inclusion
+modulo null sets. Adding $\theta$ random reals for an infinite
+cardinal $\theta$ means using this single algebra, by a bijection
+between $\theta\times\omega$ and $\theta$.
+
+\begin{theorem}\label{re:model}
+Let $\kappa$ be an infinite cardinal of $L$. Put
+$\lambda=(\kappa^+)^L$ and add $\lambda$ random reals over $L$.
+In the full extension $W=L[G]$ put
+\[
+                  A=\Pow(\kappa)^W,\qquad M=L(A).
+\]
+Then $M$ satisfies $\ZF+\mathsf{DC}_{<\kappa^+}$. In $M$ every
+infinite ordinal $\eta<\kappa^+$ carries a unique Fubini measure.
+In fact there is exactly one total probability on $2^\eta$ that
+extends fair product probability on Baire sets and whose null
+ideal is closed under well-ordered unions. Its null sets are
+exactly the subsets of well-ordered unions of Baire null sets.
+\end{theorem}
+
+The key observation is that the error in a Baire representation
+of an event can be covered by a well-ordered family of Baire null
+sets. The well-order may depend on the event. This will give
+uniqueness by Lemma~\ref{law:ordinal}. We also have to see why the
+representations define a law \emph{inside} $M$.
+
+\smallskip\noindent\emph{Codes and parameters.}
+We use the constructible hierarchy over the transitive closure of
+$\{A\}$ and the Boolean forcing theorem
+\cite[(13.24), Theorems 14.29 and 14.34]{re:Jech}.
+A Baire code is a well-founded tree on finite sequences of
+natural numbers, with finite coordinate cylinders at the leaves
+and complements and countable unions at the internal nodes.
+It is always interpreted on the current cube, including all new
+points. Its probability is absolute. Indeed compute probabilities
+of finite Boolean combinations of subcodes recursively, replacing
+each countable union by increasing finite approximations. The
+finite multiset of ranks decreases at each recursive call.
+Equivalently, order the ranks in decreasing order, counting
+repetitions, and compare the resulting lists lexicographically.
+
+Disjoint positive Booleans form at most a countable family.
+By the countable chain condition $L$ and $W$ have the same
+cardinals, hence so does the intervening $\ZF$ model $M$.
+Identify a binary point with its set of ones. Every member of
+$A$ belongs to a coordinate extension on at most $\kappa$ ground
+coordinates, by taking the countable supports of representatives
+of its $\kappa$ digit values. For any array of $\kappa$
+such points use the digit values of a single name for the array.
+Each member of $M$ is definable in $W$ from $A$,
+ordinals and finitely many members of $A$. Indeed, recursively
+substitute definitions of the finitely many earlier parameters at
+each successor stage of the hierarchy. A finite record of formulas
+and stage indices suffices, using satisfaction only on sets.
+These records can be evaluated in $M$ as well.
+
+It follows that every $\kappa$-sequence in $W$ of members of $M$
+belongs to $M$. Choose records in $W$. All their ordinal entries
+are covered by a single set of size at most $\kappa$ in $L$, by
+countable antichains deciding each entry. An enumeration of that
+set in $L$ permits the whole array of records, including the
+subsets of $\kappa$, to be coded by a single member of $A$.
+Decode in $M$. This closure extends to every length below
+$\kappa^+$ by reindexing. Follow a serial rule in $W$ for any
+such length. Each partial history lies in $M$, where seriality
+supplies a next move. The final sequence also lies in $M$.
+
+\smallskip\noindent\emph{Random points and the remaining forcing.}
+Call a binary point \emph{random} over a choice model if it
+avoids every null Baire code of that model. This is equivalent
+to genericity for its measure algebra. Indeed, membership in
+any coded set of the ground has its class as Boolean value,
+by induction on codes. Conversely, avoidance makes membership
+independent of the representative.
+The resulting filter meets every ground maximal antichain since
+each such antichain is countable. The point and the filter thus
+determine each other.
+A pair of points is random for the joint product precisely when
+the first is random and the second is random over the extension
+by the first. This is the coordinate form of iterated random forcing
+\cite[551Q, 552P]{re:Fremlin}. Here 552P applies 551Q with the
+completed first cube, reindexing both infinite blocks by their
+cardinals. To see the identification on Baire codes, send a
+joint Baire set to the name for its section at the first point.
+The kernel is the product null ideal by ordinary Fubini. Every
+name for a Boolean on the second block has such a representation.
+Approximate it in measure within $2^{-n}$ by finite cylinder
+unions. Each such name is a countable mixture by the chain
+condition, giving a joint Baire set. The lower limit of these
+sets works by summability of the errors in the second block.
+The identification takes each coordinate to the corresponding
+generic bit.
+
+\begin{lemma}\label{re:tail}
+If $g\in (2^\kappa)^W$ is random over $L$, then $W$
+is a $\mathbb B_\lambda$-generic extension of $L[g]$, with the
+algebra computed in $L[g]$.
+\end{lemma}
+\begin{proof}
+Write $g$ as the value of a name read by a ground map
+$f:2^\lambda\to 2^\kappa$ with Baire digits, using at most
+$\kappa$ coordinates altogether. Take a condition $p$ in the
+actual generic filter forcing that the name avoids all ground
+null codes. Work now in $L$. Under normalized probability on $p$
+the law $\rho$ of $f$ is absolutely continuous with respect to
+$m_\kappa$, since every null code has null preimage on $p$.
+Write $d=\dd\rho/\dd m_\kappa$ and $r=\{0<d<\infty\}$, using
+the Radon--Nikodym theorem \cite[232F]{re:Fremlin}. Take a
+Baire version of the density, replacing completion-measurable
+level sets by Baire representatives at rational cuts if needed.
+Reweight normalized probability on $p$ by
+\[
+                     \frac{1}{m_\kappa(r)\,d(f)}
+\]
+on $f^{-1}r$, which has full measure there. This changes no
+null sets and gives $f$ normalized product law on $r$.
+Thus inverse image embeds the measure algebra below $r$
+isometrically into the reweighted algebra below $p$. Indeed for
+any Baire $C$ the new mass of $f^{-1}C$ is
+$m_\kappa(C\cap r)/m_\kappa(r)$ by integration against $\rho$.
+
+Adjoin $\lambda$ independent bits on the source, leaving the
+map on the first block fixed. We extend the map to an isomorphism
+between the entire enlarged source and target by back and forth on
+the coordinates for $\lambda$ stages, taking metric closures at
+limits. To extend a current isomorphism of closed subalgebras by
+one event $b$, take the conditional probability of $b$ on its
+side. This is the density of $a\mapsto m(a\cap b)$ relative to
+the current subalgebra's probability $m$, applying
+\cite[232F]{re:Fremlin} on the $\sigma$-algebra of representatives
+of that subalgebra. Its density takes values in $[0,1]$ almost
+everywhere. Transport its dyadic simple approximations through
+the isomorphism. Their increasing limit is a function $u$
+on the other subalgebra, up to null sets.
+There take the event that an independent uniform variable is below
+$u$. Its intersections with all old events have exactly the
+required measures. Each new Boolean is the union of an old
+event cut by the added event and another old event cut by its
+complement. This extends the isometry to the Boolean
+algebras generated by the respective extra events and hence to
+their closures. For the reverse step interchange the two sides.
+
+An independent uniform variable is always available from countably
+many unused bits. The initial supports, including $p$, $f$ and
+the change of density, use at most $\kappa$ bits. Each subsequent
+step adds only countably many, and the algebra on a fixed set of
+bits is metrically closed. Thus fewer than $\lambda$ bits are used
+at any proper stage. At the end the coordinates generate both
+algebras, since the new measure below $p$ is equivalent to the old
+one. Pull the actual generic below $p$ back by this ground isomorphism.
+It gives a generic on the product below the first-block condition
+$r$, hence a generic on the unrestricted product containing that
+condition, with the same full extension. Its first point is $g$
+by the action on digit events. Product factorization gives the
+lemma.
+\end{proof}
+
+\smallskip\noindent\emph{Representing the events.}
+Fix an infinite ordinal $\eta<\kappa^+$ and write $K=2^\eta$.
+Fix a constructible injection of $\eta$ into $\kappa$. Thus
+$M$ and $W$ have the same $K$. Call $U=L[g]$ as in
+Lemma~\ref{re:tail} a local model. We have $U\subseteq M$ since
+$g\in M$ and the relativized constructible hierarchy from this
+set of ordinals is absolute \cite[Theorem~13.22]{re:Jech}.
+Let $R_U$ consist of the
+points of $K$ in $W$ random over $U$. We use these facts.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Any $\kappa$ subsets of $\kappa$ in $W$, as an array,
+belong to a local model. Pad their joint ground support to size
+$\kappa$ and reindex the restricted generic by $\kappa$. Thus
+one can also include any $\kappa$ local generators and Baire
+codes on $\eta$ together. Here and below we use constructible
+codings of finite tuples from $\eta$ and $\kappa$ into $\kappa$.
+\item For every $x\in R_U$, the model $U[x]$ is local. Indeed
+$(g,x)$ is jointly random over $L$, so reindexing its coordinates
+by $\kappa$ gives a local generator.
+\item Every positive Baire code of $U$ on $\eta$ has a point
+in $R_U$. By the tail lemma take countably many disjoint blocks
+of size $|\eta|$ in the remaining random extension. Their
+points are random over $U$. The probability that they all miss
+the coded set is zero.
+\end{enumerate}
+
+For each $E\subseteq K$ in $M$ there are a local $U$ and
+a $U$-coded Baire set $B$ such that
+\begin{equation}\label{re:rep}
+                         E\cap R_U=B\cap R_U .
+\end{equation}
+In $W$ write $x\in E$ as $\varphi(x,a,\Pow(\kappa))$, where
+$a$ consists of the ordinal and point parameters of a record
+as above. Choose $U$ containing them. For \emph{each}
+$x\in R_U$, apply the tail lemma to the local model $U[x]$.
+Since $W$ is a $\mathbb B_\lambda$-generic extension of this
+model, we have $x\in E$ if and only if $U[x]$ satisfies
+\[
+      \mathbf 1_{\mathbb B_\lambda}\Vdash
+                   \varphi(\check x,\check a,\Pow(\check\kappa)).
+\]
+Here $U[x]$ computes the forcing algebra and the power set
+in the formula is computed in the forcing extension.
+The top condition decides the formula since any two positive
+conditions can be made compatible by moving their countable
+supports apart, fixing the indicated parameters. In $U$ take
+a Baire representative of the $\mathbb B_\eta$ Boolean value
+of this test for the generic point. The forcing theorem gives
+\eqref{re:rep}.
+
+\smallskip\noindent\emph{The law in the inner model.}
+Put $\nu(E)=m_\eta(B)$. Two representations agree in measure.
+Indeed, take a common local extension of their local models.
+Its random points avoid the symmetric difference, so the latter
+is null by (iii). Moreover this prescription defines $\nu$ in $M$
+from $\eta,\kappa$. The classes $L$ and $L[g]$ are absolute here.
+All Baire codes on $\kappa$ or $\eta$ and the points testing them
+are coded by subsets of $\kappa$. Thus $M$ can quantify over $g$
+random over $L$, test membership in $R_{L[g]}$, and verify
+\eqref{re:rep} for a code in $L[g]$. Separation gives the
+entire graph in $M$.
+
+Each Baire code belongs to some local model and represents its own
+event. For a disjoint sequence of events in $M$ choose representations
+in $W$ and put the sequence of generators and codes into one local
+model by (i). On points random over it all the representations hold.
+Their union represents the union, and the pairwise overlaps of
+the coded sets have product measure zero by (iii). This proves countable
+additivity. Any translation or coordinate permutation can be
+included as a parameter in a common local model, since its graph
+data are coded by a subset of $\kappa$. Its inverse images
+preserve product probability on Baire codes, so it sends random
+points over that model to random points over the same model.
+Pulling back \eqref{re:rep} proves invariance.
+
+In fact $\nu(R_U)=1$ for every local $U$, as $R_U$ is represented
+by the full space over $U$. This same equality holds for every
+total extension of $m_\eta$ with null ideal closed under
+well-ordered unions.
+Indeed, the set of null Baire codes in $U$ has a well-order in
+$U\subseteq M$. Its interpretations in $M$ are null and their
+union is $K\setminus R_U$. Equation~\eqref{re:rep} thus forces
+agreement with $\nu$ on every event. Every Fubini measure qualifies
+by its finite marginals, countable additivity and
+Lemma~\ref{law:ordinal}. If $\nu(E)=0$, then the null set $B$
+together with this same well-ordered family covers $E$.
+The converse follows from the lemma as soon as we establish the
+section identity.
+
+\smallskip\noindent\emph{Sections.}
+Finally, represent $D\subseteq K^2$ in $M$ by a Baire set $B$
+over $U$, using a constructible interleaving. Thus the two sets
+agree on all product-random pairs over $U$, and the joint
+probability of $D$ is the product measure of $B$. For each
+$x\in R_U$ and $y\in R_{U[x]}$ the pair $(x,y)$ is product-random
+over $U$. The Baire section $B^x$ has a code in the local model
+$U[x]$, obtained by substituting $x$ in the first block of
+the code. Therefore
+\[
+                      \nu(D^x)=m_\eta(B^x)
+                      \qquad(x\in R_U).
+\]
+In $W$ the right side is a Baire function by the monotone class
+argument on Baire rectangles. Every sequence of codes for its
+dyadic cuts belongs to $M$ by the coding of arrays. Integrating
+the resulting simple approximations and applying ordinary
+product integration \cite[252D]{re:Fremlin} gives
+\[
+ \int \nu(D^x)\dd\nu(x)=\int m_\eta(B^x)\dd m_\eta(x)
+                        =m_{\eta\times 2}(B).
+\]
+Interchanging the two blocks gives the other identity. Any other
+interleaving differs by a coordinate permutation. This proves
+that $\nu$ is a Fubini measure, completing Theorem~\ref{re:model}.
+
+\begin{theorem}\label{re:spectrum}
+In the model $M$ of Theorem~\ref{re:model}, the following are
+equivalent for every infinite set $S$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $S$ injects into $\kappa$.
+\item $S$ carries a Fubini measure.
+\item There is a total probability on $2^S$ commuting with itself
+and giving each pattern on $n$ distinct coordinates mass $2^{-n}$.
+\end{enumerate}
+The law is unique even in \textup{(iii)}.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{re:model} gives (i) $\Rightarrow$ (ii), and (ii)
+implies (iii) by interleaving and translation invariance.
+A law as in (iii) has null ideal closed under well-ordered
+unions by Lemma~\ref{law:ordinal}. Every marginal on an ordinal
+block extends fair Baire probability by countable additivity
+and the finite patterns. Its null ideal has the same closure by
+inverse images. Hence on sets satisfying (i) the uniqueness part
+of Theorem~\ref{re:model} applies after reindexing.
+
+\smallskip\noindent\emph{The ordinal bound.}
+Every subset of an ordinal in $M$ belongs to some local
+$U=L[g]$. Put its defining parameters except $A$ into $U$.
+By Lemma~\ref{re:tail} and homogeneity, membership of each ordinal
+is decided by the top condition of the remaining forcing, with
+$A$ again computed in the extension. Separation in $U$ suffices.
+
+No such $U$ contains a point random over $L$ on $\lambda=\kappa^+$
+bits. Otherwise read a name for it on $\kappa$ bits. The
+reweighting at the start of Lemma~\ref{re:tail}, now with input
+$\kappa$ and output $\lambda$, gives in $L$ an isometric embedding
+of the product algebra on $\lambda$ bits below a positive
+condition $r$ into the reweighted algebra on $\kappa$ bits below
+a positive condition $p$. This step only uses avoidance of the
+ground null codes. Outside the countable support of $r$ the
+$\lambda$ coordinate events have pairwise distance $1/2$ for the
+normalized probability below $r$. But the target has a dense
+set of size at most $\kappa$. Indeed, intersect the finite
+cylinder unions with $p$ and use absolute continuity of the
+new probability. Balls of radius $1/5$ about the images would
+be disjoint and each would meet this dense set.
+
+Consequently (iii) excludes an injection $\lambda\to S$.
+Otherwise the marginal on $\lambda$ would be concentrated on
+points random over $L$, since the null Baire codes of $L$ form
+a well-orderable set in $M$.
+
+\smallskip\noindent\emph{A test for maps on the smaller cube.}
+Assume (iii), with law $m$, and suppose $S$ is not well-orderable.
+By $\mathsf{DC}_\kappa$ there is an injection $\kappa\to S$,
+choosing a new point after each history of length less than
+$\kappa$. On $K=2^\kappa$ the corresponding marginal must be
+the probability $\nu$ of Theorem~\ref{re:model}. Thus $\nu$
+commutes with $m$ by pullback. Finite cylinder unions are dense
+in measure for \emph{all} events of $\nu$, by \eqref{re:rep}
+and $\nu(R_U)=1$ for every local $U$.
+
+Consider any partial function $\Phi:K\to S$ in $M$. Let $D$
+consist of the points of its domain whose fiber has $\nu$-mass
+zero. For every finite cylinder $C$ put $F=D\cap C$. Then
+\[
+ \int\left(\int_F(-1)^{b(\Phi(u))}\dd\nu(u)\right)^2\dd m(b)
+ =\int_F\!\int_F \1_{\{\Phi(u)=\Phi(v)\}} \dd\nu(v)\dd\nu(u)
+ =0 .
+\]
+Indeed expand the square, commute $m$ past the two integrations
+one at a time, and use the two-bit marginals. The last equality
+uses the definition of $D$. The finite cylinders form a
+well-orderable family. Thus one $b$ makes the inner integral
+vanish for all $C$ simultaneously. By additivity it vanishes
+on finite disjoint unions of cylinders, and by density on
+intersecting $D$ with any event. Taking the two sign classes
+gives $\nu(D)=0$.
+
+\smallskip\noindent\emph{A well-ordered family of maps.}
+Fix one local $U$ containing the parameters for $S$ other than
+$A$. We describe a family in $M$ of such partial maps indexed
+by a well-ordered set, whose values on $R_U$ cover $S$. Fix
+a stage of $L(A)$ containing $S$. Allow all finite definition
+records up to that stage, treating the finitely many $\kappa$-bit
+parameters as slots. Fill each slot by a map on $K$ given by
+$\kappa$ Baire digit codes from $U$, with the entire array in $U$.
+Evaluate the record at those parameters and keep the result when
+it belongs to $S$. The record forms and arrays constitute a set
+in $U$, so their well-order in $U$ works in $M$. The evaluations
+are uniform set constructions in $M$.
+
+To verify coverage take $s\in S$ and a record for $s$. In the
+presentation of $W$ as a $\lambda$-random extension of $U$,
+the finitely many $\kappa$-bit parameters of the record are
+read on a common $U$-support of size at most $\kappa$. Pad and
+reindex the support as before. Its generic point belongs to
+$R_U$ and gives $s$ under one of these maps.
+
+For each map in this family the exceptional event $D$ above
+is definable over $W$ from $A$ and parameters in $U$. Indeed the
+record and digit codes are in $U$, the definition of $S$ uses
+those allowed parameters, and $\nu$ is defined in $L(A)$ from
+$\kappa$. The law $m$ and the injection into $S$ were needed
+only to prove nullity. Hence the proof of \eqref{re:rep} gives
+a Baire representation of $D$ over \emph{this very} $U$. Since
+$\nu(D)=0$, the representing code is null. Therefore
+$D\cap R_U=\varnothing$.
+
+It follows that each $s\in S$ is the value of some map in the
+family on a fiber of positive measure. Every positive fiber
+occupies more than half of some finite cylinder. Indeed,
+approximate it within a third of its measure by a finite union
+of cylinders and partition the union into disjoint cylinders.
+One piece has the asserted property. For a fixed map and
+cylinder there is at most one such fiber. Thus each $s$ has
+a least identifying pair in a well-ordered set of indices and
+cylinders. This well-orders $S$, a contradiction. The ordinal
+bound now gives (i).
+\end{proof}

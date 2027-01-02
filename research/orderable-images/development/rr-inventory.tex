@@ -1,0 +1,427 @@
+\section{Inventories of measure classes}\label{sec:rr-inventory}
+
+Work in the old unary model \(M\).  Write
+\(\mathbb B=\mathcal P(T)/\mathcal N_\tau\), where \(T=2^\omega\)
+and \(\tau\) is the stream marginal.  In the choice ground \(W\)
+give the indices in a tuple of size at most \(\kappa=\omega_1\)
+distinct ground real tags.  Use the same tags when transporting
+the tuple.  Also fix real tags for the countable ordinals and ground
+cofinal ladders at their limits.  We use countable dependent choice
+in \(M\).  In particular a supremum in a probability algebra is a
+countable subjoin, by approximating the supremal mass of finite joins.
+
+For a ground set \(S\) of at most \(\kappa\) ordinary columns, start
+\(A_0(S)\subseteq\mathbb B\) with the coded Borel classes.  For a
+subalgebra \(A\), let \(T(A)\) consist of streams modulo almost sure
+equality whose bit events belong to \(A\).  At a successor adjoin
+\(F_s(p)\) for \(s\in S\), \(p\in T(A_\alpha(S))\), and take the
+metric closure of the generated algebra.  Here \(F_s(p)\) is evaluated
+pointwise in the stream argument \(r\), so its class is independent of
+the representative of \(p\).  At a limit close the increasing union.
+Put \(L_S=A_{\omega_1}(S)\).  An element of each stage has a
+countable well-founded expression of the indicated rank in \(r\),
+real parameters, Borel operations and queries to the tagged fields.
+Indeed, each metric approximation uses countably many generators,
+and a subsequence with summable errors gives a pointwise expression.
+The converse follows by induction.  At \(\omega_1\) each countable
+set of ranks is bounded.  This syntax also defines \(L(\mathbf F)\)
+at an arbitrary tuple of fields.
+
+We use the old column subalgebras \(\mathfrak C_H\), the one-query-round
+theorem over a progressive base with its previously assigned arguments,
+and localized fresh-column frequency.  In particular, if \(w\) is
+the stream on specified distinct ground sites of a fresh column \(k\),
+\(E\) is a real event supported away from \(k\), and a Boolean \(d\)
+is supported away from \(k\), then
+\[
+ m\bigl(d\wedge\|w\in E\|\bigr)
+       =\mathbb E_{\mathfrak C}({\bf1}_d\,\tau(E)).
+\]
+Apply the column identity to the inverse image under the stream
+readout.  We use the separate tuple sampling and reindexing lifts
+for jointly fresh fields.  For small ground \(H\), the reals
+\(T_H\) of \(\mathfrak C_H\) form a well-orderable set in \(M\).
+Every forcing Boolean and real has a countable column-query code.
+
+\subsection{Query tails above a partially assigned base}
+
+\begin{lemma}\label{lem:rr-tail-faces}
+Over a progressive base \(D\), write \(D^P_0=D\), query the labels
+in \(P\) on all current reals at each successor, and complete the
+union at limits.  Retain the base assignments in every system.
+For \(U=R\cup V\), \(B=R\cap V\) and \(\beta\le\alpha\le\omega_1\),
+\[
+ D^R_\alpha\perp_{D^R_\beta} D^U_\beta,\qquad
+ D^R_\alpha\perp_{D^B_\alpha} D^V_\alpha .
+\]
+In particular the intersection in the second formula is \(D^B_\alpha\).
+\end{lemma}
+
+\begin{proof}
+Use the conditional-atoms lemma of the unary tower.  If real names
+\(p,q\) belong to relatively independent algebras over \(D'\), their
+equality Boolean is covered by countably many \(\|p=z=q\|\) for
+\(D'\)-real names \(z\).  Indeed the product of their conditional
+standard Borel distributions charges the diagonal only at common
+atoms, which have measurable finite lexicographic lists at each
+positive mass threshold.  This calculation takes place in \(W\).
+
+Induct on the rounds.  Initial domains are the same for a given
+label wherever it is retained.  If a current \(R\)-argument matches
+a \(U\)-argument assigned at an earlier round \(\beta\), the first
+inductive formula and conditional atoms localize the match to
+\(D^R_\beta\)-names.  It was therefore assigned on those same pieces
+in \(R\).  A named match needs only countably many pieces by the
+countable chain condition.  The new \(R\)-coordinates thus have
+the fair product law given the full predecessor, with their finite
+cylinder law prescribed over the \(R\)-predecessor.  This proves the
+first formula at the successor, using transitivity for earlier
+\(\beta\).
+
+For the second formula, an equality between two fresh indices on the
+two sides requires the same label in \(B\).  By conditional atoms
+over \(D^B_\alpha\) the equal arguments are locally common real names.
+New common coordinates remain new on the applicable pieces in both
+larger systems by the first formula for the corresponding inclusions.
+Given the full predecessor and the common fresh cube, the remaining
+slots in finite cylinders on the two sides are disjoint.  Averaging
+over the private bits on the \(R\)-side gives a function of
+\(D^R_\alpha\) and the common cube, since on the part where an argument
+is common the countably many common-name matches suffice to read its
+bit.  The same holds on the \(V\)-side.  The common cube has its
+prescribed conditional law over \(D^B_\alpha\) even given the full
+predecessor.  Adjoining it therefore preserves the prior independence
+over the common face.  The two conditional averages factor as required.
+Pass from cylinders to the generated algebras by metric approximation.
+At limits use \(L^2\) approximation and convergence of conditional
+expectations onto increasing closed subalgebras.  Finally a bit in
+both faces agrees with its projection on the common face.
+\end{proof}
+
+\subsection{A normalized code and a representative}
+
+Suppress \(S\) in \(A_\alpha(S)\).  Write \(o_\alpha(p)\) for the
+join of \([p=q]\) for all constant \(q\) and all
+\(q\in T(A_\beta)\), \(\beta<\alpha\), where \([p=q]\) denotes the
+class of the equality event.  On this part the query bit at \(p\)
+is already in \(A_\alpha\), by a countable subjoin.
+
+\begin{lemma}\label{lem:rr-query-cube}
+On any \(A_\alpha\)-piece on which the \(m\) arguments in a finite
+list are off their respective \(o_\alpha(p)\) and the labelled pairs
+\((s,p(r))\) are distinct, the conditional probability of each
+prescribed pattern of their bits given \(A_\alpha\) is \(2^{-m}\).
+\end{lemma}
+
+\begin{proof}
+Test against an earlier event.  Include in a small ground \(H\)
+the set \(S\), the supports of the real parameters of the expressions
+for the tests and arguments, and the parameters of countably many
+earlier witnesses realizing the relevant old-part subjoins.  Include
+the support of any positive Boolean localizing a purported inequality.
+Take a stream probe \(w\) fresh over this base.  Above
+\(\mathfrak C_H\vee w\), query the \(S\)-labels in synchronous rounds.
+Their initial assigned domain is \(T_H\).
+
+Every Boolean of the round-\(\beta\) algebra can be read by an
+\(A_\beta\)-expression in the free probe, using scalar coefficients
+from \(\mathfrak C_H\).  At the base this is Borel reading of a single
+stream and countably many \(\mathfrak C_H\)-coefficients.  At a
+successor unfold a countable sequence of cylinder approximations
+and the expressions for their argument bits.  At a limit take a
+subsequence with summable errors.  All coefficients from the frozen
+algebra appearing anywhere in the resulting tree can be cached in
+one real, together with any required frozen real constants.
+Conversely a stage-respecting expression with scalar parameters in
+\(\mathfrak C_H\) evaluates at \(w\) in the corresponding round.
+
+It follows that the probe Boolean for \(o_\alpha(p)\) is precisely
+the part where \(p(w)\) hits a previously assigned argument.  For
+one inclusion use the chosen countable subjoin.  For the reverse
+inclusion, localize a match to \(T_H\) or to an earlier round to
+countably many names.  The preceding reading gives a constant or an
+earlier expression \(q\) for each match, with coefficients supported
+away from \(w\).  The event \([p=q]\setminus o_\alpha(p)\) is null,
+so fresh frequency makes its probe Boolean zero.  Equality between
+two current arguments is read in the predecessor as well.  The
+one-query-round theorem now gives the finite-pattern identity at
+\(w\).  A positive Boolean forcing a strict inequality for the
+corresponding \(\tau\)-integrals could have been
+included in \(H\) and used to multiply both sides of the probe
+identity, contradicting localized frequency.  This works for every
+earlier test.
+\end{proof}
+
+\begin{proposition}\label{prop:rr-normal}
+There is a uniform injection \(b\mapsto c_S(b)\) from \(L_S\) into
+\(T\) and a decoder assigning an actual representative
+\(H_S(c_S(b),\cdot)\) of \(b\).  Both are equivariant under transport
+of the tagged tuple.  If each field is edited on a well-orderable
+set, the inventories, the codes of their elements and the classes
+of their decoded representatives remain identical.
+\end{proposition}
+
+\begin{proof}
+We construct a code and a lift at each stage.  Fix the ordinary
+codings of real numbers, finite lists, and countable sequences by
+streams.  At the base code a Borel class by its masses on the
+intersections with all prefix cylinders.  These determine the class,
+since finite cylinder functions are dense on the coded Borel algebra.
+The cylinder conditional means converge to its indicator almost
+surely, giving a specified lift by thresholding the limit superior
+at \(1/2\).  At any constructed stage, an \(A_\alpha\)-random
+stream is coded by the sequence of codes of its bit events and
+lifted by the sequence of their representatives.
+
+At a successor take a presentation of \({\bf1}_b\) as a Borel
+function of countably many earlier bits and countably many queries
+\(F_{s_j}(p_j)\).  Move the already assigned parts of the queries to
+the earlier data.  At fixed earlier data introduce one independent
+formal fair sign for each distinct fresh pair \((s_j,p_j(r))\).
+Coincident pairs use the same sign.  The countable-list interpretation
+has the conditional integration formula of Lemma~\ref{lem:rr-query-cube}.
+The cylinder formula with any earlier test extends to bounded
+Borel functions by the monotone class theorem, encoding the
+earlier data and the equality pattern as countably many bits.
+Expand the resulting bit function in the orthonormal Walsh characters
+on finite subsets of these distinct labelled signs.  Include the
+coefficient at the empty subset.
+
+For each integer \(n\ge1\) retain all label sets and signed
+coefficients of absolute value at least \(1/n\).  There are at most
+\(n^2\), by Bessel's inequality.  Order each finite set of labels
+and each retained list using the actual real tags and addresses in
+lexicographic order, with length tags to distinguish finite lists.
+These lists are \(A_\alpha\)-random reals.  To see measurability,
+enumerate finite subsets of the given query positions, collapse
+any equal labels in the earlier data, and compute coefficients by
+ordinary integration against a countable fair product, using the
+first occurrence of a label for its formal sign.  This is Borel
+in the encoded earlier data.  Sorting the finite threshold lists
+removes the dependence on the initial enumeration.
+
+If two presentations give the same \(b\), combine their countable
+lists.  The conditional integral of the squared difference in this
+joint formal cube is zero almost surely, because its total integral
+is the actual squared \(L^2\) distance.  Uniqueness of Walsh
+coefficients gives identical threshold lists almost surely, since
+unused signs only add zero coefficients.  Conversely the lists determine
+the bit in \(L^2\) by completeness of the finite Walsh characters.
+The sequence of their earlier-stage codes is thus an injection,
+independent of any choice of presentation.
+
+Lift the coefficient lists at the previous stage and evaluate their
+finite character sums using the tagged fields at the lifted actual
+addresses.  The sums converge in \(L^2\) to \({\bf1}_b\) because the
+conditional Parseval tails tend to zero and are bounded by one.
+Choose successively the least increasing threshold indices giving
+squared errors below \(2^{-k}\) at step \(k\), and include the chosen
+indices in the code.  The errors are determined by the class and
+the lists.  Along these indices the sums converge almost surely.
+Thresholding the limit superior at \(1/2\) gives the desired
+representative.  Use fixed defaults for malformed lists.  If a
+literal countable roster of field tags is needed in the decoder,
+include the tags of positive occurrence probability at every
+position of the lifted lists.  The distribution of a tag is
+concentrated on these countably many atoms, since the tag set is
+well-orderable and the stream law has well-ordered null completeness.
+Use their threshold-by-mass finite listings, and a default off the
+roster.  Apply this convention recursively to the countably many
+earlier codes.
+
+At a countable limit use the conditional expectations of
+\({\bf1}_b\) on the stages of the specified cofinal ladder.  Each
+expectation in \([0,1]\) is coded by the earlier codes of its rational
+level sets.  The projections converge in \(L^2\) by density, so
+their sequence determines \(b\).  Lift the rational level sets
+and again include the least indices giving summable squared errors.
+The resulting limit gives a representative.  Finally record the
+least stage of appearance, with its ground ordinal tag, and the
+code there.  All constructions take place on sets.  A fixed valid
+code, including its recovery indices, decodes by a countable
+well-founded query computation in the fields with free stream argument.
+
+For stability argue inductively for a fixed class.  The old-part
+suprema only use the earlier algebras.  On a fresh part an argument
+misses the edited sites of its field almost surely because its equality
+with each single edited address has zero probability there, and
+well-ordered null completeness applies.  On the old part the
+possibly changed answer is still an earlier bit by the countable
+subjoin, in both systems.  Thus the successor algebras are equal.
+For a fixed element of this common algebra use its presentation
+in earlier bits and fresh signs only.  The earlier bits have the
+same codes and the fresh signs agree almost surely, so uniqueness
+gives the same normalized lists, recovery indices and decoded class.
+The limit procedure depends only on the earlier algebras and codes.
+All choices in a normalized code use the specified chart and the
+class itself, which also proves equivariance.
+\end{proof}
+
+\subsection{Intersection and coverage}
+
+\begin{proposition}\label{prop:rr-inventory-intersection}
+For small ground sets of columns \(R,V\) one has
+\(L_R\cap L_V=L_{R\cap V}\).
+\end{proposition}
+
+\begin{proof}
+Take two expression names and a positive Boolean \(d\) on which their
+classes agree.  Freeze \(\mathfrak C_H\) with \(R,V\subseteq H\)
+and with \(d\) and all scalar parameters supported there.  Adjoin
+an independent stream probe \(w\) and use
+\(D=\mathfrak C_H\vee w\).  By localized frequency the evaluation
+bits at \(w\) agree below \(d\).  Multiplied by \(d\), they belong to
+the respective tail algebras over \(D\), since the expressions use
+only their indicated columns and \(d\) is frozen.  By
+Lemma~\ref{lem:rr-tail-faces} their common value belongs to the
+\(R\cap V\) tail.  Unfold its countable query code in those fields
+with coefficients in \(D\).  Read each coefficient by Borel
+operations on \(w\) and countably many \(\mathfrak C_H\)-bits.
+Caching the latter in a real \(z\) gives an expression with free
+input \(r\) agreeing with the original bit below \(d\) at \(w\).
+The expressions and \(z\) are supported away from the probe column,
+so the converse frequency test gives equality of classes below \(d\).
+This proves one inclusion.  The reverse follows by syntax.
+\end{proof}
+
+\begin{proposition}\label{prop:rr-inventory-coverage}
+If an old map \(a:T\to\mathbb B\) has a name supported by \(S\),
+then \(a[T]\subseteq L_S\).  Thus \(L_S\) is the union of the
+ranges of the old real-parameter maps supported by \(S\).
+\end{proposition}
+
+\begin{proof}
+Work with a real name \(t\), a symmetric name for a real event
+\(E\), and a positive Boolean \(d\) forcing \([E]=a(t)\).
+One may localize and take such a representative by the symmetric
+forcing theorem, without choosing representatives for the range.
+Choose \(k\) outside \(S\) and the supports of \(E,t,d\) and write
+\(w=(F_k(v_n))_{n<\omega}\) at distinct ground sites \(v_n\).
+Put \(e=\|w\in E\|\).  Choose a small ground \(H\) avoiding \(k\)
+that contains \(S\), those supports and every column other than
+\(k\) in one countable query code for \(e\).  Include supports
+for the Boolean \(d\) and every bit of \(t\), so they are fixed
+over \(\mathfrak C_H\).
+
+Pair \(H\setminus S\) with a fresh list \(H'\), and \(k\) with
+another fresh \(k'\).  Over \(\mathfrak C_H\) release \(H'\) on
+\(T_H\).  Also expose the \(k,k'\)-bits on the same ground sites
+\(v_n\).  This gives a progressive base \(D=D_*\vee w\) where
+\(D_*\) contains \(\mathfrak C_H\), the counterpart caches, and the
+\(k'\)-stream, and omits \(k\).  Indeed the full \(H'\)-round is a
+query round over \(\mathfrak C_H\) and the additional ground-site
+coordinates may be selected at their original stage.  They are
+independent fresh bits over the first base.  The assigned domains
+are now equal in each pair.
+
+There is an involution \(g\) fixing \(D\) pointwise and exchanging
+the paired labels beyond their assigned domains.  Run synchronous
+rounds on the paired columns, interleaving the other columns fairly
+by pure transport.  On the missing part the interchange permutes
+the conditional fair coordinates.  Equal initial domains and
+synchronous release preserve consistency with earlier assignments.
+The full-field formulas exchange the \(H\)-pairs off \(T_H\) and
+the probe columns off \(\{v_n:n<\omega\}\).  They fix the unpaired
+fields.  Every automorphism fixing the small tuple of involved labels
+fixes these masks and the displayed images and inverse images of
+the labels.  Hence \(g\) normalizes that tuple's full stabilizer
+and belongs to the unary symmetry group.  It fixes \(S,t,d,w\),
+so below \(d\) the classes of \(gE\) and \(E\) agree.
+
+The probe is fresh for both representatives.  An element of the
+old group fixing \(H\cup H'\) fixes all \(gF_i\) for \(i\in H\),
+since their formulas use only these labels and \(T_H\).
+Conjugation by \(g\) therefore puts this element in the stabilizer
+of \(H\), which fixes \(E\).  Thus \(gE\) has support \(H\cup H'\),
+using graph normalization if needed.  This support omits \(k\).
+Localized frequency gives \(d\wedge e=d\wedge ge\).
+
+The left side is read in the \(H\cup\{k\}\) tail over \(D\).
+Applying \(g\) to the countable expression for \(e\) reads the right
+side in the \(S\cup H'\cup\{k'\}\) tail.  On the old
+domain a swapped query uses its cached graph named over \(D\),
+and elsewhere it uses its counterpart.  Membership of a current
+argument in that base-named domain, and the value there, are read
+in the current tail algebra by matches to base real names, localized
+to countably many pieces by the countable chain condition.  This
+includes the exceptions on the probe sites.
+
+The common label set of these tails is exactly \(S\).
+Lemma~\ref{lem:rr-tail-faces} puts \(d\wedge e\) in the \(S\)-tail
+over \(D\).  Unfold a code in this tail.  Each \(D\)-coefficient
+is a Borel reading of \(w\) and countably many \(D_*\)-coefficients,
+since \(D=D_*\vee w\) is generated by those two sources.  Put the
+latter coefficients and required real constants in a single real
+\(z_*\), whose support omits \(k\).  The resulting \(S\)-expression
+in \(z_*,r\) agrees below \(d\) with membership in \(E\) at \(w\).
+The converse frequency test proves below \(d\) that it represents
+\(a(t)\).  Conversely the evaluation map on real expression codes,
+with default zero on invalid syntax, is supported by \(S\) and has
+range \(L_S\).
+\end{proof}
+
+\subsection{Static tests of codes}
+
+\begin{lemma}\label{lem:rr-static}
+Let \(D_0\) be a small background support and let \(P(t,J)\) be
+an old relation supported by \(D_0\), where \(t\) is a real and
+\(J\) is a tagged tuple of at most \(\kappa\) fields.  Suppose its
+truth is preserved by the well-orderable edits of the tuple in
+the frozen twin-swap lemma.  For an independent native tuple \(Y\)
+put \(p(t)=\Pr_Y(P(t,Y))\).  At a named tuple \(J\) of distinct
+columns fresh for \(D_0\) one has, simultaneously for every \(t\),
+\[
+       P(t,J)\ \Longleftrightarrow\ p(t)=1,\qquad
+       \neg P(t,J)\ \Longleftrightarrow\ p(t)=0 .
+\]
+The graph of \(p\) has support \(D_0\).
+\end{lemma}
+
+\begin{proof}
+Covariance of the old law gives the support of \(p\).  Take any
+name \(t\) and a positive Boolean \(d\) forcing \(P(t,J)\).  The
+support of \(t\) may meet \(J\).  Freeze \(D_0,t,d\) in a small
+base, including the tuple labels to be moved.  By the frozen
+twin-swap lemma replace \(J\) by a tuple of fresh twins outside a
+well-orderable cache while keeping \(D_0,t,d\) fixed.  Edit invariance
+gives \(P(t,Y)\) below \(d\) at the genuine fresh twins.  Localized
+tuple frequency yields
+\(\mathbb E({\bf1}_d(1-p(t)))=0\), hence \(d\) forces \(p(t)=1\).
+Apply the same argument to \(\neg P\).  This treats every possible
+name for a witness to failure of simultaneous agreement.
+\end{proof}
+
+For example decode two specified real codes in charts obtained from
+a jointly fresh tuple by background-supported coordinate injections.
+Test validity and equality of their \emph{classes}, treating invalid
+codes separately.  Under a fixed injection a well-orderable exceptional
+set pulls back to a well-orderable set.  The exception for a splice
+of two tuples along a fixed mask is contained in the union of the
+two exceptional parts.  Thus Proposition~\ref{prop:rr-normal} makes
+these tests eligible for Lemma~\ref{lem:rr-static}.  The real
+parameter may encode both codes and an index specifying the injection
+or mask.  A block of a partition of the physical positions can be
+specified by any member of the block.  This gives simultaneous tests
+on all such splices and, by applying the same comparison to a prefix
+projection, on the corresponding prefix-code pairs.  Existence of a
+corresponding prefix code is then read by projection of this single
+static relation.  The classes may vary with the tuple, and decoded
+point values may vary on null sets.
+
+In particular suppose the positions of a fresh source tuple with
+background \(S\) inject into those of a fresh target tuple with
+background \(V\supseteq S\), by a \(V\)-supported injection.  The
+separate tuple lift gives the reindexed source its native law.  At
+the target sample the source decoding map on real codes is supported
+by \(V\) together with the target labels.  Hence all of its values
+are in the target inventory by Proposition~\ref{prop:rr-inventory-coverage}.
+On valid source codes the unique corresponding target code is given
+by the background-supported relation testing probability one of
+class equality.  For the intersection with the frozen inventory,
+start with independent source columns outside \(V\).  Apply the
+injection lift fixing \(V\) to the equality
+\(L(S,\text{source})\cap L_V=L_S\).
+Composition of the code correspondences follows by evaluation at a
+common fresh larger tuple and uniqueness of the normalized code.
+The class comparison after a background-supported fixed XOR uses
+its lift in the same way.

@@ -1,0 +1,291 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,array}
+\usepackage[left=0.99in,right=0.99in,top=0.99in,bottom=1.0in,headheight=15pt,headsep=18pt,footskip=32pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16314C}
+\definecolor{emphatic}{HTML}{006961}
+\definecolor{mid}{HTML}{46586A}
+\usepackage[colorlinks,linkcolor=emphatic,urlcolor=emphatic,bookmarksopen]{hyperref}
+\hypersetup{pdftitle={Audit of the real classifier model},pdfsubject={The joint consistency argument for CPP and finite-change mass transport},pdfauthor={Codex}}
+\ifdefined\ReportHeaders
+\pagestyle{empty}
+\else
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mid}Referee report\quad/\quad The real classifier model}
+\fancyhead[R]{\small\sffamily\color{mid}14 December 2026}
+\fancyfoot[L]{\small\sffamily\color{mid}Prognostic analysis\quad/\quad Proof audit}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\topic}[3]{\pdfbookmark[1]{#1}{page#3}%
+{\sffamily\bfseries\Large\color{ink}#1\par}%
+{\small\sffamily\color{emphatic}#2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\bal}[1]{\left\lVert #1\right\rVert}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Tag}[1]{{\sffamily\bfseries\color{emphatic}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\begin{document}
+
+\topic{Audit of the real classifier model}{Referee report\quad / \quad Equiconsistency over ZF\quad / \quad 14 December 2026}{1}
+
+{\large\bfseries\color{emphatic}Verdict.\enspace Revise the proof locally. I found no fatal flaw.\par}
+The two drafts give a credible argument for
+\[
+ \operatorname{Con}(\mathsf{ZF})\quad\Longleftrightarrow\quad
+ \operatorname{Con}\bigl(\mathsf{ZF}+\mathsf{DC}+\mathsf{CPP}
+                 +\exists\mu\,[\mathsf{Fub}_{\R}(\mu)\land\mathsf{AuC}(\mu)\land\mathsf{MT}(\mu)]\bigr).
+\]
+Here the three measure properties are required of \emph{one} probability. In particular, transport covers every internal relation whose target differs finitely from a fixed autonomous product of marginal-preserving block involutions applied to its source. The argument covers infinite degrees. The reverse implication follows by taking the reduct. Pages~11--13 treat the stronger choice bound and the box games. This is a mathematical audit without formal verification.
+
+\lead{Sources checked}The local index identifies two papers, each dated 11 December 2026. I use their printed page numbers and \emph{TeX} line numbers throughout. The digests below are the first sixteen hexadecimal digits of the TeX SHA-256 values.
+\begin{itemize}
+\setlength\itemsep{2pt}\setlength\topsep{1pt}
+\item[\Tag{A}] \emph{Autonomous completeness and real classifiers}, draft 2, 17 pages.\\
+{\footnotesize\ttfamily autonomous-completeness-and-cpp-v2.tex\quad 01f6f01c0872b1af}
+\item[\Tag{B}] \emph{Finite-change mass transport in the real classifier model}, draft 1, 12 pages.\\
+{\footnotesize\ttfamily finite-change-mass-transport-and-cpp-v1.tex\quad 2f5f4335ed5b855c}
+\end{itemize}
+
+{\bfseries\color{ink}Priority revisions\par}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.203\linewidth}@{\hspace{.022\linewidth}}>{\raggedright\arraybackslash}p{.646\linewidth}@{\hspace{.02\linewidth}}r@{}}
+\toprule
+\textbf{Source}&\textbf{What to make explicit}&\textbf{Here}\\
+\midrule
+B, p.~8, 196--200 & A random permutation of tags can cross fixed banks. Factor the extension into three maps. & \pageref{succ}\\[4pt]
+A, pp.~11--13,\newline 204--227 & After the last matching, restore old answers on the entire equivalence class of each old representative. & \pageref{restore}\\[4pt]
+B, pp.~8--9,\newline 202--222 & State the invariant at limits. A real in the completed union can still lack a response there. & \pageref{limit}\\[4pt]
+A, p.~10, 175 & Match all tags left over after a partial prescribed pairing, including any unpaired samples. & \pageref{free}\\
+\bottomrule
+\end{tabular}
+
+\lead{How the dependencies separate}A through \S9 supplies the symmetric model, CPP and the Fubini law. A \S10 proves AuC directly. B \S8 gives transport for finite edits of the identity using A through \S9. B \S\S2--7 supply the additional assertion about simultaneous block operations. Dropping that part would leave a strictly narrower \emph{statement} of transport. Page~\pageref{cross} gives a second check on AuC.
+
+\newpage
+\topic{The free law and its embeddings}{A, pp.~1--10\quad / \quad Lemmas 1--5\quad / \quad lines 41--179}{2}\label{free}
+
+Write \(T=2^\omega\), \(X=2^T\). A works in a choice ground. An experiment consists of independent input bits and functions which answer requests at real arguments. A tag is the index of such a function pair. Its memory is a closed set of earlier tags. Its label function must return one real per equivalence class. A history is the probability algebra generated by the physical bits available up to a cut. Write \(T_C\) for the \emph{named set} of reals in the extension by a history \(C\).
+
+\lead{No large cardinal enters the count}With \(\kappa=2^{\aleph_0}\), \(\rho=\aleph_{\kappa^+}\) and \(\lambda=(2^\rho)^+\), every map \(\kappa\to\lambda\) has bounded range. Each bound gives at most \((2^\rho)^\kappa=2^\rho\) maps. Thus \(\lambda^\kappa=\lambda\). Countable terms over \(\kappa\) symbols number at most \(\kappa\). A table with fixed small memory and support is determined on an array of size \(\kappa\) with \(\kappa\) spare positions, giving at most \(2^\kappa\) tables there. The rank bound uses regularity of \(\kappa^+\). The argument does not need regularity of \(\kappa\).
+
+\lead{The possible circle in Lemma 3}At height \(\eta\), a request for tag \(i\) uses the already completed law for its memory \(R_i\) of height below \(\eta\). The other tags' earlier physical slots become raw positions. For two nested request rectangles, the retained services use the very same input histories, enumerations and old request sets. The resulting inclusion is the term inclusion for \(R_i\). This fact must precede use of the common-representative lemma. At height \(\eta\) the proof then establishes schedule independence, forgetting and extension, and only then the local-table and common-representative lemmas.
+
+\lead{Two incomparable requests}Keep the raw parameters and the positions in terms for \(x\) fixed. Move the external positions of \(y\) to infinitely many disjoint sets of spare positions inside the meet, avoiding the positions of both terms. For the original and \(n-1\) copies, exchangeability bounds the probability that the original alone is in the class of \(x\) by \(1/n\). Thus on their agreement event a representative already occurs at the meet, piecewise. When cuts share one coordinate, a past response can be invisible. Its request set is visible, which suffices to subtract it. Consequently no fresh slot is used twice for the same class.
+
+\lead{Bank sizes}At the first cut a deletion list can be as long as the current continuum. Permuting spare bit streams forces coincidence of one specified stream with the first projection of any fixed list entry to have Boolean value zero. The supremum of these zero Booleans is zero. At later cuts a countable support missed by every earlier rectangle yields a real outside all the earlier real sets by taking one diffuse stream per cell met. Pairing with arbitrary current reals then gives a full bank. This uses the infinite-cell convention. Finite raw differences can first be embedded in infinite ones without changing the common base.
+
+\lead{Minor edit to Lemma 5}Replace the instruction to pair the remaining auxiliary copies by an instruction to pair \emph{all remaining tags} in each memory and type. The untouched \(\lambda\) auxiliary copies on each side guarantee equal sizes. The actual applications prescribe every outside sample in advance.
+
+\newpage
+\topic{Recovering the protected functions}{A, pp.~10--13\quad / \quad Lemma 6\quad / \quad lines 183--227}{3}\label{restore}
+
+\lead{What must be proved}A small initial history \(H\) is generated by raw inputs \(S\) and tags \(J\). A prescribed automorphism \(\tau\) of \(H\) preserves the protected graphs \(D\subseteq J\) on \(T_H\) and their declared parameters. After the change of presentation, matching gives an automorphism \(\sigma\) on the full algebra \(B\) extending \(\tau\) and preserving the \emph{remaining} protected graphs. The conclusion requires the original graphs at every real of \(B\).
+
+\lead{Why the change of presentation works}At each early service only its own memory and type are needed. The spare set is \(S\setminus P_j\), even if \(\bigcup_{j\in J}P_j=S\). Every outside service has the full raw array by its first request. In the delayed rectangle the same condition holds at meets for each fixed tag. Generation by countable terms bounds \(|H|\) by \(\kappa\), hence also \(|H^\omega|\) by \(\kappa\).
+
+Use the physical bits of \(H\) as part of the new raw array. At a given rank, fix those bits pointwise, the original parameters and the remaining lower graphs. By induction this fixes the reconstructed original lower graphs. The old type and its restriction to the remaining requests are therefore invariant. Apply A, Lemma 1, in the already constructed lower presentation, including to the bits of each deleted argument. This puts the new type on the canonical lower node. At later cuts its requests are exactly the original unserved ones.
+
+\lead{Recommended insertion after line 225}For \(j\in D\) write \(e_j(x,y)\) for the Boolean that both arguments are in \(L_j\) and are equivalent. Let \(o_{j,n}(y)\) record that the old label at \(y\in H^\omega\) is defined with bit \(n\) equal to one. Write \(b_{j,n}(x)\) for the corresponding Boolean on the full graph and \(\widetilde b_{j,n}\) on the remaining graph. Then
+\[
+ b_{j,n}(x)=\widetilde b_{j,n}(x)\ \vee\
+       \bigvee_{y\in H^\omega}\bigl(e_j(x,y)\wedge o_{j,n}(y)\bigr).
+\]
+Use the same formula for definedness. Induct on the original memory order in \(D\). The earlier graphs and \(P_j\) are preserved, so \(\sigma e_j(x,y)=e_j(\sigma x,\sigma y)\). On \(H\), \(\sigma=\tau\), hence \(\sigma o_{j,n}(y)=o_{j,n}(\tau y)\). The map \(y\mapsto\tau y\) permutes \(H^\omega\). Applying \(\sigma\) to the display gives exactly \(b_{j,n}(\sigma x)\). For the binary part replace \(e_j(x,y)\) by \(\bal{x=y}\). This proves the required identities on all names. It permits \(\tau\) to move the bits of \(H\).
+
+\lead{Why the class test matters}Take a classifier on all reals for equality of the first bit. Both classes have old representatives. A new argument has no old copy on its novelty event but still has an old label. Deleting only the arguments in \(T_H\) would create a second label. A, lines 194--200, deletes the entire classes and passes this test.
+
+\newpage
+\topic{From the extension to the probability}{A, pp.~8--17\quad / \quad Lemmas 5--8 and the frequency calculation}{4}
+
+\lead{Two branches in Lemma 6}Supply after the change of raw inputs is proved only for memories containing \(J\). For such a memory \(W\), fixing its original graphs, \(S\) and the necessary original parameters fixes \(H\) pointwise by generation. It therefore fixes the residual graphs and the prescribed type. Restrict back to the original \(W\) by local tables. Copies with exactly this memory are outside \(J\), so their own graphs were never truncated.
+
+The map on \(D\) alone cannot yet use that supply. First transport the unprotected source branch forward and the unprotected target branch backward \emph{abstractly}. In either diagram the two branches meet only at \(D\). Then realize each additional branch over the actual \(J\) on its side and all its earlier added tags. Enlarging memory in this order preserves the joint law by A, lines 137--139. Both realized bases now contain \(J\). No earlier dependency of an actual tag has been erased.
+
+\lead{Why the base maps agree}Outside the exceptional raw sets let \(\pi:U\to U'\) be the old correspondence. For extra inputs \(Z\), a compression \(h:U\sqcup Z\to U\) on the source uses \(\pi h(\pi^{-1}\sqcup\mathrm{id}_Z)\) on the target. Conjugation fixes each extra slot. The supported image formulas and their inverses restrict to smaller arrays, so agreement follows on every term. This is what permits the branch constructions to share a base even at countable limits.
+
+\lead{Strong support, CPP and DC}In A, line 239, take the term-generated subalgebra inside \(B\) even at intermediate stages which might lack a common spare set. Close under images and preimages for \(\omega_1\) stages. Every countable term then appears at a bounded stage. Every individual parameter set was followed by \(\kappa\) further positions. Lemma 6 can thus reproduce the action on any chosen real arguments and their Boolean coefficient. This proves strong support. An internal equivalence table now restricts to its small diagram at full raw width. The exact type supply gives a classifier there after adding a tag, and uniqueness of lifting gives the original relation on all reals.
+
+The normal filter follows by collecting the supports of the images of the small list of generators. The cited \href{https://arxiv.org/pdf/1606.06718\#page=6}{Karagila, Theorem 2.8} gives ZF. For DC, each entry of a countable sequence of symmetric objects is represented locally on a countable antichain by symmetric names. The union of the supports of the names and conditions is small. These selections occur in the choice ground. A branch through a serial relation chosen in the full extension therefore belongs to the symmetric model.
+
+\lead{The consistency reduction}The forcing and name arguments use sets in a ZFC ground and the ordinary symmetric extension theorem. The reduction from consistency of ZF uses \(L\). It requires no additional hypothesis of a transitive model.
+
+\newpage
+\topic{Checking the Fubini law and null events}{A, pp.~14--17\quad / \quad lines 245--317\qquad B, pp.~2--3\quad / \quad lines 68--83}{5}
+
+Let \(m\) be the forcing probability. For an internal event \(U\) with fixed support, use distinct sample tags \(f_i\) outside that support. Write \(p_U\) for the limit of their membership frequencies.
+
+\lead{Existence and locality}If \(a,c\) are the common diagonal and off-diagonal second moments of the exchangeable indicators, the squared distance of two finite averages on index sets \(I,J\) is
+\[
+ (a-c)\left(\frac1{|I|}+\frac1{|J|}
+                    -\frac{2|I\cap J|}{|I|\,|J|}\right).
+\]
+The bound by \(1/N\) for squared error at length \(N\) gives almost sure convergence along the squares and then by interpolation. Two presentations of the same event on a Boolean part can use a common fresh sequence there. A group element moves at most \(\kappa\) distinguished samples, so a common sequence avoiding all moved samples proves equivariance. This gives one internal measure by the supported tables of A, line 281.
+
+\lead{A needed localized equality}If \(p\) is a condition, first include it in the support and then choose \(f\) fresh. The same sample permutations fix \(p\). Integrating the averages times \(\ind_p\) gives
+\[
+                    \E_m[\ind_p\,p_U]=m\bigl(p\wedge\bal{f\in U}\bigr).
+\]
+One must be free to choose a different \(f\) for each \(p\). Testing only \(p=1\) would prove equality of expectations, which need not imply equality of the internal masses. Both uses in B, lines 83 and 268--273, allow the enlarged support. For disjoint unions the discrepancy between the union mass and the sum is nonnegative with expectation zero, giving countable additivity.
+
+\lead{Two orders of integration}For the array \(\ind_V(f_i,g_j)\) with disjoint fresh lists, the expected product at two entries with both indices distinct is constant. In the diagonal square, rectangular square and cross product the proportions of exceptions are at most \(1/n+1/k\). Thus the diagonal average and the \(n\)-by-\(k\) average have squared distance tending to zero as \(k\) and then \(n\) tend to infinity. Splitting samples identifies the diagonal law. For fixed \(i\), the other list remains fresh over \(f_i\). Row frequencies and uniform dyadic approximation identify the first integral. Transposition gives the other. No ergodicity assumption is used.
+
+\lead{Autonomous completeness}CPP labels the disjoint blocks without choosing representatives. Strong support for the unary witness predicate moves a successful label to the one-sample node. At its first occurrence choose a history name \(w\) agreeing on a positive part. The swap is gated only by the Boolean that \(w\) was absent from the earlier histories. This is known at the cut. A previously requested address with label \(w\) would contradict that absence by locality of the label map. The exchange with a delayed sample therefore uses fresh bits. That sample avoids the null event indexed by \(w\), contradicting positive success. Gating on success itself would be invalid.
+
+\newpage
+\topic{Comparing the two readings of a row}{B, pp.~2--7\quad / \quad Lemmas 1--4\quad / \quad lines 49--172}{6}
+
+\lead{A single substitution}For a fresh ordinary graph \(g_i\), replace its symbol by a field variable throughout a countable term, including in the arguments to other functions. This writes every Boolean in the node as \(c_E=\bal{g_i\in E}\), where \(E\) uses no \(g_i\) as a parameter. A label \(v\) from the node without \(i\) also avoids \(g_i\). If \(h_v\) is a marginal-preserving involution, then \(m(c_E)=m(c_{h_v^{-1}E})\). Apply this to \(E\triangle F\) to obtain a well-defined isometric involution \(s_i\) on the algebra. Substitution through real arguments proves the full graph formula \(s_i g_i=K_i(v,\cdot)\).
+
+\lead{The two-dimensional enumeration}In B, Lemma 3, real names in the intersection of two physical histories agree piecewise with names over the meet. For a direct proof, let \(p_s,q_s\) be the conditional probabilities of a common length-\(n\) prefix \(s\) for the two names over the meet. Relative independence gives conditional agreement probability \(\sum_{|s|=n}p_sq_s\) at this resolution. In the limit only common atoms contribute. Equivalently one may use A, Lemma 2, with empty memory and the spare inputs. Thus the first horizontal and vertical occurrences of a real occur together in their rectangle.
+
+Each difference set of new labels has size zero or \(\lambda\) by the stream argument on page~\pageref{free}. Its enumeration is decided before the associated row is sampled. The vertical milestones need not be cofinal in \(\lambda\). Every final term uses only countably many layers, bounded below \(\omega_1\). Horizontally, a new row requires every available column and an old row requires only the new columns. This accounts for every fresh matrix address exactly once and introduces no unused random input.
+
+\lead{Why equality of rows is insufficient}An isomorphism between the two probability algebras need not fix the external name for the family \(h\). The required identity for the transported tables is
+\[
+                       L_G(v_i,x)=K_i(v_i,x).
+\]
+B, Lemma 4, supplies the missing compatibility with two presentations of a further field \(g\). Start \(g\) at the first cut of \(v_i\). Exchange its bits with \(W(x)=G(v_i,x)\) while fixing the prefix. The lifted symmetry fixes \(h\). Conjugation makes the transported table invariant over \(D,W,P\) in the joint node. Its restriction to the one-field terms is the reading for \(g\) carried to \(W\).
+
+Now start the extra field only after a complete matrix cut above that first cut, keeping the common early history. In the matrix portion separate \(W\) and treat the complementary tapes as raw. At and after the first occurrence, the split is decided before each new batch. A nonempty complementary batch has size \(\lambda\), since a new column can be paired with all old rows except the separated row, with the first batch handled directly. This gives a genuine raw subarray for \(D,W\). Locality restricts the transported table there. Naturality under the strip isomorphism now identifies it with \(K_i\). The two delays do different jobs, and both are justified.
+
+\newpage
+\topic{The random permutation at a successor}{B, p.~8\quad / \quad Lemma 5\quad / \quad proposed replacement for lines 196--200}{7}\label{succ}
+
+\lead{Objection}A assigns disjoint banks of physical bits to simultaneous tags. B asks to match requests by a history-dependent permutation of tags, while keeping the same physical ordinals. If banks are fixed separately for each tag, changing the order \emph{within} a bank does not achieve this. Already for two tags, let one earlier fair bit decide between the identity and a swap. The target bank of one fixed source request is then random.
+
+One can treat the entire simultaneous layer as a single conditionally reindexed product. For a proof that keeps all the original fixed banks, I recommend the following factorization. Write \(C_\ell(Z)\) for the old experiment with extra raw inputs \(Z\), \(I_\ell\) for the new indices, and \(\pi_\ell\) for the target-side permutation determined by the old map on the original labels.
+
+\lead{1. Extend without moving any new index}Use the synchronized calendar of B, line 196. At each new-layer cut, forget that entire layer. The preceding history is a complete old experiment on \(Z\) together with the earlier new-layer slots \(Z'\). Use \(\theta_\ell(Z\sqcup Z')\). Raw coherence preserves every preceding service history and the union of the earlier domains. Match arguments by this map, with the same tag \(i\) on each side. The target can use the very same ordinals \emph{inside the bank of \(i\)}. The next old map fixes these slots as extra raw inputs. At the horizon, the coherent maps give an isomorphism \(L\) extending \(\theta_\ell(Z)\) with \(Lg_i=g_i\) as graphs. Use term identification for the target enumeration.
+
+\lead{2. Perform the random permutation separately}In the target start with the identity on the completed old node before any new-layer responses. The permutation \(\pi_\ell\) is a name there. Continue purely on the background and earlier layers. At each synchronized service send the new bit for \((i,x)\) to the new bit for \((\pi_\ell(i),Ux)\), where \(U\) denotes the map built on the history so far. The new tags have a common old domain and it is preserved. Conditionally on the target history this is a bijection of a product of fresh bits. For any finite list of distinct slots the probability of a prescribed pattern of length \(k\) is still \(2^{-k}\). The inverse permutation gives the inverse construction. Thus \(U\) fixes the old node pointwise and \(Ug_i=g_{\pi_\ell(i)}\). This step may move physical slots between banks.
+
+\lead{3. Apply the one-layer transformation}With \(S_\ell\) from B, Lemma 2, put
+\[
+ \theta_{\ell+1}(Z)=S_\ell U L,\qquad
+ \theta_{\ell+1}(Z)g_i=K_{\pi_\ell(i)}(v_{\pi_\ell(i)},\cdot).
+\]
+Both \(U\) and \(S_\ell\) fix the old node, including the pieces deciding the target permutation. For nested input arrays the prescribed graph images restrict by locality of the \(K_i\), and the deciding pieces come from the original array. Induction on terms proves coherence of the composite. No common choice of intermediate enumerations across arrays is needed.
+
+\newpage
+\topic{A failure at countable limits and its resolution}{B, pp.~3--5 and 8--9\quad / \quad lines 89--119 and 202--224}{8}\label{limit}
+
+\lead{A test which breaks the naive limit}Take an ordinary background field \(d\), and introduce ordinary fields \(g_0,g_1,\ldots\) successively. Before \(g_n\) starts, let \(C_n\) be a complete prefix for \(d\) and the fields with index below \(n\). At the countable limit put
+\[
+             B_*=\overline{\bigcup_n C_n}^{\,d_m},\qquad
+             r(k)=g_k(0^\omega),\qquad d_m(a,b)=m(a\triangle b).
+\]
+Every bit of \(r\) belongs to \(B_*\). For a \(C_n\)-real \(a\), conditional freshness at the first services gives
+\[
+              m\bigl(\bal{r\restriction[n,n+k)=a\restriction[n,n+k)}\bigr)=2^{-k}.
+\]
+Thus every Boolean \(\bal{r=a}\) is zero, so \(\bal{r\in T_{C_n}}=0\). The old domain of \(d\) is the union of the earlier named real sets. At its next service the bit \(d(r)\) is fresh, with conditional probability \(1/2\) over the preceding history. It cannot belong to \(B_*\). The completed union really can be a proper subalgebra of the node generated using all the fields.
+
+\lead{What the actual continuation must preserve}At an endpoint, keep the map and inverse, the earlier complete endpoints they preserve, the named domain already served for each tag and the graph equations on that domain. For a classifier, a class is old precisely when it meets the old domain. At a limit these domains are named unions, even though the complete algebra can have new reals. First close under the background alone. At a background service the lower memory is complete by the period choice. Its comparison is transported by locality. The test for an old representative is invariant, so exactly the fresh classes can be matched.
+
+For one active layer, its tags have synchronized domains. The map \(S_\ell\) preserves the completed endpoints because each output \(K_i(v_i,x)\) is local there after forgetting to \(D,g_i\). The earlier label is present. The other \(S_k\) act purely on the active queries. Hence \(S_\ell^{-1}\theta\) is pure on the assigned layer, up to its known target permutation. Extend it to the next endpoint and reapply \(S_\ell\). This recovers the old map on the earlier algebra and imposes the formula at new arguments, including the test above. Cofinal cycling and uncountable terminal cofinality cover every real name.
+
+\lead{Squaring the map}For \(d_j=\bal{\pi_\ell(i)=j}\), the transposition of \(i,j\) fixes the entire lower node, hence all deciding pieces. Mixing these transpositions on the \(d_j\) gives the required conjugation for \(K_i\). The second application must use \(\theta d_j\). On that piece \(\theta v_j=\theta^2v_i=v_i\) once the square fixes the lower node. Uniqueness of the label gives the original graph. At a limit this last induction uses the identities on whole graphs and then induction on terms, avoiding the failed density argument above.
+
+\newpage
+\topic{Transport with arbitrary degrees}{B, pp.~10--12\quad / \quad lines 228--305}{9}
+
+\lead{From rows to blocks}For a block \(P\), mix the first field on \(P\) and the second on its complement. The doubled law and a permutation of the two copies give the original law. Integrating first over the first field proves that a marginal-preserving involution on \(P\), extended by the identity, preserves \(\mu\). If \(q\) classifies the partition, \(x\mapsto(q(x),x)\) is an injection of sites. Swap its image, site by site, with an extra copy of the field. This proves that the marked sites have the field law. The row map on the marked sites is the specified autonomous product \(H\). Thus \(H_*\mu=\mu\). Replacing \((x,y)\) by \((H(x),y)\) reduces the rest to finite edits of the identity.
+
+\lead{A real witness is enough}Let \(Y\) be fresh over the data. Write \(C=C(\{Y\})\). Strong support of a real predicate and of its existential Boolean puts the latter in \(C\). Below any positive part in \(C\) of that existential Boolean, move the extra positions of a witnessing term into the original array, fixing the predicate's parameters and the raw positions of the part. Such witnesses from \(C\) therefore cover the full Boolean. This argument applies to finite lists of finite displacements. No selector on all sections of the relation is assumed.
+
+\lead{Why an edit may depend on the sample}Choose a representative \(w\) at the first cut for an address \(u\). Flip at \(w\) on the history event that \(w\) was absent earlier. Agreement with \(u\) only has to hold on the part subsequently used. If \(\sigma\) realizes earlier edits on \(c\) and \(\gamma\) realizes a flip of \(\sigma^{-1}u\) on \(e\), then \(\sigma\gamma\) realizes the enlarged list on \(c\wedge\sigma e\). The resulting maps fix all original raw bits and the supporting graphs.
+
+\lead{Partial injections}Write the pieces as \(c_i=\bal{Y\in E_i}\) and the partial injection there as \(F(Y)=\gamma_iY\). Each \(E_i\) can be obtained by term substitution, so every \(\gamma_j\) fixes it. The pieces \(\gamma_i^{-1}c_i\) lie in the range trace. An overlap would give two predecessors of \(Y\). Injectivity identifies them, forcing one predecessor into \(E_i\cap E_j\), whose trace there is \(\gamma_i^{-1}(c_i\wedge c_j)=0\). Sum and repeat for the inverse, testing on every condition as on page~5.
+
+\lead{Infinite sections}For each \(k\) use the countable chain condition to capture \(k\) distinct neighbors on the part with at least \(k\). For a code \(u\) and a realizing map \(\gamma\), substitute \(a(Y)=u\) and \(b(Y)=\gamma^{-1}u\). Then \(b(\gamma Y)=u\), so checking the proposed inverse gives a genuine internal partial injection. The countable list uses a common support avoiding \(Y\). Its union captures all outgoing degree thresholds almost everywhere. Discard repeated edges, sum and transpose. No assertion that all edges are enumerated is needed.
+
+\newpage
+\topic{An independent check on autonomous completeness}{A, \S10\quad / \quad B, \S7\quad / \quad Dependency check and final assessment}{10}\label{cross}
+
+Here is a second derivation of AuC, adapted from the argument in \S12 of the earlier fifth draft, \emph{Dependent choice, the continuum partition principle and a Fubini measure on the real index set}. It uses CPP, the Fubini law and autonomous product invariance. It uses neither the first-occurrence swap of A, \S10 nor the counting argument of B, \S8.
+
+\lead{Step 1. A real-indexed list of fields has null range}Given \(v:T\to X\), put \(B=v[T]\). Choose distinct sites \(a(n,m,s,t)\in T\) for \(n<m<\omega\) and \(s,t\in T\) by coding. At this site set
+\[
+ b_m(a)=1+v_s(a)+v_t(a)\pmod 2,\qquad b_k(a)=0\quad(k\ne m),
+\]
+and put zero on unused sites. The translates \(b_n+B\) and \(b_m+B\) are disjoint for \(n<m\), since equality of \(b_n+v_s\) with \(b_m+v_t\) fails at the indicated site. Thus \(\mu(B)=0\).
+
+\lead{Step 2. There is almost surely no all-zero full row}Read a field as a matrix \(Z\) and take a second field \(z\) with the doubled law. Given \(Z\), the event \(z\in\{Z_v:v\in T\}\) is null by Step 1. Given \(z\), its probability over \(Z\) is the probability of some all-zero row, by translating every row by \(z\). The two orders agree. The row here has all of \(T\) as columns. Replacing it by a countable row would assume the very conclusion under test.
+
+\lead{Step 3. A null modification of each block}Use CPP to label the disjoint blocks \(P_v\), and let \(N_v\subseteq 2^{P_v}\) be the marginal-null bad sets. Ignore unused labels. Adjoin two independent full matrices and enlarge block \(v\) by row \(v\) from each. These copies fit into \(T\) by fixed coordinate bijections. Write a block as \((u,y,z)\), with \(y,z\in X\). Fix the split-coding bijection \(j:X^2\to X\). For \(u\in N_v\) and \(y\ne 0\), exchange
+\[
+                      (u,y,z)\quad\longleftrightarrow\quad (u,0,j(y,z)).
+\]
+Fix everything else. The exchanges are disjoint and affect only a marginal-null set. Each block involution therefore preserves its marginal. Off the null event of Step 2 for the first matrix, any bad block creates a zero row there. Invariance of the product makes the union of bad events null.
+
+\lead{Conclusion}The proposed theorem survives these checks. I recommend inserting the reconstruction and the factored successor proof before circulation. The remaining high-complexity step is the simultaneous induction on the free law and its restrictions. A useful further check would be a formalization of that induction. The audit does not establish block invariance from the Fubini axioms alone.
+
+\newpage
+\topic{The dependent choice bound}{Consequence of A and B\quad / \quad The Hartogs and Lindenbaum numbers}{11}
+Let $h(T)$ be the least ordinal not injecting into $T=2^\omega$, and let $\Theta$ be the least nonzero ordinal not a surjective image of $T$. For dependent choice we allow each step to depend on the whole earlier history. Write $\delta=(\kappa^+)^V$ for the first cardinal beyond the support bound in A.
+
+\lead{Conclusion}The model of A and B already satisfies
+\[
+             h(T)=\Theta=\delta,\qquad \mathsf{DC}_{<\Theta}.
+\]
+In the construction over $L$ this gives $\Theta=\omega_2$ and $\mathsf{DC}_{\omega_1}$. No inaccessible is needed for this strengthening.
+
+\lead{Closure}Every full-extension sequence of length $\eta<\delta$ of symmetric objects is symmetric. Choose a bound on the ranks of hereditarily symmetric representatives and a ground enumeration of that set of names. Use the indices of representatives for the sequence. By ccc, each index can be selected by a countable antichain, and there are at most $\kappa$ indices and conditions in the combined lists. Each Boolean condition has a countable term with a small support after closing under memories. Use the common support of all representatives and conditions to form the mixed sequence name. This yields closure and dependent choice by the branch argument on page~4. It is also the argument of \href{https://arxiv.org/pdf/1810.11301\#page=3}{Karagila, Lemma 3.3} with this support bound.
+
+\lead{Upper bound on well-ordered sets of reals}Fix a name for an ordinal-indexed real list and a support $D,P$. Below a condition on which it is such a list, include that condition in the support and use a default elsewhere. Each bit at each fixed ordinal is invariant under the same stabilizer. Apply A, Lemma 7, to these Boolean coefficients as zero-argument tables, then A, Lemma 1. All the bits lie in the \emph{same} $F_D(S)$, where $S$ is a small raw set containing $P$ and enough spare positions. This algebra and its list of real names have size at most $\kappa$. Thus no such list can inject $\delta$ into $T$, even when counted in the full extension. Conversely the ground reals and their old well-order of length $\kappa$ are present, and ccc preserves the ground cardinals.
+
+\lead{Where the partition principle enters}A surjection of $T$ onto an ordinal gives a partition of $T$ into its nonempty fibers. CPP injects that partition back into $T$. This proves equality of the two numbers. The bound is sharp, since $\mathsf{DC}_\delta$ would let one choose distinct reals for $\delta$ steps. Mere closure under sequences of length less than a fixed bound does not itself establish equality of these two numbers.
+
+\newpage
+\topic{Requiring a limit value of Theta}{Variation of the consistency result\quad / \quad Parameter changes and lower bound}{12}
+
+\lead{Conclusion}If we require both $\mathsf{DC}_{<\Theta}$ and that $\Theta$ be a limit cardinal in the theory on page~1, the resulting consistency strength is that of an inaccessible cardinal. Requiring a weakly Mahlo $\Theta$ instead has the strength of a Mahlo cardinal, using stationarity of the regular cardinals below $\Theta$.
+
+\lead{Lower bound}CPP gives $h(T)=\Theta$. If a sequence of length $\eta<\Theta$ is cofinal in $\Theta$, use dependent choice at length $\eta$ to obtain injections of all its initial bounds into $T$. Since $\eta$ also injects into $T$, pair the code for the first bound above an ordinal with the code for that ordinal under the corresponding injection. This injects $\Theta$ into $T$, a contradiction. Thus $\Theta$ is regular. It is uncountable since countable well-orders have real codes. A regular limit cardinal here is still regular and a limit cardinal in $L$. GCH in $L$ makes it strongly inaccessible there. Every $L$-club remains club in the larger model, and regular cardinals there are regular in $L$. This gives the Mahlo lower bound too.
+
+\lead{Upper bound}Start in a choice ground with an inaccessible $\delta$. Throughout A and B replace the smallness bound by $<\delta$. Keep $\kappa=2^{\aleph_0}$ as a lower bound on spare positions, take $\rho=\delta$ and $\lambda=(2^\delta)^+$. Use $\delta$ ranks and $\delta$ stages of supply. These choices require several separate checks.
+\begin{itemize}
+\setlength\itemsep{1pt}\setlength\topsep{2pt}
+\item For each $\nu<\delta$, $\nu^{\aleph_0}<\delta$. Terms, real names, normalized tables on a fixed small array, and deletion lists on a fixed small history have size bounds below $\delta$. Unions of fewer than $\delta$ small supports are small. At full width $\lambda^\delta=\lambda$, by boundedness of ranges.
+\item Choose $\aleph_{\alpha+1}$ as periods for $\alpha<\delta$ and raise them when necessary above earlier cuts. Any small set of ranks is bounded below $\delta$, leaving room for the cuts of A and the $\omega_1$-sequence of B. All closures of length $\omega_1$ used in A remain small. At each successor add $\kappa$ positions beyond the parameters so far. The spare-position argument uses only disjoint copies of countably many terms.
+\item The argument on page~11 now places each ordinal-indexed list in one history with fewer than $\delta$ real names. Every smaller ordinal injects into $T$ by taking a list of distinct raw streams, using a support of size less than $\delta$. Thus $h(T)=\Theta=\delta$ and $\mathsf{DC}_{<\Theta}$ holds.
+\end{itemize}
+In the Mahlo case ccc preserves the old stationary set of regular cardinals in the full extension, hence also in the intermediate model. The probability and transport calculations use the same countable tests as before.
+
+\newpage
+\topic{What the closed nowhere dense game detects}{A lower bound in the Fubini setting\quad / \quad Why the preceding models do not suffice}{13}
+
+\lead{A well-ordered set of positive outer measure wins}Work on the circle and let $W$ be such a set, of outer measure greater than $\epsilon>0$. Choose closed nowhere dense sets $K_n$ of measure $>1-\epsilon 2^{-n-1}$. For each row $(x_n)$ some $w\in W$ has $x_n\in w+K_n$ for all $n$, since the exceptional union of translates of the complements has outer measure at most $\epsilon$. Use the first $w$ capturing the row eventually. This choice is invariant under finite changes. Its cutoff is the least $k$ from which capture holds.
+
+Use two disjoint countable rows. Each player reads the entire opposite row, computes its cutoff $k$, reads the home row off $k$, and guesses the chosen translate at $k$. Fill the hole with any default to compute the eventual choice. Failure means the opposite cutoff is strictly smaller than the home cutoff. Both failures are impossible. Scaling a bounded positive part of a real set into the circle suffices. Lifting the guesses to periodic closed sets works for real contents.
+
+\lead{Fubini consequence}Assume $\mathsf{DC}_{<\Theta}$ and a total permutation- and translation-invariant probability on $2^T$ with the doubled Fubini law on all sets. If the preceding game has no winning strategy, every well-orderable set of reals is null, and
+\[
+                   T\twoheadrightarrow 2^\nu
+                   \qquad(\omega\le\nu<\Theta\text{ a cardinal}).
+\]
+Indeed dependent choice gives injections $\nu\to T$ by choosing from the fibers of a surjection. Project the probability to any such cube. The doubled law passes to the marginal. Well-ordered unions of null events are null. Otherwise at the first positive initial union, two independent hits have least indices. Each order of comparison, allowing equality, has probability zero by conditioning on the later hit, contradicting positivity of the square.
+
+Sample a $\nu$-by-$\nu$ array $X$ of real streams and an independent $Z\subseteq\nu$. For fixed $Z$, all entries on the selected rows form a well-orderable null set. Cover them by an open $O$ of measure $<1$. Conditional on the selected rows the remaining rows each escape $O$ almost surely, simultaneously by the well-ordered union fact. Use the doubled law on the event that \emph{some} such $O$ works, so no uniform selection is needed. Splitting the projected coordinates is justified by permutation invariance and doubling. Hence for some fixed $X$ the family
+\[
+          \bigl\{\{\alpha:\forall\beta\ X_{\alpha\beta}\in O\}:
+                           O\text{ open},\ \lambda(O)<1\bigr\}
+\]
+is conull in $2^\nu$. It is a real image and its pairwise differences cover the cube, by translation invariance. Coding well-orders gives $\Theta>\nu^+$. Thus $\Theta$ is a limit and the lower bound on page~12 applies. In A itself the first $\omega_1$ independent raw streams have full outer measure. Every proposed small open cover uses countably many physical bits, leaving countably many independent streams to escape it. This obstruction persists in the limit-cardinal variation.
+\end{document}

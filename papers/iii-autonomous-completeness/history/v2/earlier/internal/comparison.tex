@@ -1,0 +1,129 @@
+\subsection*{Comparison of autonomous families}
+
+We now compare arbitrary marginals. For a nonnegative family,
+a sum over $I$ means the supremum of the sums over finite
+subsets. Write $P\ll Q$ if every $Q$-null test is $P$-null.
+Write $P\perp Q$ if some test has probability one under $P$
+and zero under $Q$.
+
+\begin{theorem}\label{th:comparison}
+Assume $\CFT+\Auc$. Let $P,Q$ be the joint laws of two
+autonomous families of bits indexed by the same set $I$, with
+success probabilities $p_i,q_i$. The families need not be
+independent of each other. Put
+\begin{align*}
+ H_i&=(\sqrt{p_i}-\sqrt{q_i})^2+
+      (\sqrt{1-p_i}-\sqrt{1-q_i})^2,\qquad H=\sum_{i\in I}H_i,\\
+ D&=\sup_{F\subseteq I\ {\rm finite}}
+        \tfrac12\sum_{u\subseteq F}|P_F(u)-Q_F(u)|.
+\end{align*}
+Here $P_F,Q_F$ denote restriction to the sites in $F$.
+Then $D$ is the least upper bound for $|P(E)-Q(E)|$ on
+arbitrary definable tests. In particular $P=Q$ if and only if
+$p_i=q_i$ everywhere.
+
+Suppose in addition that every infinite subset of $I$ contains
+a countably infinite subset. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $P\perp Q$ if and only if $H=\infty$ or
+      $\{p_i,q_i\}=\{0,1\}$ at some site.
+\item $P\ll Q$ if and only if $H<\infty$ and
+      $p_i=q_i$ whenever $q_i\in\{0,1\}$.
+\item $P$ and $Q$ have the same null tests if and only if
+      $H<\infty$ and $p_i=q_i$ wherever either marginal is
+      zero or one.
+\end{enumerate}
+The extra assumption is unnecessary when $H<\infty$.
+\end{theorem}
+
+\begin{proof}
+The one-site affinities in Lemma~\ref{lem:observations} are
+$h_i=1-H_i/2$. The same finite inequalities hold on any finite
+set of sites. If $H=\infty$, then $D=1$ since
+\[
+        1-d_F\le\prod_{i\in F}h_i
+           \le\exp\left(-\tfrac12\sum_{i\in F} H_i\right).
+\]
+This proves the bound on arbitrary tests in this case. To
+obtain a single separating test, take a countable subfamily
+witnessing the divergence. Indeed if some level
+$J_m=\{i:H_i\ge1/m\}$, $m\ge1$, is infinite, use the extra
+assumption just there. Otherwise all these levels are finite
+and their union is countable. To see this, fix an injection
+of $I$ into the streams by Theorem~\ref{th:auc}. List the new
+elements of each successive level lexicographically. Now apply
+Lemma~\ref{lem:observations} on the countable subfamily.
+
+Suppose $H<\infty$. Every level $J_m$ is finite, so the same
+enumeration works for $J=\{i:p_i\ne q_i\}$. On $I\setminus J$
+the two families have the same full law by
+Theorem~\ref{th:gas}. Within each family this common part is
+on inputs disjoint from the others. Freeze its outcome, apply
+Lemma~\ref{lem:observations} to the section on $J$, and average
+over the common part by Fubini. This gives the upper bound $D$.
+Finite tests give the reverse bound.
+
+An opposite deterministic pair separates the laws immediately.
+Otherwise all $h_i>0$ and $\prod_{i\in J}h_i>0$, whence
+$D<1$ by the upper distance bound in
+Lemma~\ref{lem:observations}. This proves (i).
+
+For (ii) necessity of the endpoint condition is witnessed by
+a single bit. For sufficiency let $Q(E)=0$, and let $F_n$
+be the first $n$ sites of $J$, taking all available sites if
+there are fewer. Each pattern of positive $P_{F_n}$-probability
+has positive $Q_{F_n}$-probability. The corresponding section
+of $E$ is therefore null under the remaining $Q$-law. By the
+distance bound just proved on $I\setminus F_n$, its probability
+under the remaining $P$-law is at most
+\[
+                  \sqrt{1-\prod_{i\in J\setminus F_n}h_i^2}.
+\]
+This also bounds $P(E)$ and tends to zero. This proves (ii).
+Apply it in both directions for (iii).
+\end{proof}
+
+If both families take values in $[\eta,1-\eta]$ for some
+$\eta>0$, the criterion for equality of the null ideals is
+$p-q\in\ell^2(I)$. Indeed
+\[
+      \tfrac12(p_i-q_i)^2\le H_i
+                 \le \tfrac1{2\eta}(p_i-q_i)^2
+\]
+by rationalizing both differences of square roots. The ordinary
+square-sum criterion also works against a fair family if
+deterministic sites are excluded, since the fair side alone
+bounds both denominators away from zero.
+
+In general one can use a weighted square sum. With
+$m_i=(p_i+q_i)/2$, one has
+\[
+ \frac{(p_i-q_i)^2}{4m_i(1-m_i)}
+       \le H_i\le
+ \frac{(p_i-q_i)^2}{2m_i(1-m_i)},
+\]
+where $0/0$ denotes zero. This follows from
+$a+b\le(\sqrt a+\sqrt b)^2\le 2(a+b)$.
+
+Thus the ordinary $\ell^2$ formulation holds after a fixed
+change of coordinates. Write $\theta(p)=\arcsin\sqrt p$. Then
+\[
+         H_i=4\sin^2\left(\frac{\theta(p_i)-\theta(q_i)}2\right).
+\]
+Consequently $H<\infty$ exactly when
+$\theta(p)-\theta(q)\in\ell^2(I)$. Under the hypothesis of
+part (iii), equality of null ideals requires in addition that
+the deterministic outputs agree wherever either is deterministic.
+
+For a counterexample to the unweighted criterion on $\R$,
+choose distinct $x_n$ and set
+\[
+ p_{x_n}=\frac1{n+3},\qquad q_{x_n}=\frac1{(n+3)^2},
+ \qquad p_i=q_i=\tfrac12\quad(i\notin\{x_n:n<\omega\}).
+\]
+Realize the bits by thresholds on disjoint streams.
+The differences are square-summable, but infinitely many of the
+$x_n$ succeed almost surely under $P$ and only finitely many
+succeed under $Q$. Indeed under $P$ the chance of no success from
+$n$ through $k$ is $(n+2)/(k+3)$, and under $Q$ the tail sum
+tends to zero.

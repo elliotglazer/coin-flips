@@ -1,0 +1,140 @@
+\begin{lemma}[Bounded hereditary diagrams]\label{zc:hull}
+Let \(P\) be a transitive model of Zermelo set theory with
+Choice. Let \(D\in P\) admit injections of \(\omega\) and
+\(D\times D\) into \(D\) in \(P\). In this lemma all size
+comparisons and subsets are taken in \(P\). There is a set
+structure \(H_D=(U,E)\) in \(P\) satisfying \(\ZFC\) without
+Power Set, with full Collection. Put
+\[
+                  e(u)=\{v\in U:vEu\}.
+\]
+Then \(e\) is a bijection from \(U\) onto
+\(\{C\subseteq U:C\preccurlyeq D\}\).
+
+Every transitive \(A\preccurlyeq D\) has a canonical copy in
+\(H_D\), with all predecessors. Further carriers of size at
+most \(D\) may be copied as sets of distinct labels.
+These copies extend to products, tagged sums, relations,
+functions, quotients and power sets whenever the spaces
+required as sets still have size at most \(D\). Bounded
+tests in these sorts agree, including tests of
+well-foundedness in \(P\).
+\end{lemma}
+
+\begin{proof}
+Work in \(P\). We use well-orders of sets, without needing
+ordinal types for them. For instance, given a choice on the
+nonempty subsets of a set, consider all well-orders of parts
+of the set that choose each entry from the complement of its
+strict predecessors. They form a set by Separation. Any two
+agree up to the end of the shorter one. Indeed the union of
+all common initial segments cannot omit a next entry on
+both sides, as these entries would be the same choice. Their union exhausts the set, since otherwise
+it could be extended by the next choice.
+
+Use all pointed well-founded graphs on subsets of \(D\).
+The nodes need not be extensional. For two such graphs compare
+nodes \(s,t\) by requiring that each predecessor of either
+have a matching predecessor of the other, using the same
+comparison at the earlier pairs. The relation of simultaneous
+predecessors on the product is well founded, by projection
+on the first coordinate. This is a recursion into \(2\) on a
+fixed set. To see its existence in Zermelo set theory, take
+the union of the solutions on predecessor-closed subdomains.
+These are drawn from a power set, and agree on intersections
+by induction. A minimal omitted argument would allow an
+extension by one pair. The same argument works for any prescribed set of
+values.
+
+Induction gives reflexivity and symmetry of the comparison.
+For transitivity, match predecessors through the middle graph
+and apply induction on the middle node. Take \(U\) to be the
+set of equivalence classes of pointed graphs for this
+comparison at their distinguished nodes. It exists by
+Separation in the power set of the set of codes. Declare
+the elements of a class to be the classes obtained by moving
+its point to a predecessor. The comparison makes this
+well-defined and gives Extensionality. Foundation follows
+by taking, in a graph for a nonempty object, a minimal node
+among \emph{all} nodes whose classes are elements of that
+object.
+
+Each \(e(u)\) has size at most \(D\) by choosing a node
+representing each member in a single graph. Conversely,
+given \(C\subseteq U\) of size at most \(D\), choose one graph
+for each member. Put the disjoint copies below one new point
+with exactly their distinguished nodes as predecessors.
+This graph is well founded, fits on \(D\) and has precisely
+\(C\) as its set of predecessor classes at the new point.
+Indeed adding a point above a graph leaves all comparisons
+at its old nodes unchanged. The choices and the disjoint union
+can be made by Separation on products of the indicated sets.
+Here we use \(D\times D\preccurlyeq D\), which also allows a
+spare point. This proves the assertion about \(e\).
+
+The empty set, pairs and unions now exist, since a union
+of at most \(D\) subsets of \(U\), each of size at most \(D\),
+again has size at most \(D\) by Choice. For any fixed formula
+relativize it to \((U,E)\). Separation in \(P\) then gives
+Separation in this structure. For Collection, a total
+relation so defined on \(e(u)\) has a choice of witnesses
+in \(U\) by Choice in \(P\). Its range has size at most \(D\)
+and so is \(e(v)\) for some \(v\). This proves Collection
+without any bound on ranks of witnesses. A well-order of
+\(e(u)\) gives an internal well-order by coding its pairs,
+since every internal subset gives a subset in \(P\).
+
+For transitive \(A\preccurlyeq D\) use the membership graph
+on \(A\cup\{A\}\), renamed onto a subset of \(D\). Induction
+and Extensionality show that the pointed classes \(\bar a\)
+of its nodes are distinct and
+\(e(\bar a)=\{\bar b:b\in a\}\). In particular the copy of
+\(\omega\) gives Infinity. For additional labels, a well-order
+of \(D\) gives distinct internal ordinals at its nodes by
+the same graph construction. One may pair each with \(\bar A\)
+to put the new labels outside the copy of \(A\), by transitivity
+and Foundation. Give different sorts tags as necessary. Only
+equality and the specified relations on the labels are used.
+
+For any copied set \(X\) with bijection \(b:X\to e(u)\),
+every \(Y\subseteq X\) has exactly one copy with elements
+\(b[Y]\). Conversely each internal subset of \(u\) arises
+this way. If \(\Pow(X)\preccurlyeq D\), the collection of
+these copies itself has a representative by the assertion
+about \(e\). The correspondence is a set map in \(P\) by
+Separation in \(\Pow(X)\times U\). Ordered pairs give the
+product correspondence, and restriction to graphs gives
+the one for functions. The same argument gives indexed
+families from their tagged graphs, and quotients from
+their classes as subsets. Thus one can iterate any specified
+finite list of these operations within the size bound.
+Induction on formulas proves the assertion about bounded
+tests. In particular both interpretations test all the same
+subsets for a minimal member. A recursion specified by a
+graph between copied carriers has the same equations on
+both sides.
+\end{proof}
+
+Here is how this comparison applies to the name domains
+of Definition~\ref{def:scfa}. Copy the algebra with its
+operations, the action, and the supporting groups as set
+data. Use the corresponding algebra elements for the
+coefficients in the numeral check names, then copy each
+table on \(N_i\) by carrying its arguments and coefficients
+across. These are bijections onto the corresponding domains
+in \(H_D\) provided the indicated spaces fit the bound.
+Indeed the tests of invariance use the same groups and
+actions, and the lower names have already been checked.
+No transitive closure of a label of the supplied algebra
+is needed.
+
+The atomic Boolean equations on these names use only
+subnames from the four domains. They agree by induction
+on the subname recursions, starting with the numeral names. A family
+of Boolean values and its supremum correspond by the
+order test for least upper bounds. Thus the Boolean values
+for any fixed first-order matrix on the three sorts agree
+under this identification, by formula induction. This
+comparison requires neither external well-foundedness of
+\(H_D\) nor the evaluation of any of its other forcing
+names.

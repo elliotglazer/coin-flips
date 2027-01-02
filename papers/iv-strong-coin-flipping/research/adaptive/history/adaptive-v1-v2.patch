@@ -1,0 +1,111 @@
+--- adaptive-v1.tex
++++ adaptive-v2.tex
+@@ -35,10 +35,9 @@
+ \end{theorem}
+ 
+ For finitely many rounds this follows already from the Fubini
+-axioms, as in \cite[Lemma~10.1]{PaperIII}. At a limit the
+-law on every earlier record can be correct without that
+-calculation determining the probability of an arbitrary event
+-of the final board. We will use the actual construction of
++axioms, as in \cite[Lemma~10.1]{PaperIII}. At a limit
++an arbitrary test on the final board need not be a test on
++any of the earlier records. We will use the actual construction of
+ \(\mu\).
+ 
+ At the end let the player specify a family
+@@ -127,8 +126,8 @@
+ 
+ Work in \(V\). Take a small closed diagram, well-order the tags
+ respecting their memories and enlarge each memory to all earlier
+-tags by Section~\ref{sec:a4}. Write \(R_d\) for the segment
+-strictly below index \(d\). Use a free experiment \(C\) of
++tags by Section~\ref{sec:a4}. Use the ordinal index \(d\)
++as rank and write \(R_d\) for the tags strictly below it. Use a free experiment \(C\) of
+ full width for these tags, possibly after forgetting others.
+ Keep a full-width raw subarray \(A\) containing the declared
+ parameters available at the start. All schedules below have
+@@ -144,7 +143,10 @@
+ eligibility and comparisons within the bank and with all earlier
+ requests of the tag to be available before the replies. Reuse
+ every old answer and count simultaneous repetitions only once,
+-using first active indices in a ground well-order.
++using first active indices in a ground well-order. We may
++take all current real names, since \(C\) has at most
++\(\lambda\) real names by term generation. All tests and
++equalities here are on Boolean pieces.
+ 
+ Call a schedule legal if it meets these requirements and the
+ distinct fresh requests in each bank have conditional fair
+@@ -186,8 +188,7 @@
+ of proposed requests still pending in the old schedule has
+ conditional fair product law. To see this, split by the first
+ future bank answering any of the list and the nonempty sublist
+-it answers.
+- Each piece is decided before its bank answers.
++it answers. Each piece is decided before its bank answers.
+ Exhaustiveness covers the pending event and only countably
+ many pieces are nonzero. Test against an arbitrary Boolean
+ of the cut. Conditional on the history just after the bank,
+@@ -307,7 +308,12 @@
+ place of requests, permits reading all of \(B,Z\) immediately
+ after \(H\). Indeed each finite pattern in the reindexed bank
+ has the same conditional mass by deciding the indices first.
++After this move omit the old padded banks and the later
++releases of the reserve and \(Z\) as new observations.
+ The old \(R\)-banks remain legal, with all arguments unchanged.
++The continuation beyond the old schedule still starts with
++precisely the \(R\)-requests on \(T_C\) already served, even
++though the enlarged algebra may have more reals.
+ Induction through the old schedule recovers every bank of
+ other bits and its padding from the preceding history and
+ its part of \(B\), by the inverse enumeration. The \(R\)-answers
+@@ -405,8 +411,7 @@
+ fixing the raw inputs. On the right start from an exhaustive
+ regular schedule. Insert before it the following consecutive
+ banks in the order of services on the left.
+- For a tag of \(D\)
+-use the same graph on the transported arguments. At its cut
++For a tag of \(D\) use the same graph on the transported arguments. At its cut
+ the lower graphs are complete on both histories, since their
+ services have been cofinal and the cut has uncountable cofinality.
+ Lemma~\ref{ad:insert} transports all eligibility and comparison
+@@ -461,10 +466,11 @@
+ the current replies by zeros. Each play has fewer than
+ \(\Theta=\delta\) nonempty rounds, since otherwise mapping
+ a site to its round would yield a surjection onto \(\Theta\).
+-The events of stopping by \(\nu\), for \(\nu<\delta\), cover
+-\(K\). By Lemma~\ref{m:ord} countably many suffice up to a
+-null set. Their supremum is still below \(\delta\), which
+-is regular even in the full extension. Truncating there gives
++The events of stopping by \(\nu\) in this compressed play,
++for \(\nu<\delta\), cover \(K\). By Lemma~\ref{m:ord}
++countably many suffice up to a null set. The supremum of
++their indices is still below \(\delta\), which is regular
++even in the full extension. Truncating there gives
+ the same replacement on almost every \(x\) for all \(z\).
+ This proves \eqref{ad:law}. Apply it to \(J\cap E\) and
+ use preservation of the record to finish.
+@@ -512,15 +518,18 @@
+ ends after the order type of its quotient. These order types
+ are bounded by an ordinal by Replacement in \(\ZF\).
+ 
+-All the tests on the predicate use only boards and lower sorts,
+-including the tests on arbitrary subsets of \(D_x\). With
++Code the predicate by one event using prefixes and
++singleton codes for the two sites. All its tests use only
++the three lower sorts, including the tests on arbitrary
++subsets of \(D_x\). With
+ this predicate and an event \(E\) supplied, the left side of
+ \eqref{ad:law} is the value on the event of boards \(w\) for
+ which \(w^0\) on \(D_{w^0}\), combined with \(w^1\) elsewhere,
+ belongs to \(E\). Use this membership test directly in
+ \eqref{eq:final}, universally supplying one correct record
+-as in Theorem~\ref{th:prescription}. Equality with \(v(E)\)
+-therefore gives one more \(\Pi^3_1\) assertion true in every
++as in Theorem~\ref{th:prescription}. For each such record
++and each predicate passing the test require equality with
++\(v(E)\) for every supplied \(E\). This gives one more \(\Pi^3_1\) assertion true in every
+ classifier. Theorem~\ref{th:presentations}(a) gives the fixed
+ finite enlargement. No simultaneous selection of ordinal codes
+ was required.

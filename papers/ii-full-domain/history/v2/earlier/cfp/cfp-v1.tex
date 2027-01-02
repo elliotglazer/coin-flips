@@ -1,0 +1,604 @@
+\section{Coin flipping as part of the language}\label{cfp:section}
+
+The preceding obstructions suggest working without Power Set.
+There is a second reason to change the formalism. To compare
+two properties of a random subset of $Y$, one needs to state
+the two properties even when the collection of all subsets of
+$Y$ is too large to be a set. We give three ways to do this and
+show that they have the same expressive power, including in
+the presence of nested experiments.
+
+\subsection{Experiments on arbitrary sets}
+
+Our base is $\ZF$ with Power Set deleted. We retain Infinity
+and Foundation and take Separation and Replacement for the full
+expanded language. Neither Collection nor dependent choice is
+assumed. We discuss omission of Foundation below.
+For a set of sites $Y$, a board is a set $x\subseteq Y$, identified
+with its indicator. In this part of the paper $2^Y$ denotes the
+class of boards. In particular $T=2^\omega$ may be a proper class.
+A real number used in a calculation can be represented by an
+individual cut in $\Q$. All rational approximations and all the
+digits of an individual stream are sets.
+
+An event $E$ on $Y$ abbreviates a formula $\varphi(x,\vec a)$
+on boards, with arbitrary set parameters. In the comparison
+language the formation rule gives the formula
+\[
+ [x\subseteq Y\mid\varphi(x,\vec a)]\ \pre_Y\
+ [x'\subseteq Y\mid\psi(x',\vec b)].
+\]
+The two occurrences bind their respective board variables.
+The formula says that the second event is at least as likely as
+the first. Its matrices can themselves contain comparisons.
+We write $E\pre_Y F$ and use $E\eqv_Y F$ for comparison in both
+directions. A family $(E_i)_{i\in I}$ in a scheme is one formula
+with the additional variable $i$. For instance membership in its
+union means $\exists i\in I\ \varphi(x,i,\vec a)$.
+All the schemes below use capture-free substitution, are
+extensional in each event under pointwise equivalence on boards,
+and are universally closed in their parameters. No quantifier
+over formulas is involved.
+
+A site injection $j:Y\to Z$ induces $j^*E$ on $Z$ by testing
+$E$ on $j^{-1}[z]$. A board on $Y\sqcup Z$ is written as a
+pair $(x,z)$ using tags. We allow empty site sets.
+
+\begin{definition}[Coin-flipping theory]\label{cfp:def}
+The theory $\mathsf{CFP}$ adds the following comparison schemes.
+An event tied with the empty event is called null.
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=3.6em]
+\item The order is a total preorder, with the empty event least
+and strictly below the certain event.
+\item One can add or cancel a common event disjoint from both
+events being compared.
+\item An event is tied with each of its translates by symmetric
+difference with a fixed board.
+\item For every injection $j:Y\to Z$,
+\[
+ E\pre_Y F\quad\Longleftrightarrow\quad j^*E\pre_Z j^*F.
+\]
+For $Z=Y$ we require also $E\eqv_Y j^*E$.
+\item A null rectangle on $Y\sqcup Z$ has a null factor.
+\item If $E_z\pre_Y F_z$ for every $z\subseteq Z$, then
+$E\pre_{Y\sqcup Z}F$.
+\end{enumerate}
+Here $E_z$ denotes the test $E(x,z)$ on $Y$ with parameter $z$.
+The last rule works in either order by interchanging tags.
+\end{definition}
+
+These are total, spreadable, translation-invariant prognostics
+with comparisons coherent across site sets. The cross-domain
+clause of (C4) allows the addition of spare sites even to a
+finite experiment.
+
+\begin{definition}[Numerical presentation]\label{cfp:numerical}
+Replace comparison by a binder $P_Y(E)=p$ with an additional
+free argument $p$. Require one and only one value, a real in
+$[0,1]$, for every instance. Require normalization at the
+empty and certain events, countable additivity on uniformly
+definable disjoint sequences, invariance under translations,
+$P_Z(j^*E)=P_Y(E)$ for every site injection, and
+\begin{equation}\label{cfp:fubini}
+ P_{Y\sqcup Z}(D)
+   =\int P_Y(D_z)\dd P_Z(z)
+   =\int P_Z(D^x)\dd P_Y(x).
+\end{equation}
+\end{definition}
+
+We integrate a definable $[0,1]$-valued function by the limit
+of the expectations of its dyadic lower approximations.
+This is again a definition of one cut. A simple estimate we
+will use repeatedly is that for such functions $f,g$ the
+difference of integrals is at most
+$\epsilon+P(|f-g|>\epsilon)$ in absolute value.
+Indeed the corresponding finite sums satisfy the inequality
+up to twice the mesh, by common refinement.
+For $f_n\to g$ almost surely apply this estimate using the
+decreasing exceptional events
+$\{\exists n\ge m\ |f_n-g|>\epsilon\}$.
+Thus bounded convergence uses countable additivity only for
+supplied sequences. The same proofs work after rescaling
+bounded real functions. In particular, all the integrals in
+\eqref{cfp:fubini} are given by formulas.
+
+\begin{definition}[Almost-all presentation]\label{cfp:almost}
+Use instead just $N_Y E$, meaning that $E$ is null, or
+equivalently that its complement holds for almost all boards.
+\begin{enumerate}[label=\textup{(N\arabic*)},leftmargin=3.6em]
+\item Null events form a proper ideal closed under uniformly
+definable countable unions.
+\item Translations and pullbacks by arbitrary site injections
+preserve and reflect nullity.
+\item An event on $Y\sqcup Z$ is null if and only if its
+$Y$-section is null for almost every $Z$-board.
+\item Let $(W_n,B_n)_{n<\omega}$ be a sequence with
+$W_n\subseteq\omega$ finite and $B_n\subseteq 2^{W_n}$.
+If $\sum_n |B_n|2^{-|W_n|}<\infty$, then for almost every
+$r\subseteq\omega$ only finitely many $n$ have $r\restr W_n\in B_n$.
+\item If $E$ on $Y$ is nonnull, almost every board on
+$\omega\times Y$ has a row in $E$.
+\end{enumerate}
+\end{definition}
+
+The last two schemes refer to finite tests of fair coins
+and to repetition of a single experiment. We do not assert
+minimality of this list.
+
+\begin{theorem}[Three presentations of coin flipping]\label{cfp:equivalence}
+The comparison, numerical and almost-all presentations are
+mutually definable by formula translations commuting with the
+ordinary logical operations. The defining numerical identities are
+\[
+ E\pre_Y F\ \Longleftrightarrow\ P_Y(E)\le P_Y(F),
+ \qquad
+ N_Y E\ \Longleftrightarrow\ P_Y(E)=0 .
+\]
+The equivalences also hold if Foundation is deleted throughout.
+\end{theorem}
+
+Starting with numbers, comparison satisfies (C1)--(C4)
+directly. Rectangles have the product probability, and
+integration preserves inequalities, giving (C5) and (C6).
+Nullity satisfies (N1)--(N3) by additivity, invariance and
+\eqref{cfp:fubini}. For the section rule, a nonnegative
+function of integral zero exceeds each positive rational only
+on a null event. Finite patterns are uniform by translation,
+and the probability of at least one occurrence in a tail in
+(N4) is at most the corresponding tail sum. Finally, the
+probability of avoiding $E$ in the first $n$ rows is
+$(1-P_Y(E))^n$ by \eqref{cfp:fubini}, proving (N5).
+We give both converse constructions.
+
+\subsection{The cut determined by comparisons}\label{cfp:cuts}
+
+Assume (C1)--(C6). By positivity and cancellation the order is
+monotone under inclusion. Finite pasting also follows. If
+$A\pre B$ and $C\pre D$ with $A,C$ disjoint and $B,D$ disjoint,
+then
+\[
+ A\cup(C\setminus B)\pre B\cup C\pre (B\setminus C)\cup D.
+\]
+Add $B\cap C$ to both ends. In particular a finite union of
+null events is null, and a null change does not affect a comparison.
+Induction applies to any given uniform formula for the pieces,
+even when their finite number is a variable.
+
+For a dyadic $r\in[0,1]$ let $D_r$ be a cylinder on spare
+sites, given by the first $2^n r$ strings of length $n$ in
+lexicographic order for any suitable $n$. On a given finite
+block the atoms are tied by translations. No atom is null,
+since their union is certain. It follows by pasting and
+cancellation that the comparison of cylinders on that block
+is exactly comparison of their sizes. Refining to the union
+of the blocks allows comparison of any two cylinders.
+
+View $E$ on $Y$ as an event on $Y\sqcup\omega$ and put
+\[
+ p_Y(E)=\sup\{r\in[0,1]\text{ dyadic}\mid D_r\pre E\}.
+\]
+Expanded Separation gives the cut. By (C4) one may move $E$
+to a larger board and add spare sites without changing the cut.
+Indeed use the site injection on the original sites and the
+identity on the spare sites, and compare any two cylinder
+choices by common refinement. Thus $p$ is coherent under site
+injections, invariant under translations and monotone in the
+comparison order. The empty and certain events have cuts zero
+and one. For $r<p(E)$ the event $D_r$ is strictly less likely
+than $E$, since one can insert a larger dyadic in the defining
+set. Similarly $E$ is strictly less likely than $D_r$ for $r>p(E)$.
+
+Add one bit $b$. Given arbitrary $E,F$ on $Y$, let $L$ test
+$E$ for $b=0$ and $F$ for $b=1$. For each value of $b$, bound
+the corresponding event in comparison order by dyadic cylinders
+with masses arbitrarily close below and above its cut, using
+the empty and certain events at the endpoints. By (C6) these
+two pairs of bounds give bounds for $L$. Both bounds are
+cylinders, of masses the averages of the two corresponding
+dyadic masses. We obtain
+\[
+ p(L)=\tfrac12\big(p(E)+p(F)\big).
+\]
+If $E,F$ are disjoint, at each original board the bit section
+of $L$ is tied with that of $(E\cup F)\cap\{b=0\}$. By (C6)
+the two cuts agree. Applying the same computation to the latter
+event gives $p(E\cup F)=p(E)+p(F)$.
+
+Let $H_n$ increase to the certain event on $Y$ and put
+$s=\sup_n p(H_n)$. For $k\ge2$ take $k$ copies on disjoint
+sites and write $D_i'$ for the first $n$ at which copy $i$
+belongs to $H_n$. Consider the events
+\[
+ L_i=\{D_i'\le\max_{j\ne i}D_j'\}\qquad(i<k).
+\]
+At each fixed value of the other copies the $i$th section is
+one $H_n$. It is therefore bounded above by every dyadic
+cylinder of mass greater than $s$, adding spare sites on
+side $i$ if needed. By (C6), $p(L_i)\le s$. At most one
+waiting time can be strictly largest. Finite additivity on
+the partition by the $k$ membership bits gives
+\[
+ k-1\le\sum_{i<k}p(L_i)\le ks.
+\]
+Thus $s=1$. Adjoining the complement of the union to each term
+of an arbitrary increasing sequence gives continuity from
+below, hence countable additivity.
+
+Suppose $p_Y(E)=0$. On $\omega\times Y$ let $H$ test for at
+least one row in $E$, and let $H_0$ test only even rows.
+Both have cut zero by countable additivity. They are tied
+by (C4), so $H\setminus H_0$ is qualitatively null by (C2).
+This event is the rectangle of an odd-row hit and no even-row
+hit. The second factor has cut one, so (C5) gives nullity
+of the odd-row hit. Restriction to one row and (C4) give
+$E\eqv_Y\varnothing$. The reverse implication follows from
+monotonicity of the cut.
+
+For arbitrary $B$ the rectangle $D_r\times B$ has cut
+$r p(B)$ by splitting $B$ into pieces with specified values
+on the spare finite block. They are translates and give
+equal contributions. Given a test $D(x,z)$, bound its
+$x$-section by dyadic cylinders at mesh $2^{-n}$, using
+grid points strictly below and above $p_Y(D_z)$ whenever
+available and the endpoints otherwise. These are uniform
+formulas in $z$ by the definition of the cut. By (C6)
+and the rectangle computation, $p(D)$ is bounded by the
+integrals of the two resulting simple functions of $z$.
+Passing to the limit and then using the other splitting
+gives \eqref{cfp:fubini}.
+
+\subsection{Why equal cuts suffice}\label{cfp:ties}
+
+A total preorder could in principle distinguish events of
+equal cut. To exclude this we use the finite matching of
+Section~\ref{sec:matching}. We detail how the proof applies
+when even the collection of points being matched may be a
+proper class.
+
+Suppose $p_Y(E)=p_Y(F)$. On $\Gamma\times Y$ use the group
+and action by left shifts on rows from that section. Label
+each row by its pair of membership bits in $E,F$. The labels
+are independent on finite lists of distinct rows, by the
+just-proved section identities. If one label has probability
+one then its bits agree, so $E,F$ are tied by nullity of
+their difference. Otherwise the sequence of labels, encoded
+as a stream, is a marker. For each nonidentity shift take
+infinitely many disjoint pairs of rows related by that shift,
+using first available rows in the fixed enumeration. The
+probability of matching labels in the first $n$ pairs is
+$q^n$, where $q$ is the sum of the squares of the four
+label probabilities and $q<1$. Countably many such tests
+separate all translates almost surely.
+
+The two identity-row events have equal constant conditional
+masses. Indeed the means along the first $n$ powers of $h$
+in \eqref{eq:h} have their respective cuts as expectations
+and variance at most $1/(4n)$. On every invariant test the
+integral of each mean is that of its first term. This proves
+the assertion by the average test of Section~\ref{sec:matching}.
+
+Here the following details justify use of the matching proof
+as an argument on formulas.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For a given definable bounded function $f$, the iterates
+$A^nf$ in Lemma~\ref{lem:conditional} are given uniformly by
+finite word sums. The finite-dimensional arguments of
+Lemma~\ref{lem:gap} use only finite lists of translates,
+individual real coefficients and Gram matrices. Even when
+the reals form a proper class, the bases used there can be
+obtained by orthogonalizing the finite lists and discarding
+zero residuals. The geometric bounds for the successive
+differences give a definable limit almost surely. For instance,
+if their norms are at most $C\rho^n$ for $0<\rho<1$, the
+probabilities of absolute differences exceeding $\rho^{n/2}$
+sum to at most $\sum_n C^2\rho^n$. Give the limit its default
+value on the orbit saturation of the exceptional event,
+using the enumeration of $\Gamma$.
+\item The conditional identities only test particular
+invariant formulas. For example a strict inequality between
+two invariant functions is itself an invariant test. Thus
+the proof of the expansion estimate \eqref{eq:expansion}
+uses no space of all functions. The bisections in
+Proposition~\ref{prop:equal} use the finite lists of marker
+cylinders and their conditional masses at each level, all
+given uniformly by the preceding construction.
+\item For each board its orbit is a set by Replacement.
+On this orbit carry out the augmenting-path construction of
+Lemma~\ref{lem:matching}. Paths are finite sequences of orbit
+points with side labels. The schedule of colors, the successive
+matchings and their eventual edge tests are given by set
+recursion and Separation on this orbit. They depend only
+on the orbit, so defining each edge by this computation at
+one endpoint gives a consistent formula on the whole space.
+All the stage and reachability estimates of that lemma now
+apply to uniform families of formulas. In particular the
+unmatched part is numerically null.
+\end{enumerate}
+
+Each matched piece is moved by one of finitely many shifts,
+which act by permutations of sites. Use the first implementing
+shift to name the piece. Finite pasting and absorption of
+the unmatched part are therefore valid in the comparison
+order. Applying the two padded matches and cancellation
+of Proposition~\ref{prop:equal} gives a tie on the identity
+row, hence $E\eqv_Y F$ by (C4). For unequal cuts, totality
+and monotonicity already fix the direction. Thus the cut
+construction recovers every comparison. Conversely the
+dyadic comparisons of a numerical system recover its
+given values by density.
+
+\subsection{Recovering the number from nullity}\label{cfp:nulls}
+
+We now start afresh with (N1)--(N5). The first step compares
+two arrays without yet assigning any probability to their
+properties. Only the fractions in finite tests of fair coins
+are used.
+
+Let $B_n$ be successive intervals partitioning $\omega$,
+beginning at zero and having lengths $2^n$. Let $D$ be a
+definable label assigning a natural number to each board
+on $Y$. For an array $z$ on $\omega\times Y$ put
+\[
+ F_n(z,t)=2^{-n}|\{i\in B_n\mid D(z_i)\le t\}|
+        \qquad(t\in\omega).
+\]
+We claim that for almost every pair of arrays $z,w$,
+\begin{equation}\label{cfp:threshold}
+ \sup_{t\in\omega}|F_n(z,t)-F_n(w,t)|\longrightarrow0 .
+\end{equation}
+Fix $z,w$ and swap their $i$th rows when an auxiliary bit
+$r_i$ is one. At each $t$ the new difference on a block
+of length $m=2^n$ is $m^{-1}\sum_i c_i(-1)^{r_i}$, with
+fixed $c_i\in\{-1,0,1\}$. For uniform finite bits its fourth
+moment is at most $3/m^2$, since only quadruples of indices
+paired in one of three ways contribute. There are at most
+$2m+1$ coefficient lists as $t$ varies, since changes occur
+only at the labels on the two blocks. Thus the fraction of
+strings for which the supremum exceeds $\epsilon>0$ is at
+most $3(2m+1)/(m^2\epsilon^4)$.
+
+These fractions are summable over $n$. The exceptional finite
+truth tables form a sequence by expanded Separation and
+Replacement. By (N4) and countably many rational tolerances,
+the swapped pair satisfies \eqref{cfp:threshold} for almost
+every $r$. By (N3) in both orders, for almost every fixed $r$
+the swapped pair satisfies it for almost every pair of arrays.
+For one such $r$ the swap is a permutation of the sites.
+Now (N2) proves the claim. In particular, for this label
+there is a fixed $w$ for which \eqref{cfp:threshold} holds
+for almost all $z$, by (N3) and properness.
+
+For an event $E$, let $b_n(z)$ be the proportion of its hits
+on the block $B_n$. Apply the claim with $D=\1_{E^c}$ and
+put $c_n=b_n(w)$. Thus $b_n(z)-c_n\to0$ almost surely.
+We show that $c_n$ converges.
+
+For any strictly increasing sequence $(n_k)$ partition $B_{n_k}$
+into $2^k$ consecutive intervals of length $2^{n_k-k}$.
+Use $n_k-k$ bits per interval from a spare stream, in
+successive disjoint groups, to sample one entry uniformly
+from each interval. For each fixed array $z$, the sampled
+proportion in this finite experiment has mean $b_{n_k}(z)$
+and variance at most $1/(4\cdot 2^k)$. By (N4) applied to
+deviations at each positive rational tolerance, its difference
+from $b_{n_k}(z)$ tends to zero for almost every sampling
+stream. For every fixed sampling stream the choices give
+a single injection of row indices, taking each $B_k$ to
+the sampled entries of $B_{n_k}$. By (N2) the sampled
+proportion differs from $c_k$ by a sequence tending to
+zero for almost every $z$. By (N1) and (N3) there is a pair
+realizing these conclusions and $b_n(z)-c_n\to0$.
+Consequently $c_{n_k}-c_k\to0$. Take subsequences converging
+to the lower and upper limits, choosing successive indices
+by least search. The two limits agree.
+
+Define $p_Y(E)=p$ by the formula that almost surely
+$b_n(z)\to p$. The limit exists by the argument just given
+and is unique by properness of the ideal. Normalization and
+finite additivity follow by intersecting finitely many
+conull events. Rowwise translations and rowwise placement by
+any site injection preserve the numbers by (N2). A null
+event has number zero, since almost surely none of its rows
+is a hit by (N1) and (N2).
+
+To prove countable additivity return to an arbitrary label $D$.
+Set $s=\lim_t p_Y(D\le t)$ and fix $w$ as in
+\eqref{cfp:threshold} for this $D$. For each $t$,
+\[
+ F_n(w,t)\longrightarrow p_Y(D\le t)
+\]
+by comparing with one $z$ for which both the threshold
+estimate and the limit for the event $D\le t$ hold. A
+simultaneous choice of $z$'s is unnecessary.
+
+Suppose $\eta=1-s>0$. Choose $l$ with $p_Y(D\le l)>s-\eta/8$.
+Starting with $r_{-1}=l$, choose strictly increasing block
+indices $n_j$ satisfying
+\[
+ F_{n_j}(w,r_{j-1})\le s+\eta/8 .
+\]
+After choosing $n_j$, take $r_j>r_{j-1}$ at least the largest
+label in that block of $w$. All these choices can be least
+choices. Form the set of integers
+\[
+ A=\bigcup_{j\ \mathrm{even}}(r_{j-1},r_j].
+\]
+For $z$ satisfying \eqref{cfp:threshold} with $w$, the fraction
+of labels in $(r_{j-1},r_j]$ on block $B_{n_j}$ is at least
+$7\eta/8-o(1)$. The fraction at most $l$ tends to $p_Y(D\le l)$.
+Thus on the even subsequence the lower limit of the fraction
+in $A$ is at least $7\eta/8$. On the odd subsequence neither the
+labels at most $l$ nor those in the current interval can
+belong to $A$, giving an upper limit at most
+$1-(s-\eta/8)-7\eta/8=\eta/4$. This contradicts the almost
+sure limit for the single event $D\in A$. Hence $s=1$.
+Apply this conclusion to the labels of a uniformly definable
+countable partition, including the complement cell for a
+disjoint sequence. Finite additivity now gives countable
+additivity.
+
+If $p_Y(E)=0$, the event of some hit in countably many rows
+has number zero by countable additivity and coherence.
+If $E$ were nonnull that event would be conull by (N5), so
+would have number one. Thus $N_Y E$ is equivalent to $p_Y(E)=0$.
+
+To check \eqref{cfp:fubini}, take an array $z$ of $Y$-boards
+and a single $Z$-board $u$ on disjoint sites. For each fixed $u$,
+the block proportions of $D(z_i,u)$ tend almost surely to
+$p_Y(D_u)$. By (N3) this also holds almost surely on the
+combined board. The exceptional event therefore has number
+zero. The integral of each block proportion is $p_{Y\sqcup Z}(D)$
+by placement of the corresponding sites. Bounded convergence
+and marginal coherence give
+$p_{Y\sqcup Z}(D)=\int p_Y(D_u)\dd p_Z(u)$.
+The other order follows by interchanging the roles.
+
+\begin{corollary}[Frequency formula]\label{cfp:frequency}
+For a fixed formula $E$ in any of the three presentations,
+almost every array $z$ on $\omega\times Y$ satisfies
+\[
+             \lim_{n\to\infty}\frac1n
+                    \sum_{i<n}\1_E(z_i)=P_Y(E).
+\]
+\end{corollary}
+\begin{proof}
+The numerical laws make the hit indicators independent on
+finite lists of rows. The variance of the average of $n$ terms
+is at most $1/(4n)$. The deviation bounds for each positive
+rational tolerance are summable at $n=k^2$. Interpolation
+between successive squares gives the assertion, since at most
+$2k+1$ new terms are added. The same bound at lengths $2^k$
+gives the block limit for the numerical laws.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{cfp:equivalence}]
+The block limit just checked recovers every initial numerical
+value from its nullity scheme. Equivalently one may use the
+ordinary limit in Corollary~\ref{cfp:frequency}.
+For any fixed formula translate from the innermost random
+operators outwards. The defining identities above and
+extensionality show by induction that each round trip preserves
+truth. Translated Separation and Replacement are instances
+in the target language. Each argument on sequences used one
+formula with an index and set parameters. In particular no
+simultaneous collection of witnesses for arbitrary predicates
+or truth predicate for the universe was used.
+\end{proof}
+
+\subsection{Size and the well-founded part}\label{cfp:limits}
+
+\begin{theorem}\label{cfp:size}
+In $\mathsf{CFP}$, even with Foundation deleted, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every ordinal $\alpha$, almost every board on
+$\alpha\times\omega$ has no two distinct row indices
+whose streams agree eventually. In particular each ordinal injects into a set of streams.
+\item There is no set containing every set of streams.
+\item If $2^Z$ is a proper class and $Y$ is any set, then almost
+every board on $Y\times Z$ has pairwise distinct rows.
+Consequently every set is equipollent to a set of sets of
+streams. If $T$ is a proper class, every set is already
+equipollent to a set of streams.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i) use the collision test from
+Lemma~\ref{game:collision} directly on formulas.
+Two rows are eventually equal if they agree from some
+coordinate onwards. If there is a pair of distinct indices
+with eventually equal rows, select the lexicographically first
+such pair in increasing order. Its existence and value are
+unchanged by alterations in finitely many whole columns.
+Fix the board outside the columns $n,\ldots,n+k-1$.
+If a pair is selected, the chance that it agrees throughout
+these columns is $2^{-k}$ by the finite distributions. If no
+pair is selected the test fails. Integrating shows that the
+probability that a pair is selected and agrees from $n$ onwards
+is at most $2^{-k}$ for all $k$. A countable union proves (i),
+and the rows of any successful board have a set as their range
+by Replacement.
+
+If one set contained every set of streams, its union would
+contain every stream by considering singletons. Separation would
+give first $T$ and then $\Pow(T)$ as sets. But then we could
+code well-orders of subsets of $T$ by members of $\Pow(T)$,
+using interleaving of two streams and tags for the domain
+and the graph. Separation and Replacement would give the set
+of all their ordinal types. There would be an ordinal larger
+than all of them, contradicting (i). This proves (ii).
+
+For (iii), if a set $B$ consists of $Z$-boards, its translates
+cannot cover the board class in any finite number of steps.
+In fact $B$ has probability zero. To construct another translate
+disjoint from the ones already chosen, exclude the corresponding
+finitely many translates of $B+B$. Their union is a set by
+Replacement, so another translating board exists. Finite
+induction produces arbitrarily many disjoint translates and
+proves the assertion by invariance.
+
+Use the random cut argument of Lemma~\ref{siz:cut}.
+For each fixed $a\subseteq Y$, translate all the rows in $a$
+by the same independent $Z$-board $w$. At fixed $w$ this
+preserves the probability of a collision between $a$ and
+$Y\setminus a$. For a fixed original array $z$ the values of
+$w$ producing a collision belong to the set
+\[
+ \{z_i+z_j\mid i\in a,\ j\in Y\setminus a\},
+\]
+which is null as just proved. The section identities show
+that the original collision probability across this cut is zero.
+Now flip on $Y$ independently to obtain $a$. At any array
+with a collision there is a pair of distinct indices witnessing
+it, which the cut separates in a prescribed direction with
+probability $1/4$. Thus the probability of any collision is
+zero by integrating in both orders. This only uses the pointwise
+lower bound, with no choice of witnesses as the array varies.
+
+If $T$ exists take $Z=T$ and use (ii). Otherwise take
+$Z=\omega$ and, if desired, replace each stream in the range by
+its singleton. This proves the size claims.
+\end{proof}
+
+\begin{corollary}\label{cfp:kernel}
+Omitting Foundation from $\mathsf{CFP}$ gives no additional
+site cardinalities relative to the well-founded part.
+More precisely the well-founded part, with all three
+presentations relativized to it, satisfies $\mathsf{CFP}$.
+Every ambient set is equipollent to a member of that part.
+\end{corollary}
+\begin{proof}
+Let $W$ consist of the $x$ for which membership is well-founded
+on the transitive closure of $\{x\}$, a set obtained by
+iteration over $\omega$. This class is transitive, and every set
+all of whose members belong to $W$ belongs to $W$. Indeed a
+nonempty subset of its transitive closure meeting the closure
+of some member has a minimal element there by transitivity.
+The only remaining case is the singleton of the original set,
+which cannot be a member of itself since all its members are
+well-founded.
+
+In particular all subsets of sites in $W$ are in $W$.
+In an interpreted formula restrict ordinary quantifiers to $W$
+and apply the ambient random operators to the translated
+matrices. This uses exactly the same boards for each such site
+set. The probability values are individual well-founded cuts.
+The numerical schemes follow in this interpretation from
+their ambient instances. The elementary set axioms hold by
+transitivity and closure, and Separation and Replacement applied
+to relativized formulas give sets of members of $W$, hence
+members of $W$. If expanded Collection is assumed, a collecting
+set can also be restricted to $W$ by Separation.
+
+Every set of sets of streams is in $W$. Apply
+Theorem~\ref{cfp:size} and move the sites by the resulting
+bijection. Also, any ambient bijection between members of $W$
+itself belongs to $W$, by closure under sets of well-founded
+ordered pairs.
+\end{proof}
+
+The conclusion concerns cardinalities and the interpreted
+schemes. It does not identify an ill-founded universe with its
+well-founded part or assert that every event with arbitrary
+external parameters is definable there.

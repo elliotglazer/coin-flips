@@ -1,0 +1,374 @@
+\section{Sampling schedules and transfer}
+\label{sec:rr-mark-schedules}
+
+Write \(T=2^\omega\), \(K=2^T\), and
+\(B=\mathcal P(T)/\operatorname{Null}(\tau)\).
+All probabilities in this section are those of the original model
+\(M\). We use \(\mu\) for a raw field and \(\tau\) for its stream
+marginal. Native fresh columns are interpreted in the original forcing
+algebra in the full extension \(W\). The forcing \(Q\) belongs to \(M\).
+A closed pair \((S,p)\) consists of a small original support \(S\) and
+an \(S\)-supported condition \(p\) of domain \(L_S\). Conditions are
+ordered by extension of partial functions. We construct larger
+conditions and compare their decisions. The probability \(\mu'\) in
+the marked extension is defined from these decisions in the law
+section.
+
+\paragraph{Inputs from the original model.}
+We specify the forms of the preceding results used below.
+A tuple consists of at most \(\kappa=\omega_1\) tagged columns.
+We use ground injections of their labels into \(T\), with distinct
+tags for the parts of a schedule. Positions of tuples, and pairs of
+such a position with a real, can be packed into \(T\). A tuple of
+independent fields has the corresponding old raw law on all sets.
+We use both orders of integration on fixed subboards, old autonomous
+completeness, and closure under well-ordered unions of old null sets.
+
+\begin{enumerate}
+\item For frozen fields of support \(S\) and a tuple \(J\), the
+inventory \(L(S,J)\) has normalized real codes, injective on the
+valid codes, with a chosen literal representative for each evaluation.
+The evaluation and its representative are functions of the indicated
+fields and the code. Syntax uses countably many column labels per
+expression. An inclusion of tuples includes their inventories,
+although the normalized name of a class can change. Under a
+well-orderable edit of the tagged raw positions, validity and decoded
+classes are unchanged, and the old and new representatives agree
+modulo \(\tau\). Tables and evaluations are given uniformly in the
+tuple and its ground tags.
+\item We use the static-signature result with \emph{all} real
+parameters simultaneously. For a supported predicate on fresh fields
+invariant under well-orderable edits, the relation on scalar
+parameters at a native fresh tuple is the supported table defined
+by old probability one. The resulting universally quantified
+assertion transfers to a conull set of raw inputs. Parameters can
+code stages, chart names, and finite lists of scalar codes. This
+applies to comparison of classes, including comparison between a
+tuple and a fixed reindexed reading of it. No assertion of literal
+static representatives or static sampled bits is used.
+\item A fixed injection of the physical positions of a fresh tuple
+into another tuple, supported by the frozen background, has the
+old reindexing lift, using spare columns as needed. The same applies
+to a fixed supported XOR on the physical reading. We use coverage of
+every supported map \(T\to B\) by the inventory of its support, and
+intersection of inventories on independent fresh supports over their
+common frozen support. Under a supported change of background
+presentation by a normalizer, these coverage and intersection
+statements transport with the original action. The assertion about
+XOR concerns the actual mask on positions, including positions that
+a later query may sample with a singular law.
+\item At a closed native enlargement whose support contains the names
+in a predicate, the closed-pair decision result applies, including
+its scalar-parameter form. We use the old frequency formula for a
+supported old test. Its raw probability over a frozen support is the
+conditional expectation of its native membership Boolean on the
+algebra of that support. Thus a conull supported test holds at
+native tuples with old Boolean value one, and conversely. In particular,
+when the first part of a tuple is declared frozen at a native outer
+reading, one may apply the original results again over that enlarged
+support.
+\end{enumerate}
+
+\paragraph{The schedules.}
+A stage starts by releasing its specified physical fields, if any.
+Let \(J_{<\alpha}\) denote all physical fields released through this
+step and all seed fields \(Z_\xi\) with \(\xi<\alpha\). The chart at
+this point is \(L(S,J_{<\alpha})\). At stage \(\alpha\) we assign
+exactly the classes of this inventory outside \(L_S\) and all earlier
+inventories. Only \emph{after} determining this set and its
+representatives do we read \(Z_\alpha\). The full chart uses the
+released physical fields and all the seeds.
+The following schedules will be compared.
+\begin{enumerate}
+\item In one wave there are \(\kappa\) stages. The field \(X\) is
+released at zero. A tuple such as \((X_1,X_2)\) may instead be
+released together there, using the fixed split identification.
+\item In two waves there are \(\kappa+\kappa\) stages. Release \(X_1\)
+at zero and \(X_2\) at \(\kappa\). In either wave each stage has its
+own seed board. Upon reaching the end of the first wave, its full
+inventory and assignments can serve as the frozen pair for the
+second wave at a native first reading.
+\end{enumerate}
+The old regularity of \(\kappa\) suffices for exhaustion. In a chart
+at the end of a wave every expression uses only countably many seed
+labels from that wave, bounded in its copy of \(\kappa\). Thus the
+union of the inventories through the wave already contains its full
+inventory. This argument is used at the boundary \(\kappa\) before
+releasing \(X_2\), and again at the final boundary. At a countable limit of
+local stages inside a wave, new classes can first appear at the
+limit itself.
+
+\begin{lemma}\label{lem:rr-mark-birth}
+For either schedule there are fixed supported sets \(C_\alpha\subseteq
+T\) of birth codes and fixed bijections
+\[
+        a_\alpha:C_\alpha\times T\longrightarrow T .
+\]
+At a native tuple, and on one conull set of old raw inputs, the
+birth evaluations \(f_{\alpha,c}(J)\), \(c\in C_\alpha\), list each
+new class exactly once. A full code outside the frozen inventory
+has a unique static pair \((\alpha,c)\) naming its birth.
+\end{lemma}
+
+\begin{proof}
+Use the normalized prefix code of a class at the first stage where it
+appears. Validity, equality to any frozen code, and equality to any
+earlier prefix code are comparisons of decoded classes. Apply static
+signature to the parameters of these comparisons, including the stage
+tags. This gives the tables for valid codes and their incidences.
+Removing the earlier and frozen codes in those tables gives the
+\(C_\alpha\). Applying the same comparison to a full code and a
+prefix code gives the last assertion by exhaustion and injectivity.
+In each use the simultaneous assertion is obtained at the native
+tuple before transfer to raw probability.
+
+Here is a uniform way to see that the allocator can use the whole
+seed board. At a physical release use a newly released raw field
+\(U\). At a successor without such a release use the preceding seed
+\(U=Z_{\alpha-1}\), which no previously assigned class needed.
+For \(t\in T\) take the class of
+\[
+              r\longmapsto U(\langle t,r\rangle)
+\]
+using a fixed pairing of reals. For a fixed \(t\) and any earlier
+code, freeze the fields used by the earlier literal representative.
+The expected \(\tau\)-mass of disagreement is \(1/2\) and its second
+moment is \(1/4\), by two independent probes at almost surely
+distinct addresses. The same calculation separates the classes
+for different \(t\). At a limit of countable cofinality without a release,
+take a specified increasing cofinal list of preceding seed stages
+\(\xi_n\), using a ground ladder. On a fixed positive prefix cell
+\(D_n\) of a disjoint list use \(Z_{\xi_n}(\langle t,r\rangle)\).
+Give a fixed value off the cells. Against any earlier representative
+one of these cells uses a later independent seed, giving
+disagreement of mass \(\tau(D_n)/2\) on that cell almost surely.
+Two different \(t\)'s are separated on one cell as well. These are
+inventory expressions. The tests comparing their classes to other
+codes are stable under well-orderable edits since, on each cell,
+the address map is injective in \(r\). Static signature therefore
+gives the map from \(t\) to the normalized birth code simultaneously
+and supplies an injection \(T\to C_\alpha\). In the other direction
+\(C_\alpha\subseteq T\). Pairing reals and applying the explicit
+Cantor--Bernstein construction to the two injections gives the
+displayed bijection by a fixed prescription. In particular no
+unused seed positions have to be recovered in a reverse comparison.
+\end{proof}
+
+Let \(\rho_{\alpha,c}=a_\alpha(\{c\}\times T)\) inside \(Z_\alpha\).
+Read a full field \(R_{\alpha,c}\) there with its \(T\)-labels.
+Take its designated stream \(r_{\alpha,c}\) from a fixed enumerated
+sequence of distinct positions, using the same sequence in every
+row. For the prefix representative \(D_{\alpha,c}(J)\) define
+\[
+ p_J(f_{\alpha,c}(J))=
+ \big(R_{\alpha,c}(J),\,
+       \mathbf 1_{D_{\alpha,c}(J)}(r_{\alpha,c}(J))\big).
+\]
+The tags, code tables and allocators use the chart fields and their
+calendar. They do not consult the values stored in the frozen
+assignment. Copy \(p\) literally on \(L_S\). On legal charts this is a function
+on the full inventory by the birth lemma. Its domain is a real image,
+and the graph is an old set defined from the tuple and frozen data.
+It extends \(p\) in \(Q\). At a native tuple it is closed on the
+support obtained by adjoining the tuple. We use a fixed default for
+old probability tests off the conull legal event. For the two-wave
+schedule the first-wave assignment is already complete on its own
+inventory. With the first tuple fixed, the remaining raw positions
+have the independent old law. The second wave uses precisely the
+remaining classes, not a second assignment to first-wave keys.
+
+\paragraph{Transport of codes.}
+For an injection \(i\) of source positions into target positions
+write \(i^*J\) for the reading on the source. A prescribed XOR, when
+present, is attached to this physical reading. Seed readings retain
+their bits. Suppose \(S\subseteq S^{+}\) are the frozen supports and
+\(i\) is supported by \(S^{+}\). Source and target may be prefix or
+full charts. Write \(f_c\) and \(g_d\) for their normalized class
+evaluations. On valid codes put
+\begin{equation}
+ \Phi_i(c)=d
+ \quad\Longleftrightarrow\quad
+ \Pr_J\big\{f_c(i^*J)=g_d(J)\big\}=1 .
+ \label{eq:rr-mark-code-transfer}
+\end{equation}
+
+\begin{lemma}\label{lem:rr-mark-code-transfer}
+The table in \eqref{eq:rr-mark-code-transfer} is a supported
+injection, defined on all valid source codes. It gives actual class
+equality for all codes at once on a conull event. It respects prefix
+inclusions and composition. At a fresh target the source inventory
+read along \(i\) meets \(L_{S^{+}}\) precisely in \(L_S\).
+\end{lemma}
+
+\begin{proof}
+At a native target the reindexing lift gives a transported copy of
+the source chart. The map from scalar source codes to its evaluated
+classes, with a default at invalid codes, is supported by \(S^{+}\)
+and the target tuple. By inventory coverage each of its values has
+a target code. The normalized decoder gives uniqueness. Static
+signature for the single relation with both code parameters turns
+this assertion into \eqref{eq:rr-mark-code-transfer}, including totality of its supported table.
+Injectivity follows from injectivity of both decoders. This reasoning
+also shows how to form the table uniformly for an already constructed
+supported injection, without choosing witnesses at different inputs.
+
+For composition compare the three actual evaluations at a native
+reading or on their common conull event. The intermediate reading
+has the old raw law by fixed reindexing, and the target code is
+unique. Prefix inclusion is the case of the inclusion of raw
+positions with its change of normalized name. For intersection,
+start with an independent copy of the source. The original
+intersection theorem gives \(L(S,\mathrm{source})\cap L_{S^{+}}=L_S\).
+Apply the lift over \(S^{+}\), using spare columns. It preserves the
+frozen inventories setwise and takes the source to the reading in
+question. The same argument works for the supported physical XOR.
+This last step requires the relative lift over the enlarged frozen
+support. For a change of frozen-field presentation, take a normalizer
+on the frozen columns extended to fix the fresh columns. It must
+normalize the support stabilizer also after the fresh tuple is
+adjoined. The scalar evaluation map for each presentation is then
+supported in the other. Coverage in both directions identifies the
+enlarged inventories as well as the frozen inventories. Static
+comparison of the codes gives \eqref{eq:rr-mark-code-transfer} for the two presentations.
+\end{proof}
+
+\begin{proposition}[Schedule transfer]\label{prop:rr-mark-schedule-transfer}
+Compare a source schedule at \((S,p)\) with a target schedule at
+\((S^{+},q)\), \(S\subseteq S^{+}\), \(q\) extending \(p\).
+Prescribe a \(S^{+}\)-supported injection on the total physical inputs,
+with an optional supported physical XOR. There is a fixed
+\(S^{+}\)-supported injection \(h\) of the entire source raw board into
+the target raw board, extending the physical position map. On
+reading the target raw board \(J\), almost surely
+\begin{equation}
+                          p_{h^*J}\subseteq q_J .
+ \label{eq:rr-mark-condition-transfer}
+\end{equation}
+For the same frozen pair and an invertible physical identification
+the injections for the two directions are inverse bijections, and
+the sampled conditions agree almost surely. Different release orders
+for the same physical inputs are allowed.
+\end{proposition}
+
+\begin{proof}
+Reserve the physical positions first. Recursively suppose \(h\)
+has been assigned on the source seeds before \(\alpha\). Restrict
+it to the source prefix, including just the physical fields released
+there. Apply \eqref{eq:rr-mark-code-transfer} from this prefix to the \emph{full} target chart.
+For \(c\in C_\alpha\) the resulting full code is nonfrozen by the
+intersection assertion. Its static target birth is some
+\((\beta,d)\). On the row \(\rho_{\alpha,c}\) send position \(z\)
+to position \(z\) in the target row \(\rho_{\beta,d}\), using their
+given identifications with \(T\). Distinct source keys have distinct
+target rows. At the same stage use injectivity of \eqref{eq:rr-mark-code-transfer}, and across
+stages use its coherence with prefix inclusion and uniqueness of
+birth. Target seed rows are separate from the physical positions.
+At limits take the union of the maps. This recursion is in \(M\).
+It uses supported probability tables, tags and allocators, all fixed
+before the target input is drawn. There is no requirement that the
+target birth ordinals arising in one source stage be bounded below
+the end of the target schedule.
+
+The resulting map respects class evaluations simultaneously. Its
+full pullback has the source raw law. The full fields recorded at
+matched keys, including their designated streams, agree literally.
+Frozen values agree because \(q\) extends \(p\), and new source keys
+do not meet the additional frozen domain. We verify the bits below.
+
+When the backgrounds and frozen data agree, run the construction
+with the inverse physical identification to obtain \(h'\). To prove
+\(h'h\) is the identity, induct on \emph{source} birth. It is the
+identity on the source prefix by induction, with the physical XOR
+cancelled. A source birth code maps to a target full code, named there
+by its target birth. Mapping this name back agrees by composition
+and prefix coherence with decoding the original source code on the
+identity prefix. It therefore returns to the original birth row,
+with identical within-row labels. This proves the induction step
+even if the target birth is later than the source birth. Interchange
+the schedules to obtain \(hh'=\mathrm{id}\). The allocators exhaust
+the seed positions, so these identities hold on the entire boards.
+
+For \eqref{eq:rr-mark-condition-transfer}, fix a pair of ordinals \((\alpha,\beta)\). In the target
+board take the union \(G_{\alpha,\beta}\) of the target rows matched
+to source births at \(\alpha\) and target births at \(\beta\).
+This is a fixed set of positions. The source representatives for
+these keys use \(h[P_{<\alpha}]\), where \(P_{<\alpha}\) is the set
+of source prefix positions. By injectivity this image is disjoint from
+\(G_{\alpha,\beta}\). The target representatives use their prefix
+before reading \(Z_\beta\), also disjoint from \(G_{\alpha,\beta}\).
+The simultaneous class equalities already proved imply that for
+almost every exterior of this group \emph{all} the resulting pairs
+of literal representatives have \(\tau\)-null symmetric difference.
+Indeed the asserted equalities for these pairs depend on the
+exterior alone. Freeze one such exterior. For each matched row
+a bit discrepancy now requires its designated stream to belong
+to one fixed \(\tau\)-null set. The discrepancy events have
+specified pairwise disjoint supports in \(G_{\alpha,\beta}\).
+Old autonomous completeness makes their union null. Integrate by
+old Fubini and take the well-ordered union over the ordinal pairs,
+using the lexicographic well-order on the product of the two stage
+ordinals. This proves \eqref{eq:rr-mark-condition-transfer}. The reverse construction gives equality
+in the invertible case. The two birth ordinals specify a single exterior on which both
+representatives can be frozen.
+\end{proof}
+
+\paragraph{Consequences for local readings.}
+A forced decision by the smaller condition persists at the larger
+one in \eqref{eq:rr-mark-condition-transfer}, with its physical argument read through the prescribed
+map. Hence enlargement preserves the probability of any decided
+membership test at the same physical input, including with fixed
+scalar parameters. The same-base comparison identifies alternate
+taggings and split presentations and allows a supported permutation
+or XOR of the physical field. In the latter case \eqref{eq:rr-mark-condition-transfer} with equality
+compares the two conditions, while the old marginal of the transformed
+physical input is the original one. For covariance under an original
+support action, transport the event name, frozen condition, and
+background fields together. The old action transports the probability
+tables in \eqref{eq:rr-mark-code-transfer} and the forcing decisions. Alternate tags or allocators
+for that transported chart are then covered by same-base transfer.
+On an old Boolean gate \(e\) in the enlarged frozen algebra on which
+\(q\) extends \(p\), apply \eqref{eq:rr-mark-condition-transfer} locally on \(e\). The fixed position
+map has a relative lift taking a native source tuple over that
+support to the comparison copy and fixing the frozen probability
+algebra pointwise. Thus the old conditional expectations of the two
+decision Booleans on that algebra agree on \(e\). If the source test
+has only \(S\)-supported parameters, relative independence of a native
+source tuple outside the enlarged support identifies its projection
+there with the original projection over \(S\). With an extra scalar
+parameter supported only in the enlargement, the comparison uses the
+enlarged algebra for both projections.
+
+For a name of an event on two boards, compare the one-wave chart
+on the split physical input with the two-wave chart. They have the
+same frozen pair and an invertible identification of the physical
+positions, so the decision probabilities agree by the proposition.
+Use the same field labels in the second wave whether its first-wave
+fields are called prefix fields or frozen parameters. Normalization
+uses the list of field symbols. The completed first assignment tells
+the second wave which keys to skip. Apply static signature to the
+whole two-wave calendar over \(S\). On one conull event all scalar
+code comparisons agree with the joint table. By Fubini almost every
+first tuple has a conull section of this single event. At each such
+tuple the second-wave probabilities of all those comparisons equal
+the corresponding entries of the joint table, simultaneously in
+their codes. This holds at native first tuples by the old frequency
+formula. The real-to-code maps in Lemma~\ref{lem:rr-mark-birth} and
+the fixed Cantor--Bernstein rule give the same allocations at this
+cut. If the tags change at the cut, compare the presentations over
+the completed first support.
+
+The two-wave probability is an old iterated integral. Freeze the
+entire first physical board and its first-wave seeds, then integrate
+over the second physical board and its seeds. At a native first
+reading the inner chart is the one-wave chart over the completed
+first pair. One can retain its ground tags on both sides of the
+comparison. One can also rerun the same-base comparison over
+that enlarged frozen support. In particular it is the old local
+formula there for the section name with the first input supplied
+as parameter. Passing this identification from native first readings
+to old probability uses fresh sampling of the old assertion about
+the inner integral. Reversing which physical input is released
+first gives the other order. The law section uses the closed-pair
+decision theorem to identify these local readings with integrals
+in the marked extension.
+

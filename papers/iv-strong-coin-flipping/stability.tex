@@ -1,0 +1,390 @@
+\section{Extensions with the same boards}\label{sec:stability}
+
+The downward transfer in Corollary~\ref{cor:level} is formal.
+For upward transfer one has to handle new events. We first
+determine what the prescription can possibly assign to them.
+
+\begin{theorem}[Inner measure]\label{th:inner}
+Let \(S\subseteq N\) be transitive models of \(\ZF\) with the same
+reals and boards. Suppose \(S\) satisfies \(\Phi\) and the assertion
+of Lemma~\ref{lem:tail-test}, as follows for example from
+Corollary~\ref{cor:level}. Suppose \(N\) satisfies \(\mathsf{DC}(K)\).
+Write \(m=v^S\), and interpret \eqref{eq:final} in \(N\) without
+assuming any of its probability axioms there. Then
+\begin{equation}\label{eq:old-inner}
+             v^N(E)=\max\{m(A):A\in\Pow(K)^S,\ A\subseteq E\}
+                    \qquad(E\in\Pow(K)^N).
+\end{equation}
+The identity \(v^N(E)+v^N(K\setminus E)=1\) for all events is
+equivalent to the assertion that every event of \(N\) lies between
+two events of \(S\) of equal \(m\)-measure. In that case \(v^N\) is
+the unique finitely additive probability extending \(m\) and it
+is a total Fubini probability. Every real-valued function on \(K\)
+in \(N\) then agrees off an old null event with one in \(S\).
+\end{theorem}
+\begin{proof}
+Fix a correct record of \(S\). Its correctness tests use the
+common sorts, so it is also correct in \(N\). By uniqueness in
+\(N\) we may use it in both calculations. Therefore \(v^N=m\)
+on old events. Directly from \eqref{eq:read} and \eqref{eq:final}
+the prescription is monotone, since the predicate \(E\) occurs
+only in the requirement that a section be contained in it.
+
+The witness \(b_0\) from Lemma~\ref{lem:tail-test} still works,
+since all remaining tests are lower. As in the observation
+after that lemma, every successful \(q\) for \(E\) gives an old
+basic set \(B\subseteq E\) with \(m(B)>q\). Indeed all the
+indexing data are old and the membership formula for \(B\) uses
+only the common domains. Thus the supremum on the right of
+\eqref{eq:old-inner} is \(v^N(E)\), and basic sets, together with
+the empty set, suffice. In \(N\) choose such sets approaching
+the supremum within \(2^{-n}\), using dependent choice on their
+board codes. More explicitly use as states the codes of finite
+sequences of choices and extend one step at a time. The resulting
+code sequence is one board and hence belongs to \(S\). Its
+union of decoded sets is an old subset of \(E\) attaining the
+supremum. For any countable list of events in \(N\), do this
+for them and their complements simultaneously by enumerating
+the countably many requirements. This yields sequences of
+approximants in \(S\), without any assumption that countable
+lists of old events are old.
+
+The equivalence and uniqueness now follow by taking the two
+maximizers for an event and its complement. For disjoint \(E_n\),
+take old lower and upper bounds simultaneously as above. Their
+respective unions are old and differ by an old null set, using
+countable additivity in \(S\). The lower bounds are disjoint,
+so taking their union proves countable additivity in \(N\).
+Translations, address injections and splittings are old, so
+transporting the bounds gives invariance. For a new relation on
+\(K^2\), use a fixed splitting to take old bounds whose difference
+is null. By the old section identities their section measures
+agree in each direction off an old null event. Between them the
+new section measure must equal that old value. The dyadic
+integral tests then give both section identities in \(N\).
+Finally take simultaneous bounds for the countably many digits
+of a real output, using a fixed real coding and a default on
+invalid codes. The countable union of the old differences is the
+required old null set.
+\end{proof}
+
+This argument by itself does not establish autonomous completeness
+for new families. We next obtain the entire elementary principle
+in a class of extensions without assuming dependent choice there.
+
+\begin{theorem}[Transfer to unions of old lists]\label{th:upward}
+Let \(M\) be the real-classifier model over \(V\), and \(N\)
+a transitive model of \(\ZF\) containing \(M\) with the same
+ordinals, reals and boards. Suppose that for every event \(E\)
+of \(N\) there is an ordinal-indexed list \((A_\xi:\xi<\eta)\)
+of events in \(M\) such that
+\begin{equation}\label{eq:unions}
+                 E=\bigcup_{\xi:\,A_\xi\subseteq E}A_\xi .
+\end{equation}
+Here the list itself belongs to \(M\), while the selected index
+set may be new. Then \(N\) satisfies every fixed \(\Pi^3_1\)
+sentence proved in \(\ZFC\) to hold in the classifier over all
+choice grounds. In particular it satisfies \(\SCFA\) and also
+\(\SCFA(F)\) for each fixed finite fragment \(F\) of \(\ZFC\).
+Its prescribed probability is the
+unique extension in Theorem~\ref{th:inner}.
+\end{theorem}
+
+We prove the theorem in three steps. The first gives a place in
+which to form infinitary formulas containing the new index set.
+The second allows the Boolean tests of that place to be read with
+the original generic. We then apply the result to \eqref{eq:unions}.
+
+\subsection{A choice model for the indexing set}
+
+For any set \(X\) of ordinals in \(N\) and any fixed set of
+data from \(V\) there is a transitive inner model \(Z\) of
+\(\ZFC\) in \(N\) containing \(X\) and those data, such that
+\begin{equation}\label{eq:shared-H}
+              H_{\kappa^+}^{Z}=H_{\kappa^+}^{V_0},
+    \qquad V_0=V[G\cap C]
+\end{equation}
+for some complete subalgebra \(C\) of \(B\) of ground size at most
+\(\kappa\). The continuum in both choice models is \(\kappa\).
+We include the cardinal identifications in the argument.
+
+In \(V\), for each \(s:\kappa\to B\), form the complete subalgebra
+\(C_s\) generated by its entries. In this subsection \(s\)
+denotes a list of Booleans, not a description. Closure under
+complementation and countable joins for \(\omega_1\) steps
+suffices by the countable chain condition. The size is at most
+\(\kappa\) since \(\kappa^{\aleph_0}=\kappa\). Include all these
+data, their generation records, all tables \(t:\kappa\to C_s\)
+and the algebra \(B\) in a single ground set together with the
+prescribed data, a ground enumeration of the ground reals,
+and injections of every ordinal below \(\delta=(\kappa^+)^V\)
+into \(\kappa\). Include fixed ground bijections coding products
+of \(\kappa\) with itself and with \(\omega\). Code the resulting
+transitive closure, with its root, by a set \(A\) of ordinals,
+using a ground well-order. Take \(Z=L[A,X]\). The argument for
+\(L\) in Corollary~\ref{cor:equicon} works verbatim with the two
+fixed ordinal predicates at each level. They are sets in \(Z\)
+by going above their bounds, and the ground data are recovered
+by well-founded collapse.
+
+Write \(x_s=\{\xi<\kappa:s(\xi)\in G\}\). If \(x_s\in Z\),
+then \(G\cap C_s\in Z\), by recursion on the generation record.
+Indeed membership of a ground join is membership of a summand.
+The tables \(t\) therefore give
+\begin{equation}\label{eq:tables-in-Z}
+                  \Pow(\kappa)^{V[G\cap C_s]}\subseteq Z .
+\end{equation}
+On the other hand
+\[
+          \Pow(\kappa)^N=\Pow(\kappa)^M=\Pow(\kappa)^W.
+\]
+The first equality uses the injection of \(\kappa\) into \(T\)
+and agreement on boards. The second uses short-sequence closure.
+This prevents collapse of the cardinal \(\kappa\) in \(N\),
+since a witnessing map could be coded on \(\kappa\). There is
+no injection of \(\delta\) into \(T\) in \(N\), since its range
+and the transported well-order would be boards of \(M\) with
+the same order type there. The well-order is coded on pairs of
+reals. By the included ground maps \(\kappa,\delta\) are
+consecutive cardinals in \(Z\), and its continuum is \(\kappa\).
+
+In \(Z\) enumerate its reals in order type \(\kappa\), and take
+a code \(x_s\) for this enumeration, using a ground table \(s\)
+by the displayed equalities. Put \(C=C_s\) and \(V_0=V[G\cap C]\).
+Every real of \(Z\) belongs to \(V_0\). For any \(y\subseteq\kappa\)
+in \(Z\), interleave a ground table for \(y\) with \(s\) to
+form \(s'\). Then \(x_{s'}\in Z\). By \eqref{eq:tables-in-Z},
+\(V[G\cap C_{s'}]\) has no new real over \(V_0\).
+
+By Lemma~\ref{lem:factor-algebra} this last extension is by a
+probability algebra. On the complement of the join of its atoms
+one can make successive finite partitions of mesh tending to zero
+in measure. In each nonzero atomless cell there are nonzero pieces
+of arbitrarily small mass by splitting and keeping a smaller part.
+A maximal disjoint collection of such pieces below a prescribed
+mass bound is countable and fills the cell. Group its tail of
+sufficiently small total mass into a single piece. Refining with
+bounds \(2^{-n}\) gives the partitions. Their generic choices
+code a real distinct from every old real, since the meet along
+each old branch is zero. Thus a generic adding no real must
+contain an atom, in which case the generic filter is already in
+the ground. We get \(y\in V_0\). This proves equality of the
+two power sets of \(\kappa\). Coding by pointed well-founded
+relations on subsets of \(\kappa\) now gives \eqref{eq:shared-H},
+since each well-founded relation in either choice model has a
+rank function and thus has the same collapse in the ambient
+universe.
+
+\subsection{Testing new formulas with the original generic}
+
+Work with \(V_0\), the quotient \(B'=B/(G\cap C)\) and the matched
+nodes of Lemmas~\ref{lem:conditionalfree}--\ref{lem:truth}.
+The reference classifier of \(V_0\) is used to match nodes.
+A reference classifier in \(Z\), possibly of different full
+width, will be used to compute formulas. Only the small
+calculations must agree. Denote the algebra of a small abstract
+description \(s\) by \(L_s\) in this proof. By
+\eqref{eq:shared-H}, the abstract descriptions, their algebras,
+extensions, projections and atom tests are the same in the two
+choice models, by Lemmas~\ref{m:shortclock} and~\ref{m:smalltruth}.
+
+We can enlarge the matched nodes so that on the actual side the
+small algebra is the quotient of \(F_D(P)\) for \(D,P\in V\).
+Here \(D\) contains the reclassified diagram \(J\) and \(P\)
+contains the raw support of the experiment \(H\) used in
+factoring, the reserve, the parameters and sufficient spares.
+Indeed cover the small lists of old indices by small ground sets
+using ccc, close under memories, add spares and apply
+Lemma~\ref{lem:match}. The quotient description holds on these
+subarrays. The recoded bits and remaining graphs are read from
+the old ones and the record in \(H\). Conversely the recoding
+recovers the old bits, and already represented classes are
+detected by taking joins over the small list of \(H\)-real names.
+Thus the old graphs are recovered in memory order. These term
+translations give both inclusions. Label such a match by the
+abstract description \(s\) of its reference node, including the
+tuple under test. Let \(h_s\) be the filter on \(L_s\) induced
+by the actual quotient generic. It is generic over \(V_0\).
+
+Here is the key use of the supporting group. Suppose \(e:s\to t\)
+is an extension of the reference description, \(c\in L_t\)
+and \(p_e(c)\in h_s\). We claim that one can extend the match and,
+if necessary, replace \(G\) by an automorphic generic, so that
+\(c\) is true there. The replacement keeps \(G\cap C\), the
+symmetric model and the old interpreted tuple unchanged.
+
+Realize the extension in the \(V_0\) reference classifier and
+enlarge the match by Lemma~\ref{lem:match}. The enlarged
+reference node may include extra tags. The prescribed extension
+embeds into it on terms. We can keep the original memories on
+the reference side, using their lifts only in comparing with the
+actual side. Thus evaluations computed at \(t\) embed into the
+enlarged reference node by Lemma~\ref{m:smalltruth} applied to
+the same tuple. This holds also for formulas computed in \(Z\),
+since the abstract inclusion and its two descriptions can be
+realized in its reference classifier. Let \(q\in B'\) be the
+image of \(c\) and \(a\in B\) a representative. Put
+\[
+                a^*=\bigvee_{\pi\in\Gamma_{D,P}}\pi(a).
+\]
+This element belongs to \(F_D(P)\) by strong support for the
+invariant scalar followed by restriction of values in
+Section~\ref{sec:free}. It is the least upper bound of \(a\)
+in that subalgebra because its elements are fixed individually.
+The same holds in the quotient. Indeed the ground join factors
+by Lemma~\ref{lem:factor-algebra}, and every member of the small
+quotient bounding \(q\) bounds every translate, as the group fixes
+\(C\) pointwise. Hence the image of \(a^*\) corresponds to
+\(p_e(c)\) on \(L_s\). It follows that \(a^*\in G\), so
+\(\pi(a)\in G\) for some \(\pi\in\Gamma_{D,P}\).
+Use \(\pi^{-1}G\). Its filter on the small node is unchanged, as
+are the values of the original tuple. For a board entry this last
+assertion uses its real formula over the node graphs, which the
+group fixes on \emph{all} real arguments, and the fact that all
+parameters from \(V_0\) are fixed. The set of symmetric values
+is unchanged by the group action on the names. This proves the claim.
+
+For a pure formula \(\psi\in Z\), write \(b^Z_s(\psi)\)
+for its value in \(L_s\) calculated in the \(Z\) reference
+classifier. We assert that for the actual tuple \(u\) at the match,
+\begin{equation}\label{eq:external-reading}
+ (T,2^\kappa\times K^\kappa)\models\psi(u)
+            \quad\Longleftrightarrow\quad b^Z_s(\psi)\in h_s .
+\end{equation}
+The notation on the left uses the digit and graph operations of
+the pure language. The pair domain is common to \(M,N\), by
+packing its entries against a ground list of distinct reals.
+Induct simultaneously for all such matches and all generics
+obtained from \(G\) by automorphisms in \(\Gamma\) fixing \(C\)
+pointwise. The formula on the left is held fixed.
+
+The atomic case follows from Lemma~\ref{lem:truth} and
+\eqref{eq:shared-H}. Negation is immediate. For a disjunction,
+its set of scalar values belongs to \(Z\) and is a subset of
+\(L_s\), so belongs to \(V_0\) by \eqref{eq:shared-H}. Thus
+\(h_s\) tests its join by membership of a summand, regardless
+of the size or origin of the syntactic disjunction. For an
+existential formula, include an actual witness in an enlarged
+match if there is one. By induction its matrix value belongs
+to the enlarged filter. The upper-bound rule
+\eqref{eq:projection} puts this value below the image of the
+reference existential, proving the forward implication.
+
+Conversely if the existential value belongs to \(h_s\),
+some \(p_e(c)\) in \eqref{eq:projection} belongs to \(h_s\).
+Again the set of scalar values of the summands belongs to
+\(V_0\). Take an extension \(e:s\to t\) giving this summand
+and \(c=b^Z_t(\varphi)\) for the matrix \(\varphi\).
+The individual \(e,c\) belong to \(V_0\). By the preceding
+claim we can make \(c\) true at a larger match by an allowed
+replacement of the generic. The induction hypothesis on the
+matrix gives a witness in the common sorts with the original
+tuple unchanged. This proves \eqref{eq:external-reading}. We
+have never required a generic for \(B'\) over \(Z\).
+
+\subsection{Interpreting the new predicate}
+
+\begin{proof}[Proof of Theorem~\ref{th:upward}]
+Fix \(\forall E\,\theta(E)\) as in the theorem and an actual
+\(E\) in \(N\). Choose the list of \eqref{eq:unions}. It has
+a single supported name. Let \(d_*\) code its support as in
+Lemma~\ref{lem:descent}. For each \(\xi<\eta\) the invariant
+table
+\[
+  \bigvee_{\pi\in\Gamma}
+      \bigl(\val{d=\pi d_*}\wedge
+         \val{x\in(\pi\dot A)_\xi}\bigr)
+\]
+reads the correct section at \(d_*\), by local support for
+the entire list \(\dot A\). Default to empty entries off the
+condition that it is a list of the indicated form. By
+Theorem~\ref{th:invariant} and the elimination after
+Lemma~\ref{lem:tau}, take a ground list of pure formulas
+\(\psi_\xi(d,x)\) for these tables.
+
+Use \eqref{eq:shared-H} with this list of formulas and with
+\(X=\{\xi<\eta:A_\xi\subseteq E\}\). Then in \(Z\) the formula
+\[
+                   \psi(d,x)=\bigvee_{\xi\in X}\psi_\xi(d,x)
+\]
+is available, and on the actual sorts it defines \(E\) at \(d_*\).
+Substitute this definition for membership in the predicate in
+\(\theta\). Arithmetic quantifiers can be expanded over \(\omega\)
+and a board represented by the first entry of a pair. The result
+is a pure formula in \(Z\). In its reference classifier,
+\(\psi(d,\cdot)\) defines an event for every \(d\), since its
+code is a set in the ground and the interpretation is a set
+recursion. By hypothesis the substituted formula therefore has
+Boolean value one on every reference description. Apply
+\eqref{eq:external-reading} at a match for \(d_*\). We obtain
+\(\theta(E)\) in \(N\), as desired.
+
+Apply this result to the sentences of Theorem~\ref{th:presentations}(b).
+In particular \(N\) satisfies \(\Phi\), which includes
+\(\mathsf{DC}(K)\) and complementation for the prescribed number.
+The conclusion concerning the probability follows from
+Theorem~\ref{th:inner}.
+\end{proof}
+
+\begin{corollary}[Well-orderable forcing]\label{cor:old-forcing}
+Under the same agreement of ordinals, reals and boards,
+\eqref{eq:unions} holds if each event of \(N\) belongs to some
+extension of \(M\) by a set forcing well-orderable in \(M\).
+The forcings may depend on the event. For a single such extension
+\(N=M[g]\), agreement on reals and boards is equivalent to
+\(\Pow(\kappa)^N=\Pow(\kappa)^M\).
+\end{corollary}
+\begin{proof}
+Given a name \(\dot E\) and a well-orderable forcing \(Q\) as
+stated, use in \(M\) the list
+\[
+                 A_q=\{x\in K:q\forces\check x\in\dot E\}
+                                    \quad(q\in Q).
+\]
+Only atomic truth is used. For clarity, conditions can be
+mapped to their regular open closures in the topology with
+cones below conditions as a basis. Regular open sets form a
+complete Boolean algebra in \(\ZF\), with join given by interior
+of closure of union, and the images of conditions are dense
+since any nonempty open contains a cone. A generic filter
+tests a ground join by meeting the union or the open complement
+of its closure, a dense alternative. Hence induction on names
+using atomic Boolean values gives the asserted membership test,
+with a condition in the generic below every true value.
+
+Thus every member of \(E\), being an old board, is covered by
+some \(A_q\subseteq E\). No common generic or preservation of
+all boards by these auxiliary extensions is required.
+
+For the equivalence, agreement on boards gives agreement on
+subsets of \(\kappa\) by the ground real list. Conversely assume
+agreement on those subsets, hence on reals. Each new board is a
+union from an old well-ordered list of boards by the preceding
+decision argument on real inputs. We show that any such list
+\((Y_\xi:\xi<\eta)\) in \(M\) has an old refinement of length
+at most \(\kappa\), in the sense that every point of every
+\(Y_\xi\) belongs to a member of the refinement contained in
+\(Y_\xi\).
+
+Choose a support \(D,P_0\) for the list, including a condition on
+which it is a list of boards, defaulting elsewhere. Add \(\kappa\)
+spares to obtain \(P\). For each canonical real name \(r\)
+on \(F_D(P)\) and \(b\in F_D(P)\), put in the refinement
+\[
+           \bigcap_{\xi:\,\val{r\in\dot Y_\xi}=b}Y_\xi ,
+\]
+with empty intersection interpreted as \(T\). The index sets
+form a ground list of length at most \(\kappa\) by the term count.
+The indicated membership values lie in \(F_D(P)\) by strong
+support and restriction. For any real \(z\in Y_\xi\) take a full
+name for it and forget to \(D\). Move the countably many raw
+arguments beyond \(P_0\) into the spares by a raw permutation
+fixing \(P_0\), obtaining a name \(r\) on \(F_D(P)\). By strong
+support this one permutation transports the membership values
+for all the entries. Equality of any two such values at \(r\)
+therefore implies equality at the original name. Taking
+\(b=\val{r\in\dot Y_\xi}\) gives a refinement member containing
+\(z\) and contained in \(Y_\xi\). Finally the indices of refinement
+members contained in the new board form an old subset of
+\(\kappa\), so the board itself is old.
+\end{proof}

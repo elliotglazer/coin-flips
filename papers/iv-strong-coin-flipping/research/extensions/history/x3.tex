@@ -1,0 +1,1066 @@
+\section{Capturing the reals}\label{x:capture}
+
+We give versions of the consistency theorem inside a prescribed
+universe.  There are two requirements on the height of a model that
+are useful to distinguish.  A transitive \emph{set} can be closed under
+all ambient countable sequences.  A transitive \emph{proper class} can
+have the same reals and even a long common rank segment with the set.
+The construction below gives both models.  We discuss the additional
+closure requirement for a proper class separately.
+
+In this section and the next the ambient universe \(V\) satisfies
+\(\ZFC\), and \(\Om=\omega_1^V\).  A model \(Y\) is called countably
+closed if \({}^\omega Y\subseteq Y\), with sequences taken in \(V\).
+For a proper class this refers to set-sized sequences.  By a Ramsey
+cardinal we mean an uncountable cardinal with
+\(\lambda\to(\lambda)^{<\omega}_2\), homogeneity being separate at
+each arity.  We use the predicate-strength formulation of Woodinness.
+Thus for a Woodin cardinal \(\gamma\), an inaccessible, and every
+\(D\subseteq V_\gamma\) there is a \(\zeta<\gamma\) such that for
+arbitrarily large \(\xi<\gamma\) there is an elementary
+\(j:V\to M\), with \(M\) transitive, satisfying
+\[
+ \operatorname{crit}(j)=\zeta,\qquad j(\zeta)>\xi,\qquad
+ V_\xi\subseteq M,\qquad j(D)\cap V_\xi=D\cap V_\xi .
+\]
+As usual the embeddings in this formulation are given by sets, so in
+particular their restrictions to sets are sets.  One can prescribe a
+lower bound \(\beta<\gamma\) and require \(\zeta>\beta\).  Tag \(D\)
+and a singleton marking \(\beta\) separately.  Strength sufficiently
+far above the marker would otherwise move it out of the comparison.
+Such a \(\zeta\) carries a normal measure, by taking the sets \(u\)
+with \(\zeta\in j(u)\).  Completeness follows by fixing indices below
+\(\zeta\), and normality by evaluating a diagonal intersection at
+\(\zeta\).  Here and below a cardinal with a normal measure is
+inaccessible.  Indeed a short cofinal sequence would partition it into
+too few bounded sets, and an injection into a smaller power set would
+be constant on a measure-one set by deciding each bit.
+
+\begin{theorem}\label{x:models}
+Assume \(\mathsf{CH}\) and a Ramsey limit of Woodin cardinals.
+There is a countably closed transitive set \(S\) of cardinality \(\Om\)
+satisfying \(\ZF+\SCFA(\ZFC)\).  It has all the reals.  It satisfies
+the internal conclusions of Theorems~\ref{thm:consistency} and
+\ref{th:prescription} for the distinguished probability, with
+\(h(T)=\Theta=\omega_2\), dependent choice below \(\Theta\), and
+failure at \(\Theta\).  These ordinals are computed in \(S\).
+There is also a transitive proper class \(D\) of which \(S\)
+is an elementary rank segment.  In particular they agree on the
+reals, boards, events and distinguished probability.
+\end{theorem}
+
+We first construct a choice model in which the last forcing is
+a small random array.  This part of the argument only requires the
+following partition property of a limit \(\lambda\) of Woodin
+cardinals.  For every club \(C\subseteq\lambda\) of nonzero
+ordinals and every \(f\) on its nonempty finite subsets with
+\(f(s)<\min s\), there is a subset of \(C\) of order type \(\Om\)
+homogeneous for \(f\) at each arity.  Call this property \((*)\).
+It implies regularity.  Otherwise enumerate a club continuously
+in order type \(\operatorname{cf}(\lambda)\), beginning above its
+length, and give each singleton its index as color.  As \(\lambda\)
+is a strong limit, it is therefore inaccessible.
+
+\begin{lemma}\label{x:regressive}
+A Ramsey cardinal satisfies \((*)\), even with order type \(\lambda\).
+\end{lemma}
+\begin{proof}
+Fix \(C,f\).  Expand a sufficiently high rank by a wellordering and
+constants for \(\lambda,C,f\), with definable Skolem functions.
+There is a set \(H\) of \(\lambda\) order indiscernibles in
+\(\lambda\).  Indeed assign the formulas of this countable language
+distinct finite arities, each large enough for its variables.
+Color by truth on the increasing enumeration, ignoring the unused
+last entries.  In a homogeneous set of size \(\lambda\) every tuple
+admits the required padding.
+
+Consider terms of positive arity taking values in \(\lambda\) on
+increasing tuples of \(H\).  On two successive disjoint blocks of
+arguments of the same length the two values of any one term have a
+fixed comparison.  A decrease is impossible.  Equality gives a
+constant on \emph{all} tuples by comparison with a common later
+block.  Increase gives unbounded range, by using \(\lambda\)
+successive blocks.  Fix an increasing \(\omega\)-sequence from \(H\).
+Among the unbounded terms minimize the value obtained on its prefix
+of the term's own arity.  There is at least the identity term.
+Write \(t\) for a minimizer and \(m\) for its arity.
+
+The values of \(t\) belong to \(C\).  Otherwise none do, and
+\(\sup(C\cap t)\), with the evident convention at the bottom, is
+an unbounded term strictly smaller on the chosen prefix, by closure
+and cofinality.  Now on \(n\) successive blocks of length \(m\)
+apply \(f\) to the \(n\) values of \(t\).  This term of arity \(nm\)
+is again smaller on the chosen prefix than \(t\) on its first block.
+Hence it is constant.  Taking \(t\) on a sequence of \(\lambda\)
+successive blocks proves the lemma.
+\end{proof}
+
+\subsection{Cuts and their traces}
+Assume \((*)\) and fix a bijection \(e:\Om\to 2^\omega\).
+Expand \(V_\lambda\) by a wellordering, \(e\), and a predicate for
+the actual Woodin cardinals below \(\lambda\).  Write \(\mathcal A\)
+for this structure, using the induced definable Skolem functions.
+Fix externally a bijection \(u:\lambda\to V_\lambda\).
+There is a club of uncountable strong limit cardinals \(\eta\) above
+the rank of \(e\) with
+\[
+ u[\eta]=V_\eta,\qquad \mathcal A\res V_\eta\prec\mathcal A .
+\]
+For this, close under the bounds on ranks of Skolem outputs on each
+smaller rank, ranks of values of \(u\) on initial segments, and
+indices of elements of each smaller rank.  Each bound is below
+\(\lambda\) by inaccessibility.  Closure under the power set cardinal
+bounds gives the strong limits.  Iterating these countably many
+bounds for \(\omega\) steps above any starting point gives
+unboundedly many closure points.
+
+We can choose an increasing sequence \(I=(\eta_i:i<\Om)\) from the
+club such that, for each \(\eta\) in the sequence, the tail
+\emph{including} \(\eta\) is indiscernible over all of \(V_\eta\).
+For each formula with one parameter slot and \(n>0\) other variables
+compare two successive \(n\)-tuples from the club, starting at
+\(\eta\).  Give color zero for agreement on all parameters in
+\(V_\eta\), and otherwise one plus the least \(u\)-index of a
+disagreement below \(\eta\).  Code the formulas in distinct arities
+by end padding as before.  A constant positive color would force
+three successive tuples to disagree pairwise on the same parameter.
+Thus \((*)\) gives agreement.  Comparing arbitrary tuples with a
+common later tuple proves the assertion, since any parameter below
+the given cut is below each later cut.  Finite lists of parameters
+are coded below the cut.
+
+Each \(\eta_i\) is regular.  If singular, use the wellorder to
+choose a cofinal map into \(\eta_i\) of least possible length.
+Transfer the length and, separately, each index and its value as
+lower parameters to a later point of \(I\).  The resulting map at
+that point would have range bounded by \(\eta_i\).  Thus the points
+are inaccessible.  The first marked Woodin cardinal
+\(\gamma_i>\eta_i+\omega\) lies below \(\eta_{i+1}\), by
+elementarity at the latter cut.
+
+Write \(X(A)\) for the Skolem hull of the individual members of \(A\)
+and the individual points of \(I\).  If \(A\subset V_{\eta_i}\)
+is countable then \(X(A)\cap V_{\eta_i}\) is countable.  There are
+only countably many terms with parameters in \(A\) and the earlier
+points, allowing also a finite increasing tuple from the tail.
+Whenever the output lies below the cut it is independent of that
+tuple, by using the output itself as a lower parameter.
+
+There is a continuity fact we will need.  Suppose \(A_i\subset
+V_{\eta_i}\) are countable and increasing, with unions at limits.
+At a limit \(i\),
+\begin{equation}\label{x:trace}
+ X(A_i)\cap V_{\eta_i}=\bigcup_{k<i}\bigl(X(A_k)\cap V_{\eta_k}\bigr).
+\end{equation}
+For a term on the left choose \(k<i\) covering all its parameters
+from \(A_i\) in \(A_k\) and all its earlier indices strictly below
+\(k\).  With no tail argument use Skolem closure.  Otherwise the
+output has rank less than the first tail argument.  Transfer
+\emph{this inequality} to a tuple starting at \(\eta_k\).  The new
+output is below \(\eta_k\), so we can now use it as a parameter to
+recover the same value on the original tuple.  This proves
+\eqref{x:trace} without any continuity assumption on the original
+sequence of ordinals.
+
+\subsection{Catching one dense set}
+For a Woodin \(\gamma\) let \(Q_\gamma\) consist of pairs
+\(p=(B_p,a_p)\), where \(\omega\subseteq B_p\in V_\gamma\)
+and \(a_p\) is stationary on \([B_p]^\omega\).  Larger supports
+and stronger projection requirements give stronger conditions.
+Thus \(q\le p\) if \(B_p\subseteq B_q\) and \(z\cap B_p\in a_p\)
+for all \(z\in a_q\).  Here \([B]^\omega\) denotes countably
+infinite subsets.  Stationary means meeting every club given by
+closure under countably many finitary functions on \(B\), including
+constants.  We use the following consequence.  In any sufficiently
+large wellordered rank with prescribed parameters, some countable
+elementary hull \(Z\) has \(Z\cap B\in a\) for a given stationary
+\(a\) on \(B\).  Restrict the countably many Skolem terms to tuples
+from \(B\), giving a default in \(B\) for outputs outside it.
+For a closed \(z\in a\), the hull of the individual elements of \(z\)
+has trace exactly \(z\).
+
+Say that \(X\) catches \(p\) if \(p\in X\) and \(X\cap B_p\in a_p\).
+The next argument permits the rest of \(X\) to be large.
+\begin{lemma}\label{x:catch}
+For a dense \(D\subseteq Q_\gamma\) and \(\beta<\gamma\) there is
+an inaccessible \(\zeta\) strictly between \(\beta\) and \(\gamma\)
+with the following property.  Club many countable
+\(A\prec V_{\zeta+1}\) contain \(D_0=D\cap V_\zeta\) and admit
+a countable \(W\prec V_{\zeta+1}\) containing \(A\) as a subset,
+catching some member of \(D_0\), and satisfying
+\[
+ W\cap V_\alpha=A\cap V_\alpha\qquad(\alpha\in A\cap\zeta).
+\]
+\end{lemma}
+\begin{proof}
+Take \(\zeta>\beta\) witnessing predicate strength for \(D\) below
+\(\gamma\).  If the conclusion fails, the bad elementary traces
+containing \(D_0\) form a stationary \(a\) on \(V_{\zeta+1}\).
+Take \(b\in D\) extending \((V_{\zeta+1},a)\).
+Only now take a strength embedding \(j:V\to M\) at \(\zeta\)
+of length \(\xi\) far enough above the ranks of all these objects
+to include their countable enumerations whenever they are countable
+and those of countable subsets of \(B_b\).  In particular
+\(b\in j(D)\cap V_{j(\zeta)}^M=j(D_0)\).
+
+Take a countable elementary hull \(Z\) of a high wellordered rank
+containing \(j\res V_{\zeta+1}\), \(j(V_{\zeta+1})\), an
+\(M\)-wellordering of the latter, \(b\) and the other fixed parameters,
+with \(t=Z\cap B_b\in a_b\).  Thus \(A=Z\cap V_{\zeta+1}\in a\).
+In \(M\) take the elementary hull \(W'\) inside
+\(j(V_{\zeta+1})\) using the specified wellorder, with seeds
+\[
+                   j(A)\ \cup\ \{b\}\ \cup\ t .
+\]
+These are individual seeds.  We have \(j(A)=j[A]\) by countability,
+and \(t\) is countable in \(M\) by the choice of \(\xi\).
+Every seed belongs to \(Z\), for the images by the restriction of
+\(j\) in \(Z\).  The Skolem functions agree by absoluteness of
+satisfaction for the set structure.  Thus \(W'\subseteq Z\),
+and \(W'\cap B_b=t\).
+Moreover \(j(A)\cap V_{j(\zeta)}^M=A\cap V_\zeta\), since members
+of rank \(\zeta\) move to rank \(j(\zeta)\) and lower members
+are fixed.  There are no new elements of \(W'\) below rank \(\zeta\)
+because \(W'\subseteq Z\).  This gives exactly the required
+extension in \(M\) for \(j(A)\), contrary to \(j(A)\in j(a)\).
+\end{proof}
+
+\subsection{Separate towers and a new upper cut}
+Start with \(A_0=\varnothing\).  Between \(A_i\) and \(A_{i+1}\)
+we enlarge the generating set in countably many steps inside
+\(V_{\eta_{i+1}}\).  Start by protecting \(V_\beta\) for
+\(\beta=\eta_i+\omega\).  For a current hull \(X=X(A)\) and a
+dense \(D\in X\) of \(Q_{\gamma_i}\), with the current
+\(\beta\in X\cap\gamma_i\), take \(\zeta\) and the club functions
+of Lemma~\ref{x:catch} in \(X\).  The assertion about traces and
+functions is computed correctly in \(V_\lambda\), involving only
+sets of bounded rank there.  No strength embedding in \(X\) is
+needed.  The trace \(A'=X\cap V_{\zeta+1}\) is countable by the
+trace bound at \(\eta_{i+1}\).  It is elementary in
+\(V_{\zeta+1}\) and closed under the chosen functions, since the
+functions belong to \(X\).
+
+Take \(W\) as in the lemma for \(A'\).  Adjoin all individual
+members of \(W\cap V_\zeta\) to \(A\), obtaining a hull \(X'\).
+Then
+\[
+                    X'\cap V_\zeta=W\cap V_\zeta .
+\]
+Indeed for each Skolem term with other parameters in \(X\), restrict
+the new inputs to \(V_\zeta\), defaulting to \(\varnothing\) outside
+the desired output rank.  Its graph belongs to \(V_{\zeta+1}\)
+by the rank bound on finite tuples and to \(X\) by definability.
+It therefore belongs to \(A'\subseteq W\).  Evaluation in \(W\)
+proves the equality.  This preserves the trace on \(V_\beta\)
+and catches the desired \(p\in D\cap V_\zeta\).  Raise \(\beta\)
+in \(X'\cap\gamma_i\) above the ranks of \(p\) and its support,
+retaining the old protection.
+
+There are only countably many dense sets of this tower in each
+intermediate hull, since all have rank below \(\gamma_i+\omega\).
+Enumerate each such list when the hull is formed, and schedule all
+pairs of list and entry at finite steps no earlier than the creation
+of the list.  Take the union of the generators for \(A_{i+1}\).
+At limit \(i\) use unions.  The final hull
+\(X=\bigcup_{i<\Om}X(A_i)\) catches a member of every dense set
+in \(X\) of each \(Q_{\gamma_i}\).  All later stages preserve
+the trace on \(V_{\gamma_i+\omega}\) after stage \(i+1\).
+
+Each member of \(X\) is below some cut, by the finite term
+description and elementarity of the restricted expansions.
+Consequently the transitive collapse \(P_0\) of \(X\) is a
+\(\ZFC\) model of height \(\Om\).  Its cut ordinals
+\(\xi_i=\operatorname{otp}(X\cap\eta_i)\) are countable,
+strictly increasing and cofinal in \(\Om\), continuous by
+\eqref{x:trace} and protection.  They are inaccessible in \(P_0\).
+Every set of \(P_0\) is externally countable by the same trace
+calculation.
+
+Adjoin a new point \(b\) to \(X\) by its eventual type.  Compute
+each formula with parameters in \(X\) at \(b\) by evaluating it at
+\(\eta_i\) for all sufficiently large \(i\).  Truth stabilizes as
+soon as the parameters are below the cut, by tail indiscernibility.
+Form the structure of Skolem terms modulo this equality.  It is an
+elementary extension of \(X\), since every finite computation holds
+at an actual point and the Skolem terms supply witnesses.  It is
+well founded, since all the parameters of a countable descent lie
+below a common cut, so one actual point suffices for every comparison
+in the descent.  If a term at \(b\) has rank below \(b\), evaluate
+it at one sufficiently late \(\eta_i\).  Its value \(z\in X\) has
+rank below \(\eta_i\), so using \(z\) as an extra parameter makes
+the equality persist.  Thus collapsing this extension gives
+\[
+                 P\models\ZFC,\qquad b^P=\Om,\qquad
+                 V_\Om^P=P_0 .
+\]
+Here \(\Om\) is inaccessible in \(P\), and \(P\) has unboundedly
+many measurable cardinals by elementarity, since in \(V_\lambda\)
+there are normal measures at unboundedly many critical points below
+the marked cardinals.
+
+For each \(i\), collapse the conditions of \(Q_{\gamma_i}\)
+caught by \(X\).  They give a generic filter \(G_i\) over \(P_0\)
+for the collapsed tower.  In fact upward closure follows by
+projection.  The simultaneous projections for two caught conditions
+on the union of their supports form a stationary set.  Otherwise a
+club witnessing nonstationarity could be taken in \(X\), yet the
+countable trace is closed under its functions and meets both
+requirements.  This gives a caught common extension in \(X\).
+The dense sets were handled above.  All these tests of traces are
+made \emph{before} collapse.
+
+Every real belongs to some \(P_0[G_i]\).  Given \(r=e(\alpha)\),
+choose an ordinal \(\beta\in X\) with
+\(\operatorname{otp}(X\cap\beta)=\alpha\), and \(i\) with
+\(\beta<\gamma_i\).  On \([B]^\omega\), \(B=\beta\cup\omega\),
+partition by the two values of
+\[
+                   e(\operatorname{otp}(z\cap\beta))(n)
+                 \qquad(n<\omega).
+\]
+The labeled sequence of partitions with nonstationary pieces
+discarded belongs to \(X\).  The trace on \(B\) avoids every
+discarded piece by the club argument.  The filter \(G_i\) therefore
+reads \(r\) from the collapsed sequence in \(P_0\).  More generally
+an arbitrary external subset of a fixed \(a\in P_0\) and a real
+belong together to some \(P_0[G_i]\).  Enumerate \(a\) in \(P_0\)
+by an ordinal \(\nu<\Om\).  One real can code a wellorder of type
+\(\nu\), the desired membership bits and the extra real.
+
+\subsection{Absorbing the separate generics}
+In \(P\), for an inaccessible cut \(\xi\le\Om\), let
+\[
+        R_\xi=C_\xi*\dot{\mathbb B}_\xi,\qquad
+        C_\xi=\operatorname{Col}(\omega,{<}\xi).
+\]
+Here \(C_\xi\) uses finite partial functions on
+\((\xi\setminus\{0\})\times\omega\), with value at \((\alpha,n)\)
+below \(\alpha\).  The second forcing is the probability algebra
+of \(\xi\) independent fair bits, recomputed after the collapse.
+
+We record the facts about these orders that matter at an external
+limit of cuts.  The collapse has the \(\xi\)-chain condition.
+Among \(\xi\) finite domains one can thin to a fixed finite size
+and a common root with pairwise disjoint remainders.  Indeed if
+one point occurs \(\xi\) times remove it and induct on size,
+and otherwise choose disjoint domains recursively by regularity.
+Thin once more to common values on the root.  Thus \(\xi\)
+remains regular, since a name for a shorter cofinal sequence has
+boundedly many possible values by maximal antichains.  Each lower
+infinite ordinal is made countable, and each name for a real is
+equivalent to one using a bounded segment of the collapse, by the
+same antichain bound.  There are at most \(\xi\) such nice names
+by inaccessibility.  Hence the collapse gives
+\(\omega_1=\xi\) and \(\mathsf{CH}\).
+
+The probability algebra has only countable antichains, by finite
+mass.  Thus \(R_\xi\) has the \(\xi\)-chain condition.  For an
+antichain the indices whose first components enter the collapse
+generic name an at most countable set by the second step.  This
+set is forced bounded in \(\xi\) with a fixed ground bound if
+the antichain was indexed by \(\xi\), an impossibility since each
+first component is possible.
+
+Use the dense presentation by nice names for countable lists of
+addresses and codes, with defaults off the given collapse condition.
+For example use rapidly Cauchy sequences of finite cylinder events
+in the symmetric difference metric.  These represent every
+probability algebra element since the closure of the cylinder
+algebra contains complements and countable unions by continuity
+from below.  Equality, order and masses of old codes are absolute
+by their numerical limits.  The inclusion at a smaller cut is a
+complete embedding.  First project the collapse by restriction.
+Then each maximal old random antichain has a countable conull
+union, which stays conull on the larger array by the same finite
+mass calculations.  Thus every larger generic projects to a
+smaller generic, with every smaller positive condition still
+possible.  These maps commute.  At a cut which is a supremum of
+earlier cuts, every condition in the presentation comes from
+a smaller cut, since the antichains deciding the code and its
+addresses have bounded support and bounded ranges of addresses.
+Even a whole internal maximal antichain comes from one smaller
+cut, by regularity and the chain condition.  The cofinal list of
+cuts used here can be external.  At any proper cut the order, its
+completion and all internal dense subsets are in \(P_0\).
+
+We recall two elementary facts about quotients for clarity.
+If a forcing names a filter generic for a complete Boolean
+algebra \(B\) over the ground, the map sending \(u\in B\) to the
+value of its membership in the filter is a complete homomorphism.
+Indeed the filter chooses from every ground maximal antichain,
+so it respects arbitrary ground joins by refinement.  Restricting
+to the complement of the join of the kernel gives a complete
+embedding there, and this complement is forced into the filter.
+For a complete subalgebra \(B\subseteq E\), write \(\pi v\) for
+the least \(B\)-upper bound of \(v\in E\).  The quotient after
+a \(B\)-generic \(g\) has conditions \(v\in E\) with
+\(\pi v\in g\), ordered as in \(E\).  In fact
+\(v\mapsto(\pi v,\check v)\) on positive elements preserves order
+and incompatibility and has dense image in the two-step forcing.
+After deciding the second component \(v\) below a first component
+\(a\le\pi v\), use \(a\wedge v\) and
+\(\pi(a\wedge v)=a\wedge\pi v\).  This proves the factorization
+used in both directions below.
+
+Build compatible generics along a cofinal subsequence of the
+\(\xi_i\), taking suprema at limits.  Begin at the first cut
+by meeting the externally countable family of dense subsets.
+Suppose \(F\) is the current generic for \(R_\eta\), and \(r\)
+the next real on the ambient \(\mathsf{CH}\) list.  Choose \(i\)
+with \(F,r\in P_0[G_i]\) by the coding above.  In \(P_0\) choose
+a tower name for \(F\), or equivalently for its induced filter on
+the completion, and a condition in \(G_i\) forcing genericity,
+expressed using the ground set of maximal antichains.  The preceding
+factorization gives a quotient \(D\) in \(P_0[F]\) and an actual
+\(D\)-generic \(g\) with
+\[
+                        P_0[G_i]=P_0[F][g] .
+\]
+The restriction by the kernel is harmless for this \(F\).
+
+Take a later cut \(\nu\) so large that in \(P_0[F]\) the order
+\(D\), its family of dense sets, and an uncountable regular cardinal
+larger than \(|D|\) all have size below \(\nu\).  This is possible
+since \(P_0[F]\) has height \(\Om\), and sufficiently late cuts
+remain inaccessible after this fixed small forcing.  Indeed names
+for shorter cofinal maps have bounded ranges, and subsets of each
+smaller ordinal have fewer than \(\nu\) nice names by strong
+limitness.  The quotient \(R_\nu/F\) makes every ordinal below
+\(\nu\) countable.  Hence it has an antichain of size at least
+\(|D|\), since otherwise the indicated regular cardinal would be
+preserved.  Label a maximal extension of the antichain onto \(D\).
+In the quotient extension meet the now countably many old dense
+sets of \(D\), starting below the selected label.  A name for this
+generic gives a complete embedding of the completion of \(D\)
+into the quotient completion.  It is injective because each label
+is possible.
+
+Use \(g\) for this embedded algebra and complete the remaining
+quotient over \(P_0[G_i]\) in the ambient universe.  This is
+possible since each set in \(P_0[G_i]\) is externally countable,
+being obtained from a name in \(P_0\).  In particular the family
+of internal dense sets of the remaining quotient is countable.
+We have extended \(F\) to a generic at \(\nu\) whose extension
+contains \(r\).  At limits, generate the filter from the previous
+filters.  It meets every internal maximal antichain by the
+boundedness proved above.  The same argument at \(\Om\) gives
+a \(P\)-generic \(A*H\) for \(R_\Om\).  We have proved
+\begin{equation}\label{x:realcapture}
+ L_0=P[A]\models\mathsf{CH},\qquad \omega_1^{L_0}=\Om,\qquad
+                 \R^{L_0[H]}=\R^V .
+\end{equation}
+In particular no mutual genericity of the \(G_i\) was required.
+
+\section{A closed model and an extension in height}\label{x:closed}
+
+\subsection{Collapsing the physical array}
+First observe that \(L_0\) in \eqref{x:realcapture} still has
+unboundedly many measurable cardinals.  For use twice, here is
+the small forcing argument.  Let \(U\) be a normal measure on
+\(d\) and force by an order of size less than \(d\).  The completion
+has size less than \(d\) by strong limit.  For a name for a subset
+of \(d\), its Boolean membership values are constant on a set in
+\(U\), by completeness.  Thus the filter generated by \(U\) in
+the extension is an ultrafilter.  For a name for a sequence of
+\(d\) many subsets, choose such constant sets in the ground for
+all indices.  If the interpretations belong to the filter then
+each constant lies in the generic.  The ground diagonal intersection
+therefore witnesses normality of the new filter.  The identical
+argument with ordinary intersections of length less than \(d\)
+proves completeness.  The measure remains nonprincipal.
+
+Work in \(L_0\).  Form the system of
+Theorem~\ref{thm:consistency}.  By Lemma~\ref{lem:a4} with
+all functions forgotten, its full algebra is the product algebra
+on a set \(J\) of physical bits, including the response banks.
+In particular \(|J|\ge\Om\).  Choose an inaccessible \(\theta\)
+above the ranks of the entire system and all data required in
+Theorem~\ref{th:presentations}(c), a measurable \(d>\theta\),
+and an inaccessible \(\rho>d\).  Thus \(V_d\) is a choice ground
+containing the data, with the required inaccessible, and its full
+symmetric interpretation will be available as a set in the larger
+extension.  The choice of \(d\) itself as truncation height will
+be important.
+
+Take \(X\prec V_\rho\) of size \(\Om\), containing the indicated
+objects, a normal measure on \(d\), and a specified injection of
+\(\Om\) into \(J\), with \(\Om\subseteq X\) and
+\({}^\omega X\subseteq X\) in \(L_0\).  To obtain it, alternate
+Skolem closure and adjoining all countable lists for \(\Om\)
+steps.  At each step \(\Om^{\aleph_0}=\Om\) by \(\mathsf{CH}\),
+and every countable list from the union is bounded in the stages.
+Collapse to a transitive \(Z_0\), indicating collapsed parameters
+by primes.  The collapse also gives countable closure of \(Z_0\)
+in \(L_0\), by taking preimages of a list.  In \(L_0\) we have
+\(|J'|=\Om\).  The product algebra on \(J'\) computed in \(Z_0\)
+is the entire product algebra there as computed in \(L_0\).
+Indeed every countable sequence of finite cylinders on \(J'\)
+belongs to \(Z_0\), and the metric tests agree.  Identify the
+algebras by their codes if their completions use different
+representatives.
+
+A bijection in \(L_0\) now turns the actual generic \(H\) into
+a generic \(h\) on the collapsed array over \(L_0\), hence over
+\(Z_0\).  In \(L_0[H]\) the model
+\[
+                        Z=Z_0[h]
+\]
+has size \(\Om\) and is countably closed.  The size bound follows
+from the set of names.  For closure take a name for a sequence
+from \(Z\) and a condition forcing it to be such.  For each entry,
+take a maximal antichain below that condition choosing a \(Z_0\)
+name for its value.  This is possible because membership in \(Z\)
+is membership in the range of the evaluation of the ground set
+of \(Z_0\) names.  These antichains are countable, so the entire
+array of conditions and chosen names lies in \(Z_0\) by countable
+closure there.  The resulting name for the sequence, using any
+default outside the condition, gives the assertion.
+
+In fact \(Z\) is countably closed in \(V\).  A sequence of elements
+of \(Z\) is indexed, using a fixed enumeration in \(L_0[H]\),
+by a sequence from \(\Om\).  Such a sequence can be coded by one
+real, using countable wellorders, and all the reals are in
+\(L_0[H]\) by \eqref{x:realcapture}.  Wellorder collapse agrees,
+so this sequence of indices belongs to \(L_0[H]\).
+
+The classifier over \(V_{d'}^{Z_0}\) with generic \(h\) gives a
+transitive symmetric model \(S\in Z\) of height \(d'\).
+Its full extension is \(V_{d'}^Z\).  To see the rank assertion,
+the forcing and its power set have rank and size below \(d'\),
+which remains measurable in \(Z\) by the small forcing argument.
+Names for sets of rank below any fixed \(\alpha<d'\) can be
+taken from a bounded rank below \(d'\).  Recursively take the
+preceding name families and all subsets of their product with
+the forcing, using unions at limits.  For an actual set of the
+desired rank, pair the available lower names with the conditions
+forcing their membership in an original name.  The truth lemma
+gives exactly that set.  In the other direction the rank of a
+valuation is bounded by the name rank.  This proves the assertion
+and also permits the symmetric model to be formed in \(Z\) by
+evaluating the hereditarily symmetric names of the smaller ground.
+
+Thus \(S\) contains all reals and is countably closed in \(V\).
+Indeed each external countable list from \(S\) lies in \(Z\),
+then in \(V_{d'}^Z\) by regularity of \(d'\) in \(Z\), and finally
+in \(S\) by Theorem~\ref{thm:consistency}.  It has size \(\Om\)
+since it is contained in \(Z\) and contains all reals.
+The smaller ground has \(\mathsf{CH}\) and the required inaccessible,
+so Theorems~\ref{thm:consistency}, \ref{th:prescription}
+and~\ref{th:presentations} give the asserted internal conclusions.
+In particular \(\omega_1^S=\Om\), while the \(\omega_2\) in the
+conclusion is \(\omega_2^S\).
+
+\subsection{Increasing the height}
+We include the argument at arbitrary ordinal lengths.  It will
+also locate exactly where countable closure can be lost.
+
+\begin{lemma}\label{x:iterate}
+Let \(Z\) be a countably closed transitive set model of \(\ZFC\)
+with a normal measure \(U\) on \(d\) in \(Z\).
+Suppose \(S\in Z\) is a transitive model of \(\ZF\) of height
+\(d\).  There is a transitive proper class \(D\) with
+\(S=V_d^D\prec D\).  The particular \(D\) constructed here
+is not countably closed.
+\end{lemma}
+\begin{proof}
+For each ordinal \(\alpha\), take terms \((a,f)\), where
+\(a\) is a finite increasing tuple from \(\alpha\) and
+\(f\in Z\) is a function on increasing \(|a|\)-tuples from \(d\).
+This includes constants.  Evaluate any finite comparison on the
+union of the supports by the iterated \(U\)-quantifiers in
+increasing argument order, the first outermost.  Compute these
+finite products in \(Z\).  A later variable exceeds all earlier
+ones on a measure-one set, and inserting unused variables has no
+effect.  Equality gives the quotient and membership gives its
+relation.  For every fixed formula this evaluation gives its truth
+in the term structure.  Induct on formulas, using in the existential
+step Collection and Choice in \(Z\) to pick witnesses on the
+measure-one set of tuples where they exist.  This proves also
+elementarity of the maps for initial segments, with stage zero
+identified with \(Z\).
+
+The term structures are well founded.  For any measure-one test
+on increasing \(n\)-tuples in \(Z\), some \(A\in U\) has every
+increasing \(n\)-tuple passing the test.  Induct from \(n=1\),
+taking a measure-one set homogeneous for the good prefixes and,
+for each good prefix, the measure-one set of permitted last
+entries.  At index \(\beta<d\) intersect the latter sets for
+all good prefixes with maximum at most \(\beta\), fewer than
+\(d\) of them.  The diagonal intersection, restricted to the
+homogeneous set for the prefix test, works.  For a purported
+countable descending chain choose representative terms.
+The resulting countable list of membership tests on finite
+products belongs to \(Z\) by countable closure, even though
+the ordinal labels of the terms need not belong to \(Z\).
+Inside \(Z\) take a common measure-one set for all those tests
+by countable intersection.  The ordinal \(d\) is uncountable
+externally, since an enumeration would belong to \(Z\).
+Thus the countable union of the supports embeds in order into
+this unbounded set of order type \(d\).  Evaluation there gives a
+descending membership chain in \(V\), a contradiction.
+
+Collapse to transitive \(Z_\alpha\), and denote the elementary
+maps by \(j_{\alpha\beta}\).  Write
+\(S_\alpha=j_{0\alpha}(S)\) and \(d_\alpha=j_{0\alpha}(d)\).
+The successor map is the ultrapower by \(j_{0\alpha}(U)\) using
+functions of \(Z_\alpha\).  Indeed a term using the new last
+variable is a function of it with the earlier variables as
+parameters, and conversely a term representing a function can be
+evaluated at that last variable.  Give arbitrary defaults outside
+the measure-one domain.  The comparison rule is exactly the inner
+last measure quantifier.  Thus the successor map has critical
+point \(d_\alpha\).  Functions into a smaller ordinal are constant
+modulo the measure by completeness, whereas the identity exceeds
+every such constant.  The same argument for each rank segment
+of size below \(d_\alpha\) shows there are no new elements of
+rank below \(d_\alpha\).  Induction on ranks identifies these
+segments pointwise.  At a limit every term comes from an earlier
+stage.  This proves the same agreement below \(d_\alpha\) for all
+later stages and shows that the \(d_\alpha\) increase continuously.
+Indeed each ordinal below a limit image is represented below some
+earlier image and is fixed from that stage on.
+
+Since \(S_\alpha\) has height exactly \(d_\alpha\), the maps
+restricted to it are the identity on its elements.  By elementarity
+for the set structures, for \(\alpha<\beta\)
+\[
+                     S_\alpha=V_{d_\alpha}^{S_\beta}
+                                  \prec S_\beta.
+\]
+For rank equality use the agreement of \(Z_\alpha,Z_\beta\)
+below the cut, and elementarity for membership in \(S_\alpha\).
+Thus \(D=\bigcup_{\alpha\in\mathrm{Ord}}S_\alpha\) is a definable
+transitive class containing all ordinals.  Each stage is elementary
+in the union, by formula induction, since an existential witness
+in the union occurs at a set stage.  This gives \(S=V_d^D\prec D\).
+All assertions of elementarity involving the class are understood
+one formula at a time.
+
+Finally \((d_n:n<\omega)\) is cofinal in \(d_\omega\), regular
+in \(Z_\omega\).  This sequence is absent even from
+\(Z_{\omega+1}\).  Indeed the one-step internal ultrapower adds
+no subsets of \(d_\omega\times d_\omega\) to \(Z_\omega\).
+Every such subset in the ultrapower belongs to the image of the
+ground power set of \(d_\omega\times d_\omega\).  Inside \(Z_\omega\)
+form the quotient on functions into a transitive rank containing
+this power set as an element.  This is a set, closed downwards in
+the ultrapower after changing representatives on null sets.
+Its well-founded collapse in \(Z_\omega\) agrees with the external
+one by uniqueness.  Thus the subset already belongs to \(Z_\omega\).
+The sequence has rank below \(d_{\omega+1}\), so agreement from
+that stage on excludes it from \(D\).
+\end{proof}
+
+Applying the lemma with \(d'\) and the two models just constructed
+completes Theorem~\ref{x:models}.  In fact \(S\) is an elementary
+rank segment of the class, and the argument works under \((*)\)
+in place of the Ramsey hypothesis.
+
+\subsection{A sufficient condition for a countably closed class}
+Here is a way to state the missing comparison for the stronger
+conclusion using only sets.  It separates the issue of countable
+sequences of ordinals from the probability forcing.  In this
+subsection \(\Psi\) can be any fixed sentence of the form
+\(\forall Z\,\theta(Z)\) in the sorts of Section~\ref{sec:presentations},
+in particular \(\SCFA(\ZFC)\) by Lemma~\ref{lem:syntax}.
+The weaker \(\Phi\) alone is another possible choice.
+
+For each countable ordinal \(\alpha\), suppose given a transitive
+set \(Y_\alpha\models\ZF+\Psi\), with an increasing list of
+\(\alpha\) distinguished ordinals in it.  The list is external.
+For every increasing injection \(u:\alpha\to\beta\) require an
+elementary \(i_u:Y_\alpha\to Y_\beta\) carrying each mark to the
+mark at its image, respecting identity and composition.  Require
+the following two properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item All models have the actual reals and the same set \(B\)
+of boards.
+\item Every external countable list of ordinals of \(Y_\alpha\),
+and every such list of boards, occurs as an internal sequence in
+\(Y_\alpha\).
+\end{enumerate}
+Call these data a diagram for \(\Psi\).  The arrows automatically
+fix each real and board, by elementarity for evaluation.
+
+\begin{proposition}\label{x:diagram}
+If such a diagram exists with \(|B|\le\mathfrak c=|2^\omega|\),
+there is a countably closed inner model of \(\ZF+\Psi\) with
+board set \(B\).  Under the hypotheses of Theorem~\ref{x:models}
+it suffices that in the choice model \(L_0\) of
+\eqref{x:realcapture} a countably closed forcing, followed by a
+complete probability algebra containing \(\Om\) independent fair
+bits, forces the existence of a diagram for \(\Psi\).  In this
+last hypothesis no size bound on the diagram or its board set
+is needed.
+\end{proposition}
+\begin{proof}
+Form a set direct limit indexed by the countable subsets of
+\(\mathfrak c^+\), using the increasing enumerations to transport
+inclusions to order maps.  It is elementary on each factor by
+formula induction and directedness.  An infinite descent would have
+all its representatives in a common factor, by taking the union
+of countably many indices.  Thus the limit collapses to a transitive
+\(Y\models\ZF+\Psi\) with precisely the indicated reals and boards.
+The marks give an increasing map from \(\mathfrak c^+\) into its
+ordinals.  Each countable sequence of ordinals of \(Y\), and each
+countable sequence of boards, belongs to \(Y\), since one can
+represent its entries together in a factor and the maps act
+entrywise on countable sequences.
+
+For completeness start a hierarchy at the transitive closure of
+\(\{B,T,\omega\}\).  At a successor adjoin all definable subsets
+of the preceding level with parameters and all its ambient
+\(\omega\)-sequences, and take transitive closure.  At limits
+take unions.  The union \(C\) over all ordinals is transitive and
+countably closed, since the appearances of countably many elements
+have a common bound.  Each level itself belongs to the next.
+The ordinals of each level form a definable subset, so \(C\)
+contains every ordinal.  It satisfies \(\ZF\).  Indeed for any
+fixed finite list of formulas closed under subformulas, close a
+stage under bounds for existential witnesses in \(C\), iterating
+\(\omega\) times in the ambient universe.  At the supremum the
+formulas agree by induction.  Taking definable subsets at the
+next stage gives Separation and Replacement.  For Power Set bound
+in the ambient universe the first occurrences of the subsets of
+the given set belonging to \(C\), and separate at a later level.
+Pairing and Union follow directly by definability at a stage
+containing the parameters.
+
+Every board of \(C\) and every subset of \(B\) in \(C\) occurs
+before \(\mathfrak c^+\).  Take an elementary substructure of a
+sufficiently large rank, of size \(\mathfrak c\), containing the
+object and the hierarchy through a stage witnessing membership.
+Include the transitive closure of the base pointwise and close
+under countable sequences as above, using
+\(\mathfrak c^{\aleph_0}=\mathfrak c\).
+The collapse fixes the object and the base.  It takes the hierarchy
+to the actual hierarchy through the collapsed stage, by absoluteness
+of satisfaction for sets and fullness of the sequence spaces by
+countable closure.  Its height is below \(\mathfrak c^+\).
+
+These same bounded levels are computed correctly in \(Y\).
+For clarity, only the two kinds of lists in (ii) are needed.
+Inductively each already computed level has all its ambient
+countable lists in \(Y\).  At the base this follows from the
+board lists and the real codes of lists of reals, using tags
+to distinguish kinds of leaves.  At a successor, record the
+formula indices and finite parameter lists for a countable family
+of definitions, and flatten countably many sequence entries into
+one list.  The transitive closure adds only the membership
+descendants of the old entries and the finite pairing data in
+the graphs of sequences.  At a limit the stage indices of a
+countable list can be unbounded there.  More explicitly, expand
+the entries recursively into countable well-founded definition
+trees, with nodes for the indicated operations, earlier stage
+indices and base leaves.  The stage indices decrease at moves
+to earlier presentations, and the finitely many pairing operations
+are expanded before the next such move.  The combined countable
+forest is coded by a real for the tree relations and finite labels,
+a list of ordinals and a list of boards, using singleton boards
+for real leaves.  These codes are in \(Y\), and well-founded
+recursion there on the correctly computed earlier levels evaluates
+the forest.  This proves the list assertion at limits as well
+and hence the induction.
+
+It follows that \(C\) has exactly \(B\) as boards, and every event
+it tests is tested in \(Y\) on identical lower sorts.  Thus
+\(C\models\Psi\).
+
+We prove the forcing assertion.  Work in \(L_0\) and collapse
+a countably closed elementary hull of size \(\Om\) in a sufficiently
+high inaccessible rank as in the proof for \(Z_0\).  Include the
+preparation, names for the algebra and the independent bits, and
+names witnessing the diagram assertion.  The rank can be taken
+above all these data since \(L_0\) has unbounded measurables.
+The diagram requirements concern sets, their satisfaction,
+countable lists and countable order maps, all computed in a
+bounded rank above the witnesses.  They therefore hold for the
+same names in the extension of the high rank.  Collapse preserves
+this forcing assertion.
+
+The collapsed first order has a generic over the collapsed hull
+in \(L_0\).  Enumerate its dense sets in \(\Om\) steps and descend,
+using countable closure at each proper limit.  Closure applies
+externally because every countable list of its conditions belongs
+to the collapsed hull.  The resulting choice model \(Z_1\) still
+has size \(\Om\) and is countably closed in \(L_0\).  Indeed a
+countable list of its elements has a list of names already in
+the collapsed hull.  Its interpreted complete probability algebra
+\(Q\) is a complete probability algebra in \(L_0\).  All countable
+calculations agree by closure, and for arbitrary joins a countable
+subfamily suffices by approximation of the supremum of finite
+join masses.  It has size \(\Om\) and \(\Om\) independent fair
+bits.
+
+Here is the elementary isomorphism argument for this last step.
+Two such probability algebras are isomorphic by back and forth
+of length \(\Om\).  At each proper stage match closed subalgebras
+generated by countably many elements, taking metric closures at
+limits.  To add one element \(b\), in the source take its conditional
+probability over the matched algebra.  Concretely, on successive
+finite partitions from an enumeration of the generators use the
+ratios of intersection masses with \(b\) to atom masses, dropping
+zero atoms.  These step functions converge in mean square since
+successive differences are orthogonal and the squared norms
+increase to at most one.  Carry the limit to the other side by
+the existing isometry.  There one can find infinitely many fresh
+fair bits jointly independent of the matched algebra.  Indeed the
+nonempty finite sign products of the given independent family are
+orthonormal.  For each indicator in a countable generating Boolean
+algebra only countably many of these products have nonzero inner
+product, by the bound on every finite sum of squared coefficients.
+Discard their coordinates.  Expansion of finite cylinder indicators
+and passage to limits proves independence for the remaining bits.
+Use a countable sequence of these bits to sample below the carried
+conditional probability.  With a step threshold this gives the
+required intersection masses on its partition, by dyadic
+approximation.  Using the same bits for all thresholds makes
+the distance of the sampled events the mean absolute threshold
+difference.  The limit event therefore has the required intersection
+masses on the whole matched algebra.  Sending \(b\) to this event
+extends the isometry on the two Boolean pieces cut out by \(b\),
+hence on their completion.  Alternating directions exhausts both
+orders.  This applies to \(Q\) and \(\mathbb B_\Om\), whose size in
+\(L_0\) is \(\Om\) by \(\mathsf{CH}\).
+
+Thus \(H\) gives a \(Q\)-generic over \(L_0\), hence over \(Z_1\).
+As for \(Z\) above, the resulting extension of \(Z_1\) is countably
+closed in \(V\) and has size \(\Om\).  Its diagram is an actual
+diagram in \(V\).  All countable ordinals, maps and lists occur
+there, and satisfaction in its transitive set structures agrees.
+Its board set has size at most \(\Om\) in \(V\).  The first part
+applies.
+\end{proof}
+
+The diagram hypothesis in Proposition~\ref{x:diagram} is additional.
+It calls for coherent comparisons on countable orders in the
+presence of the common board set.  Finite-support iteration in
+Lemma~\ref{x:iterate} does not give those comparisons.  In
+particular the assertion about a countably closed proper class
+has only been proved here under the stated extra hypothesis.
+
+
+\section{Set capture over a canonical inner model}\label{x:canonical}
+
+The preceding models were obtained inside a choice universe.
+One can also ask for a symmetric \emph{set forcing over a given
+choiceless ground}.  In the application to a canonical model \(N\)
+there are separate hypotheses about \(N\).  We isolate them below.
+First we prove the general forcing step.  In this section we use
+the symmetric semantics of Section~\ref{sec:a7} also over grounds
+of \(\ZF\).  The verification there through Collection requires
+no choice in the ground.  In taking witnesses for a family of
+Boolean values, bound the least possible name ranks by Replacement
+and take \emph{all} witnesses up to that bound.
+
+For a transitive inner model \(N\) and a set \(B\) in the host
+write
+\[
+                      N(B)=\bigcup_\alpha L(V_\alpha^N,B),
+\]
+starting constructibility with the transitive closure of the base.
+We work with grounds whose rank predicate is available for
+Separation and Replacement in the host, as for a definable ground.
+This union is the least inner model of \(\ZF\) containing \(N\)
+and \(B\).  Indeed the displayed models increase since a lower
+ground rank is obtained by rank restriction of a higher one.
+They satisfy \(\ZF\) by the definable hierarchy argument of
+Proposition~\ref{x:diagram}, omitting the sequence operation.
+For each ambient rank, bound the indices needed to include all
+elements of the union in that rank.  Restricting the corresponding
+model by rank shows that every bounded rank segment of the union
+belongs to the union.  Closing ranks under witness bounds for
+finitely many formulas now proves Separation and Replacement
+as before, and the rank segments give Power Set.  Conversely a
+transitive inner model containing both parameters, including all
+ground sets, constructs each of these levels correctly.
+
+\begin{lemma}[Countable enumeration]\label{x:enumeration}
+Let \(N\models\ZF+\mathsf{DC}\).  Suppose a set forcing extension
+\(N[h]\) contains \(B\), and \(E=N(B)\) has dependent choice,
+the reals of \(N\), and a fixed assertion \(\varphi\) with ground
+parameters.  There is a symmetric system in \(N\) realizing \(E\)
+and forcing \(\varphi\) in its symmetric interpretation.  The
+ordinary forcing preserves dependent choice and adds no reals.
+If also
+\begin{equation}\label{x:streams}
+                 ({}^\omega a)^E\subseteq N\qquad(a\in N),
+\end{equation}
+the ordinary forcing can be made countably distributive in \(N\).
+\end{lemma}
+\begin{proof}
+Put \(\delta_0=\omega_1^N=\omega_1^E\) and
+\(A=\operatorname{tc}(\{B\})\).  In \(N[h]\) use the order
+\[
+              P=\operatorname{Fn}(\delta_0,A,{\leq}\omega)^E
+\]
+of countable partial maps in \(E\), ordered by extension.  The
+superscript matters since \(N[h]\) might have additional lists.
+Let \(f\) be the union of a \(P\)-generic over \(N[h]\).
+It is generic also over \(E\), and every member of \(A\) occurs
+unboundedly often by density.  The filter consists exactly of
+the conditions contained in \(f\), by density of conditions defined
+on the domain of any one given condition.
+
+In \(E\) the order is countably closed by countable choice.
+Thus \(E[f]\) has no new countable sequences from any fixed
+\(E\)-set.  Use dependent choice on finite attempts to build a
+decreasing sequence deciding the entries and take a lower bound.
+Dependent choice itself persists.  Given names for a serial relation
+on a set and a starting point, build a decreasing sequence forcing
+consecutive pairs in the relation, using immediate subnames of
+the domain name for the next points after strengthening.  Finite
+attempts again form a set, and the lower bound forces a chain.
+
+Let \(\Gamma\) in \(N\) be the group of permutations of
+\(\delta_0\) with countable support.  This group and the countable
+subsets of \(\delta_0\) agree in \(N,E,E[f]\).  Under dependent
+choice a countable sequence of countable ordinals can be coded by
+one real by choosing countably many wellorder codes.
+
+\paragraph{The diagram algebra.}
+Represent \(N[h]\) by an order \(Q\) over \(N\).  Take names
+for \(A,P\) and restrict \(Q\) to a condition in \(h\) forcing
+the following facts about the second order.  Its conditions are
+partial maps on \(\check\delta_0\), ordered by extension and
+closed under unions of two agreeing maps.  The generic union is
+total and onto the named transitive set.  Every member of
+\(\check\Gamma\) acts by permuting coordinates.  These assertions
+hold in the actual \(N[h]\).  Form
+\(\mathbb A=\operatorname{RO}(Q*\dot P)\) in \(N\), using
+immediate subnames of the second carrier for a set presentation.
+The action on the second filter induces a Boolean action on
+\(\mathbb A\).  Explicitly, \(\pi a\) is the value of membership
+of \(a\) in the Boolean generic associated to the pair
+\((\dot h,\pi^{-1}\dot f)\), with
+\((\pi f)(i)=f(\pi^{-1}i)\).  This pair is generic and the
+operation has inverse given by \(\pi^{-1}\).  Evaluating on
+generic pairs proves the Boolean and composition laws without
+choosing image names for second coordinates.
+
+Let \(\mathbb C\) be the least complete subalgebra of \(\mathbb A\)
+containing
+\[
+                 a_{ij}=\val{\dot f(i)\in\dot f(j)}
+                              \qquad(i,j<\delta_0).
+\]
+It is invariant since \(\pi a_{ij}=a_{\pi i,\pi j}\).  Use the
+image group on \(\mathbb C\) and the normal filter generated by
+the images of pointwise stabilizers of countable subsets of
+\(\delta_0\).  Write \(U\) for the restriction of the actual
+Boolean generic to \(\mathbb C\), generic by completeness.
+For \(x(i,j)\) meaning \(f(i)\in f(j)\),
+\[
+                           N[U]=N(x)=E[f].
+\]
+Indeed \(x\) recovers \(A,f\) by identifying indices with identical
+predecessors and collapsing the resulting well-founded extensional
+relation.  Thus \(B\in N(x)\), and \(x\in E[f]\).  To recover
+\(U\) from \(x\), in \(N\) iterate closure under complements and
+old joins starting from the generators and constants.  This
+stabilizes before the Hartogs number of \(\Pow(\mathbb A)\),
+since otherwise the successive stages give an injection.
+At first appearance record all presentations of an element by
+the preceding stages.  Membership in \(U\) is computed recursively
+from \(x\), since an old join belongs to a generic ultrafilter
+exactly when a summand does.  Every presentation at a given stage
+gives the same answer.
+
+\paragraph{The symmetric interpretation.}
+Let \(S\) be the interpretation at \(U\) of the hereditarily
+symmetric \(\mathbb C\)-names.  Set
+\[
+ \begin{aligned}
+ d_{i,0}&=0,&
+ d_{i,\alpha+1}&=\bigwedge_{j<\delta_0}
+                        (\neg a_{ji}\vee d_{j,\alpha}),\\
+ d_{i,\xi}&=\bigvee_{\alpha<\xi}d_{i,\alpha}
+       &&\text{for nonzero limit }\xi .
+ \end{aligned}
+\]
+At \(U\) these say that \(\operatorname{rank}(f(i))\) is less
+than the indicated ordinal, by transitivity and surjectivity.
+Set \(e_{i,\alpha}=d_{i,\alpha+1}\wedge\neg d_{i,\alpha}\).
+Omitting zeros and using name-condition order form
+\[
+ \sigma_{i,\alpha}=
+ \{(\sigma_{j,\beta},a_{ji}\wedge e_{j,\beta}):
+                         j<\delta_0,\ \beta<\alpha\}.
+\]
+These names are equivariant in \(i\), hence hereditarily symmetric
+with support \(\{i\}\).  Induction gives
+\(\sigma_{i,\alpha}^U=f(i)\) whenever
+\(\operatorname{rank}(f(i))\le\alpha\).  Thus \(B\in S\) and
+\(E\subseteq S\).
+
+For the reverse inclusion, in \(E\) assign to each
+\(a\in\mathbb C\) a value \(L_a\in\operatorname{RO}(P)^E\)
+by the same stage recursion.  At generators use the values of
+the diagram of the \(P\)-generic union.  Take complements and
+joins in \(\operatorname{RO}(P)^E\).  At first appearance take
+the join of the values from \emph{all} first presentations,
+including coincidences among generators and constants.  This
+gives equivariance.  All presentations agree at the actual generic
+by induction and the join rule.  Hence \(a\in U\) iff \(L_a\)
+belongs to the Boolean generic for \(f\).  Replacing conditions
+recursively by \(L_a\) and omitting zeros preserves name values
+at these generics and preserves hereditary symmetry.  No assertion
+that this translation is a complete homomorphism is needed.
+
+For a hereditarily symmetric name \(\rho\) over
+\(\operatorname{RO}(P)^E\) and \(s\in P\) whose domain supports it
+define in \(E\)
+\[
+ \begin{split}
+ H_\rho(s)=\{H_\nu(t):\ &(\nu,a)\in\rho,\quad t\in P,\quad
+             \operatorname{dom}(t)\text{ supports }\nu,\\
+       &\exists p\in P\
+             (p\supseteq s\cup t\ \land\ i_P(p)\le a)\},
+ \end{split}
+\]
+where \(i_P\) is the Boolean completion map.  This uses all
+supports, avoiding any selection.  For a countable support \(F\)
+of \(\rho\) we have \(f\res F\in E\) by density.  We claim
+\[
+                       H_\rho(f\res F)=\rho^f .
+\]
+Induct on names simultaneously at all translates of \(f\).
+For an active pair take a condition in the generic witnessing
+activity and adjoin the restrictions to \(F\) and to a support of
+the subname.  This gives the corresponding entry on the left by
+induction.  Conversely let \(p\) witness an entry on the left.
+Move each coordinate of \(\operatorname{dom}(p)\setminus F\)
+to a different fresh coordinate outside \(\operatorname{dom}(p)\)
+with the required \(f\)-value, using unbounded repetition in \(E[f]\).
+The product \(\pi\) of these disjoint transpositions belongs to
+\(\Gamma\), fixes \(F\) pointwise and satisfies
+\(p\subseteq\pi^{-1}f\).  Induction at this translate gives
+\[
+                  H_\nu(t)=\nu^{\pi^{-1}f}
+                       \in\rho^{\pi^{-1}f}=\rho^f.
+\]
+This proves the claim and \(S=E\).
+
+\paragraph{Invariant restriction.}
+In \(N\) let \(b\) be the meet of the symmetric Boolean value
+of \(\varphi\) and the ordinary Boolean values of dependent choice
+and equality of the real set with the ground real set.
+Under \eqref{x:streams} include also the ordinary value saying
+there are no new countable lists of ground positive elements
+of \(\mathbb C\).  These values all belong to \(U\) by what we
+proved and the truth lemmas.  They are invariant since ground
+parameters are checked and hereditary symmetry is invariant.
+Restrict to the relative algebra below \(b\) with image action
+and the same support convention.  Intersecting name coefficients
+with \(b\) preserves hereditary symmetry.  Relative names in
+turn are original names with the same supports.  Thus the
+restriction forces the target and still realizes \(E\).
+
+In the stronger case take a ground sequence of dense open subsets
+of the relative positive algebra.  In a generic extension through
+\(b\), dependent choice gives a member of the filter in each dense
+open set.  The resulting sequence is old, so its old meet belongs
+to the filter by genericity and lies in all the dense open sets.
+Meet also with the initial condition.  Applying this below every
+condition gives countable distributivity in \(N\).
+\end{proof}

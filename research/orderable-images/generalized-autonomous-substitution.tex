@@ -1,0 +1,2259 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.12in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\theoremstyle{plain}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Law}{\operatorname{law}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\omega}
+\newcommand{\res}{\restriction}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Auc}{\mathrm{AuC}}
+\newcommand{\Gas}{\mathrm{GAS}}
+\newcommand{\Un}{\mathsf U}
+\title[Generalized autonomous substitution]{Generalized autonomous substitution\\ for Fubini measures}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Let $\mu$ be a total, translation-invariant and
+permutation-invariant Fubini probability on the binary cube
+indexed by the reals. We prove in $\mathsf{ZF}$ that autonomous
+completeness of the null ideal is equivalent to generalized
+autonomous substitution. Thus the full law of the set of
+successful experiments on specified disjoint supports is
+determined by the individual probabilities of success.
+We first treat observations decided almost surely by finite
+words. Comparing two return times then represents an
+arbitrary experiment by a coin with a random parameter
+bounded away from both endpoints. A flow calculation on
+a Bernoulli shift of a free product removes the randomness
+of this parameter using two finite group averages. We also
+obtain substitution for finite sets of answers of unbounded
+sizes and reconstruct the full inputs from the reports and
+independent auxiliary bits. The substitution result extends to
+well-founded systems with enumerated countable predecessor
+sets and prescribed public transition probabilities. We give
+applications to adaptive replacement and simultaneous reversal
+through stopping times. On enumerated countable blocks
+we prove substitution for stream-valued reports whose bits
+are approximable in probability by finite tests. In this case
+only equality of the individual cylinder probabilities is
+needed to compare every set of the joint outputs.
+\end{abstract}
+\maketitle
+
+\section{The theorem}
+
+Work in $\mathsf{ZF}$. Write $T=2^\omega$ and $X=2^T$.
+A \emph{Fubini measure} is a countably additive probability
+$\mu$ on $\Pow(X)$ invariant under fixed translations
+modulo two and permutations of the positions, with the
+following property. Splitting $T$ into two copies of itself
+by the first bit gives marginal $\mu$ on both boards and
+both Fubini identities for every subset of $X^2$.
+
+A family $(A_j)_{j\in J}$ of events is \emph{autonomous}
+if there are specified pairwise disjoint supports $P_j
+\subseteq T$ such that membership in $A_j$ is determined
+by the restriction to $P_j$. Write
+\[
+               A(x)=\{j\in J:x\in A_j\}.
+\]
+Consider the following two principles.
+\begin{description}
+\item[$\Auc$.] The union of every autonomous family of
+null events is null.
+\item[$\Gas$.] If $(A_j)_{j\in J}$ and $(B_j)_{j\in J}$ are
+autonomous and $\mu(A_j)=\mu(B_j)$ for all $j$, then
+\[
+             \mu\{x:A(x)\in E\}=\mu\{x:B(x)\in E\}
+                         \quad (E\subseteq\Pow(J)).
+\]
+\end{description}
+The supports of the two families may overlap arbitrarily.
+There is no orderability hypothesis on $J$.
+
+\begin{theorem}\label{th:main}
+For every Fubini measure on $X$, autonomous completeness
+and generalized autonomous substitution are equivalent.
+\end{theorem}
+
+One implication follows by comparison with empty events.
+For the converse assume $\Auc$ throughout. We identify a
+set of successes with its indicator array. The comparison
+law will be the one given by a separate stream of fair
+bits at each index, testing whether its binary value is
+below the prescribed probability.
+
+Three steps are required. First, to handle arbitrary sets
+of patterns, we construct an exact change of variables
+for decisions made after finitely many bits almost surely.
+Second, two independent sequences of trials let us
+change the one with shorter return time, using the other
+to supply a finite bound. This produces a representation
+by random probabilities in the interior of the unit
+interval. Third, we average in two different directions
+on an array of copies. A finite network flow argument supplies an intermediate
+experiment whose two averages agree respectively with those
+of the original experiment and a coin of constant probability.
+
+\subsection*{Marginals and indexing}
+Write $\mu_I$ for the law on $2^I$ obtained using an injection
+$I\to T$. It does not depend on the injection. Indeed,
+by splitting, one can put each of two proposed images into
+a half of $T$. The complements are then both equipotent to
+$T$, so that the correspondence extends to a permutation.
+One can likewise integrate over any two disjoint groups of
+positions in either order. In particular one can take
+countably many copies of any raw board on a single board.
+All laws and Fubini comparisons in this paper concern full
+power sets. We only use arrays obtained from the given
+measure.
+
+Put $\tau=\mu_\omega$. A stream is an element of $T$
+with this law. By translation invariance a cylinder $[s]$
+specified by a word $s\in 2^{<\omega}$ has probability
+$2^{-|s|}$. Write $\beta:T\to[0,1)$ for the usual binary
+value with the value $1$ reset to $0$. Thus
+$\tau\{\beta<p\}=p$ for every $p\in[0,1]$, by dyadic
+approximation.
+
+\begin{lemma}\label{lem:index}
+In an autonomous family of events
+the set of indices with nonconstant law embeds in $T$.
+\end{lemma}
+\begin{proof}
+For such an index $i$ take the indicator of the event.
+Produce a stream $R_i$ by using, for each bit, fresh pairs of trials
+of that indicator. Use the first bit in the first unequal
+pair, with default zero. For each fixed index failures to
+find a pair are null by independence. The construction uses
+only countably many copies of the whole original board.
+
+For each $i$ the stream has law $\tau$. Indeed, to translate
+by any fixed mask swap both trials in each pair used for
+the indicated digits. This is a fixed permutation of raw
+positions. Thus the stream law is translation invariant,
+and adding an independent $\tau$-stream and integrating in
+both orders identifies it with $\tau$.
+
+For a fixed cut $C$ of the indices, the range of $(R_i)_{i\in C}$
+omits each specified real almost surely, by $\mathrm{AuC}$
+and diffuseness. Integrating against an independent stream
+makes this range $\tau$-null almost surely. With the data on
+$C$ fixed and the range null, all the streams across the cut
+avoid this range simultaneously almost surely, again by
+$\mathrm{AuC}$. Thus almost surely no collision crosses the
+fixed cut. Now take the cut from the initial digits of an
+independent copy of all the streams. For every array with a
+collision the probability of separating some colliding pair
+is at least $1/2$, by considering just one such pair. Fubini
+shows that there is almost surely no collision at all.
+Any such array gives the injection.
+\end{proof}
+
+Thus, after discarding the indices of probability zero or
+one, we may fix an embedding $J\hookrightarrow T$. The
+discarded answers are simultaneously constant almost surely
+by $\Auc$. For the remainder of the proof all arrays indexed
+by $J$, including their additional countably many copies
+and finite auxiliary words, therefore fit in the given cube.
+
+\section{Changes of variables on disjoint blocks}
+
+\begin{lemma}[Finite orbits]\label{lem:orbit}
+Suppose that on each of disjoint blocks indexed by $j\in J$
+a specified finite group $G_j$ acts by permutations of raw
+positions. Assume the groups come with enumerations. On the
+state space of block $j$ let $H_j$ be a bijection which
+takes each $G_j$-orbit onto itself. Simultaneously applying
+the $H_j$ preserves the whole law.
+\end{lemma}
+\begin{proof}
+Give each member of each $G_j$ a fresh stream of priorities,
+and choose the member $g_j$ of least lexicographic priority,
+breaking ties by the enumeration. Almost surely there is
+no tie in any group, by diffuseness and $\Auc$. The law of
+$g=(g_j)_j$ is invariant under arbitrary simultaneous
+permutations of the finite sets $G_j$, by a fixed reindexing
+of priorities.
+
+Fix the block inputs $x$. The map $u\mapsto u x_j$ on
+$G_j$ has equal finite fibers over the orbit of $x_j$.
+There is therefore a permutation $\pi_j$ of $G_j$ with
+$\pi_j(u)x_j=H_j(u x_j)$, obtained by matching corresponding
+fibers in the given order. Thus $H(gx)$ and $gx$ have the
+same law in $g$ at this $x$. For fixed $g$ the entire array
+$gx$ has the original law in $x$, by a permutation of raw
+positions. Integrate in both orders.
+\end{proof}
+
+\begin{lemma}\label{lem:tri}
+On each of a family of disjoint streams indexed by $J$, divide the bits into consecutive finite nonempty
+words of specified lengths. Permute each word by a permutation
+depending on the preceding input words of its own stream.
+All these operations together preserve the full array law.
+This includes a single finite word on each of the streams,
+with the other bits unchanged.
+\end{lemma}
+\begin{proof}
+For each row, word number, history of earlier words and
+possible current word give a fresh stream of priorities.
+The set of addresses embeds in $T$. At each history use the
+word of lexicographically least priority, breaking ties by
+word order. At one history ties are null by finite independence
+and diffuseness. The different histories, including their
+row and word numbers, have disjoint priority tables. By
+$\mathrm{AuC}$ there are no ties anywhere almost surely.
+
+Recursively generating the words gives a law invariant under
+each indicated change. In fact such a change $h$ induces
+a bijection on histories by recursion. Relabel the priorities
+by moving the entry at $(s,a)$ in each table to
+$(h(s),h_s(a))$, where $h_s$ is the permutation for the word
+after $s$. This is a fixed permutation of raw positions,
+and the generated array is changed by $h$ on the no-tie event.
+
+In particular the generated law is translation invariant.
+Add an independent array with the original marginal law.
+Integrating first in one array and then in the other shows
+that the two laws agree on every set.
+\end{proof}
+
+The lemma also applies to the inverses of the described
+maps, since the old words are recovered in order. Reordering
+the bits by a fixed permutation before or after such a map
+is allowed. We use these facts for the two changes of
+coordinates in the next section.
+
+\section{Decisions made after finitely many bits}
+
+Say that $f:T\to\omega$ is
+\emph{finitely decided almost surely} if for $\tau$-almost
+every $x$ there is a length $m$ such that $f$ is constant on
+$[x\res m]$. The exceptional null set can depend on $f$.
+This is continuity almost everywhere with the discrete
+topology on the answers.
+
+\begin{theorem}\label{th:exact}
+Let $J$ embed in $T$, and let $f_j,g_j:T\to\omega$ be
+finitely decided almost surely, with
+\[
+          \tau(f_j=k)=\tau(g_j=k)\qquad(j\in J,\ k<\omega).
+\]
+If $(U_j)_{j\in J}$ has the marginal on $J\times\omega$, then
+\[
+             (f_j(U_j))_{j\in J}\ \sim\ (g_j(U_j))_{j\in J}
+                         \quad\text{on }\Pow(\omega^J).
+\]
+One can couple two arrays $U,V$, each with this full marginal,
+so that all the equalities $f_j(U_j)=g_j(V_j)$ hold simultaneously
+almost surely.
+\end{theorem}
+
+There is no prescribed upper bound on the decision time,
+even in one row. For a binary test the comparison includes
+the usual threshold at any $p_j\in[0,1]$, using the binary
+value of the stream. For countable answers one can use
+successive intervals of the given lengths. The endpoints
+and the value $1$ are a null exception.
+
+We first give a finite observation about two partitions
+of the same probability space. Think of a cell on each side
+as having the same mass $a$, and of the mass flowing between
+cells as split further according to the common answer $k$.
+
+\begin{lemma}\label{lem:flow}
+Suppose $p_{ilk}\ge0$ for $1\le i,l\le q$ and $k<\omega$,
+with every row sum $\sum_{l,k}p_{ilk}$ and column sum
+$\sum_{i,k}p_{ilk}$ equal to a positive dyadic rational $a$.
+There are finitely supported nonnegative dyadic numbers
+$d_{ilk}$ with row and column sums $a/2$ and
+\[
+                         d_{ilk}>0\ \Longrightarrow\
+                         d_{ilk}< p_{ilk}.
+\]
+\end{lemma}
+\begin{proof}
+Normalize by $a$ and first forget $k$. The resulting doubly
+stochastic matrix is a convex combination of finitely many
+permutation matrices supported on its positive entries.
+Indeed, any set of rows of a matrix with equal positive row
+and column sums has at least as many neighboring columns.
+Use the finite marriage theorem and subtract the minimum
+along a matching. The new row and column sums agree, and
+some positive entry disappears. Repeat until the matrix
+is zero.
+
+Approximate the coefficients by nonnegative dyadic numbers
+summing to one, using the same permutations. To do so round
+down to a sufficiently fine common grid and assign the
+remainder to the first coefficient. Multiply by $a/2$.
+Each positive entry of the resulting matrix is strictly
+below $\sum_k p_{ilk}$, for sufficiently close approximation.
+In each such cell a finite initial segment of the $p_{ilk}$
+already has sum strictly greater than the desired entry.
+Choose dyadic capacities strictly below its positive terms
+with total still greater, and fill the desired entry in
+order up to these capacities.
+\end{proof}
+
+All finite choices in this proof can also be made by taking
+the first witness in an enumeration of finite dyadic tables.
+
+\begin{proof}[Proof of Theorem~\ref{th:exact}]
+First work on one row and write $f,g$ for its tests.
+We build two encodings of a stream, one for each test.
+They use the same increasing sequence of word boundaries
+\[
+                       0=b_0<b_1<b_2<\cdots .
+\]
+The first bit of each encoded word will be called a signal.
+We stop at the first signal equal to one. The other bits of
+each word are retained as data. The construction will have
+the following properties.
+\begin{enumerate}
+\item Each encoding is a permutation of finite words as in
+Lemma~\ref{lem:tri}.
+\item For a stop at word $n$, the answers are determined by
+the first $b_{n+1}$ bits on the two sides. There is a bijection
+between the two lists of data words through $n$ pairing equal
+answers. After the stop both encodings copy future words.
+\end{enumerate}
+
+At the start of word $n$, on either side the part which has
+not stopped is partitioned by its previous encoded data.
+Each cell is one input cylinder of length $b_n$, by the first
+property through word $n-1$. There are $q=2^{b_n-n}$
+cells on each side, each of mass $a=2^{-b_n}$. Write the two
+lists as $C_i,D_l$. We maintain that the two remaining parts
+have equal mass at each answer $k$, initially by hypothesis.
+Call that mass $w_k$. Form the array
+\[
+   p_{ilk}=
+   \frac{\tau(C_i\cap\{f=k\})\,\tau(D_l\cap\{g=k\})}{w_k}
+       \quad(w_k>0),
+\]
+putting zero in the other entries. Its row and column sums
+are $a$. Take the dyadic quantities $d_{ilk}$ of
+Lemma~\ref{lem:flow}.
+
+Inside $C_i$ choose disjoint clopen pieces of masses
+$d_{ilk}$ on which $f=k$, one for each positive entry.
+This is possible because for every $(i,k)$ with positive
+demand,
+\[
+               \sum_l d_{ilk}<\tau(C_i\cap\{f=k\}).
+\]
+The right hand mass is exhausted by cylinders contained
+in that set, by finite decision almost surely. Taking a
+sufficiently long common length gives room for all the
+dyadic demands. Do the same inside the $D_l$ for $g$.
+Choose $b_{n+1}>b_n$ long enough on both sides and refine
+all pieces to cylinders of this length. Pair their cylinders
+within each triple $(i,l,k)$. This matches exactly equal
+answers.
+
+In each old cell the selected cylinders account for exactly
+half its mass. Permute the next word to give them signal
+one and give the rest signal zero, ordering each half
+lexicographically. On histories already stopped use the
+identity. The matching of selected cylinders induces the
+desired bijection of the data through this stop. We have
+removed the same mass at every answer on both sides, so
+the induction continues. The least possible lengths and
+first finite lists at those lengths suffice. In particular
+this construction is uniform across the rows.
+
+Now encode the entire first array. It has the original law
+by Lemma~\ref{lem:tri}. Separate its signal bits from its data
+bits. Almost surely every row has a first signal one, by
+$\mathrm{AuC}$. For \emph{fixed} signals apply the indicated
+bijection to the finite data word through the stop in each
+row, copying the later data. On nonstopping rows take the
+identity. For these fixed signals the data law is preserved
+by Lemma~\ref{lem:tri}, since the lengths are now prescribed.
+By Fubini the entire encoded array still has its original
+law. Decode by the inverse of the second encoding. This
+gives the required $V$, and all answers match on the
+simultaneous stopping event.
+\end{proof}
+
+The information exposed before the stop need not be preserved
+by the matching. Only the signals must agree. This is why
+the finite calculation imposes both row and column sums.
+
+\begin{corollary}[Finite averaging]\label{cor:average}
+Let $x_j$ be disjoint raw inputs and $V_j$ fresh streams,
+all with the given array law. Suppose an enumerated finite
+group $H_j$ acts on the positions of input $j$ by
+permutations. For $a_j,b_j$ functions of that input with
+values in $[0,1]$, suppose that for each $j$, almost surely,
+\[
+            \sum_{h\in H_j} a_j(hx_j)
+              =\sum_{h\in H_j} b_j(hx_j).
+\]
+Then the two arrays of indicators
+\[
+       \big(\one_{\{\beta(V_j)<a_j(x_j)\}}\big)_j,\qquad
+       \big(\one_{\{\beta(V_j)<b_j(x_j)\}}\big)_j
+\]
+have the same full law.
+\end{corollary}
+\begin{proof}
+Independently use one more stream per row to select a
+uniform element $h_j\in H_j$ by dividing the unit interval
+into equal subintervals. At fixed selections the replacement
+$x_j\mapsto h_jx_j$ preserves the law by reindexing raw
+positions. In the other order fix all $x_j$. Almost surely
+all the assumed equalities hold by $\Auc$. At any such
+array of inputs the two tests using $h_jx_j$ have the same
+success probability in each row. Both are finitely decided
+almost surely on the two interleaved streams, since the
+endpoints of finitely many intervals are a null exception.
+Apply Theorem~\ref{th:exact} and integrate.
+\end{proof}
+
+\section{Two return times}
+
+For disjoint raw inputs $x_j$ and functions $f_j$ of those
+inputs with values in $[0,1]$, write
+\[
+       K(f)=\Law\bigl((\one_{\{\beta(V_j)<f_j(x_j)\}})_{j\in J}\bigr)
+\]
+where the streams $V_j$ use fresh positions. For constants
+$p_j$ we write $K(p)$. We will represent the given family
+in this form with finite-valued random parameters strictly
+between zero and one.
+
+\begin{proposition}\label{prop:buffer}
+For any autonomous family of bits of probabilities
+$0<p_j<1$ its full law equals $K(f)$ for some autonomous
+finite-valued $f_j$ with
+\[
+              \E f_j=p_j,\qquad
+              \delta_j\le f_j\le 1-\delta_j
+\]
+for specified $\delta_j>0$.
+\end{proposition}
+
+\begin{proof}
+Work first at one index and omit $j$. Choose the least power
+of two $b$ with $1/b\le\min(p,1-p)$. Augment one trial of
+the original bit $a$ by a fresh uniform number $v=\beta(V)$.
+The packet consists of the entire original raw input and
+this auxiliary stream. Give it the label
+\[
+      D=\lfloor b w\rfloor,\qquad
+      w=\begin{cases}
+          p v &\text{if } a=1,\\
+          p+(1-p)v&\text{if }a=0.
+        \end{cases}
+\]
+The label is uniform on $\{0,\ldots,b-1\}$. Label $0$
+forces $a=1$ and label $b-1$ forces $a=0$.
+
+\smallskip
+\noindent\emph{A finite class of trial sequences.}
+Take a sequence of independent packets. For each $i$ with
+$0<i<b$ let $R_i$ be reversal up to and including the first
+positive time when the counts of labels $0$ and $i$ agree.
+Use $R_0=\mathrm{id}$. Each return is almost sure.
+Indeed the differences of the two indicators give independent
+increments with probabilities $1/b$ of either sign. After
+a first positive step, the probability of reaching $k>1$
+before zero is $1/k$ by the discrete mean value equation.
+Absorption in this finite interval is almost sure by
+considering stretches of $k$ negative steps. Let $k$ tend
+to infinity and use symmetry for a negative first step.
+An initial zero gives an immediate return.
+
+Reversal of a returning word negates its partial sums in
+reverse order. Thus $R_i$ preserves the first return time
+and is an involution. If the initial label is $0$ or $i$,
+the last nonzero increment is opposite to the first, so
+$R_i$ exchanges the initial labels $0$ and $i$. Work on
+the conull set where all these returns exist after every
+finite permutation of the packets. This is a countable
+intersection and is invariant under the reversals.
+
+If $z$ starts with label $i$, put $y=R_i z$. Then $y$
+starts with label $0$. The list
+\[
+                       R_0y,R_1y,\ldots,R_{b-1}y
+\]
+consists of distinct sequences with the respective initial
+labels. Starting from any of these sequences gives the
+same $y$ and hence the same list. Define $N(z)$ to be the
+maximum of $1$ and the return times used on $y$ in this
+list. The list is a class of $b$ elements, on which $N$
+is constant. Passing from any member to any other permutes
+only the first $N$ packets. Off the conull set put
+$N=\infty$ and leave the sequence fixed.
+
+\smallskip
+\noindent\emph{The shorter return bound.}
+Take two independent sequences per index. In each row
+designate the sequence of smaller $N$ for the
+change, breaking ties in favor of sequence zero. If either
+bound is infinite, make no change. On the designated sequence
+move cyclically by a prescribed amount in its list, leaving
+the other sequence alone.
+
+For \emph{any fixed} amounts, this simultaneous change in
+all rows preserves the entire array law. To see this, first
+perform the changes on the rows designating sequence zero.
+Hold the entire second array fixed. In each row with finite external
+bound the change on sequence zero is now a bijection
+within the orbits of permutations of at most that fixed
+number of initial packets. In fact designation is unchanged
+by the move, as it depends only on the two bounds. Use
+Lemma~\ref{lem:orbit} with the symmetric groups of these
+finite initial segments and use the identity on rows with
+infinite external bound. Integrate by Fubini. Then perform
+the changes on sequences one with sequences zero fixed.
+The two passes preserve both bounds and implement exactly
+the prescribed changes.
+
+\smallskip
+\noindent\emph{Obtaining the parameter.}
+Randomize the cyclic amount by an independent uniform finite
+word per row. Also choose by a separate fair bit per row
+which sequence supplies its initial answer after the changes.
+For every fixed choice of amounts and bits the resulting
+pattern has the original law. This follows from the preceding
+two passes and then a single coordinate injection selecting
+the indicated original inputs.
+
+In the other order of integration fix the two sequences
+at every index. Almost surely both bounds are finite in
+every row by $\Auc$. Write $a_*$ for the initial answer
+on the unchanged sequence and let $c$ count the initial
+answers equal to one in the list on the designated sequence.
+The conditional success probability is
+\[
+                        f=\tfrac12(a_*+c/b).
+\]
+Since $1\le c\le b-1$, we may take $\delta=1/(2b)$.
+On exceptional inputs use $f=1/2$. The choices use just a
+finite word in each row. By Theorem~\ref{th:exact}, or
+simply a finite word permutation since the probabilities
+are dyadic, their joint output law at these fixed inputs
+is the threshold law with the indicated parameters.
+Integrating proves the representation. The expectations
+follow by considering one position at a time.
+\end{proof}
+
+\section{Two finite group averages}
+
+We now prove an averaging lemma for finite-valued random
+variables. Only finite observations of the auxiliary
+Bernoulli shift are used in the mixing estimate. This
+restriction avoids any assumption that cylinder functions
+are dense for the full law.
+
+Let $m\ge2$, let $H$ and $L$ be two cyclic groups of order
+$m$, and put $\Gamma=H*L$. We use the concrete countable
+group of reduced alternating words. For a finite alphabet
+$S$ let $\lambda$ be a probability on all subsets of
+$\Omega=S^\Gamma$ with independent, identically distributed
+coordinates on finite lists, invariant under the shifts
+$(g x)_t=x_{g^{-1}t}$. Write
+\[
+            P u(x)=m^{-1}\sum_{h\in H}u(hx),\qquad
+            Q u(x)=m^{-1}\sum_{\ell\in L}u(\ell x).
+\]
+These are self-adjoint contractions in the mean square norm.
+
+\begin{lemma}\label{lem:mix}
+If $A,B$ depend on finitely many coordinates and are
+respectively $H$-invariant and $L$-invariant, put
+$a=\lambda(A)$ and $b=\lambda(B)$. Then
+\begin{equation}\label{eq:mix}
+        |\lambda(A\cap B)-ab|
+         \le \frac{2}{\sqrt m}
+                 \sqrt{a(1-a)b(1-b)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first prove that for finitely supported functions $u,v$
+on $\Gamma$, constant respectively on $Hg$ and $Lg$,
+\[
+       \sum_{g\in\Gamma}|u(g)v(g)|
+           \le \frac{2}{\sqrt m}\|u\|_2\|v\|_2
+\]
+with counting measure. Form the bipartite graph with
+vertices $Hg,Lg$ and one edge $g$ between them. It is an
+$m$-regular tree. It is connected by generation, and a
+cycle without backtracking would give a nonempty reduced
+alternating word equal to the identity. Root the tree at
+$H$. Sum first over edges whose parent lies on the $H$-side.
+By Cauchy--Schwarz this sum is at most $\sqrt m$ times the
+product of the two vertex norms, since a parent has at most
+$m$ children and each child has one parent. The other edges
+give the same bound. Each vertex norm equals the corresponding
+norm on $\Gamma$ divided by $\sqrt m$. This proves the estimate.
+
+For clarity we transfer the estimate to the given shift
+directly. Put $U=\one_A-a$ and $V=\one_B-b$. On a common
+finite set of coordinates containing the supports, expand
+each function as an orthogonal sum of terms indexed by
+nonempty finite subsets $D\subseteq\Gamma$. The term $U_D$
+uses only coordinates in $D$ and has mean zero in each
+one separately. To obtain it, average over the coordinates
+outside $D$ and apply identity minus averaging in each
+coordinate of $D$. These commuting operations give the
+expansion by multiplying out, and orthogonality follows
+by integrating over a coordinate in a symmetric difference.
+The terms are unchanged by enlarging the finite set, with
+new terms zero.
+
+The coefficient norms $u_D=\|U_D\|_2$ and $v_D=\|V_D\|_2$
+are invariant under left multiplication of $D$ by $H$ and
+$L$, respectively, by equivariance of the expansion.
+On each orbit of finite nonempty subsets the stabilizer
+$C$ of a representative $D_0$ is finite, since $gD_0=D_0$
+restricts the image of a fixed member of $D_0$ to a finite
+set. Lift $u_D$ to $u(g)=u_{gD_0}/\sqrt{|C|}$, and likewise
+for $v$. This preserves the two square norms and the sum
+of the products on the orbit. Apply the tree estimate and
+sum over the finitely many relevant orbits, using
+Cauchy--Schwarz once more. The result is
+\[
+          |\langle U,V\rangle|
+               \le \sum_D u_Dv_D
+               \le \frac{2}{\sqrt m}\|U\|_2\|V\|_2 .
+\]
+This is \eqref{eq:mix}.
+\end{proof}
+
+\begin{lemma}\label{lem:middle}
+Suppose $\delta>0$, $m\ge\delta^{-2}$ and $f$ is a function
+of the identity coordinate with $\delta\le f\le1-\delta$.
+Put $p=\int f\,d\lambda$. There is a function
+$z:\Omega\to[0,1]$ with
+\begin{equation}\label{eq:bridge}
+                  Pz=Pf,\qquad Qz=p
+                   \qquad\lambda\text{-almost surely}.
+\end{equation}
+The function can be specified uniformly from the data.
+\end{lemma}
+\begin{proof}
+For $A,B,a,b$ as in Lemma~\ref{lem:mix}, we claim
+\begin{equation}\label{eq:cut}
+               \int_A f\,d\lambda-p b
+                             \le\lambda(A\setminus B).
+\end{equation}
+Indeed,
+\begin{align*}
+ \int_A(1-f)\,d\lambda+p b-a b
+     &=(1-b)\int_A(1-f)\,d\lambda+b\int_{A^c} f\,d\lambda\\
+     &\ge\delta\big(a(1-b)+b(1-a)\big)\\
+     &\ge 2\delta\sqrt{a(1-a)b(1-b)}\\
+     &\ge\lambda(A\cap B)-a b .
+\end{align*}
+The last step uses \eqref{eq:mix}. Rearranging gives
+\eqref{eq:cut}.
+
+Let $(F_n)$ exhaust $\Gamma$ by increasing finite sets,
+for example the words of length at most $n$. Let
+$\mathcal A_n$ be the finite algebra of $H$-invariant
+events on the coordinates $HF_n$, and $\mathcal B_n$
+the corresponding algebra for $LF_n$ and $L$.
+On the atoms $C$ of $\mathcal A_n$ and $D$ of
+$\mathcal B_n$ put a finite network with edges and capacities
+\[
+ \text{source}\ \longrightarrow C:\ \int_C f\,d\lambda,
+ \qquad C\longrightarrow D:\ \lambda(C\cap D),
+ \qquad D\longrightarrow\text{sink}:\ p\lambda(D).
+\]
+A cut which keeps the $C$'s forming $A$ and the $D$'s
+forming $B$ on the source side has capacity
+\[
+              p-\int_A f\,d\lambda
+                       +\lambda(A\setminus B)+p b\ \ge p .
+\]
+There is a flow of value $p$ by the finite max-flow
+min-cut theorem. For real capacities this follows by
+maximizing over the compact finite flow polytope and
+using the reachable vertices in the residual graph.
+All the first and last edges are saturated.
+
+Dividing the middle edge flows by $\lambda(C\cap D)$
+on positive atoms gives a function taking values in $[0,1]$
+with
+\begin{equation}\label{eq:finite}
+ \int_A z_n\,d\lambda=\int_A f\,d\lambda\quad(A\in\mathcal A_n),
+ \qquad
+ \int_B z_n\,d\lambda=p\lambda(B)\quad(B\in\mathcal B_n).
+\end{equation}
+Among all such functions constant on the joint atoms
+choose $z_n$ minimizing the squared norm, with value zero
+on null atoms. This is a unique choice by strict convexity.
+For $k\ge n$, averaging $z_k$ over the joint atoms at stage
+$n$ gives another admissible function there. Minimality
+along the segment from $z_n$ to that function gives
+$\langle z_n,z_k-z_n\rangle\ge0$. Hence
+\[
+             \|z_k-z_n\|_2^2\le\|z_k\|_2^2-\|z_n\|_2^2 .
+\]
+The squared norms increase to a limit at most one. Take
+successively the least increasing indices at which their
+distance from that limit is less than $2^{-4i}$ at step
+$i$. Along this subsequence the expected absolute
+successive differences are summable. The pointwise limit
+exists almost surely. Set it equal to zero elsewhere.
+Bounded convergence and the displayed estimate give
+$z_n\to z$ in mean square for the whole sequence.
+
+For every $H$-invariant cylinder event $A$, we have
+$\int_A(z-f)\,d\lambda=0$ by \eqref{eq:finite}. Thus
+$Pz-Pf$ is orthogonal to every $H$-invariant cylinder
+function. In particular it is orthogonal to $Pz_n-Pf$,
+which tends to $Pz-Pf$ in mean square. This proves the
+first equality of \eqref{eq:bridge}. Apply the same
+argument to $Qz_n-p$ for the second equality. The
+construction required no choice of representatives of
+measure classes.
+\end{proof}
+
+\section{Proof of the theorem}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Under $\Auc$ let the given autonomous family have individual
+probabilities $p_j$. Discard the constant positions as
+above. Apply Proposition~\ref{prop:buffer} to represent its
+full law as $K(f)$.
+
+For each row $j$ take $m_j\ge\delta_j^{-2}$, for instance
+the least such integer, and use the group $\Gamma_j$ of
+the preceding section with this value of $m$. Make a copy
+of the entire raw input of $f_j$ at each member of
+$\Gamma_j$. The groups have specified enumerations by
+finite words. All these copies fit using countably many
+copies of the original raw board. Let
+\[
+               W_j=(f_j(x_{j,g}))_{g\in\Gamma_j}.
+\]
+Its law on the finite alphabet shift is invariant under
+shifts by coordinate permutations of the raw inputs. Its
+finite lists of distinct coordinates are independent by
+Fubini. Denote by $u_j$ the identity-coordinate function
+on this shift. The joint experiment with parameters
+$u_j(W_j)$ still has law $K(f)$ by coordinate injection.
+
+Lemma~\ref{lem:middle} gives a specified function $z_j$ in
+each row satisfying
+\[
+               P_j u_j=P_j z_j,\qquad Q_j z_j=p_j
+                      \quad\text{almost surely}.
+\]
+Here $P_j,Q_j$ denote the two averaging operators in that
+lemma. Pull the functions back to the raw copies by $W_j$.
+The actions of both finite subgroups are permutations of
+raw positions, since they simply translate the copy labels.
+Apply Corollary~\ref{cor:average} first with the first group
+and then with the second. We obtain
+\[
+                   K(f)=K\big((z_j(W_j))_j\big)=K(p).
+\]
+The intermediate limits in Lemma~\ref{lem:middle} were used
+only to obtain exact averaging identities within one row.
+Both comparisons of full pattern laws here are exact.
+Restoring the constant positions proves $\Gas$.
+Conversely, apply $\Gas$ to a family of null events and
+the family of empty events, testing whether the pattern
+is nonempty. This gives $\Auc$.
+\end{proof}
+
+\begin{corollary}
+If every member of an autonomous family has probability
+$1/2$, the full law of its answers is the raw marginal
+$\mu_J$. More generally a family of prescribed probabilities
+has the joint threshold law $K(p)$ on all nonconstant
+positions.
+\end{corollary}
+
+\section{An extension to finite sets of answers}
+
+\begin{theorem}\label{th:finite}
+For each $j$ let the possible answers be $0,\ldots,d_j-1$,
+where $1\le d_j<\omega$. Two autonomous families of arbitrary
+experiments with these answers and the same individual
+distributions have the same full law. The integers $d_j$
+need not have a common bound.
+\end{theorem}
+
+Here the comparison law is obtained from fresh streams by
+using consecutive intervals with the prescribed lengths.
+For vectors of probabilities we again denote this law,
+with random parameters allowed, by $K$. Corollary~\ref{cor:average}
+holds with equality of the finite sums in every component,
+by the same proof using Theorem~\ref{th:exact}.
+
+\begin{proof}
+We may discard zero-probability answers and deterministic
+rows by $\Auc$. Use the least answer of probability strictly
+between zero and one in each remaining row for the embedding
+argument of Lemma~\ref{lem:index}. At one index let the
+distribution be $(p_i)_{i<d}$. The argument of
+Proposition~\ref{prop:buffer} gives a finite-valued random
+vector $f$ with every coordinate at least $\delta>0$.
+Indeed, when the answer is $i$, sample $w$ uniformly on its
+interval of length $p_i$ using the extra stream. Choose a
+power of two $b$ so large that every answer interval contains
+an entire interval $[k/b,(k+1)/b)$. The label $\lfloor bw\rfloor$
+is uniform and its list of $b$ representatives includes
+every answer. Comparing the two bounds and selecting a
+sequence gives the vector assertion with $\delta=1/(2b)$.
+
+Use the shift of Section~5 with the vector $f$ at the identity
+coordinate. Write $v_i=P f_i$, put $c=\delta^2$ and choose
+$m$ so large that $\rho=2/\sqrt m\le c^2/4$. We construct
+a probability vector $z$ such that
+\[
+                         Pz_i=v_i,\qquad Qz_i=p_i
+                                     \quad(i<d).
+\]
+For each pair $i<k<d$ put $s=p_k v_i$, $t=p_i v_k$.
+These are $H$-invariant cylinder functions of equal mean,
+both in $[c,1]$. We claim that for the invariant cylinder
+events of Lemma~\ref{lem:mix},
+\begin{equation}\label{eq:paircut}
+                     \int_{A\cap B}s\,d\lambda
+                     \le\int_{A\cup B}t\,d\lambda .
+\end{equation}
+Write $\eta=c/2$. If $a,b\le\eta$, then by \eqref{eq:mix}
+\[
+      \lambda(A\cap B)\le ab+\rho\sqrt{ab}
+         \le(\eta+\rho)\max(a,b)\le c\lambda(A\cup B).
+\]
+If $1-a,1-b\le\eta$, use complements and interchange $s,t$,
+using equality of their means. In the remaining case
+$a(1-b)+b(1-a)\ge\eta$. For any $H$-invariant cylinder
+function $u$ with values in $[0,1]$, integration over its
+level sets in \eqref{eq:mix} gives
+$|\int_B u\,d\lambda-b\int u\,d\lambda|\le\rho$. Consequently
+\begin{align*}
+ \int_{A\cup B}t\,d\lambda-\int_{A\cap B}s\,d\lambda
+  &\ge (1-b)\int_A t\,d\lambda+
+               b\int_{A^c}s\,d\lambda-2\rho\\
+  &\ge c\eta-2\rho\ge0 .
+\end{align*}
+This proves \eqref{eq:paircut}.
+
+Apply the finite network and least norm argument of
+Lemma~\ref{lem:middle}, now sending the supplies
+$\int_D s\,d\lambda$ from the $\mathcal B_n$ atoms $D$ to
+demands $\int_C t\,d\lambda$ at the $\mathcal A_n$ atoms $C$,
+with middle capacities $\int_{C\cap D}(s+t)\,d\lambda$.
+The cut condition
+\[
+       \int_B s\,d\lambda-\int_A t\,d\lambda
+                         \le\int_{B\setminus A}(s+t)\,d\lambda
+\]
+is exactly \eqref{eq:paircut}. Start at $n$ large enough that
+$s,t$ are $\mathcal A_n$-measurable. Thus on each joint
+atom the bound $s+t$ is constant. The same proof gives
+$0\le u\le s+t$ with $P u=t$ and $Q u=Q s$ almost surely.
+Set $r_{ik}=u-t$ and $r_{ki}=-r_{ik}$. For either ordering,
+\[
+      r_{ik}\le p_k v_i,\qquad P r_{ik}=0,\qquad
+                      Qr_{ik}=p_k Qv_i-p_i Qv_k .
+\]
+Now put $z_i=v_i-\sum_{k\ne i}r_{ik}$. Its entries sum to
+one by antisymmetry and $z_i\ge p_i v_i$. The two stated
+averages follow by summation. Use the two finite averaging
+comparisons as in the binary case. All constructions apply
+in parallel to the rows, with only two comparisons even
+when the numbers of answers are unbounded.
+\end{proof}
+
+\section{Reconstructing the inputs from the reports}
+
+The finite-answer theorem can be lifted to a change of
+variables on an enlarged cube. We give the details because
+equality of the laws of reports, taken alone, would not
+justify resampling whole inputs.
+
+Let $B_j$ be disjoint raw blocks with reports
+$a_j:2^{B_j}\to\{0,\ldots,d_j-1\}$. Write $p_{ji}$ for
+the probability of answer $i$ and $S_j=\{i:p_{ji}>0\}$.
+As before, $J$ embeds in $T$ after the deterministic rows
+are discarded. We may retain deterministic rows in any
+argument which simply copies their raw inputs. Let
+$\sigma_j(V)$ be the answer obtained from consecutive
+intervals of lengths $p_{ji}$ on a stream $V$.
+
+\begin{lemma}\label{lem:extend}
+For the nondeterministic rows one can add disjoint auxiliary
+positions to each block and specify an invertible change of
+variables $D$ on the enlarged array with the following
+properties. It acts separately in each row, preserves the
+full law, and has a designated output stream $V_j$ in each
+row such that simultaneously almost surely
+\[
+                   a_j(x_j)=\sigma_j(V_j)
+                        \qquad\bigl((V,w)=D(x,\xi)\bigr).
+\]
+Here $\xi$ denotes the extra input positions and $w$ all
+output positions other than the designated streams.
+\end{lemma}
+\begin{proof}
+We verify invertibility at each stage of the proof of
+Theorem~\ref{th:finite}. All the auxiliary positions may
+be allocated in advance. The raw input $x_j$ is the
+original part of the initial packet of sequence zero
+at the identity of the shift group. There are countably
+many additional copies of each row and countably many
+auxiliary streams.
+
+First, the coupling in Theorem~\ref{th:exact} is a
+bijection of stream arrays. Both encodings can be inverted
+word by word. At fixed signals the middle step is a finite
+permutation in each stopping row, and the identity in
+nonstopping rows. The entire construction acts separately
+in the rows. It also works with an independent parameter
+in each row, by fixing the parameters first and integrating.
+If the equality of answer probabilities fails for exceptional
+parameters, prescribe the identity at those parameters,
+using $\Auc$ to discard all exceptional rows at once.
+
+For the two-sequence construction let $R$ denote the
+packet data and $V$ an auxiliary stream array. Use initial
+bits of $V$ for both the cyclic amounts and the choices
+of sequences. Let $S$ act on $R$ by the two passes of
+Proposition~\ref{prop:buffer} followed by swapping the two
+sequences precisely where the choice was sequence one.
+Keep $V$ unchanged. For fixed $V$ this is a law-preserving
+bijection. The report on the first packet after $S$ is,
+at fixed $R$, a finite word test on $V$ with distribution
+$f(R)$ in each good row. By the preceding paragraph there
+is an invertible rearrangement $J_0$ of the streams, keeping
+$R$ fixed, taking these tests to the interval samplers for
+$f(R)$. Thus $J_0S^{-1}$ carries the original reports to
+the samplers with random parameters.
+
+Finally consider one use of Corollary~\ref{cor:average},
+with probability vectors $a,b$ and input $R$. Use an
+additional stream $U$ to select the group element in
+each row. Let
+\[
+                S_1(R,V,U)=(h_U R,V,U).
+\]
+At fixed $R$, use the first paragraph to rearrange $(V,U)$
+by a bijection $J_1$ matching the sampler with parameters
+$a(h_U R)$ to the sampler with parameters $b(h_U R)$ at
+the new streams. This is precisely the finite decision
+comparison in Corollary~\ref{cor:average}. The conjugate
+$S_1J_1S_1^{-1}$ therefore carries the sampler for $a(R)$ to
+the sampler for $b(R)$ on the transformed inputs. Each map
+preserves the full law. Apply this twice, with the groups
+of Theorem~\ref{th:finite}. The final probabilities are
+constant. Composing the maps gives $D$.
+\end{proof}
+
+\begin{theorem}[Reconstruction]\label{th:reconstruct}
+There exist disjoint auxiliary raw blocks with joint
+marginal inputs $r_j$ and maps $G_j(i,r_j)\in 2^{B_j}$
+for $i\in S_j$ such that the following assertions hold.
+\begin{enumerate}
+\item For every fixed vector $s\in\prod_j S_j$ one has
+$a_j(G_j(s_j,r_j))=s_j$ for all $j$ simultaneously almost
+surely.
+\item If $s$ has the original joint report law, independently
+of the auxiliary array, then
+\[
+          \bigl(s,(G_j(s_j,r_j))_j\bigr)
+                \ \sim\ \bigl((a_j(x_j))_j,(x_j)_j\bigr)
+\]
+on all sets of pairs.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On deterministic rows simply copy a fresh raw input, using
+$\Auc$ for the exceptional answers. On the other rows we
+first recover a uniform stream from its interval label.
+In one row let $w$ be the shortest prefix deciding this
+label on the entire cylinder and let $v$ be the remaining
+suffix. Such a prefix exists almost surely. Put fixed
+defaults on the exceptional streams.
+
+Across all rows the suffix array is raw and independent
+of the vector of prefixes. Indeed, for any fixed masks
+translate the suffixes by those masks after their deciding
+prefixes. At each bit whether a prefix has already been
+completed, and its length if so, are known from the strictly
+earlier bits. Lemma~\ref{lem:tri} applies with words of
+length one. This operation fixes the prefixes. Now average
+over independent raw masks and integrate in both orders,
+discarding the simultaneous null exception by $\Auc$.
+
+At fixed answer $i$ select a deciding prefix $w$ with
+probabilities
+\[
+                2^{-|w|}/p_{ji}
+          \quad\text{over the shortest prefixes for }i,
+\]
+in the order of finite word codes. Use a fresh stream and
+successive intervals. Append a fresh raw suffix. To check
+the joint prefix law when the labels have their original
+law, realize the labels first by the interval samplers,
+using Theorem~\ref{th:finite}. The new prefix is now a
+countable-valued test of two streams finitely decided
+almost surely. Its distribution agrees with the original
+shortest prefix distribution by the displayed formula.
+Theorem~\ref{th:exact} identifies the two full prefix laws.
+The suffix independence just proved gives the original
+full stream law upon concatenation.
+
+Supply fresh raw bits for all other output positions of
+Lemma~\ref{lem:extend} and apply $D^{-1}$. The resulting
+original positions define $G_j$. When the reports have their
+original law, the preceding calculation gives the joint
+law asserted in (2), since the labels are read from the
+reconstructed streams. For fixed $j$ each $i\in S_j$ has
+positive probability. It follows from (2) and independence
+of $r_j$ that $a_j(G_j(i,r_j))=i$ almost surely at that
+fixed answer. For a fixed vector of answers use $\Auc$ on
+the separate blocks. This proves (1).
+\end{proof}
+
+\begin{corollary}[Replacement of blocks]\label{cor:replace}
+Let $M(s)\subseteq J$ be any function of the report pattern.
+Let $x,y$ be independent copies of the entire raw array
+and put $s=a(x)$ and $t=a(y)$. Then
+\[
+ \Law\big(x[M(s)\gets y]\big)=\Law(x)
+ \quad\Longleftrightarrow\quad
+ \Law\big(s[M(s)\gets t]\big)=\Law(s).
+\]
+The bracket on the left replaces all the bits in the listed
+blocks. The bracket on the right replaces just their answers.
+\end{corollary}
+\begin{proof}
+Projection to reports gives necessity. Conversely generate
+the two arrays by Theorem~\ref{th:reconstruct}, with
+independent auxiliary arrays $r,r'$. For fixed $s,t$ the
+auxiliary array $r[M(s)\gets r']$ has the original law
+by a fixed coordinate injection. Hence it is independent
+of the pair of reports by Fubini. The replaced array is
+decoded from this auxiliary array and $s[M(s)\gets t]$.
+Use the assumed equality and Theorem~\ref{th:reconstruct}.
+\end{proof}
+
+In particular, suppose an inspection opens whole blocks
+and lets its decisions depend only on the reports of the
+blocks opened so far. For any length of inspection the
+preceding corollary reduces replacement of the untouched
+blocks exactly to replacement in the corresponding game
+on the answers. No causality condition on $M$ was required
+for the equivalence itself.
+
+\section{Earlier inputs and public answers}
+
+We give a form of substitution in which a test may
+use the full raw data of earlier experiments. The blocks
+themselves remain fixed and disjoint.
+
+Let $\lhd$ be a well-founded strict partial order on
+$J\hookrightarrow T$. For each $j$ the set $P_j$ of strict
+predecessors has a specified injection into $\omega$.
+Let $B_j$ be disjoint raw blocks of arbitrary size in $T$,
+and consider the finite answers
+\[
+       Y_j=A_j\big((x_i)_{i\in P_j},x_j\big)
+                         \in\{0,\ldots,d_j-1\}.
+\]
+For each $j$ and list $s$ of earlier answers let $p_j(s)$
+be a probability vector on this finite set. Write
+$\sigma(p,V)$ for the interval sampler of $p$ on a stream $V$.
+
+\begin{theorem}\label{th:adaptive}
+Suppose that simultaneously for all $j$ almost surely,
+the distribution of the answer on a fresh input to block
+$j$, with the earlier raw inputs fixed, is
+\begin{equation}\label{eq:transition}
+ \Law_{z\sim\mu_{B_j}}\!
+        \left(A_j((x_i)_{i\in P_j},z)\right)
+                         =p_j((Y_i)_{i\in P_j}).
+\end{equation}
+Then the full law of $Y$ is that of the recursion
+\[
+            Z_j=\sigma\big(p_j((Z_i)_{i\in P_j}),V_j\big)
+\]
+on the raw array of streams $V$. In particular two systems
+with the same public transition probabilities have identical
+laws on all events of the answers.
+\end{theorem}
+
+The simultaneous qualification in \eqref{eq:transition}
+is automatic if the identity holds at every earlier input.
+Separate almost sure statements alone would be insufficient.
+For example, let a first block contain a stream $x$ and
+report a constant. For every $t\in T$ let a later report be
+$\one_{\{x=t\}}$, ignoring its own input. Each such report
+is zero almost surely and some report is always one.
+
+\begin{lemma}\label{lem:address}
+At each $j$ provide a table of raw inputs of the same shape
+$C_j$, with an entry at every $u\in T$. The entire table
+array has its raw marginal law. Choose one entry in each
+table by recursion, at an address determined by the earlier
+chosen \emph{contents} at $P_j$. The selected inputs have
+the original joint raw law on the blocks $C_j$.
+\end{lemma}
+\begin{proof}
+Write $e_j$ for the prescribed address. Add a fresh stream
+$a_j$ to each requested address before looking up its entry.
+For every fixed $a$ this is a fixed reindexing of the tables,
+so the selected content law has not changed.
+
+Now fix the tables. The actual addresses have the form
+$u_j=a_j+\phi_j(a\res P_j)$ by well-founded recursion.
+Such a translation preserves the stream array law. To see
+this, provide a raw table of streams indexed by all pairs
+$(j,w)$ with $w\in T^{P_j}$. These addresses fit in $T$
+by the supplied injections. Recursively produce a stream
+at $j$ by using the entry at the preceding stream list $w$.
+For a given triangular translation, permute the addresses
+by its induced bijections on preceding lists and add the
+given shift to each moved entry. The recursed array is
+then changed by exactly the given translation. Hence its
+law is invariant under every such map by coordinate and
+translation invariance on the table. Constant shifts are
+included, so adding an independent raw stream array and
+integrating in both orders shows that this invariant law
+is the raw marginal law.
+
+It follows that the actual address array is independent
+of the fixed tables in both Fubini orders. At each fixed
+list of actual addresses the selected entries have the
+original full law by coordinate injection. Integrate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:adaptive}]
+First suppose the block inputs are streams. For each $j$,
+encode by distinct reals the possible pairs $(w,s)$ of
+lists of earlier streams and earlier answers. At such
+an address test a new stream $u$ by $A_j(w,u)$ if its
+stream distribution is $p_j(s)$. Otherwise use
+$\sigma(p_j(s),u)$. Use a constant report at unused
+addresses. This correction changes no report in the
+original recursion on a conull set, by
+\eqref{eq:transition} and well-founded induction.
+
+Give each address its own fresh stream. Recursively select
+the entry for the actual earlier streams and answers.
+Earlier answers are computed from the earlier selected
+contents, so Lemma~\ref{lem:address} shows that this gives
+the original stream law and hence the desired answer law.
+
+Alternatively construct the entire table of streams and
+their reports by Theorems~\ref{th:finite} and
+\ref{th:reconstruct}. At each address a raw package
+contains a stream for the interval sampler and independent
+auxiliary positions for reconstructing the input. Pad
+the packages to identical shape by unused bits. This is
+possible with countably many bits per package here, by
+the construction of Lemma~\ref{lem:extend}. The joint law
+of the reconstructed table and all its reports is exactly
+the previous one. Now select the packages recursively,
+using their reconstructed streams and reports to compute
+the next addresses. By Lemma~\ref{lem:address} the selected
+packages have the original joint raw law. At each selected
+address the report is the interval sampler with the
+prescribed public probabilities. This proves the stream case.
+
+For arbitrary blocks, take a raw table $C_j(u)$ of copies
+of block $j$ indexed by $u\in T$, and an independent stream
+array $U$. Put $x_j=C_j(U_j)$. At fixed addresses these
+are original inputs by coordinate injection. At fixed
+tables the reports are tests on the streams. We check the
+simultaneous hypothesis for this latter system.
+
+For each $j$ hold fixed the earlier tables and earlier
+streams, hence the earlier raw inputs $w$. For a given
+answer $k$ put
+\[
+        L=\int_T\one_{\{A_j(w,C_j(u))=k\}}\,d\tau(u),
+        \qquad
+        q=\mu_{B_j}\{z:A_j(w,z)=k\}.
+\]
+Over the table at $j$, $\E L=q$ and $\E L^2=q^2$ by
+Fubini. For the second identity two independent stream
+addresses are distinct almost surely, and at fixed distinct
+addresses the entries are independent. Thus $L=q$ almost
+surely for all the finitely many answers.
+
+Group the indices by their well-founded rank. Within one
+rank fix all lower tables and streams. The exceptional
+events just found in the current tables are autonomous,
+so their union is null. Integrate, then take the union
+over ranks. A well-ordered union of null events is null
+for the present law. Indeed, otherwise take the first
+initial segment of positive union and on that union use
+the first covering index of each point. For two independent
+points in the union both strict comparisons of their indices
+are null by Fubini, since every proper earlier union is
+null. Equality is null as well, a contradiction.
+
+Hence the stream transition probabilities agree with the
+original ones simultaneously almost surely on the joint
+space of tables and streams. Combine this with the assumed
+\eqref{eq:transition} on the selected inputs. For almost
+every fixed table the stream case applies. Its answer law
+is the same prescribed recursion law for each such table.
+Integrating proves the theorem.
+\end{proof}
+
+\section{Replacement with batches specified by reals}
+
+Lemma~\ref{lem:address} also gives a replacement theorem
+for large batches. In this section the relevant assumption
+is the existence of real codes for the possible actions.
+No measurability of the coding maps is needed.
+
+\begin{lemma}\label{lem:action}
+Use the order and raw blocks of Section~9. At $j$ choose a
+real $u_j$ as an arbitrary function of the earlier raw inputs
+and apply a prescribed permutation $\pi_{j,u_j}$ of the
+positions of block $j$. The simultaneous output array has
+the original raw law.
+\end{lemma}
+\begin{proof}
+Supply a separate copy of block $j$ for each real $u$.
+Read recursively at $u_j$ on this table.
+Lemma~\ref{lem:address} identifies the joint law of the
+selected inputs. On the other hand permute the entire
+table in advance, at entry $(j,u)$ by $\pi_{j,u}$.
+This is one fixed permutation of raw positions. On the
+permuted table one can select the very same entries using
+only the earlier selected contents. In fact one recovers
+the earlier codes and undoes the earlier permutations by
+recursion. The newly selected contents are the desired
+outputs. Apply Lemma~\ref{lem:address} a second time.
+\end{proof}
+
+Consider an inspection of a board on $I\hookrightarrow T$.
+In round $\alpha<\lambda$ it chooses fresh positions from
+the record of strictly earlier rounds, then reads all their
+bits. Allow empty batches. Suppose given an injection
+$\lambda\to T$ and injections $\alpha\to\omega$ for
+$\alpha<\lambda$. In particular any fixed countable length
+is permitted. At each round we require a specified function
+of the earlier record with value $r_\alpha\in T$ and a
+map $B_\alpha:T\to\Pow(I)$ such that the batch is
+$B_\alpha(r_\alpha)$. The same convention allows a request
+for all still fresh members of a coded set whenever the
+earlier codes can be included in the current code.
+
+\begin{theorem}\label{th:dates}
+Suppose each position has at most $k$ possible request
+dates, for a common finite $k$. For any set $V(x)$ of
+untouched positions specified by the final record, and
+independent raw boards $x,z$,
+\[
+                            x[V(x)\gets z]\sim\mu_I .
+\]
+\end{theorem}
+\begin{proof}
+Induct on $k$. At zero the record and hence $V$ are fixed.
+For each position that can be requested, assign it to
+the block $D_\alpha$ of its first possible date $\alpha$.
+Simulate the rule with two independent boards $a,b$,
+using $a(t)$ at the first possible date of $t$ and $b(t)$
+at all later dates. Let $C$ consist of the positions actually
+answered from $a$ and put $y=b[C\gets a]$. On the double
+block over $D_\alpha$, swap the two inputs exactly at
+$D_\alpha\cap B_\alpha(r_\alpha)$. The code for this swap
+depends on the input pairs over strictly earlier blocks
+only, since all positions requested earlier have earlier
+first possible dates. Lemma~\ref{lem:action} shows that $y$
+has the original law. Positions that cannot be requested
+are simply copied. Running the rule on $y$ gives exactly
+the simulated record.
+
+Fix $a$ instead and regard the simulation as a rule on $b$.
+The simulated replies from $a$ are available without
+opening a position of $b$. Its batches have the same codes
+with the fixed $D_\alpha$ removed at round $\alpha$.
+Every position loses its first possible date. Moreover
+$V(y)$ is known from this simulation and is untouched on
+$b$. By induction $b'=b[V(y)\gets z]$ has the original
+law for each fixed $a$. Thus $(a,b')$ has the original pair
+law. The same simulation on this pair has the same record
+and set $C$, and its assembled board is $y[V(y)\gets z]$.
+The first part of the proof gives the result.
+\end{proof}
+
+There is a useful version without initial lists of dates.
+For a rule $\mathcal R$ and a fixed $a$, write
+$\mathcal R[a]$ for the simulated rule on $b$ in the proof.
+Take fresh boards $a_0,a_1,\ldots$, set
+$\mathcal R_0=\mathcal R$ and
+$\mathcal R_{i+1}=\mathcal R_i[a_i]$, recomputing first
+possible dates with the preceding boards fixed. Let $p_k$
+be the probability that $\mathcal R_k$ makes any request.
+This depends only on the first $k$ boards since until the
+first request the rule has seen no answers of its own.
+
+\begin{corollary}
+For every event $E\subseteq 2^I$ one has
+\[
+        \big|\PP\{x[V(x)\gets z]\in E\}-\mu_I(E)\big|
+                                \le p_k .
+\]
+In particular replacement holds if these successive rules
+almost surely become empty after finitely many steps.
+\end{corollary}
+\begin{proof}
+Start with an independent board $b_k$. Assemble $b_i$
+from $a_i,b_{i+1}$ by the first-date construction for
+$\mathcal R_i$, in descending order for $i<k$. The first
+part of the preceding proof used no bound on the number
+of possible dates. By descending induction and Fubini,
+for fixed $a_0,\ldots,a_{i-1}$ the remaining variables
+give $b_i$ the original law. If $\mathcal R_k$ makes no
+request, the record on $b_0$ is determined by the first
+$k$ auxiliary boards and all untouched positions come
+from $b_k$. At these fixed auxiliary boards replacing
+$V$ leaves the law unchanged. Bound the remaining
+contribution by $p_k$.
+\end{proof}
+
+\begin{remark}
+A real code here can specify an arbitrary subset of the
+board through a given map. The proof needs no additive
+structure on the space of codes. Neither a bound on the
+number of possible dates nor the eventual emptiness
+condition is part of the definition of an inspection.
+Unrestricted replacement after $\omega$ rounds remains
+a separate question.
+\end{remark}
+
+\section{Reversing stopped experiments}
+
+We return to the operation motivating the use of return
+times in Proposition~\ref{prop:buffer}. Its proof changed
+only one of two sequences. We can now perform a stopped
+reversal on \emph{every} sequence, even when the individual
+packets use arbitrary blocks of positions, provided the
+stopping rule uses finite reports.
+
+Let $J\hookrightarrow T$. In row $j$ take a sequence of
+raw packets $x_{jn}$ of a common shape $2^{B_j}$, with
+all packet supports disjoint. The same function $a_j$ of
+one packet gives a finite answer at every trial in this row.
+Write $s_{jn}=a_j(x_{jn})$.
+
+\begin{proposition}\label{prop:reroute}
+Suppose that to each full array of answers $s$ we assign a
+permutation $\pi_j(s)$ of $\omega$ for each $j$. Then
+\[
+        \big(x_{j,\pi_j(s)(n)}\big)_{j,n}\sim(x_{jn})_{j,n}
+   \quad\Longleftrightarrow\quad
+        \big(s_{j,\pi_j(s)(n)}\big)_{j,n}\sim(s_{jn})_{j,n}.
+\]
+\end{proposition}
+\begin{proof}
+For sufficiency use the reconstruction of
+Theorem~\ref{th:reconstruct} at all packets. At fixed $j$
+the decoder and the shape of its auxiliary input can be
+taken identical for all trials, since all constructions
+use only the individual experiment, repeated on copies.
+For fixed $s$ permuting the auxiliary packets is a fixed
+permutation of raw positions. Thus the permuted auxiliary
+array still has its original law independently of $s$.
+Decoding the permuted answers gives the result. Necessity
+follows by reading the answers.
+\end{proof}
+
+\begin{lemma}\label{lem:prefix}
+In each of disjoint streams suppose a map replaces the
+prefix $s_i$ by $t_i$ and copies the suffix, where
+$|s_i|=|t_i|$. On each side the indicated cylinders are
+disjoint and cover a conull set. Then the simultaneous
+changes preserve the full array law.
+\end{lemma}
+\begin{proof}
+In one row denote the partial bijection by $h$. It
+preserves the marginal, by countable additivity since
+each piece is a fixed translation. Use the two encodings
+in the proof of Theorem~\ref{th:exact}, with the following
+choice of matched cylinders. At each stage the residual
+parts on the two sides correspond by $h$ up to the null
+exception. For the previous cells $C_i,D_l$ use the
+matrix $\tau(C_i\cap h^{-1}D_l)$ in Lemma~\ref{lem:flow},
+with just one answer index. Every positive intersection
+on the domain is exhausted by cylinders on which $h$ is
+a fixed prefix replacement. Select cylinders of the required
+dyadic mass in each intersection, refining to a common
+length. Match each with its own image, a cylinder of
+that length. This maintains the correspondence of the
+remaining parts. After the stop the suffix is copied,
+so the two encodings and the intervening data permutation
+realize $h$ itself almost surely. The full law is preserved
+by the same argument as in Theorem~\ref{th:exact}.
+\end{proof}
+
+\begin{theorem}\label{th:reverse}
+In each row let $N$ be a positive stopping time on the
+sequence of answers, finite almost surely. Suppose reversal
+of the first $N$ answers leaves $N$ unchanged. Then reversing
+the first $N$ \emph{whole packets} simultaneously in all
+the rows preserves the original full law.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:reroute} it suffices to reverse
+the answers. Realize them by interval samplers on the
+array of streams given by Theorem~\ref{th:finite}. We
+will reverse the first $N$ entire streams within each row.
+
+At a fixed row arrange the bits in squares
+$W_k=\{0,\ldots,k-1\}^2$, the two coordinates being trial
+and digit. Enumerate by consecutive shells
+$W_{k+1}\setminus W_k$ in a fixed order. Let $K$ be the
+least $k\ge N$ for which the first $k$ digits decide the
+answer on each of the first $N$ trials. Almost surely $K$
+exists, simultaneously in all rows by $\Auc$. The event
+$K=k$ and the value of $N$ there are determined by $W_k$.
+Indeed one can test all putative stopped prefixes of
+length at most $k$ whose answers are decided there.
+
+Reverse the first $N$ trials within $W_K$ only. This
+preserves $N$ by hypothesis. It preserves $K$ as well,
+since the list of minimum deciding lengths of the first
+$N$ answers is just reversed. This operation is a prefix
+replacement at length $K^2$ on a prefix-free family of
+cylinders. Apply Lemma~\ref{lem:prefix}. In the remaining
+shells reverse the first $N$ trials at each new digit.
+Each such permutation is prescribed by earlier shells,
+since by then $K$ and $N$ have been recognized. Use
+Lemma~\ref{lem:tri} with the shells as words. The two
+operations together reverse the entire streams as claimed.
+\end{proof}
+
+In particular, in each packet observe two events with equal
+individual probabilities, without requiring independence
+within the packet. Take the two indicators together as the
+finite answer. Stop at the first positive time at which
+their cumulative counts agree. The increments of the
+difference have equal probabilities of either sign. The
+return is almost sure by the argument in
+Proposition~\ref{prop:buffer}, with the constant-zero
+case immediate. Reversal preserves the return time, and
+after reversal the second initial indicator equals the
+original first one. Theorem~\ref{th:reverse} therefore
+justifies this particular simultaneous reversal as a
+change of variables on all the raw data. Its proof used
+substitution through the reconstruction theorem, so it
+is not an independent proof of Theorem~\ref{th:main}.
+
+\begin{remark}
+Here the packet supports are fixed before sampling.
+The theorem does not allow an arbitrary preliminary
+inspection to choose the packets from the untouched
+positions. Even a fixed reversal of length two after such
+an inspection would imply unrestricted replacement, by
+exchanging the untouched positions with their counterparts
+on a fresh board.
+\end{remark}
+
+\section{Permutations with a bound read from reports}
+
+The number of packets moved and the way they are rearranged
+can depend on much more information than a single finite
+answer per packet. We give a sufficient condition on an
+upper bound for the move. The argument also identifies a
+precise conditional sampling procedure at an entire vector
+of stopping values, even when that vector has probability zero.
+
+In each row $j\in J\hookrightarrow T$ let $x_j$ consist of
+a sequence of disjoint raw packets $x_{jn}$ and possibly
+some unused positions. At time $n$ make a finite report
+\[
+             s_{jn}=A_{jn}(x_{j0},\ldots,x_{jn}).
+\]
+Assume the fresh distribution of this report is a given
+function of $(s_{j0},\ldots,s_{j,n-1})$, simultaneously
+almost surely as in \eqref{eq:transition}. Packet shapes
+and report alphabets may vary with both indices. Let
+$K_j(x_j)=F_j(s_j)$ be a nonnegative integer determined by
+the reports in its row, almost surely decided by finitely
+many of them. In particular an almost surely finite stopping time
+on these reports is allowed. Use arbitrary specified
+defaults on exceptional inputs. Write
+$q_{jk}=\PP(K_j=k)$.
+
+For a prescribed vector $k$ with $q_{j,k_j}>0$ for every
+$j$, take an array $(x_{j\ell})_{j,\ell}$ of fresh
+\emph{whole rows}, using $\ell$ here as a copy index.
+At each $j$ take the first copy with $K_j(x_{j\ell})=k_j$.
+All searches succeed almost surely by $\Auc$ and
+independence of any finite number of copies in one row.
+Denote the resulting law of the selected rows by $R_k$.
+
+\begin{theorem}[Sampling at the reported values]\label{th:resampling}
+The vector $K$ has the law of the separate interval samplers
+for the distributions $q_j$ on $\omega$. For every set $E$
+of pairs consisting of a vector and an array of whole rows,
+\[
+       \PP\{(K(x),x)\in E\}
+                    =\int R_k\{y:(k,y)\in E\}\,d\Law(K)(k).
+\]
+The integrand can be defined arbitrarily off the product
+of the positive supports. The formula holds with the
+specific first-success procedure above.
+\end{theorem}
+
+\begin{proof}
+We need the joint law with the raw inputs at two steps.
+
+\smallskip
+\noindent\emph{Retaining the inputs in Theorem~\ref{th:adaptive}.}
+Index the tests of that theorem by $(j,n)$, with the earlier
+tests in the same row as predecessors. In its stream case,
+the second construction of the table selects a raw package
+at every step. The selected packages have the full raw law
+by Lemma~\ref{lem:address}. Each consists of an interval
+stream and independent auxiliary data. The report comes
+from the interval stream and the earlier public reports.
+The input stream itself is reconstructed from the report,
+the auxiliary data and the earlier selected inputs and
+reports. In particular one can start directly with an array
+of these raw packages and perform just this recursion.
+It recovers the joint law of the reports and the input
+streams. The corrections to the tests on exceptional
+histories have no effect on this joint law.
+
+For large packets first use the independent tables $C_{jn}$
+of the last part of that proof. For almost every fixed table
+array the preceding stream construction applies, with the
+same public transition probabilities. Reconstruct the
+address streams by this construction and use their table
+entries for the actual packets. The tables can therefore
+be included among the independent auxiliary inputs. Every
+formula can be used separately within its own row, using
+the corrected tests of that proof to define the maps also
+on exceptional tables. Copy unused positions independently.
+We have obtained a representation
+\[
+                (s(x),x)\ \sim\ (Z(V),D(V,r)).
+\]
+Here $V$ is the array of interval streams, $r$ the other
+raw positions, and $Z$ is the public recursion of
+Theorem~\ref{th:adaptive}. In particular the decoder $D$
+uses only its own row at each index.
+
+\smallskip
+\noindent\emph{Retaining the streams at the reported values.}
+Interleave the streams of $V$ in each row to form a single
+stream. As a function of that stream, the value $F_j(Z_j(V))$
+is finitely decided almost surely. Indeed, any required
+finite initial list of public reports is successively
+determined by finite words except at interval endpoints,
+a null exception. Theorem~\ref{th:exact} gives the asserted
+law of $K$.
+
+The same comparison gives a reconstruction of these
+interleaved streams from $K$ and independent randomness.
+In detail, the bijection in Theorem~\ref{th:exact}
+takes their tests to the interval samplers of $q_j$.
+Recover a stream for such a sampler by first drawing its
+shortest deciding prefix at answer $k_j$, with masses
+$2^{-|w|}/q_{j,k_j}$, then appending an independent raw
+suffix. This is the proof of Theorem~\ref{th:reconstruct}
+for a countable interval partition. It works here because
+the endpoints form a countable set, the prefix distribution
+is countable, and the prefix comparison in that proof is
+already Theorem~\ref{th:exact} for countably many answers.
+Apply the inverse bijection and then the decoder $D$.
+Consequently we have obtained maps $G_j$ with
+\[
+         (K(x),x)\ \sim\
+           \bigl(k,(G_j(k_j,r'_j))_j\bigr),
+                  \qquad k\sim\Law(K),
+\]
+where the auxiliary raw array $r'$ is independent of $k$.
+The same maps work for arbitrarily many disjoint copies
+indexed by $\omega$, since the formulas in both steps are
+identical on identical rows.
+
+\smallskip
+\noindent\emph{Identifying the conditional law.}
+Realize the array of whole copies in the first-success
+procedure by this last representation. For a fixed target
+vector $k$, fix all the reported values on the copies.
+Almost surely each row has a first match. The auxiliary
+inputs on those copies then have the original auxiliary
+law by a fixed coordinate injection. Thus $R_k$ is exactly
+the law of $(G_j(k_j,r'_j))_j$ for this fixed $k$. Integrating
+in $k$ proves the formula. No conditioning on a positive
+probability for the whole vector is needed.
+\end{proof}
+
+\begin{theorem}\label{th:private}
+Let $H_j$ be a bijection of the state space of the whole
+row which preserves $K_j$. For each $j,k$ suppose given
+an enumerated finite group of permutations of positions
+of the row such that on $\{K_j=k\}$ the point $H_j(x_j)$
+lies in the group orbit of $x_j$. Then the simultaneous
+application of the $H_j$ preserves the entire law.
+\end{theorem}
+\begin{proof}
+Fix any vector $k$ of positive individual probabilities.
+In every copy of row $j$ apply $H_j$ on $\{K_j=k_j\}$
+and the identity elsewhere. This is a bijection within
+each orbit of the specified finite group at $(j,k_j)$.
+By Lemma~\ref{lem:orbit} the full array of copies keeps
+its law. All first matching indices are unchanged, and the
+selected rows are transformed by the desired $H_j$.
+Thus $R_k$ is invariant. Apply Theorem~\ref{th:resampling}.
+\end{proof}
+
+In particular, the bound $K_j$ can specify the symmetric
+group on the first $K_j$ whole packets of a common shape.
+The actual permutation can use arbitrary information about
+the row, including private data and the remaining packets.
+It must give a bijection preserving the bound. For a
+reversal at $N_j\le K_j$ this holds whenever both $N_j$
+and $K_j$ are unchanged by reversal. One may use $K_j=N_j$
+if the stopping rule itself is read from the indicated
+reports. In applications with an invariant conull domain,
+use the identity on its complement.
+
+\subsection*{An example with overlapping observations}
+Write each packet as $(b_n,z_n)$ with a fresh bit $b_n$
+and a block $z_n$. Fix any symmetric function
+$D(z,z')$ with values in $\{0,1\}$. For $n\ge1$ report
+\[
+             c_n=b_{n-1}+b_n+D(z_{n-1},z_n)\pmod 2
+\]
+and use a constant initial report. Whatever the preceding
+inputs, the fresh bit $b_n$ makes $c_n$ fair. Stop with
+$N$ packets at the first positive return of the walk
+with increments $2c_n-1$, so that
+\[
+             N=1+\min\biggl\{m\ge1:
+                    \sum_{n=1}^m(2c_n-1)=0\biggr\}.
+\]
+This is finite almost surely. Reversing the $N$ packets
+reverses their $N-1$ edge reports by symmetry of $D$, hence
+preserves the first return. Theorem~\ref{th:private} gives
+the simultaneous whole-packet reversal for arbitrary such
+functions, which may differ from row to row. Consecutive
+reports share a packet, and $D$ may examine both its arguments
+in full.
+
+The argument does not supply a bound of the required form
+for every stopping rule on whole packets. For example, a
+private integer read from the first packet may prescribe
+arbitrarily long delays within a single first-report cell.
+Likewise the independent trials in Theorem~\ref{th:resampling}
+are supplied on fixed disjoint rows. An arbitrary initial
+inspection choosing the rows from the still unopened
+positions is outside the argument.
+
+\section{Bounds and approximation for integer observations}
+
+We now remove the requirement that an observed upper bound
+be preserved. We also allow a countable observation that is
+only approximable in probability from the public reports.
+
+For an array of integer observations $L_j$ on disjoint rows
+write $Q_j(U_j)$ for the interval sampler of its individual
+law, in increasing order of integers. The representation we
+will use is
+\begin{equation}\label{eq:recovery}
+   (L(x),x)\ \sim\
+   \bigl(l,(G_j(l_j,r_j))_j\bigr),
+   \qquad l_j=Q_j(U_j).
+\end{equation}
+The streams $U$ and the auxiliary inputs $r$ occupy disjoint
+raw positions. We require the same formulas to work on
+countably many copies of the rows simultaneously, with
+identical decoders on identical copies. By the last paragraph
+of the proof of Theorem~\ref{th:resampling}, this gives
+exactly its first-success formula with $L$ in place of $K$.
+Consequently Theorem~\ref{th:private} applies with $L$
+as well. Theorem~\ref{th:resampling} itself establishes
+\eqref{eq:recovery} for the reported values there.
+
+\begin{lemma}[Domination]\label{lem:domination}
+Suppose that \eqref{eq:recovery} holds for $L$ and each
+$M_j$ is an arbitrary nonnegative integer function of its
+whole raw row with $M_j\le L_j$ almost surely. Then
+\eqref{eq:recovery} holds for $M$. The same conclusion
+holds if $L$ uses additional independent inputs and the
+$M_j$ ignore those inputs.
+\end{lemma}
+\begin{proof}
+Replace $M_j$ by its minimum with $L_j$, a simultaneous
+almost sure equality by $\Auc$. Generate the rows using
+\eqref{eq:recovery}. At fixed $l$ the functions
+\[
+                    r_j\longmapsto M_j(G_j(l_j,r_j))
+\]
+have finite ranges contained in $[0,l_j]$. Use
+Theorems~\ref{th:finite} and \ref{th:reconstruct} on these
+functions. Thus $l_j$ is sampled by an interval stream
+and $m_j$ by another interval stream with probabilities
+depending on $l_j$. From these two integers and fresh
+auxiliary inputs one recovers $r_j$ and hence the original
+row, in the sense of the joint law. The formulas for the
+finite tests are specified separately at each possible
+$l_j$ by their constructions. They can always be padded
+with unused positions to the same shape.
+
+One may instead sample $m_j$ first with its marginal law,
+then $l_j$ with its elementary conditional probabilities
+given $m_j$, using a default at zero masses. The two
+samplers of the pair give the same distribution in one row.
+Both are countably valued tests of interleaved streams
+finitely decided almost surely. By Theorem~\ref{th:exact}
+the full pair laws coincide. Include the second stream in
+the new auxiliary inputs. This gives \eqref{eq:recovery}
+for $M$, including on copies. Projecting away any extra
+positions proves the last assertion.
+\end{proof}
+
+A consequence of the proof is that any integer function of
+an observation satisfying \eqref{eq:recovery} has the same
+property. Simply sample the function first and reconstruct
+the observation by its conditional interval sampler, as
+in the preceding paragraph. In particular any specified
+finite-valued bound at each value of $L_j$ suffices in
+Lemma~\ref{lem:domination}.
+
+\begin{lemma}[Two independent bounds]\label{lem:twobounds}
+In each row take two disjoint inputs $x_j,y_j$ and
+arbitrary nonnegative integer functions $A_j(x_j),B_j(y_j)$.
+Then
+\[
+                  L_j=\min(A_j(x_j),B_j(y_j))
+\]
+satisfies \eqref{eq:recovery}. No regularity on $A_j,B_j$
+is required.
+\end{lemma}
+\begin{proof}
+Use $Q^A_j,Q^B_j$ for the increasing interval samplers of
+their respective distributions. First hold $x$ fixed.
+The minimum is now a finite answer on $y_j$. Its interval
+sampler is $\min(A_j(x_j),Q^B_j(V_j))$. By
+Theorems~\ref{th:finite} and \ref{th:reconstruct}, generate
+this answer and then recover $y_j$ using it, the given
+$A_j(x_j)$ and fresh auxiliary data.
+
+In this representation hold $V$ fixed instead. The answer
+on $x_j$ is now finite as well. Use the same two theorems
+to generate it as
+\[
+             \min(Q^A_j(U_j),Q^B_j(V_j))
+\]
+and recover $x_j$ using the answer, $Q^B_j(V_j)$ and fresh
+data. This also supplies $A_j(x_j)$ for the preceding
+recovery of $y_j$. The two steps preserve the whole joint
+law by Fubini. The displayed minimum on interleaved streams
+is finitely decided almost surely. Apply the stream
+reconstruction in Theorem~\ref{th:resampling} and then the
+two recoveries. This proves \eqref{eq:recovery}.
+\end{proof}
+
+\begin{theorem}\label{th:approxint}
+In Theorem~\ref{th:resampling} one may replace almost sure
+finite decision of $F_j$ by approximability in probability
+by integer functions of finite initial lists of reports.
+This includes every Borel observation given by a Borel
+code on the report sequence. Furthermore, every integer
+observation of the full private data bounded almost surely
+by such an observation satisfies \eqref{eq:recovery}.
+\end{theorem}
+\begin{proof}
+By the representation $(Z(V),D(V,r))$ in that theorem
+it suffices to handle integer tests $F$ of single streams
+approximable in probability by finite word tests. Indeed
+every finite initial segment of $Z$ is almost surely
+finitely decided on the interleaved stream, hence
+approximable by finite word tests. The approximable events
+form a $\sigma$-algebra. For a countable union first take a
+finite subunion with small error and use the first adequate
+finite tables in a fixed enumeration. For integer tests,
+truncate the range before approximating its level sets.
+These arguments also prove the Borel assertion without a
+countable choice of approximations.
+
+We work in one row, constructing the same type of procedure
+in all rows. Put $\epsilon_n=2^{-4n}$ for $n\ge1$,
+$m_0=0$. Successively choose finite word tests $F_n$
+on lengths $m_n>m_{n-1}$ with
+\[
+       \PP(F_n\ne F)\le
+                  2^{-m_{n-1}}\epsilon_n\epsilon_{n+1}.
+\]
+Use the first suitable finite table at the least such
+length. Mark a word of length $m_n$ as bad if the error
+probability of $F_n$ in its cylinder exceeds
+$\epsilon_{n+1}$. Write $B_n$ for the bad event.
+Within any cylinder of length $m_{n-1}$ the probability
+of $B_n$ is at most $\epsilon_n$, by the displayed bound.
+
+For $n\ge2$ let
+\[
+       E_n=B_n\ \cup\ (B_{n-1}^c\cap\{F_n\ne F_{n-1}\}).
+\]
+Within every cylinder of length $m_{n-1}$ the probability
+of $E_n$ is at most $3\epsilon_n$. Indeed, on a good
+preceding word the error of $F_{n-1}$ there is at most
+$\epsilon_n$, and the error of $F_n$ there is at most
+$\epsilon_n\epsilon_{n+1}$. On a bad preceding word only
+$B_n$ is counted.
+
+Use a fresh auxiliary stream at each stage to enlarge $E_n$
+to an event $D_n$ of conditional probability
+$d_n=4\epsilon_n$ on every preceding word. Explicitly,
+if $e$ is the probability of $E_n$ there, on its complement
+use the additional probability $(d_n-e)/(1-e)$.
+The finite words between consecutive lengths, together
+with the new streams, are disjoint raw packets. Use a
+constant first report and report $\one_{D_n}$ at $n\ge2$.
+The fresh probabilities are the constants $d_n$ even when
+all prior private inputs are given. The joint representation
+in the first step of Theorem~\ref{th:resampling} therefore
+generates the flags by separate interval streams and
+reconstructs the original inputs from those streams and
+independent auxiliary data.
+
+In this representation the flag at $n$ is the event that
+the first $4n-2$ bits of its stream are zero, up to the
+null endpoint exception. Divide these bits into two halves
+of length $2n-1$. For each half take the last $n\ge2$ at
+which that half is all zero, using $1$ if there is no
+such $n$ or infinitely many. Infinitely many occur with
+probability zero since $\sum_n2^{1-2n}<\infty$. The two
+last indices use disjoint raw inputs. Their minimum $L$
+satisfies \eqref{eq:recovery} by Lemma~\ref{lem:twobounds},
+with all remaining auxiliary data copied independently.
+
+Almost surely $D_n$ never occurs for $n>L$. Thus $B_n$
+does not occur there either, and $F_n=F_{n-1}$ for
+$n>L+1$. Since the original errors are summable,
+$F=F_{L+1}$ almost surely. In particular $F$ is bounded by
+the largest entry of the finite table at $L+1$. All the
+almost sure conclusions hold simultaneously by $\Auc$.
+Apply Lemma~\ref{lem:domination} on the reconstructed
+space, then compose its decoder with the recovery of the
+original inputs. This gives \eqref{eq:recovery} for the
+given tests, and the lemma gives the last assertion.
+\end{proof}
+
+\subsection*{Stopping rules on the private packets}
+
+\begin{corollary}\label{cor:uniformstop}
+Let $N_j$ be positive, almost surely finite stopping times
+on the \emph{whole} packets of the disjoint rows. For each
+row and each prefix length $m\ge0$, suppose there is an
+$n>m$ such that for almost every prefix of length $m$,
+\begin{equation}\label{eq:half}
+      \PP_{\rm fresh}\{N_j\le n
+                      \mid\text{the given prefix}\}\ge\tfrac12 .
+\end{equation}
+The probability is taken by filling out the row with fresh
+packets. Then \eqref{eq:recovery} holds for $N$. In
+particular, if reversing the first $N_j$ packets preserves
+$N_j$, the simultaneous reversals preserve the whole law.
+\end{corollary}
+\begin{proof}
+In each row start with $m_0=0$ and choose $m_{a+1}$ least
+witnessing \eqref{eq:half} at $m_a$. Group the packets
+between consecutive lengths and supply an extra stream
+in each group. At step $a$ compute the probability $p$
+in \eqref{eq:half} at the actual prefix. If $p\ge1/2$,
+report success when $N_j\le m_{a+1}$ and the new uniform
+number is below $1/(2p)$. At exceptional prefixes report
+a fresh fair bit. The reports have constant fresh
+probability $1/2$. The first success $a$ exists almost
+surely and gives a bound $m_{a+1}$ on $N_j$ almost surely,
+since exceptional prefixes occur with probability zero.
+Use Theorem~\ref{th:resampling} for this bound, then
+Lemma~\ref{lem:domination} for $N$, projecting off the
+extra streams. The last assertion follows from the proof
+of Theorem~\ref{th:private} with $N$ itself as the invariant
+integer. The auxiliary upper bound need not be preserved.
+\end{proof}
+
+Condition \eqref{eq:half} is immediate whenever the
+possible continuing states of a stopping rule form a finite
+list at each fixed date and the rule terminates almost
+surely from each state of positive probability. Take the
+maximum of the finitely many required dates. More generally,
+\eqref{eq:half} only concerns probabilities of stopping.
+It allows the entire history to be used in computing the
+next step.
+
+There are reversal-stable rules for which \eqref{eq:half}
+fails. Give the packets independent integer labels with
+probabilities $2^{-i-1}$ for $i\ge0$. Stop at the first
+subsequent occurrence of the initial label, including that
+packet. Reversal preserves the stopping time, but at every
+fixed $n$ the chance of stopping by $n$ can be arbitrarily
+small given the initial label. When the labels are sampled
+by interval streams the stopping time is itself finitely
+decided almost surely, so Theorem~\ref{th:resampling}
+applies by reading the raw digits as reports. For arbitrary
+integer labels on the packets, this last argument is
+unavailable. The general question for integer observations
+and the question of unrestricted adaptive replacement
+remain distinct from the results proved here.
+
+\section{Stream-valued observations}
+
+A further consequence is substitution for entire streams
+whenever each output bit is approximable in probability by
+a finite word test. Even here we compare the probabilities
+of arbitrary sets of the output array. The main point is
+to arrange two successive sequences of finite partitions
+so that their descriptions disagree in only finitely many
+bits in each row.
+
+In this section measurability without qualification refers
+to the $\sigma$-algebra generated by the cylinders on the
+indicated finite product of streams. Calculations on this
+$\sigma$-algebra use only uniqueness from the cylinders.
+For instance the elementary $\pi$--$\lambda$ argument
+applies by taking the smallest Dynkin system containing
+the cylinders, closing first under intersection with each
+cylinder, then under intersection with each of its members.
+A bit approximable in probability agrees almost surely with
+a measurable bit, by the pointwise limit of the first
+tables with errors below $2^{-n}$, using a default in case
+of nonconvergence. Conversely measurable bits are approximable
+by the $\sigma$-algebra argument of
+Theorem~\ref{th:approxint}.
+
+\begin{lemma}\label{lem:interlace}
+Suppose in each row we have measurable maps $h,g:T\to T$
+preserving the fair probabilities of cylinders, inverse
+to each other almost surely in both directions.
+Then applying all the $h$ to disjoint raw streams preserves
+their full joint law.
+\end{lemma}
+\begin{proof}
+Work in one row with the joint distribution of
+$(x,y)=(x,h(x))$ on the cylinder $\sigma$-algebra. This is
+also the joint distribution of $(g(y),y)$ for fresh $y$,
+by the hypotheses and uniqueness. We will construct two
+finite-word triangular changes of variables $C,D$ such that
+$C(x)$ and $D(y)$ differ in only finitely many bits almost
+surely for this joint distribution.
+
+Start with $b_0=0$ and let $P_0$ be the empty word.
+Choose successively strictly increasing $b_n$ and let
+$P_n$ be the word of length $b_n$ on $x$ for even $n$
+and on $y$ for odd $n$. At step $n$ choose the next
+length so that there is a map
+\[
+         t_n:2^{b_{n+1}}\longrightarrow 2^{b_n}
+\]
+with all fibers of size $2^{b_{n+1}-b_n}$ and with
+$\PP\{t_n(P_{n+1})\ne P_n\}<2^{-n-2}$. Indeed, the
+earlier word is a measurable function of the other stream
+almost surely, hence can be predicted with arbitrarily
+small error. Its distribution is uniform. The total
+variation distance of the predicted distribution from
+uniform is at most that error. Moving excess words to
+deficient fibers therefore at most doubles the error.
+All counts are integers with a common denominator $2^{b_{n+1}}$.
+Use the first suitable lengths and tables.
+
+Label the elements of each fiber of $t_n$ in order by
+words of length $b_{n+1}-b_n$, writing $a_n(w)$ for the
+label. At level $n+2$ the map
+\[
+  w\ \longmapsto\
+  \big(t_n t_{n+1}w,\ a_n(t_{n+1}w),\ a_{n+1}(w)\big)
+\]
+is a bijection. The first component agrees with the actual
+prefix of $w$ of length $b_n$, except on a fraction at most
+$2^{-n-2}+2^{-n-3}$ of the words. Indeed $P_n$ and $P_{n+2}$
+read from the same stream. Correct this bijection so that
+its first component is always the true prefix, changing
+only the erroneous words. This is possible because for
+each prefix the number of unused pairs of labels equals
+the number of still unassigned words with that prefix.
+Match them in order.
+
+Use the resulting pairs of labels as consecutive output
+words, with even $n=0,2,\ldots$ on $x$ and odd
+$n=1,3,\ldots$ on $y$. In the latter case first output
+$a_0(P_1)$. These are the required triangular permutations
+$C,D$, since at each true old prefix the next block of
+bits is permuted. For either stream all but finitely many
+pairs agree with
+\[
+                   \big(a_n(P_{n+1}),a_{n+1}(P_{n+2})\big)
+\]
+almost surely. Both the prediction errors and the fractions
+of corrected words are summable. This proves the claim.
+
+Put $f=DhC^{-1}$ and $e=CgD^{-1}$. For a fresh stream
+$u$, $f(u)$ differs from $u$ in only finitely many bits
+almost surely, and likewise for $e$. The maps are almost
+sure inverses. On two streams consider the involution
+\[
+                         (u,v)\longmapsto(e(v),f(u)).
+\]
+Use it where $ef(u)=u$, $fe(v)=v$ and both changes are
+finite, and use the identity elsewhere. The indicated
+domain is invariant and conull. On it let $L$ be the least
+length beyond which both changes vanish, and put $L=0$
+off it. This integer is invariant and measurable. It
+satisfies \eqref{eq:recovery} by
+Theorem~\ref{th:approxint} applied to interleaved bits.
+At $L=k$ the move belongs to the finite group generated by
+the interchange of the two streams and translations of
+the first $k$ bits of each. Lemma~\ref{lem:orbit} and
+Theorem~\ref{th:private} apply also to such groups, since
+any fixed list of actions is a permutation of positions
+followed by a fixed translation. This is the only property
+of the actions needed in the priority argument.
+
+Consequently the simultaneous involutions preserve the
+full law. Projecting to the second streams gives preservation
+by the $f$ on the whole array, using $\Auc$ on the
+exceptional domains. Undo the two triangular changes by
+Lemma~\ref{lem:tri}.
+\end{proof}
+
+\begin{theorem}\label{th:stream}
+For each $j\in J\hookrightarrow T$ let $F_j,G_j:T\to T$
+have all their bits approximable in probability by finite
+word tests. Suppose that for each $j$ the two outputs
+have the same probabilities on all cylinders. Then on
+an array of disjoint raw streams $X_j$,
+\[
+                 (F_j(X_j))_j\ \sim\ (G_j(X_j))_j
+                            \quad\text{on }\Pow(T^J).
+\]
+\end{theorem}
+\begin{proof}
+Use the measurable versions described above. This changes
+no output almost surely by countable additivity and $\Auc$.
+In each row we will give a measurable almost sure
+isomorphism on enlarged streams taking one report to the
+other, to which Lemma~\ref{lem:interlace} applies. We give
+the construction to avoid any choice of conditional
+probabilities across rows.
+
+Consider one report $z=F(x)$ and interleave $x$ with a
+fresh stream to form $w$, starting with a bit of $x$.
+Let $\eta$ be the distribution of $z$ on the cylinder
+$\sigma$-algebra. For a finite word $s$ and $n<\omega$
+form the function of $z$ given on each length-$n$
+cylinder $B$ of positive probability by
+\[
+                    p_{s,n}=
+          \frac{\PP\{w\in[s],\,z\in B\}}{\eta(B)} .
+\]
+On zero mass cylinders use $2^{-|s|}$. For $k\ge n$,
+averaging $p_{s,k}$ on the length-$n$ cells gives $p_{s,n}$
+almost surely. Thus
+\[
+       \|p_{s,k}-p_{s,n}\|_2^2
+          =\|p_{s,k}\|_2^2-\|p_{s,n}\|_2^2 .
+\]
+As in Lemma~\ref{lem:middle}, take the specified subsequence
+with summable successive mean differences to obtain
+measurable limits $p_s$ in mean square. For every cylinder
+$B$ we have
+\[
+              \int_B p_s\,d\eta=\PP\{w\in[s],\,z\in B\}.
+\]
+Simultaneously for all words almost surely,
+$p_\varnothing=1$, $p_s=p_{s0}+p_{s1}$ and
+$0\le p_s\le2^{-\lfloor |s|/2\rfloor}$. The last inequality
+holds already at the finite stages by the independent
+interleaved bits. On the exceptional set use all the fair
+weights.
+
+Recursively split $[0,1)$ into adjacent half-open intervals
+$I_s(z)$ of lengths $p_s(z)$, splitting each parent in
+the order of the two children. Given $z$ and a uniform
+number $v$, the nested intervals containing $v$ specify
+a stream $J_F(z,v)$. Conversely let $R_F(z,w)$ be the
+limit of the left endpoints along $w$. Both maps are
+measurable. The lengths tend uniformly to zero, so
+$R_F(z,J_F(z,v))=v$. By the integral identity the two pairs
+\[
+                   (z,J_F(z,v)),\qquad (z,w)
+\]
+have the same law on the cylinder $\sigma$-algebra when
+$v$ is fresh and independent of $z$. In particular
+$J_F(z,R_F(z,w))=w$ almost surely, with a default if
+the endpoint is $1$. Also $J_F(z,v)$ has report $z$
+almost surely. This gives the required identification of
+the enlarged input with $(z,v)$ on the ordinary measurable
+sets, where the real number is represented by its binary
+expansion off the null dyadic ambiguity.
+
+Do the same for $G$. Its law $\eta$ is the same by
+hypothesis. Composing the first identification with the
+inverse of the second gives measurable maps on enlarged
+streams satisfying Lemma~\ref{lem:interlace}, and the
+two reports agree across the maps almost surely. Apply that
+lemma simultaneously and discard the exceptional rows
+by $\Auc$. The conclusion now concerns all sets of outputs.
+\end{proof}
+
+Exactly the same conclusion holds for stream observations
+of the public reports in Theorem~\ref{th:resampling}, with
+each output bit approximable from finite segments of the
+reports. Use the representation by $Z(V)$ in that theorem,
+then apply Theorem~\ref{th:stream} to the interleaved
+interval streams. This allows the individual packets in the
+public experiment to have arbitrarily large supports.
+
+\begin{corollary}\label{cor:streamreplace}
+Consider disjoint countable boards with given enumerations,
+indexed by $J\hookrightarrow T$. In each board run a separate
+inspection, allowing arbitrary batches and any ordinal
+length. Assume that for each position the event that it
+remains untouched is approximable in probability by tests
+of finitely many bits of its board. Then simultaneous
+replacement holds on the whole field.
+\end{corollary}
+\begin{proof}
+Pad finite boards with unused bits if necessary. Fix a mask
+$v$ on the field. In each board add $v$ on the untouched
+positions only. Each output bit is approximable by hypothesis.
+To test a cylinder on a finite set $D$ in this board, hold
+all positions outside $D$ fixed. On the finite cube over $D$
+the flip restricted to $D$ is an involution, because changing
+untouched bits leaves the record unchanged. Its output on
+$D$ is that of the full flip. Thus the full flip has the fair
+cylinder probabilities by Fubini. Compare it with the identity
+in Theorem~\ref{th:stream}. This proves simultaneous
+invariance under every such fixed mask. Integrating over
+a fresh mask realizes replacement, since at fixed inputs
+the sum of the input and the fresh mask has the raw law.
+\end{proof}
+
+
+\begin{corollary}\label{cor:panel}
+In Corollary~\ref{cor:streamreplace} each board may instead
+be partitioned into a sequence of blocks of arbitrary sizes.
+Suppose that the part of the untouched set in each block
+belongs to a given finite list of subsets of that block, and
+that the index in the list can be approximated in probability
+by arbitrary functions of finitely many whole blocks in
+the board. Then simultaneous replacement still holds.
+\end{corollary}
+\begin{proof}
+Use the first index when a list contains repetitions.
+Fix a translation mask $v$ as before. Write $B_{jn}$
+for block $n$ of board $j$ and $M_{jni}$ for the listed
+possibilities there. Give each triple $(j,n,i)$ a fresh
+fair bit $c_{jni}$ and form, from independent raw boards $a$,
+\[
+         x(t)=a(t)+v(t)
+                     \sum_{i:\ t\in M_{jni}} c_{jni}
+             \pmod 2\qquad (t\in B_{jn}).
+\]
+At fixed $c$ this is a translation of $a$. Write $i_{jn}$
+for the actual index at $x$. On each board flip precisely
+the bits $c_{jn,i_{jn}}$ for all $n$. This implements the
+prescribed translation on the untouched positions. Even
+flipping any subset of these designated bits leaves every
+index unchanged.
+
+For almost every fixed $a$, each index is approximable on
+the bits of its own control stream $c_j$. To check this
+without choosing predictors on large spaces, for each
+length $m$ take the most probable index given the first
+$m$ whole blocks of $x$, breaking ties in list order.
+Compute the probabilities by integrating over the remaining
+blocks. This minimizes the error at that length. Use the
+least lengths giving errors below $2^{-k}$ for successive
+$k\ge1$. For fixed $a_j$ these particular predictions use
+only finitely many control bits. Over $a_j,c_j$ the errors
+are summable, so by Fubini almost every $a_j$ gives
+convergence in probability on $c_j$. Use countable
+additivity within a board and $\Auc$ over the boards.
+
+At any such $a$, conditional on the complement of a finite
+set of control bits, the prescribed flips restricted to
+that set permute the finite cube. This follows from the
+stability under partial flips. Hence the changed streams
+have the fair cylinder probabilities in each board. Apply
+Theorem~\ref{th:stream} to the control streams and integrate
+in $a$. The result is invariance under the desired mask.
+Averaging over masks proves replacement.
+\end{proof}
+
+Here different blocks can admit different numbers of
+possible masks and the masks can split a block. Moreover,
+one can first hold fixed an additional set of positions
+and allow the separate board procedures to use those fixed
+data as a parameter. The same argument then permits
+replacement on the indicated boards, leaving the parameter
+unchanged, by the two Fubini identities.
+
+\subsection*{The role of approximation}
+The argument for Corollary~\ref{cor:streamreplace} uses
+only that changing untouched positions preserves the
+untouched set, and the stated approximation. In particular
+no uniform approximation over rows or error bound summed
+over $J$ was used. Approximation itself is a substantive
+restriction. Even on a single stream there are bits with
+error $1/2$ against every finite table. Indeed choose a
+random colouring $c:T\to2$ with law $\mu$. For each
+cylinder $B\subseteq T$ the quantity $\int_B c(t)\,d\tau(t)$
+has mean $\tau(B)/2$ and variance zero by Fubini, since
+two independent stream addresses are distinct almost surely.
+Fix one colouring satisfying all these countably many
+identities. Its value on a stream has the claimed error.
+It can, for example, determine whether to make a further
+request after reading that stream.
+
+In fact the conclusion of Theorem~\ref{th:stream} from
+cylinder probabilities alone fails for unrestricted maps,
+even with one row. Take a random table of streams
+$(W_t)_{t\in T}$. For a fixed cylinder $B$ the same
+second moment computation gives
+\[
+          \tau\{t:W_t\in B\}=\tau(B)\qquad\text{almost surely}.
+\]
+On the other hand each fixed stream is omitted by the
+entire table almost surely, by $\Auc$. Integrating over
+an independent stream shows that the range of the table
+is $\tau$-null almost surely. Fix a table satisfying this
+and all the cylinder identities. The map $t\mapsto W_t$
+and the identity have equal cylinder probabilities, yet
+the range of the first has output probabilities one and
+zero respectively.
+
+This example concerns the comparison of stream laws from
+their cylinder probabilities. It does not give a failure
+of substitution for events or a failure of replacement.
+In particular the unrestricted replacement problem at
+$\omega$ rounds remains open in this argument even on a
+countable board.
+\end{document}

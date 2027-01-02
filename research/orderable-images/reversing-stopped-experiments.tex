@@ -1,0 +1,982 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.12in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\theoremstyle{plain}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Law}{\operatorname{law}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\omega}
+\newtheorem*{theorem*}{Theorem (one interchange)}
+\theoremstyle{definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\newcommand{\bv}[1]{\left\lVert #1\right\rVert}
+\newcommand{\res}{\restriction}
+\allowdisplaybreaks[1]
+\title[Reversing stopped experiments]{Reversing stopped experiments}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+After inspecting a random binary board in batches, arrange
+the remaining coins in disjoint rows of successive trials.
+Stop each row by a rule invariant under reversing the stopped word.
+We propose that every conull set contain some board on which
+all rows stop and whose reversal is also in the set. Over a
+total Fubini probability this implies autonomous completeness,
+replacement of the uninspected bits and substitution of events
+of equal probability. We characterize the last two conclusions
+by a game in which a single hidden bit controls at most
+one transposition per row. We then prove a stronger
+pasting principle in the real classifier model, using the
+free experiment and change of schedule results of two earlier
+papers. It gives equality of the entire records of adaptive
+experiments with identical countably supported laws for
+each individual report at each public history.
+\end{abstract}
+\maketitle
+
+\section{A reversal principle}
+
+Work in $\mathsf{ZF}$. Put $T=2^\omega$ and $X=2^T$.
+A Fubini measure $\mu$ is a countably additive probability on
+$\Pow(X)$, invariant under translations modulo two and
+permutations of the coordinates. Splitting the coordinates
+by the first bit into two copies of $T$ gives both Fubini
+identities with marginal $\mu$ for every subset of $X^2$.
+All laws below are on full power sets.
+
+We use the resulting law $\mu_I$ on $2^I$ whenever $I$ embeds
+in $T$. To check independence of the embedding, place the
+images of two embeddings inside a half of $T$ by the splitting
+identity. Their complements in $T$ are then equipotent to $T$,
+so the correspondence extends to a permutation. We may thus
+put any two disjoint groups of positions in separate halves
+and integrate in either order. In particular countably many
+copies of the entire board are available on one board.
+This observation concerns the given full law of the array.
+Finite-dimensional distributions alone would not specify it.
+
+An inspection chooses a set of fresh positions, reads their
+bits, chooses the next set using the record to date, and so
+on until it stops. The rounds may be well ordered and the
+batches arbitrary. At limits the entire earlier record is
+available. Empty batches may be used for padding. Write
+$s(x)$ for the record, including addresses, and $U(s)$ for
+the set of untouched positions. Changing the bits on $U(s(x))$
+leaves $s(x)$ fixed. One may throughout Sections~1--3 put
+a fixed bound on the inspection length, for instance $\omega$.
+The operation at the end comes after this inspection.
+
+Given the record, arrange any of the untouched positions
+in disjoint rows. A row consists of packets of the same shape
+\[
+                 z=(z_0,z_1,\ldots),\qquad z_n\in 2^B.
+\]
+In other words, the rule specifies an injection
+$\omega\times B\to U(s)$ for each row, with pairwise disjoint
+ranges. Each rule sees only its own row and the record.
+Shapes and rules may differ from row to row. Let $R_nz$ reverse the first $n$ packets and leave the
+rest in place. A stopping rule $N$ takes values in the positive
+integers and $\infty$. Whether $N=n$ is determined by the first
+$n$ packets. We impose
+\begin{equation}\label{eq:stop}
+        N(z)=n<\infty\quad\Longrightarrow\quad N(R_nz)=n.
+\end{equation}
+For each fixed record and each row, $N$ must be finite almost
+surely under the fresh marginal of that row.
+
+\begin{axiom}[Reversal]\label{ax:rev}
+For every such procedure and every conull set $W$ of boards
+there is an $x\in W$ on which all the rows stop and such that
+simultaneously reversing their stopped words gives another
+board in $W$. The two boards may coincide.
+\end{axiom}
+
+Only the rows are changed. The axiom makes no comparison
+between two experiments of equal probability. It uses only
+the null ideal and the operation of putting finitely many
+packets in reverse order. Each separate reversal, extended
+by the identity at infinity, preserves its marginal. Indeed
+on $\{N=n\}$ it is a fixed coordinate permutation taking the
+piece onto itself, and there are only countably many pieces.
+
+\begin{lemma}[Amplification]\label{lem:amplify}
+Axiom~\ref{ax:rev} is equivalent to the assertion that every
+such simultaneous reversal is almost surely defined and
+preserves the whole law.
+\end{lemma}
+\begin{proof}
+Let $H$ denote the partial map. Run countably many copies
+in parallel on disjoint boards. At each round take the union
+of their requests, keeping the records separate. A stopped
+copy waits until the other inspections finish. In the
+unbounded version there is a common ordinal bound for a
+given inspection by Replacement applied to the set of inputs.
+The rows in the parallel procedure are the tagged union of
+the individual rows.
+
+If $\PP(H\text{ is defined})=d<1$, all copies are defined
+with probability at most $d^k$ for every $k$. The complement
+of the simultaneous domain is conull, contradicting the axiom.
+Thus $d=1$. If for some event $E$ the probabilities
+$a=\mu(E)$ and $b=\PP(Hx\in E)$ differ, take $W$ to be the
+set of arrays $(x_k)$ where every $Hx_k$ exists and
+\[
+    \lim_m\frac1m\sum_{k<m}\one_E(x_k)=a,\qquad
+    \lim_m\frac1m\sum_{k<m}\one_E(Hx_k)=b.
+\]
+This set is conull. For each average the variance is at most
+$1/(4m)$ by independence of disjoint copies. Sum the error
+bounds along the squares and interpolate. No array in $W$
+has its image in $W$. This again contradicts the axiom.
+The converse follows by intersecting two conull sets.
+\end{proof}
+
+\section{Three consequences}
+
+A family $(A_j)_{j\in J}$ of events is \emph{autonomous} if
+it has specified pairwise disjoint supports $P_j\subseteq T$.
+Thus $A_j$ depends only on $x\res P_j$. We use $A_j$ also
+for the corresponding subset of $2^{P_j}$. We impose no
+orderability or choice assumption on $J$.
+
+\begin{theorem}\label{th:three}
+Reversal implies all three statements below.
+\begin{enumerate}
+\item \emph{Autonomous completeness.} The union of an autonomous
+family of null events is null.
+\item \emph{Replacement.} For every allowed inspection and
+independent $x,y$ of law $\mu$,
+\[
+              x[U(s(x))\gets y]\ \sim\ \mu,
+\]
+where the indicated positions only are taken from $y$.
+This includes the joint law with the inspection record.
+\item \emph{Generalized Autonomous Substitution.} If $(A_j)$
+and $(B_j)$ are autonomous families on the same index set
+and $\mu(A_j)=\mu(B_j)$ for every $j$, then
+\[
+               \Law\{j:x\in A_j\}=\Law\{j:x\in B_j\}.
+\]
+Supports in different families may overlap arbitrarily.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), with no inspection, use countably many copies of the
+board. Row $j$ reads the copies of the support of the $j$th
+null event. Stop after one packet if the event fails there,
+and never stop otherwise. The rule satisfies \eqref{eq:stop}.
+Simultaneous stopping almost surely gives (1) on the first
+board.
+
+For (2), inspect board zero in a sequence of boards. Make
+one row whose packets are the restrictions of the successive
+boards to the final untouched set. Stop at two. This just
+exchanges the untouched parts of boards zero and one.
+Lemma~\ref{lem:amplify} gives (2) by projection. The record
+is recovered from the resulting board by running the same
+inspection.
+
+For (3), use two independent sequences of boards
+$(x_n)$ and $(y_n)$. Write $P_j,Q_j$ for the supports of
+$A_j,B_j$. Packet $n$ in row $j$ consists of
+\[
+                  (x_n\res P_j,\,y_n\res Q_j).
+\]
+All rows are disjoint, without choosing representatives of
+the supports. In a single row suppress $j$ and put
+\[
+        a_n=\one_{A_j}(x_n),\quad b_n=\one_{B_j}(y_n),\quad
+        S_m=\sum_{n<m}(a_n-b_n),\quad
+        N=\min\{m>0:S_m=0\}
+\]
+with value $\infty$ if necessary. Each increment has
+probability $p(1-p)$ of either sign, where $p=\mu(A_j)$.
+
+The return is almost sure. For $p=0,1$ the first increment
+vanishes almost surely. Otherwise, after an initial positive
+step, stop the walk on hitting $0$ or $k>1$. This takes
+finite time almost surely since $k$ consecutive negative
+steps have fixed positive probability in disjoint stretches.
+The probability of exiting at $k$, starting at $i$, satisfies
+the discrete mean value equation with boundary values $0,1$,
+so is $i/k$. Let $k$ increase and use symmetry for an initial
+negative step.
+
+At a return of length $m$ the reversed partial sums are
+$-S_{m-i}$ at times $i\le m$. Hence the rule satisfies
+\eqref{eq:stop}. More particularly,
+\begin{equation}\label{eq:match}
+                        b_{m-1}=a_0 .
+\end{equation}
+For $m=1$ this is the tie itself. For $m>1$ the first
+and last increments are nonzero and opposite. Thus the
+$B$-pattern on the first $y$-board after reversal is the
+original $A$-pattern on the first $x$-board. Apply
+Lemma~\ref{lem:amplify}.
+\end{proof}
+
+\begin{remark}
+The range of the reversal matters. Replacing the trials
+\emph{after} the first return would leave both initial
+outcomes unchanged. In \eqref{eq:match} we reverse the trials
+\emph{through} that return.
+\end{remark}
+
+\begin{corollary}\label{cor:factor}
+Reversal is equivalent to replacement together with Reversal
+for the empty inspection.
+\end{corollary}
+\begin{proof}
+For sufficiency first refresh the untouched positions by
+replacement. For each fixed original input the record is
+unchanged and the rows are now on a fresh board. Empty-inspection
+Reversal and Lemma~\ref{lem:amplify} apply on this board, with
+everything else fixed. Integrating proves the assertion,
+including simultaneous stopping. The other direction is
+Theorem~\ref{th:three}.
+\end{proof}
+
+\section{An exact formulation with one hidden bit}
+
+Here is an alternative if one wants precisely conclusions (2)
+and (3). After an inspection, use the record $s$ to specify
+two lists of yes/no tests $(A_j(s))$ and $(B_j(s))$ on the
+untouched positions, with common labels $j\in J(s)$. Each list
+is autonomous. The two tests at label $j$ have the same
+probability on a fresh filling, for every fixed $s$.
+A single independent fair bit chooses which list is used.
+All tests are applied to the actual untouched bits.
+The observer sees $s$ and the entire set of successful labels.
+
+\begin{theorem}\label{th:hidden}
+The following are equivalent.
+\begin{enumerate}
+\item Replacement and Generalized Autonomous Substitution.
+\item No observer in this experiment can recover the hidden
+bit almost surely.
+\item Every observer guessing the bit is right with
+probability $1/2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Assume (1). Refresh the untouched bits. At fixed original
+board the record is fixed, so substitution on the fresh board
+makes the two laws identical. Integrate by Fubini. This
+gives (3), hence (2). No conditional law on the fiber of
+an individual record has been used.
+
+Under (2) the two record-and-answer laws must coincide on
+every event. Otherwise repeat the inspection and tests on
+countably many disjoint boards, using the same hidden bit
+for every copy. Use disjoint labels for the copies. The
+limiting frequency of a distinguishing event reveals the
+bit almost surely, as in Lemma~\ref{lem:amplify}.
+
+The empty inspection now gives substitution. For replacement
+fix $v\in X$. At each untouched $t$ compare the singleton
+tests returning $x(t)$ and $x(t)+v(t)$ modulo two. Both are
+fair. From the answers and the record one reconstructs,
+respectively, $x$ and
+\[
+                   L_v(x)=x+v\one_{U(s(x))}.
+\]
+Hence $L_v$ preserves $\mu$ for every fixed $v$. Average
+over an independent $v$ of law $\mu$. At fixed $x$ the
+translated fresh board $x+v$ has law $\mu$, so this is
+exactly replacement.
+\end{proof}
+
+\subsection*{Only one interchange per row}
+
+In the presence of autonomous completeness we can remove
+the equal-probability hypothesis from the game. The only
+changes allowed in the new game are transpositions of
+individual coins.
+
+After inspection arrange some untouched positions into
+disjoint rows of pairs of coins. Thus a row has state
+\[
+                    u\in Y=(2\times 2)^\omega .
+\]
+Each row has a prescribed involution $h$ of $Y$ which,
+at each input, either does nothing or interchanges the two
+entries of \emph{one} of its pairs. The choice may depend
+on the whole row. Each row also has a yes/no test $D$.
+The record fixes the rows, maps and tests. A common hidden
+fair bit decides whether to perform all the involutions
+before applying the tests. The observer sees the inspection
+record and one answer per row.
+
+\begin{theorem*}
+Assume autonomous completeness. Replacement and Generalized
+Autonomous Substitution together are equivalent to the
+impossibility of guessing the hidden bit almost surely in
+the one-interchange game.
+\end{theorem*}
+
+\begin{proof}
+Each $h$ preserves the full row law. The nonfixed inputs
+partition according to the unique pair whose two bits
+change. Each piece is invariant under its transposition and
+there are countably many pieces. Thus necessity follows
+from Theorem~\ref{th:hidden}.
+
+For sufficiency, amplification as in Theorem~\ref{th:hidden}
+gives equality of the two observation laws. To get replacement,
+inspect board $x$. For each untouched $t$ start a row with
+the pair $(x(t),y(t))$ from two boards, filling out its other
+pairs with spare coins. Interchange the first pair and
+report its first bit. The record and reports give the
+original or the refreshed board according to the hidden bit.
+
+\smallskip
+\noindent\emph{Obtaining row labels.}
+For substitution discard indices of common probability
+$0$ or $1$, since their outcomes are simultaneously constant
+almost surely by autonomous completeness. We show that the
+remaining $J$ embeds in $T$. This avoids assuming a choice
+of a coin in each of the given supports.
+
+From independent copies of the $A_j$-experiments form a
+stream $Z_j\in T$ for each $j$. To obtain each digit, use
+the first unequal pair in a sequence of fresh pairs of
+outcomes and take its first member, defaulting to zero if
+there is no such pair. Failure at any digit is null for
+fixed $j$ since $0<p_j<1$. For any fixed mask, swapping
+the trials in all pairs for the indicated digits translates
+$Z_j$ by that mask almost surely. This is a fixed coordinate
+permutation. Thus $Z_j$ has translation-invariant law, equal
+on all sets to $\tau=\mu_\omega$ by integrating $Z_j+v$
+in both orders with an independent $v\sim\tau$.
+
+Fix $C\subseteq J$. The range of $(Z_j)_{j\in C}$ omits
+each fixed real almost surely by autonomous completeness
+and the absence of atoms. By Fubini with an independent
+$\tau$-stream the range is $\tau$-null almost surely. With
+the data on $C$ fixed and this range null, the rows outside
+$C$ avoid it simultaneously almost surely, again by
+autonomous completeness. Thus the probability of any
+collision across a fixed cut is zero. Choose the cut by
+the first digits of an independent copy of the array.
+For every array having a collision its chance of a collision
+across this cut is at least $1/2$, by considering just one
+colliding pair. Fubini now gives a collision-free array
+and hence the required injection.
+
+\smallskip
+\noindent\emph{Matching along the pairs.}
+Draw two independent arrays of whole boards $(x_u)_{u\in Y}$
+and $(y_u)_{u\in Y}$, and a separate array of rows
+$(U_j)_{j\in J}$. These fit since $Y\cong T\cong T^2$.
+Make the tables
+\[
+        C_j(u)=\one_{A_j}(x_u),\qquad D_j(u)=\one_{B_j}(y_u).
+\]
+For fixed addresses $(u_j)$ the pattern $(C_j(u_j))_j$ has
+the original $A$-law. Indeed copying support $P_j$ into
+column $u_j$ gives a single injection on the union of the
+disjoint supports. This works even at coincident addresses,
+and likewise for the $B$-law.
+
+Fix the tables and a row $j$. Mark each vertex $u\in Y$
+with $C_j(u)-D_j(u)$. At step $n$ pair off two vertices
+related by interchanging pair $n$ if they still carry
+opposite nonzero marks. Erase the two marks on matching.
+The edges at a given step are disjoint. Define $h_j$ by
+exchanging matched vertices and fixing all others.
+At any originally unmarked or successfully matched vertex,
+\[
+                        D_j(h_j(u))=C_j(u).
+\]
+
+Fix $u$ and now randomize the tables. Initial marks at
+distinct addresses are independent on every finite list.
+Each sign has probability $q_0=p_j(1-p_j)$. A step at
+which the two entries of $u$ are equal does nothing.
+At each other step the survival probability for either
+sign changes by
+\[
+                            q\ \longmapsto\ q(1-q).
+\]
+Indeed the two marks just before the comparison depend on
+disjoint finite sets of addresses, obtained by interchanging
+earlier pairs only. They have the same distribution. Almost
+every row has infinitely many unequal pairs, and iterating
+this recursion gives limit zero. By Fubini the equality
+above holds at $U_j$ almost surely. The failure events for
+different $j$ use disjoint parts of both tables and of the
+row array. Autonomous completeness gives simultaneous equality.
+
+Finally fix the tables. The assumed observation law with
+empty inspection and tests $D_j$ identifies the laws of
+$(D_j(h_j(U_j)))_j$ and $(D_j(U_j))_j$. Integrate over
+the tables and use the fixed-address calculation. The first
+law becomes the $A$-law and the second the $B$-law.
+\end{proof}
+
+\begin{remark}
+There is an exact version over the Fubini axioms alone.
+Allow extra positions in a row, with a finite or countable
+list of designated pairs. Allow the involution to be defined
+on a conull part of the row, returning answer zero on failure
+when the change is attempted. If replacement and substitution
+hold, substitution already gives autonomous completeness by
+comparison with the empty events. Extending a partial involution
+by the identity shows that the two tests on each row have
+equal fresh probabilities. Apply Theorem~\ref{th:hidden}.
+Conversely, with empty inspection, take each row to be one
+given support, the test always true and the partial map
+the identity off a prescribed null event, undefined on it.
+Equality of the observation laws gives autonomous completeness.
+The one-interchange theorem now applies.
+\end{remark}
+
+\section{Sequential pasting}
+
+We turn to a stronger principle that allows changes during
+the inspection. At a round the rule chooses a family of
+pairwise disjoint blocks of as yet unused positions. For each
+block $B$ the rule specifies a bijection
+\[
+             h_B:2^B\longrightarrow 2^B,\qquad
+             (h_B)_*\mu_B=\mu_B .
+\]
+It displays $h_B(x\res B)$ at the positions of $B$ and retires
+those positions. The blocks and the maps are chosen from the
+earlier display, before seeing the new bits. Earlier inputs
+can also be recovered from the display by inverting the
+maps. At termination copy all remaining positions unchanged.
+These rules give a bijection of boards. To invert it follow
+the displayed history, undoing the specified maps. We take
+rules defined on all possible histories and terminating on
+every play. Equivalently one can use a fixed ordinal bound
+and padding.
+
+\begin{axiom}[Sequential Pasting]\label{ax:seq}
+The completed display has law $\mu$.
+\end{axiom}
+
+There are two aspects to the axiom. In a single round it
+permits an arbitrary simultaneous family of reversible
+changes on disjoint blocks. Across rounds it permits the
+next family to depend on the entire display so far. By
+the argument of Lemma~\ref{lem:amplify} one could instead
+ask only that for each conull $W$ some input and its display
+both belong to $W$.
+
+\begin{lemma}\label{lem:marker}
+In an array $(v_t)_{t\in T}$ of full boards, almost surely
+no $v_t$ is the zero board.
+\end{lemma}
+\begin{proof}
+Any image $D$ of $T$ in $X$ has measure zero. Otherwise
+there is a finite maximal disjoint family of translates
+$w_i+D$, since the size of such a family is bounded by
+$1/\mu(D)$. Maximality gives $X=\bigcup_i(w_i+D+D)$,
+contradicting Cantor's theorem since finitely many copies
+of $T^2$ are an image of $T$. For a fresh $r\sim\mu$ the
+probability that some $v_t=r$ is therefore zero, by first
+fixing the array. For fixed $r$ the probability over the array
+is constant in $r$ by simultaneous translation. Apply Fubini.
+\end{proof}
+
+\begin{proposition}\label{prop:sep}
+Sequential Pasting implies Reversal.
+\end{proposition}
+\begin{proof}
+We first derive autonomous completeness directly from the
+one-round case. Let $E_j$ be null events on disjoint nonempty
+blocks $B_j$. Alongside $x$ give each $t\in T$ two more full
+boards $u_t,v_t$. These positions fit since $T^2\cong T$.
+On $X^2$ fix the involution $I$ which exchanges
+\[
+          (u,v)\ \longleftrightarrow\ (\langle u,v\rangle,0)
+                          \qquad(v\ne 0)
+\]
+and fixes the remainder, using a fixed injection
+$X^2\to X$ obtained by splitting the coordinates.
+The two indicated sets are disjoint.
+
+Enlarge each $B_j$ by all the pairs attached to its positions.
+On this block leave $x$ fixed, and apply $I$ to every attached
+pair if $E_j$ occurs. This is an involution and is the identity
+almost surely on its individual block. By Sequential Pasting
+the resulting array has the original law. Almost surely there
+is no zero $v_t$ either before or after this change by
+Lemma~\ref{lem:marker}. Any occurrence of any $E_j$ would
+give such a zero. This proves autonomous completeness.
+
+Next, replacement follows by displaying the inspected bits
+unchanged and at the end exchanging the untouched bits with
+their counterparts on a second board. For Reversal extend
+each row operation by the identity on nonstopping inputs.
+These are marginal-preserving involutions as observed after
+Axiom~\ref{ax:rev}. The inspection followed by these operations
+is a sequential pasting. Finally the event of any nonstopping
+row is null. Indeed replacement lets us check this on a fresh
+filling at fixed record, where autonomous completeness applies.
+\end{proof}
+
+\begin{remark}
+One-round pasting for involutions also gives one-round pasting
+for bijections. Double the board and on the two copies of
+each block use
+$(u,v)\mapsto(h_B(v),h_B^{-1}(u))$. This is a
+marginal-preserving involution by Fubini. Project to the
+first copy. This observation will be used in the model proof.
+\end{remark}
+
+\section{Substitution throughout an experiment}
+
+Two procedures have a common public record. More precisely,
+for each possible record $s$ they either both stop or both
+specify the same labels $J(s)$ for the next reports. Each
+procedure privately assigns each label a block of bits it
+has not used. These blocks are disjoint within that procedure
+and round. A report is a function of its assigned bits,
+with all specifications determined by $s$. The public record
+gives the labelled reports, without the private addresses.
+Both procedures use a common ordinal bound, with empty rounds
+if needed. A report may, for example, give the entire result
+of a finite sequence of tosses or a single bit from a test on a continuum
+of coins.
+
+\begin{theorem}\label{th:dyn}
+Assume Sequential Pasting. Suppose that for every record
+and label the two reports have the same distribution on
+fresh inputs, and this distribution is concentrated on
+countably many values. Then the two public records have
+the same law on all sets.
+\end{theorem}
+
+\begin{proof}
+We first give a bijection for a pair of reports $a,b$ on
+separate blocks. Take successive independent pairs of
+packets, giving values $a_n,b_n$. For a value $c$ put
+\[
+       S_m(c)=\sum_{n<m}
+           \bigl(\one_{\{a_n=c\}}-\one_{\{b_n=c\}}\bigr).
+\]
+For each fixed $c$ the first positive return to zero is
+almost sure by the proof of Theorem~\ref{th:three}. For
+$c=a_0$ and $c=b_0$ it is therefore almost sure too, using
+a countable set of full mass for the common law. No choice
+of such sets across the family is needed.
+
+On input take $c=a_0$ and reverse through that return.
+The new $b_0$ equals $c$ by \eqref{eq:match} for the
+indicators of $c$. The inverse takes $c$ from the new $b_0$
+and reverses through its first return. To have a total
+bijection, use the set on which both returns exist after
+every finite permutation of the packets. This set is conull
+by countability and invariant under each reversal. Use the
+identity outside it. On each of countably many pieces the
+map is a fixed packet permutation, and the images partition
+the space by bijectivity. Thus it preserves the entire row
+law. The definition is uniform in $a,b$.
+
+Run the two procedures on two sequences of boards. In each
+round use the common record according to the first procedure
+on its original board zero. For each label use the preceding
+bijection with a packet consisting of the restrictions of
+the two boards at that trial to the two specified blocks.
+Every position is fresh, since addresses cannot be reused
+within a procedure. Recover the first procedure's original
+answers at the preceding stages by inverting the displayed
+changes. Thus this is a legal sequential pasting.
+
+At a fixed stage the event of any mismatch has probability
+zero. To see this, inspect all raw positions used in the
+preceding stages. The resulting record determines the
+specifications for the current stage. By replacement we can
+refresh the rest. At a fixed record the exceptional events
+in the coupling have disjoint supports, so autonomous
+completeness applies.
+
+For clarity, a well-ordered union of null events here is
+null. Otherwise on a positive set assign each input the
+first index of an event containing it. For two independent
+inputs in this set, equality of their indices has probability
+zero by Fubini. To handle strict comparison, take the
+\emph{least} initial segment of the original family whose
+union has positive measure, and use that union as the positive
+set. Every proper initial segment is null. At fixed index
+of one input the other has probability zero of having
+smaller index. Both strict comparisons are therefore null
+by Fubini, a contradiction.
+
+Almost surely every report now agrees at every stage. By
+induction the second procedure run on its displayed board
+zero has exactly the record of the first on its original
+board zero. The displayed array has the original law,
+proving the assertion.
+\end{proof}
+
+\section{The real classifier model}
+
+We prove the stronger axiom in the model used for the box
+games. This part uses the construction and transport results
+of \cite{F} and the change of schedule theorem of \cite{A}.
+It gives a model argument for the axiom. The preceding
+implications were all in $\mathsf{ZF}$.
+
+\begin{theorem}\label{th:model}
+In the real classifier model $M$ of \cite[Theorem~4]{F},
+the constructed measure satisfies Sequential Pasting for
+arbitrary well-ordered rounds.
+\end{theorem}
+
+We describe the ingredients from the two papers and give
+the additional argument at limit stages. The two operations
+we need are different. One permits a separate sample for
+each round, using its bits only on that round's batch.
+The other changes the entire sample for a round by a
+measure-preserving bijection depending on earlier samples.
+
+\subsection{The forcing presentation}
+
+Work in the choice ground. Write $m$ for probability in
+the complete forcing algebra, $\kappa$ for the ground
+continuum, $\Theta=(\kappa^+)^V$ in the model, and $\lambda$
+for the regular width in \cite[\S3]{F}. Small means of size
+at most $\kappa$. Use a small closed diagram $D$ of background
+tags and a small raw set $P$ supporting all parameters under
+consideration. Include the parameters of $D$ in $P$. The
+entire original raw array $A$ has size $\lambda$. For a
+small ordinal $\delta$ use distinguished ordinary sample
+fields $g_i$, $i<\delta$, outside $D$, and write
+\[
+         C_\alpha=F_{D\cup\{g_i:i<\alpha\}}(A),
+                      \qquad \alpha\le\delta .
+\]
+An ordinary field supplies one bit at every real argument.
+We recall the following precise uses of \cite{F}.
+
+\begin{enumerate}
+\item These are complete subalgebras. Every Boolean has a
+countable well-founded term in raw bits and graph evaluations.
+An isomorphism carrying a graph carries its evaluations at
+the transported real arguments. Forgetting other tags counts
+their physical response tapes as extra raw bits. A table on
+real arguments supported by the retained graphs and $P$
+restricts to each complete free history for these graphs
+over a raw subarray containing $P$ and sufficiently many
+spare positions. Its evaluation is natural under isomorphisms
+preserving the graphs and $P$. These facts use
+\cite[Lemmas~1, 3, 4 and 7]{F}. In particular strong support
+applies to the output graph of a supported construction,
+including one whose definition quantifies over all boards.
+\item An automorphism of a small node fixing the raw bits
+and the background graphs, with supported graph images and
+inverse images, lifts to a symmetry of the model fixing
+the other distinguished samples and the data supported on
+$D,P$ \cite[Lemma~5 and \S9]{F}. If $g$ is fresh for an
+internal event $E$ and a condition $p$, the localized
+frequency identity of \cite[\S11]{F} is
+\begin{equation}\label{eq:loc}
+       m(p\wedge\bv{g\in E})=\mathbb E_m(\one_p\mu(E)).
+\end{equation}
+Freshness means that the tag lies outside a support of
+the indicated data. Small lists of these fields have
+symmetric names.
+\item We use the sparse intervals and pure continuation of
+\cite[\S14]{F}. One may serve any specified group of the
+ordinary fields together with the background until a cut
+complete for them, leaving the other ordinary fields idle.
+Every field is served cofinally at a horizon of uncountable
+cofinality. At a service, new requests give fresh fair
+answers conditional on the history. The assigned domain of
+a field at a limit is the named union of the earlier served
+domains. An ordinary request is old if its argument was
+served. A classifier request is old if its class meets the
+earlier domain.
+\end{enumerate}
+
+In particular, an isomorphism of a history which is pure on
+the assigned graphs to be served, preserves their old domains
+and fixes the raw parameters continues purely through their
+next interval. Here pure means that an assigned response is
+carried to the response of the same graph at the transported
+argument. In \cite[\S14]{F} an additional permutation of
+ordinary fields is allowed when their assigned domains agree.
+We use the identity on indices. Each field then need only
+have its \emph{own} old domain preserved. Indeed for each
+ordinary field separately the transported arguments give a
+bijection of its fresh requests. For a background service,
+the memory is complete and the comparison table is transported
+by locality. Thus the unserved classes also correspond.
+Reindex the conditional product of fresh answers and take
+metric completions at limits. No purity for an idle field
+on new arguments is required.
+
+\subsection{Changing successive samples}
+
+\begin{lemma}\label{lem:tri}
+Suppose a supported sequence of rules in $M$ specifies,
+for each $i<\delta<\Theta$ and each $u\in X^i$, a
+$\mu$-preserving bijection $H_i(u,\cdot)$ of $X$.
+There is a symmetry fixing the raw bits, $D$ and all
+distinguished samples outside the list, with
+\[
+            g_i\longmapsto K_i=H_i(g_{<i},g_i)
+                       \qquad(i<\delta).
+\]
+The support of the rules is included in $D,P$ before
+choosing the samples.
+\end{lemma}
+\begin{proof}
+Define the inverse list of graphs $L_i$ on the same inputs
+by recursion,
+\[
+            L_i=H_i(L_{<i},\cdot)^{-1}(g_i).
+\]
+Both $K_i$ and $L_i$ are supported over $D,P,g_{\le i}$.
+We prove the lemma by induction on $\delta$, including
+that the inverse sends $g_i$ to $L_i$. Off a supporting
+condition use the identity as default whenever necessary.
+
+\smallskip
+\noindent\emph{Successor.}
+At $\delta=i+1$ lift the shorter change first, fixing $g_i$.
+The last-field change $s$ fixes the earlier graphs and sends
+$g_i$ to $H_i(g_{<i},g_i)$. For this use the single-field
+argument of \cite[Lemma~9]{F}. Namely, in $C_{i+1}$ write
+any Boolean as $c_E=\bv{g_i\in E}$ by replacing $g_i$ in
+a term by a variable. The event $E$ is supported by $D$,
+earlier fields and small raw parameters. Conversely these
+traces belong to the node by strong support and restriction.
+Put $h=H_i(g_{<i},\cdot)$ and send $c_E$ to $c_{h^{-1}E}$.
+Equation~\eqref{eq:loc} at $p=1$ gives
+\[
+            m(c_E)=\mathbb E_m\mu(E)
+                 =\mathbb E_m\mu(h^{-1}E)=m(c_{h^{-1}E}).
+\]
+Apply this to symmetric differences. The map is well
+defined, respects Boolean operations and is onto by the
+same prescription for $h^{-1}$. Substituting the variable
+in the terms for real arguments as well gives the asserted
+graph formulas. The map lifts by the matching lemma.
+Compose $s$ \emph{after} the shorter change. It fixes every
+earlier output graph, and the shorter change fixed $g_i$.
+The inverse formula follows by recursion. The empty case
+is immediate.
+
+\smallskip
+\noindent\emph{Limit.}
+Let $\delta$ be a nonzero limit. For each $\alpha<\delta$
+the induction gives a symmetry $S_\alpha$ making just the
+changes with $i<\alpha$. It acts on $C_\delta$ because all
+images and inverse images belong there on its real arguments,
+by locality and term generation. We will use these maps
+on complete intervals. We do not assume that the union of
+the shorter nodes contains all real names.
+
+Use a presentation of $C_\delta$ serving $D$ throughout.
+First complete $D$ alone. Cycle through the nonzero ordinals
+$\alpha<\delta$, serving in an interval the entire group
+$g_i$, $i<\alpha$, and no other ordinary fields. End each
+interval at a complete cut for that group and $D$. Use
+regular interval lengths larger than the background periods,
+$\lambda$ cycles and background-only closure after outer
+limits, as in \cite[\S14]{F}. The whole schedule has size
+$\lambda$ and final cofinality $\lambda$. Each ordinary
+tag has empty memory and no dependents in $D$, so the
+sparse-service comparison there applies.
+
+At the endpoints keep the assigned argument domain of each
+tag. For an ordinary field just served it is the whole
+named real set of the endpoint. For an idle field the domain
+is unchanged. At a limit take the named union, even when
+the completed algebra has additional reals.
+
+First, every $S_\beta$ preserves every endpoint algebra
+and every recorded domain. This holds initially since the
+background and raw bits are fixed. For the interval for
+$\alpha$, from endpoint $B_0$ to $B_1$, every real name
+$w$ of $B_1$ satisfies
+\[
+           K_i(w),\, L_i(w)\in B_1 \qquad(i<\alpha),
+\]
+where these are bit values. In fact $B_1$ is complete for
+$D,g_{\le i}$ after forgetting all other responses into
+raw bits, with the entire original $A$ available. Apply
+locality to the supported tables on just that prefix.
+Now $B_1$ is generated from $B_0$ by the successive queries
+to $D$ and $g_{<\alpha}$. Induct on these generators:
+the arguments are carried into $B_1$ and their answers
+there either use unchanged graphs or the displayed tables.
+Use the same argument for $S_\beta^{-1}$. The updated
+domains are preserved since a served domain is now all
+of $T_{B_1}$. Limits follow by completion, taking unions
+of the recorded domains. Background-only closures use
+only pure background transport.
+
+We next build compatible isomorphisms $\theta$ of the
+endpoints fixing the raw bits, pure on $D$, preserving
+the recorded domains and satisfying
+\begin{equation}\label{eq:ind}
+             \theta(g_i(w))=K_i(\theta w)
+           \quad\text{on the assigned domain of }g_i .
+\end{equation}
+This includes partial membership on Boolean pieces. Start
+with the identity after completing $D$. For the interval
+for $\alpha$ let
+\[
+                     \eta=S_\alpha^{-1}\theta
+                              \quad\text{on }B_0.
+\]
+By \eqref{eq:ind}, $\eta$ is pure on all assigned graphs
+of the active group and on the background. It preserves
+each of their own old domains. Continue purely through the
+interval to $\eta'$ on $B_1$. Set
+$\theta'=S_\alpha\eta'$ there. This extends $\theta$,
+proves \eqref{eq:ind} at all the new requests, and preserves
+the identities on the unaltered domains of idle fields.
+This step requires no commutation between prefix changes.
+
+At a limit take the compatible maps and inverses on the
+metric completion. For the next closure of $D$ the old
+classifier requests are still precisely the classes having
+a representative in the recorded union. This is preserved
+because each earlier endpoint is preserved. Continue purely
+on $D$ alone before the next group interval. At the terminal
+horizon every real name occurs at a bounded stage since its
+bits have countable term support and cofinality is uncountable.
+Every field is subsequently served. Thus the resulting
+automorphism $\theta$ of $C_\delta$ satisfies the whole
+graph equations $\theta g_i=K_i$.
+
+For the inverse fix $i<\delta$. The automorphism
+$S_{i+1}^{-1}\theta$ preserves $D,P$ and $g_{\le i}$ as
+graphs. By naturality after forgetting to this prefix, it
+preserves $L_i$ as a graph on the entire node. Hence
+$\theta L_i=S_{i+1}L_i=g_i$. Both directions now have
+supported graph formulas. Lift by \cite[Lemma~5]{F}, pairing
+all distinguished samples outside the node identically.
+This finishes the induction.
+\end{proof}
+
+\subsection{From separate samples to one board}
+
+We recall explicitly the assembly consequence of
+\cite[Theorem~3 and \S4]{A}. Let a supported rule choose
+disjoint batches for $\delta<\Theta$ rounds using the
+earlier raw answers. Use $g_i$ on batch $Q_i$ of round
+$i<\delta$ and $g_\delta$ on all remaining positions
+$Q_\delta$. Define $k(t)=g_i(t)$ on $Q_i$. For an internal
+test $E$ and condition $p$ included in the support before
+choosing the samples,
+\begin{equation}\label{eq:assemble}
+                m(p\wedge\bv{k\in E})
+                        =\mathbb E_m(\one_p\mu(E)).
+\end{equation}
+Indeed the isomorphism constructed in \cite[\S4]{A} takes
+a single fresh sample $f$ to this assembled board and fixes
+the supported data. In that construction one adds a spare
+field $a$ on the side of the $g_i$ and fields $b_i$ on the
+side of $f$. In the direction from virtual to physical
+requests, at $t\in Q_i$ the rule sends $g_i(t)$ to $f(t)$,
+$a(t)$ to $b_i(t)$, and every $g_j(t)$ for $j\ne i$ to
+$b_j(t)$. Each batch membership table is available before
+its own field is used, and the spare field is served last
+in the order of dependencies. The change of schedule theorem
+handles the resulting order of requests. Apply
+\eqref{eq:loc} to $f$ and transport its trace. Formula
+\eqref{eq:assemble} uses the isomorphism from that proof,
+not just the replacement conclusion.
+
+\begin{proof}[Proof of Theorem~\ref{th:model}]
+Fix for now a bound $\delta<\Theta$ on the number of rounds.
+Write $G$ for the map to the completed display. Choose
+$D,P$ supporting the rule, a test $E$ and a condition $p$.
+
+At any fixed past the operation on the current batch,
+extended by the identity on its complement, is a
+$\mu$-preserving bijection of $X$. This follows from
+one-round pasting for involutions in \cite[\S\S17--18]{F}
+and the doubling argument following Proposition~\ref{prop:sep}.
+
+Use the assembly rule which computes the next batch from
+earlier raw inputs by first computing their displays.
+Let $k$ be the board assembled from $g_i$ by this rule.
+The change made to $g_i$ at round $i$ is of the form
+$H_i(g_{<i},g_i)$ in Lemma~\ref{lem:tri}. At index
+$\delta$ use the identity. Let $\theta$ be the symmetry
+of that lemma for the list of length $\delta+1$.
+
+There is a second assembly rule. Interpret the incoming
+bits as the displayed bits, computing future batches
+directly from this display. Write $k'$ for the board it
+assembles from the unchanged $g_i$. Then
+\[
+                            \theta k'=G(k).
+\]
+Indeed applying $\theta$ to $k'$ runs the second rule
+on the transformed samples. At each round its earlier
+display agrees with that computed by the first rule.
+The two batches coincide and the transformed bits on
+the current batch are precisely the desired display.
+At limits the earlier records agree in their entirety.
+This proves the equality by induction, including the
+unchanged remaining positions.
+
+Both assembly rules are of the type in \eqref{eq:assemble}.
+Apply it to the first with test $G^{-1}E$ and to the
+second with test $E$. Since $\theta$ fixes $p,E$,
+\begin{align*}
+  \mathbb E_m(\one_p\mu(G^{-1}E))
+   &=m(p\wedge\bv{G(k)\in E})\\
+   &=m(p\wedge\bv{k'\in E})
+     =\mathbb E_m(\one_p\mu(E)).
+\end{align*}
+The support and the samples may be chosen separately for
+each $p$. This proves the bounded assertion internally.
+
+For an arbitrary terminating rule discard empty rounds,
+reinstating them when computing decisions. Each play has
+length below $\Theta$ after this compression, since its
+nonempty disjoint batches give a surjection from $T$ onto
+the length if it is nonzero. For a fixed $p$ and a fresh
+sample $f$ the ground name for this length has only countably
+many possible values by the countable chain condition.
+Take a common bound below the regular ground cardinal
+$(\kappa^+)^V$. Truncate there and copy the remaining
+positions unchanged. The truncated rule uses the same
+support, and agrees with the original on $f$ with Boolean
+value one. By \eqref{eq:loc} their test probabilities
+against $p$ agree. Use the bounded result and vary $p$.
+\end{proof}
+
+The model argument uses the free presentations, in particular
+the control of requests at limits. It leaves open whether
+the Fubini axioms and autonomous completeness alone give
+replacement after $\omega$ rounds or Generalized Autonomous
+Substitution.
+
+\begin{thebibliography}{9}
+\bibitem{A}
+\emph{Adaptive block predictions on a random binary board},
+December 2026 manuscript, Theorem~3 and Section~4.
+\bibitem{F}
+\emph{Fubini measures with autonomous completeness, mass transport,
+and the continuum partition principle}, December 2026 manuscript,
+version of 22 December.
+\end{thebibliography}
+\end{document}

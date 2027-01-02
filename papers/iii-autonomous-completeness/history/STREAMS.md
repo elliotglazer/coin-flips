@@ -1,0 +1,27 @@
+# Simultaneous randomness of streams
+
+Working argument for Paper III, §17, 1 January 2027. The ambient theory is ZF. The fixed raw law on \(2^T\), \(T=2^\omega\), is a full Fubini law with AuC. Identify a subset of \(\omega\) with its characteristic stream.
+
+## From the intersection problem to a single relation
+
+The all-ones frequency on a fixed list of \(n\) rows is an ordinary law of large numbers. The difficulty is the order of quantifiers. We want a single array good for **all** finite lists of distinct row indices, even lists chosen after the array is seen. Uniting exceptional sets over all row tuples has no justification. For example, the tests that one specified stream is identical to a given real are individually null and exhaust the space as the target varies.
+
+In a first proof take the failure of any one of the \(2^n\) frequency laws as a relation on \(n\) samples. For a fixed word \(w\), let \(C_N\) count its occurrences in the first \(N\) columns. Translation invariance gives each length-\(N\) matrix probability \(2^{-nN}\). Distinct columns are therefore independent, and, putting \(p=2^{-n}\),
+\[
+ {\mathbb E} C_N=Np,\qquad {\mathbb E}(C_N-Np)^2=Np(1-p).
+\]
+For \(a>0\) rational, on the error event \(|C_{m^2}/m^2-p|>a\) the squared discrepancy exceeds \(a^2m^4\). Its probability is at most \(1/(4a^2m^2)\). For \(b\ge 2\) the tail from \(b\) totals at most \(1/(4a^2(b-1))\). Thus the square frequencies converge almost surely. For \(m^2\le N<(m+1)^2\) squeeze \(C_N/N\) between \(C_{m^2}/(m+1)^2\) and \(C_{(m+1)^2}/m^2\). Apply Lemma 17.1 once to the null relation, then take the countable intersection over arities. The empty intersection is \(\omega\).
+
+## Replacing the frequency tests by a model
+
+The preceding error tests have codes in \(L\). Take the least cutoff \(b\) making the displayed tail estimate at most \(2^{-l}\), for each \(l\). This suggests taking *every* null test from a fixed inner model \(M\) of ZFC. We need no enumeration by natural numbers. The set of codes has an ordinal enumeration in \(M\), still a genuine enumeration of those same codes in the ambient universe. For each code, the probability of every finite union of cylinders in its \(l\)-th list is a rational finite count bounded by \(2^{-l}\). Reading the code on the ambient space and increasing through this one list proves the same bound on the open set. Lemma 1.3 combines the failure sets for the entire ordinal enumeration. This gives the one null relation needed by Lemma 17.1. No new real, including a row index, enters the model as an additional parameter in this argument.
+
+Here are details of the equivalence with the Borel formulation used on p. 39.
+
+1. Inside \(M\), every Borel set can be sandwiched between a closed set and an open set of arbitrarily small measure difference. Clopen sets work. Complementation exchanges the bounds. For a countable union and tolerance \(e>0\), take approximations with errors below \(e/2^{i+2}\). Use the union of the open sets and a sufficiently long finite union of the closed ones. Continuity from below bounds the discarded part by \(e/2\). This is a sigma algebra containing the cylinders. Here the simultaneous choices take place inside \(M\). Apply this to a null set at each precision \(2^{-l}\), obtaining the open lists. Conversely the intersection of those lists codes a Borel null set in \(M\).
+2. A counterexample to the inclusion would belong to a difference described by a well-founded countable Borel code. Consider the tree of finite attempts at giving a real tuple and truth values throughout the code, with the difference true at the root. Use cylinder leaves, complements and countable unions. At a true union also supply the number of a true child. At a false union require each child to be false. Every failure of these rules is detected by a finite part of the data, so they specify a closed set of assignments. The tree is given in \(M\). A branch there is impossible by evaluation up the well-founded code, so \(M\) has an ordinal rank on the tree. That same rank excludes branches outside \(M\). An ambient counterexample would give a branch by recursive evaluation using the least successful child at each true union.
+3. This convention also gives a generic tuple for the product-space random algebra of \(M\). Every maximal antichain of positive Borel conditions modulo null sets in that model is countable there, since finite subfamilies have total measure at most one. Representatives there cover modulo a coded null set, so the tuple meets the antichain. Membership is independent of the representatives because coded null differences are avoided. In the other direction the generic real avoids each coded null set since its complement represents the top element. Equivalently the Boolean truth values of membership in the cylinder and Borel codes are their classes, by recursion on the code.
+
+The fixed model cannot depend on the observed sample. Taking \(M=L[A_r]\) produces a singleton code defeating that row. Distinctness of indices is essential already for the word \(01\). No conclusions for simultaneously chosen infinite lists are claimed.
+
+The source argument above is new for version 1.1.0. The shorter proof in [the manuscript](../applications.tex) is unchanged between D4 and D5. For the analogous stationary conclusion at longer row lengths see [Paper II, Theorem 15.3](../../ii-full-domain/patterns.tex). That proof has different hypotheses and uses translations in place of AuC.

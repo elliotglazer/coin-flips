@@ -1,0 +1,105 @@
+\subsection*{A local transfer criterion}
+
+In the next proposition an infinite set \(S\) covers the input
+if all the following sets inject into \(S\). Include the
+ordinals specified by the construction, the slots and tags,
+the carriers of the supplied diagrams, histories and algebras,
+the names and tables in the supplied lists, the group and the
+support filter. Include the indexing sets as well. Families of
+carriers can be treated as one sort by taking their tagged union.
+The carriers in this convention remember the displayed relations
+and functions on them. The set membership of a bare slot, an
+index or an algebra label plays no role.
+
+For such an \(S\) let \(\mathsf L(S)\) consist of \(\ZFC^-\)
+with Collection and well-ordering, together with the separate
+axioms
+\[
+             \Pow^j(S)\text{ exists}\qquad(j=1,2,\ldots).
+\]
+Here \(j\) is a fixed natural number in each axiom. There is no
+assertion of a sequence containing all these sets. We include
+the supplied system as parameters with the indicated hypotheses.
+
+\begin{proposition}[Local transfer]\label{zc:transfer}
+Suppose the Boolean equation \eqref{eq:finite-ground} for a
+fixed finite list can be proved in \(\mathsf L(S)\), for any
+covering \(S\). Then the conclusion of
+Theorem~\ref{th:presentations}\textup{(a)} for this list holds
+with \(\SCFA\). In fact a fixed finite subtheory of \(\ZC\)
+suffices in the presentation.
+\end{proposition}
+\begin{proof}
+The proof in the hypothesis uses just finitely many of the
+power set axioms, say through \(j=m\). Work in a presenting
+\(P\models\ZC\). Take the disjoint union \(L\) of the input
+sorts and \(\omega\), and take \(S=L^\omega\). In forming \(L\)
+one needs only finite unions, products, Separation and a fixed
+finite depth of unpacking the supplied records. In particular
+the ordinal data can be included with all their predecessors
+by Union. The systems are specified by the tables described
+after Definition~\ref{def:m-system}. No transitive closure of
+the tuple of inputs is being taken.
+
+Take \(D=\Pow^{m+r}(S)\), where \(r\) is a fixed finite
+allowance for the sorts in the construction tests. Interleaving
+gives \(S^2\into S\), and if \(Y\) has room for two disjoint
+copies of itself then \(\Pow(Y)^2\into\Pow(Y)\). Thus
+Lemma~\ref{zc:hull} applies. Copy the inputs in \(H_D\). Use
+the transitive copy for the ordinals, separate labels for the
+raw sorts, and the induced copies for sets and maps on these
+sorts. In this way an element used both as a table and as an
+argument in a later table is carried to the same table in
+both occurrences. The copy of \(S\) can be taken as a carrier
+of labels with the required injections. All the powers
+through \(m\) of this carrier exist.
+
+Here are details that justify a fixed \(r\). Subsets, graphs
+between fixed sorts and quotients have the comparison in
+Lemma~\ref{zc:hull}. Finite products, finite lists and countable
+sequences of elements of \(S\) inject into \(S\) by interleaving.
+For a power set in place of \(S\) one records the list as a single
+relation with an extra index. Thus each displayed space of
+relations costs at most one more power after taking the largest
+level of its arguments. This includes functions comparing the
+specified cardinals, the list of cardinals up to \(\rho\) and the
+calculation of \((2^\rho)^+\) using the supplied ordinals.
+The checks for a small closed memory, its raw parameters,
+a well-founded term, a probability algebra and a real name
+use subsets of the supplied carriers, finite or countable
+lists and relations on them. Admissibility then uses maps of
+the algebra, exclusion lists and comparison tables. The
+universal tests of supply range over those sorts. The group
+and filter tests add sets of maps and families of their
+subsets. Each run is checked by its entries at cuts, with
+one graph for the history indexed by the specified time order.
+A later cut refers to previous entries by index. The number
+of sorts is independent of the order type of that order.
+The same applies to a run indexed by all small diagrams.
+Finally use the three coefficient spaces in the definition of
+the name domains. These are finitely many steps on the input
+sorts. In particular all subsets needed to test well-foundedness
+and all competitors in a universal test are compared in both
+directions.
+
+Consequently the copied system passes the same tests. The proof
+in the hypothesis now gives \eqref{eq:finite-ground} in \(H_D\).
+The comparison following Lemma~\ref{zc:hull} returns this equation
+to \(P\). Interpret it in the original generic as in the proof
+of Theorem~\ref{th:presentations}\textup{(a)} and apply the given
+elementary map. Equivalently, the transported generic meets every
+dense set of the copied algebra in \(H_D\), since each pulls back
+to a dense subset in \(P\).
+
+For the last assertion, for each axiom instance used in the
+finite proof take the corresponding proof in \(\ZC\) about the
+graph structure. Relativization here is to one set structure
+for each fixed formula. The construction checks, the comparison
+of Boolean recursions and the dense sets for the fixed matrices
+also have finite proofs. Only finitely many Separation instances
+of \(\ZC\) occur in the resulting argument.
+\end{proof}
+
+The criterion concerns a given proof. We make no claim that
+every theorem of \(\ZFC\) about Boolean values satisfies its
+hypothesis.

@@ -1,0 +1,213 @@
+\subsection{Two obstructions to elementary presentations}
+
+Write \(\tau=\tau_\omega\) for the old countable marginal. For
+any distinct distinguished indices \(i,j\) we have
+\begin{equation}\label{co:distance}
+           \tau\{t:g_i(t)\ne g_j(t)\}=\tfrac12 .
+\end{equation}
+Indeed use a countable sequence of disjoint raw streams fresh
+over the two graphs in Lemma~\ref{c:lem:row}. They can be
+released initially. At the first services the corresponding
+answers are independent fair bits, since the streams are
+pairwise distinct with Boolean value one and the two ordinary
+tags have empty memory and no deletions. Thus the frequency of
+disagreement is \(1/2\) by the square-length argument.
+The identity holds with Boolean value one for each ground pair,
+hence for all pairs simultaneously. It persists in \(M^+\).
+Since well-orderable sets are \(\tau\)-null, these graphs
+belong to distinct \(\sim\)-classes.
+
+\begin{corollary}\label{co:inner}
+In \(M^+\) the prescription \eqref{eq:final} fails finite
+additivity. In particular \(M^+\) fails \(\SCFA\), even
+with the ground theory reduced to \(F_*\) of
+Corollary~\ref{cor:level}.
+\end{corollary}
+\begin{proof}
+For one ground list of \(\delta\) distinct indices put
+\(C=\bigcup_{\alpha<\delta}[g_{i_\alpha}]_\sim\), an event
+by \eqref{cs:cosets}. Every old event \(A\) of positive
+\(\mu\)-measure meets both \(C\) and its complement. In fact,
+given an old support for \(A\), take two countably infinite
+ground lists fresh over it, one inside the index list, the
+other outside. Both give frequency \(\mu(A)\) in the old
+calculation of Section~\ref{sec:a9}. The second list misses
+\(C\) by \eqref{co:distance}. Thus the old inner measures
+of \(C\) and \(K\setminus C\) are both zero. Theorem~\ref{th:inner}
+applies by Theorem~\ref{cs:main} and gives the two zero values.
+This contradicts \(\Phi\), which the stated presentations imply.
+
+The new law gives \(\mu^+(C)=0\) and
+\(\mu^+(K\setminus C)=1\). Indeed every coset has infinitely
+many disjoint translates by \eqref{co:distance} and the null
+ideal of \(\mu^+\) is closed under well-ordered unions.
+\end{proof}
+
+There is also a direct obstruction using only laws on the
+reals. Regard boards as subsets of \(T\) and put
+\(x=_{\tau}y\) if \(\tau(x\mathbin{\triangle} y)=0\).
+
+\begin{lemma}\label{co:short}
+In \(M\) there is no injection of \(\Theta\) into
+\(K/{=_{\tau}}\).
+\end{lemma}
+\begin{proof}
+We first record a comparison of two small diagrams. Let
+\(J_1,J_2\) be closed with intersection \(D\). Take small
+raw sets \(S_1,S_2\) containing their respective parameters
+and spares, with \(S=S_1\cap S_2\) containing the parameters
+of \(D\) and \(\kappa\) spares beyond them. Then
+\begin{equation}\label{co:meet}
+              F_{J_1}(S_1)\cap F_{J_2}(S_2)=F_D(S).
+\end{equation}
+Forget to \(J_1\cup J_2\) by Lemma~\ref{lem:a4}. Partition
+the resulting full raw array into \(U_0,U_1,U_2,U_3\),
+each of size \(\lambda\), with \(S\subseteq U_0\) and
+\(S_i\setminus S\subseteq U_i\) for \(i=1,2\). We claim that
+the two experiments on \(J_i,U_0\cup U_i\) are independent
+over the experiment on \(D,U_0\).
+
+Use common periods and release \(\lambda\) bits of each
+part at every successor, putting all parameters and the
+specified small sets in the first release. For a shared
+service use separate banks for the common requests, those
+additional on side one, those additional on side two and
+all others. For a private service use just its own side and
+the remainder. A side includes the common history.
+We justify this division inductively as in the proof of
+Lemma~\ref{c:lem:intersect}. At a cut retain the memory of
+the tag and count all earlier nonmemory slots as raw at
+their actual release times. In each history containing
+the tag this gives a complete memory experiment, since
+the earlier services agree on the retained arguments
+and the cut has cofinality above all memory periods.
+The embeddings commute on raw positions and earlier
+graph readings, hence on all terms. For a common tag
+the two side histories have exactly the common history
+as intersection of these raw index sets. For any tag,
+a retained history at the current cut and the full history
+at an earlier cut of that tag have the corresponding
+retained history at the earlier cut as raw intersection.
+All these intersections have the parameters of the tag
+and the requisite spares. Lemmas~\ref{lem:a1}
+and~\ref{lem:a2} therefore put every class shared by the
+sides in the common history, and every earlier full request
+matching a retained request in the earlier retained history,
+locally on the part of agreement. Equality gives the same
+facts for binary requests. This proves the required
+partition of fresh requests.
+
+Each indicated bank needs \(\lambda\) slots. Indeed at a
+cut \(\theta_j(\xi+1)\) the independent streams released
+in its part at \(\theta_j\xi+1\) give \(\lambda\) distinct
+binary arguments outside earlier cuts and the histories
+omitting that part. At most \(\kappa\) are deleted.
+The indexing for each retained bank can be chosen within
+its own history, and the remaining indexing in the full
+history. This is an allowed conditional reindexing by
+Lemma~\ref{lem:a3}. It proves the claim by independence of
+the physical slots outside the common history. The left
+side of \eqref{co:meet} is consequently contained in
+\(F_D(U_0)\). Repeat with \(U'_0\) meeting \(U_0\) exactly
+in \(S\), using the room in the third part. Relative
+independence for the single diagram \(D\) now proves
+\eqref{co:meet}.
+
+Suppose a positive condition forces an injection as in the
+lemma. Since \(\Theta=\delta\), take names for the classes
+at every ground \(\alpha<\delta\), all fixed up to equality
+by one support \(D,P\) including the condition. Pad \(P\)
+with \(\kappa\) spares. In the ground choose separately for
+each \(\alpha\) a representative name \(x_\alpha\) by
+mixing on a countable antichain, with empty default off
+the condition. Take enlarged small supports for them,
+including enough spares. Take one raw stream \(r\) fresh
+over all these supports, possible since \(\delta<\lambda\).
+
+For each \(\alpha\) make a disjoint copy of its enlarged
+support over \(D,P\), also fixing \(r\). Use a raw
+permutation followed by the transport of the additional
+declarations to fresh auxiliary tags in predecessor order,
+as in Lemma~\ref{lem:a5}. The copy \(x'_\alpha\) is
+\(=_{\tau}\) to \(x_\alpha\), since the class was fixed.
+Lemma~\ref{c:lem:row} on the joint support gives
+\[
+ b_\alpha=\val{r\in x_\alpha}=\val{r\in x'_\alpha}.
+\]
+By strong support and the scalar restriction following
+Lemma~\ref{lem:a1}, each expression belongs to its own
+small algebra after adjoining the positions of \(r\).
+By \eqref{co:meet}, \(b_\alpha\) therefore belongs to the
+single \(F_D(P\cup\operatorname{pos}(r))\), of ground
+size at most \(\kappa\). Thus two such values coincide.
+For the corresponding two representatives, fresh raw
+permutations give coincidence on an entire countable
+list of disjoint fresh streams. Lemma~\ref{c:lem:row}
+now gives \(\tau\)-null difference, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{co:syntax}
+A single \(\Pi^3_1\) sentence about the countable marginal
+holds in the original classifier over every choice ground
+and fails in \(M^+\).
+\end{corollary}
+\begin{proof}
+The sentence forbids a pair of predicates coding the
+following data.
+\begin{enumerate}
+\item A fair Fubini probability \(p\) on \(T\), defined on
+every subset of \(T\).
+\item A relation \(R(w,x)\) on boards with nonempty sections
+at all codes \(w\) of prewellorders on subsets of \(T\).
+For any two such codes and any \(R(w,x),R(w',x')\),
+require
+\[
+ p(x\mathbin{\triangle}x')=0
+ \quad\Longleftrightarrow\quad
+ w,w'\text{ have the same quotient order type}.
+\]
+\end{enumerate}
+Here a prewellorder is a total preorder whose quotient is
+well-ordered. We give the coding details to specify the
+quantifiers. Store the strict lower dyadic cuts \(d<p(x)\)
+as a predicate on numbers and boards. Check that each
+cut is the cut of a number in \([0,1]\), using a real
+witness. Normalization, countable additivity and invariance
+under all masks and all permutations of \(\omega\) use
+only the three lower sorts. A countable sequence of
+boards is one board. A test on two streams is one board
+by interleaving. Check for every such test that its mass
+on the interleaving agrees with both iterated integrals.
+Indeed each section is a board and the level sets of its
+measure at any dyadic threshold are boards defined by
+the cuts. Lower dyadic sums converge to the integrals,
+so the tests are numerical after those sets are specified.
+All other splittings follow by permutations.
+
+Domains and comparisons of prewellorders are boards,
+as are subsets used to test for a minimal element up to
+ties. Equality of quotient order types uses a board
+coding a relation total on both domains which preserves
+and reflects comparisons between all related pairs.
+An isomorphism gives such a relation by taking all pairs
+in corresponding classes, with no choice of representatives.
+The empty domain is allowed. The lengths obtained are
+exactly the ordinals below \(\Theta\), by the definition
+using surjections from \(T\) and the empty case. Tag the
+two predicates together as in Section~\ref{sec:presentations}.
+After the one universal event variable the prohibition
+uses only lower quantifiers.
+
+In \(M\) the first predicate would necessarily give
+\(\tau\) by Theorem~\ref{c:th:uniqueT}. The second would
+give an injection as excluded by Lemma~\ref{co:short},
+by unique determination of the output class at each
+length. In \(M^+\) the old \(\tau\) still passes every
+test on the common lower sorts. For a code of length
+\(\alpha<\Theta=\delta\), take as its section
+\([g_{i_\alpha}]_\sim\) from \eqref{cs:cosets} for a list
+of distinct indices. This works by \eqref{co:distance}
+and nullity of well-orderable sets of reals.
+By Theorem~\ref{zc:applications}, this sentence alone
+also excludes \(\SCFA\) in \(M^+\).
+\end{proof}

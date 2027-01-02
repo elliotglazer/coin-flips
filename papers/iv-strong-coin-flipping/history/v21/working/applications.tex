@@ -1,0 +1,308 @@
+\subsection*{The Boolean equations for coin flipping}
+
+\begin{theorem}\label{zc:applications}
+The local transfer criterion applies to \(\Phi\), the tests of
+Lemma~\ref{lem:tail-test} and Corollary~\ref{cor:testing}, and
+the event assertions giving Theorem~\ref{c:classifier}. It applies
+also to the inspection test of Corollary~\ref{ad:transfer},
+the joint overwrite test \eqref{id:joint}, the quotient test in
+Theorem~\ref{id:quotients} and the sentence of
+Corollary~\ref{co:syntax}.
+\end{theorem}
+
+\begin{proof}
+We verify the hypothesis of Proposition~\ref{zc:transfer}.
+We give the details because using the full symmetric model theorem
+for an arbitrary name would introduce a power set for which we
+have given no bound.
+
+Work in \(\mathsf L(S)\). Put \(b_0=|S|\) and write
+\(b_{i+1}=|\Pow(b_i)|\) for each fixed \(i\). We call a
+space bounded in this proof if its size is at most \(b_i\) for
+some fixed \(i\). In a symmetric interpretation the size test
+is made in the full extension. Each use of this convention gives
+a finite expression for a bound from those of the inputs.
+
+In the choice ground finite products and finite lists on
+carriers bounded by \(b_i\) still have that bound. Relations,
+functions and power sets cost at most \(b_{i+1}\), by coding
+graphs. The power set of any individual set injecting into
+\(b_i\) is obtained by pulling back subsets of \(b_i\).
+Lemma~\ref{zc:forcing} gives the same bounds after full forcing
+of size at most \(b_0\), and for the symmetric interpretation
+since \(|\Gamma|\le b_0\). We use these bounds for ccc forcing,
+which preserves the cardinals in question. Indeed, for each
+coordinate of an ordinal-valued map, a countable antichain
+bounds its possible values by a countable ground set. Collection
+and ground Choice give the list of these bounds. Quotients and
+subsets of bounded spaces are bounded in the full extension.
+Recursion along a set relation, or Collection for a particular
+formula, has no size restriction. Only an operation asking for
+\emph{all} subsets or maps requires the extra bound.
+
+\smallskip
+\noindent\emph{Experiments and their symmetries.}
+In Sections~\ref{sec:main}--\ref{m:rows} the supplied cardinal
+parameters and all smaller ordinals are available. All comparisons
+of sizes below \(\lambda\), including regularity, and the
+calculation of \(\lambda^\kappa\) use subsets or maps on the
+given ordinals. Countable supports, finite cylinders, Cauchy
+sequences and their equivalences give the complete algebras
+on the indicated slots. For the calculations on a fresh array
+of size at most \(\lambda\), an element or a real name uses just
+countably many slots. There are at most
+\(\lambda^{\aleph_0}=\lambda\) such codes. A term can be written
+on a well-founded tree on a subset of \(\omega^{<\omega}\)
+with labelled nodes. Substitution and evaluation take place by
+recursion on the tree. A table on a finite tuple of arguments
+is a graph on these codes with values in the algebra. The
+same bounds cover the spaces of conditional densities via their
+rational cuts.
+
+In the free construction, record an allocation by the slot
+and the Boolean pieces assigning it at a specified cut. A
+history is a relation on these spaces and the service order.
+The rectangle comparison uses two time indices. The ordinary
+periods lie below \(\rho\). The additional cuts and matrices
+use orders of cardinality at most \(\lambda\). A sparse schedule
+may use, for example, an order of length \(\lambda\cdot\lambda\).
+We only use its cardinality for this estimate. The histories
+at earlier cuts are restrictions of these records.
+Similarly the transport in predecessor order, the changes of
+presentation and the assembly of the row maps record a map on
+term codes at each index. Their limits use the same carriers.
+A declaration consists of small index sets, parameters, terms
+and Boolean tables. Thus the collection of declarations, the
+possible memories, the automorphisms and the families of
+subgroups are obtained by finitely many spaces of relations.
+This also suffices to run the supply construction afresh when
+needed. At a successor stage all candidate tables are on the
+same kinds of arguments. At a limit one takes unions of the
+records. The stage ordinal never counts the number of power
+sets needed.
+
+For the symmetric interpretation use Lemma~\ref{zc:forcing}
+in place of unrestricted Power Set in Section~\ref{sec:a7}.
+At the choices of representatives there and in
+Lemma~\ref{lem:h1}, collect witnesses over the set of attainable
+Boolean values and the requested indices, then choose within
+the resulting set. No set of all names up to a given rank is
+invoked. With the zero entries retained, \(N_0\) and \(N_1\)
+have sizes at most \(b_0\), using \(|B|\le\lambda\) and the
+countable coding above for \(N_1\). The next two sizes are at
+most \(b_1,b_2\). Indeed these are coefficient functions with
+values in \(B\), thinned by the support test. It follows that
+\(T,K,\Pow(K)\) are bounded. Sample sequences, the frequency
+test, the graph of the resulting valuation, arbitrary sections,
+the blocks of an autonomous family and the graphs of the block
+involutions and finite edits all use relations on products of
+these sets. For arbitrary disjoint supports use one copy per
+site as in the proof of Theorem~\ref{th:prescription}. Thus
+the probability and transport calculations take place on these
+spaces.
+
+\smallskip
+\noindent\emph{Hereditary size.}
+In Section~\ref{sec:h1} the structure \(H\) is a surjective
+image of a set of board codes and is bounded. An element of
+\(H\) injects into \(T\), so its internal power in \(M\) is
+available by restriction of \(K\). Well-founded collapse,
+transitive closure and ranks of individual sets use set
+recursions. The changes of support in
+Lemmas~\ref{lem:h4}--\ref{lem:h6} again use real names,
+tables and automorphisms of the same experiment. The new
+lists of tags and the disjoint copies are indexed by sets
+of size at most \(\kappa\). Hence all the coverings and the
+comparison of chains apply, including the assertion
+\eqref{c:eq:supply}. For choices along an order of cardinality
+at most \(\kappa\), the histories on boards and on hereditary
+codes are relations on bounded spaces. A play can be taken
+in the full extension, since every preceding segment lies
+in the symmetric interpretation by short-sequence closure.
+This proves the required clauses on small sets and choice.
+The deduction of the whole Collection scheme over \(H\)
+from the single covering assertion is made in ambient \(\ZF\)
+as in Theorem~\ref{c:classifier}.
+
+\smallskip
+\noindent\emph{Infinitary formulas and the prescription.}
+In Sections~\ref{sec:invariant}--\ref{sec:ground} the arguments
+of the Boolean tables are normalized real, board and event names
+and lists of length \(\kappa\) of such arguments. Even allowing
+lists of event names gives the bound \(b_3\) on assignments in
+a finite context. Thus \(b_4\) bounds the set of possible
+Boolean tables, also when we take the two readings together in
+a comparison. The subclass of readings of well-founded formulas
+exists by Separation, since evaluation of a code is a set
+recursion. For a disjunction in Section~\ref{sec:comparison}
+use Collection on the required tables followed by Choice of
+representatives. For a comparison do this on the joint tables.
+Thus there is one disjunction with the prescribed readings in
+both experiments. No rank segment of formulas is needed.
+
+Equivalently one can use trees on \(b_4^{<\omega}\) for these
+tables. At a disjunction keep one child per distinct joint
+reading, applying induction first to its children. Grafting the
+resulting trees below one node preserves well-foundedness and
+the branching bound. The other formation rules are finitary.
+The resulting codes and evaluation graphs lie in bounded spaces.
+The matching of distributions uses pieces of these table
+algebras, lists of pairs and countable continuations. The
+change of support and substitution arguments use the original
+well-founded syntax of the chosen representatives. The separate
+argument for generation of the entire universe is not needed.
+
+For the small descriptions, \(H_\delta\) in the choice ground
+is obtained from pointed relations on subsets of \(\kappa\).
+Their set has size at most \(2^\kappa\). The individual histories
+of Lemma~\ref{m:shortclock} have hereditary size at most \(\kappa\).
+The separation rules of Lemma~\ref{lem:sep} are on tuples of
+these descriptions and Boolean entries. In particular the set
+of values used at a disjunction is a subset of one small
+algebra and belongs to \(H_\delta\). On the interpreted side the
+simultaneous calculation of Section~\ref{sec:anchors} has
+arguments and assignments coded by boards. Both iterations
+stabilize using only Replacement. For an increasing iteration
+on a set of arguments \(X\), perform the recursion up to
+each ordinal. Separate in \(X\) the arguments admitted at
+some stage and take the supremum of their least stages plus
+one. By then all possible admissions have occurred. Truth
+values at first admission are obtained by the same recursion.
+In passing from finite subunions to the basis in \eqref{eq:read},
+all sections for a fixed parameter use the support of that
+parameter, since the codes lie in the choice ground. No union
+of \(2^\kappa\) unrelated supports is used.
+
+\smallskip
+\noindent\emph{Intermediate grounds.}
+For Section~\ref{sec:basechange} it suffices to factor over
+complete subalgebras \(C\subseteq B\) of size at most \(\kappa\).
+Their collection is bounded. In \(V_0=V[G\cap C]\), the quotient
+algebra uses classes of old elements of \(B\). In fact for a
+\(C\)-name \(\dot A\) for a family of these classes put
+\[
+ u_b=\val{[b]\in\dot A}_C,\qquad
+ a=\bigvee_{b\in B}(u_b\wedge b).
+\]
+Then \([a]\) is its join. It covers \([b]\) on \(u_b\), and
+if \(h\in C\) forces \([d]\) to be an upper bound, then
+\(h\wedge u_b\wedge b\le d\) for all \(b\), whence
+\(h\wedge a\le d\). This uses the quotient order, for which
+\(h\) forces \([b]\le[d]\) exactly when \(h\wedge b\le d\).
+The conditioning, mixing and approximation arguments therefore
+use a bounded algebra and names for sequences and real values
+on that algebra. The small subalgebra has a common support,
+so its full interpretation lies in the symmetric one.
+
+The continuum of \(V_0\) is still \(\kappa\) by the bound
+\(\kappa^\omega=\kappa\) in the ground on names for reals.
+Counting coefficient functions on \(\rho\) likewise preserves
+\(2^\rho\). The reference experiment over \(V_0\) may thus be
+built on \(\lambda\) using the same finite operations as above,
+with the finite power sets given by Lemma~\ref{zc:forcing}.
+For Lemma~\ref{lem:match} a new list of at most \(\kappa\)
+old indices has an old cover of size at most \(\kappa\) by
+countable antichains. The two possible new tags per step and
+all their predecessors again have this bound. Small intermediate
+codes have small ground names by the last observation after
+Lemma~\ref{zc:forcing}. The ground calculations on such names
+use their real or small-algebra entries, and the conditional
+laws use the same probability tables as before. This justifies
+the change of base for each individual \(C\).
+
+In recognizing the grounds, the generator at
+Proposition~\ref{prop:grounds} is a list of \(\kappa\) names
+for reals, and countable Boolean terms in their digits suffice.
+The product antichain of Lemma~\ref{lem:approx} is a list on
+\(\omega_1\) of pairs of quotient elements. The codes for the
+small structures, their well-foundedness tests and all possible
+assignments use relations on reals or boards. The collapse of
+a well-founded code in a small intermediate ground agrees with
+its collapse in the symmetric interpretation by uniqueness of
+the set recursion. Thus the recognition argument, the record
+and both the strict cut and inner approximation tests go through.
+
+\smallskip
+\noindent\emph{Universal tests.}
+We specify which parts of the deduction of
+Theorem~\ref{c:classifier} are needed locally. For the probability
+and transport clauses the approximation test avoids quantification
+over all events in the antecedent. The assertion on unions uses
+a prewellorder on a subset of \(K\). Every relation and every
+candidate assignment occurring here belongs to a bounded space.
+For the translate obstruction in Proposition~\ref{c:prop:obstruction}
+the order can be on any subset of \(K\). Its type can be decided
+on Boolean pieces. It is below the ground successor cardinal
+of \(|N_2|\), since in the full extension \(K\) is covered
+by \(N_2\). This successor exists by well-ordering
+\(\Pow(|N_2|)\) and Cantor's theorem. After the decision,
+collect one representative name at each position. The fresh-row
+argument needs only this set of names and their comparison in
+one small algebra.
+
+For laws on \(T\) use the array of
+Corollary~\ref{c:cor:countable} with \(\omega_1\) rows,
+Theorem~\ref{c:th:uniqueT}, Lemma~\ref{c:lem:central}
+and the implication \textup{(5)} to \textup{(1)} of
+Theorem~\ref{c:th:sampling}. The array, the disjoint copies
+in Lemma~\ref{c:lem:jointnull} and the lists of terms and
+maximizing sets have lengths at most \(\kappa\). The laws,
+the sets being maximized over, the functions and their cuts use
+relations on \(K,T\) and numbers. The remaining implications
+and the corollaries about prognostics may then be proved in
+ambient \(\ZF\).
+
+For resampling use the proof of Theorem~\ref{c:th:resample}
+for index and value sets contained in \(K\), and also for an
+index set \(K/D\) with binary values, where \(D\) is an
+equivalence relation on \(K\). In the latter case a single
+index is a subset of \(K\) with a name in \(N_3\). To include
+all well-orderable changes, append to the index either a blank
+or a member of \(T^\kappa\). These lists are linearly orderable,
+and their ranges, with the empty case added, give all the masks
+required in Theorem~\ref{c:th:union}. The enlarged space is
+bounded. The exchange proof compares a pair of outputs by
+one Boolean predicate on their names. Its two continuations
+and the realizing experiment use a finite number of arrays of
+width \(\lambda\) and the same types of histories as before.
+The final contradiction uses a countable list of samples. This
+gives the resampling test and the quotient test, without choosing
+representatives for the quotient. The prediction and pattern
+consequences then follow as in Section~\ref{c:transfer}.
+
+For the inspection assertion work with the predicate on
+\(K\times T^2\) in Corollary~\ref{ad:transfer}. The next
+nonempty batch can be read on the zero completion of the
+answers so far. Its order on any one run has length less than
+\(\delta\), since otherwise the round map gives a surjection
+of \(T\) onto \(\delta\). For each truncation below \(\delta\)
+the simultaneous changes of the fresh samples and all the
+decision tables are on lists of size at most \(\kappa\).
+The increasing stopping events cover \(K\), so by
+Lemma~\ref{m:ord} and regularity of \(\delta\) one truncation
+suffices almost surely. This proves the test for
+\eqref{ad:law} without forming a space of all strategies.
+
+For \eqref{id:joint} use the same argument with the reading
+in Lemma~\ref{id:read}. The size of a well-orderable set of
+sites is decided on pieces as some \(\eta\le\kappa\). The
+possible reports use lists of \(\eta\) real names. At infinite
+\(\eta\) the union of the \(\eta\) countable term trees has
+size at most \(\eta\), which gives the required inspection
+bound. For Corollary~\ref{co:syntax} the only further
+classifier calculation is Lemma~\ref{co:short}. Its two compared
+diagrams and their restrictions have the algebra bounds above.
+The putative injection asks for \(\delta\) representative
+names chosen in the ground. This uses Collection and ground
+Choice, and their supports still leave a fresh stream because
+\(\delta<\lambda\).
+
+We have used the symmetric interpretation only for fixed formulas
+and the indicated local powers. For each matrix the four domains
+exhaust the sorts by the coefficient argument of
+Theorem~\ref{th:presentations}. Thus the Boolean calculations
+give \eqref{eq:finite-ground} in \(\mathsf L(S)\). The arguments
+about arbitrary ranks, the surjection of
+Theorem~\ref{c:th:upper} and the later consistency constructions
+are independent of this verification.
+\end{proof}

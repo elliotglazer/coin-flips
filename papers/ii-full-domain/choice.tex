@@ -1,0 +1,37 @@
+\section{Chain ideals and the failure of choice}\label{siz:choice}
+
+An ideal is \emph{$\infty$-closed} if it is closed under unions
+indexed by any ordinal. Every chain-ideal is $\infty$-closed.
+Indeed, for a family $(A_\xi)_{\xi<\alpha}$ in the ideal, prove by
+induction that $\bigcup_{\xi<\beta} A_\xi$ belongs to the ideal
+for every $\beta\le\alpha$. The successor step uses finite unions.
+At a limit the earlier initial unions form an inclusion chain.
+In particular, by Lemma~\ref{law:ordinal}, the null ideal of a
+Fubini measure is $\infty$-closed.
+
+\begin{proposition}\label{siz:nochoice}
+If there is a Fubini measure on a nonempty set of positions
+$S\cong S\times\N$, then neither $2^S$ nor $T=2^\N$ is a
+well-ordered union of well-orderable sets. In particular the axiom
+of choice fails.
+\end{proposition}
+\begin{proof}
+Use the board law itself on $2^S$. On $T$ take its marginal on a
+fixed sequence of distinct positions. Both measures commute with
+themselves, since the two section identities pass to the iterated
+integrals of any pair of pushforwards. In either space a singleton
+has probability at most $2^{-n}$ for every $n$, by prescribing $n$
+bits. Thus it is null. By $\infty$-closure every well-orderable
+subset is null as well. A second application of $\infty$-closure
+proves the assertion, without choosing simultaneous well-orders
+of the pieces.
+\end{proof}
+
+The distinction between a chain and an indexed family is essential.
+Fix distinct sites $(s_n)_{n\in\N}$ and take the events
+\[
+  A_r=\{x\in 2^S:\forall n\in\N\quad x(s_n)=r(n)\}
+        \qquad(r\in T).
+\]
+These are null and cover $2^S$. Their index set carries the
+lexicographic linear order, but the events are pairwise disjoint.

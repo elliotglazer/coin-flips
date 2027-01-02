@@ -1,0 +1,201 @@
+\section{When all sets are covered by the reals}\label{sec:quot}
+
+Let $\mathsf{Cov}$ assert that every nonempty set is a surjective
+image of $T$. We distinguish preserving probabilities on real sites
+from preserving the binder on all sets of sites.
+
+\begin{theorem}\label{th:cover-rigid}
+In Theorem~\ref{th:rigid} replace the maximum cardinality
+assumption by $\mathsf{Cov}$ in $M$. Then $M$ defines an
+isomorphism of the underlying set universes. It preserves the
+probability of every interpreted event on the real sites, even
+when the defining formula in $N$ uses arbitrary random quantifiers.
+The same holds for sites which inject into $T$ or whose power
+set exists. In particular the two structures agree under this
+isomorphism on formulas whose binders range over these sites.
+\end{theorem}
+
+\begin{proof}
+The swap proof, the translation identity \eqref{eq:average} and
+the identification of the integers and reals in
+Theorem~\ref{th:rigid} apply verbatim. Thus the two models agree
+on the real sites, including every subset of them.
+
+For an interpreted nonempty $a$ let $D_a$ be the $M$-set of
+labels for its members. Take in $M$ a surjection $l:T\to D_a$.
+In $N$ take an injection $q$ of $a$ into the class of sets of
+reals, by Corollary~\ref{cor:tworeal}. The relation
+\[
+                B(s,t)\quad\Longleftrightarrow\quad
+                         t\in[q(l(s))]
+\]
+is an $M$-subset of $T^2$ and is represented in $N$. Within
+$N$ send $s$ to the unique member of $a$ with $q$-code $B_s$.
+This is a surjection, so $N$ also satisfies $\mathsf{Cov}$.
+
+Given $a$ in $N$, take in $N$ a surjection $e$ from $T$ onto
+$\tc(\{a\})$. Code equality and membership on $T$ by
+\[
+     s\sim t\ \longleftrightarrow\ e(s)=e(t),\qquad
+     sDt\ \longleftrightarrow\ e(s)\in e(t),
+\]
+and distinguish one name for $a$. In $M$ take the quotient.
+Each nonempty subset of the quotient pulls back to a nonempty
+saturated subset of $T$, which is represented in $N$. Thus $N$'s
+Foundation gives well-foundedness in $M$. The quotient is
+extensional by transitivity. Conversely every such well-founded
+code from $M$ is represented in $N$ and well-founded there.
+Isomorphisms of the quotients can be coded by their full
+preimages on $T^2$. As in Theorem~\ref{th:rigid}, collapse gives
+a definable bijection respecting membership, independent of
+all choices.
+
+Use the frequency argument of that theorem on $T$. It applies to
+the event as interpreted, without any agreement assumption on the
+binders in its definition. Placement handles each set injecting
+into $T$. In particular the two models have the same $\tau$.
+Corollary~\ref{cor:smallpower} handles each $Y$ with $2^Y$ a set,
+using the formula defining the interpreted event on the $M$ side.
+The fragment assertion follows by induction.
+\end{proof}
+
+\subsection*{Simulation on quotients}
+
+\begin{theorem}[Quasi-categoricity under quotient simulation]
+\label{th:quotient-simulation}
+Let $M$ and $N$ satisfy $\CFT$ with a set of all reals. Suppose
+$M\models\mathsf{Cov}$ and $N$ is interpreted set-like in $M$.
+For each quotient $Q$ of the reals in $N$, suppose there is
+a definable report $A_Q$ in $M$ on the labels of $Q$ such that,
+for every definable event $C$ on $Q$, with parameters,
+\begin{equation}\label{eq:possible}
+       \Pr_N(C)=1\quad\Longrightarrow\quad
+                         \Pr_M(A_Q\in[C])>0 .
+\end{equation}
+Require autonomy on the real sites, viewed as the quotient by
+equality. Then $M$ defines an isomorphism with $N$ preserving
+the full coin-flipping language.
+\end{theorem}
+
+\begin{proof}
+Use the real-site report $A$ and the square of the reals as in
+Theorem~\ref{th:rigid}. The certain event gives $\Pr_M(A\in S)>0$.
+For each represented board $b$, disagreement with $b$ in every row
+is conull in $N$. Thus for every first input with represented
+output, an independent second report has positive probability
+of being represented and disagreeing in every row with the first.
+Consequently the joint event $G$ of that proof has positive
+probability. Indeed a nonnegative definable function positive on
+a positive event has positive integral, by taking the countable
+union of its level sets above $1/n$. No common lower bound is needed.
+
+The row exchanges use only positivity of $G$. They give fullness,
+so the integer orders and the reals agree. The quotient collapse
+in Theorem~\ref{th:cover-rigid} now identifies the underlying sets
+and gives $\mathsf{Cov}$ also in $N$. No comparison of numerical
+probabilities enters that collapse.
+
+Let $B$ be a definable event of $N$ on a nonempty set $Y$, and
+let $p=\Pr_N(B)$. Identify the two set universes by the collapse.
+The sites $Y\times\omega$ are a quotient of the reals in $N$.
+Indeed if $q:T\to Y$ is onto, use $(t,n)\mapsto(q(t),n)$
+and a bijection of $T$ with $T\times\omega$.
+Transport a report for this quotient to $Y\times\omega$.
+Put
+\[
+ C=\left\{u:\lim_{k\to\infty}
+       \frac1k\sum_{n<k}\mathbf1_B(u_n)=p\right\},
+ \qquad u_n=\{y:(y,n)\in u\}.
+\]
+For every fixed mask $x$ on these sites, $C+x$ is conull in $N$.
+Every $M$-mask is available as an $N$-parameter. Thus, writing
+$A(z)$ for the transported report, we have in $M$
+\[
+ \begin{split}
+  0&<\int \Pr_z\{A(z)+x\in[C]\}\,dp_{Y\times\omega}(x)\\
+   &=\int \Pr_x\{x+A(z)\in[C]\}\,dp_M(z)
+     =\Pr^M_{Y\times\omega}([C]).
+ \end{split}
+\]
+The last equality is translation invariance at each fixed input.
+Yet by the frequency law in $M$ the limit for $[B]$ is almost
+surely $\Pr_M([B])$. The two integer orders and real limits have
+already been identified. Positive probability of $[C]$ therefore
+forces $\Pr_M([B])=p$. Empty domains are immediate. Induction on
+formulas, including nested random quantifiers, finishes the proof.
+\end{proof}
+
+In particular it suffices to have one autonomous family on each
+real quotient which detects nullity in both directions. The proof
+requires no compatibility between presentations of quotients.
+Even one-way transfer of nullity with positive probability of
+a represented output gives \eqref{eq:possible} by taking
+complements within the represented boards.
+
+The only uniformity needed in the first step is one autonomous
+report for the row-disagreement tests as the reference board
+varies. In the second step, for each fixed $B$ one report must
+work for all translates of its frequency test. Its coordinates
+need not be autonomous or individually fair. In particular there
+is no need to identify the distribution of a simulator, or to
+derive a simulator on $Y\times\omega$ by repeating one on $Y$.
+
+\subsection*{What real-site simulation alone gives}
+
+There is a distinction between the code for a board and a
+simulation of its law. Let $q:T\to Y$ be onto. Coding $x\subseteq
+Y$ by $q^{-1}[x]$ preserves all the information in $x$. But if
+$Y$ does not inject into $T$, the code of the certain event,
+\[
+ S_q=\{b\subseteq T:\forall s,t\ (q(s)=q(t)\ \Rightarrow\
+                                   b(s)=b(t))\},
+\]
+is $v$-null.
+Indeed for every $n$ there are $n$ disjoint pairs
+of distinct points in common fibers. Otherwise a finite maximal
+matching would meet every nonsingleton fiber with at most one
+point of that fiber left over. We could choose the lexicographically
+least point of each fiber. The probability of agreeing on the
+$n$ pairs is $2^{-n}$.
+
+Here is a sufficient replacement for placement. Say that a rule
+on real boards chooses a board on $Y$ \emph{equivariantly} if
+it is defined on a class $D$ of positive $v$-measure invariant
+under $S_q$ and satisfies
+\[
+               L(b+q^{-1}[x])=L(b)+x
+           \qquad (b\in D,\ x\subseteq Y).
+\]
+For example it suffices to have a uniform rule on each fiber
+$C_y=q^{-1}\{y\}$ assigning a bit to a subset of $C_y$ and
+reversing that bit on complementation. Apply this rule to
+$b\cap C_y$. The same argument works if all the rules apply
+together on an invariant positive class. Equivalently, an
+equivariant $L$ gives a representative $b+q^{-1}[L(b)]$
+depending only on the coset of $b$ in $D$ and conversely.
+
+\begin{proposition}\label{prop:orient}
+Suppose $N$ has such a definable rule, with parameters. Under
+the hypotheses of Theorem~\ref{th:cover-rigid}, the probability
+of every interpreted event on $Y$ is preserved.
+\end{proposition}
+\begin{proof}
+For such an event $E$ the ratio
+\[
+                   v\{b\in D:L(b)\in E\}/v(D)
+\]
+is common to both models, since all terms use only interpreted
+events on the real sites. In either model take an independent
+native $Y$-board $x$ and integrate
+$\mathbf1_D(b)\mathbf1_E(L(b)+x)$, understood as zero off $D$.
+For fixed $x$ the inner integral over $b$ gives the numerator
+by equivariance. For fixed $b\in D$ the integral over $x$
+is the native probability of $E$ by translation. Hence the
+common ratio is the required probability.
+\end{proof}
+
+These arguments leave a specific question. Under $\mathsf{Cov}$,
+are laws on real quotients determined by the real-site law even
+when the power set of the quotient does not exist and no such
+equivariant rule is given? Nullity of $S_q$ obstructs only
+the direct coding argument.

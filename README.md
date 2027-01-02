@@ -1,17 +1,25 @@
 # Coin flips
 
-How much probability theory follows from qualitative comparisons of events? The first paper considers Borel events. The second allows every subset of an infinite binary cube, including cubes whose positions cannot be well ordered.
+When do comparisons between events determine a probability law? What follows if one can flip a fair coin at every real site, compare arbitrary events and exchange two independent experiments?
 
-| Paper | Manuscript | Verification | Research |
+| Paper | Read | Verification | Research |
 |---|---|---|---|
 | I. Borel prognostics and Bernoulli probability | [PDF](borel-prognostics.pdf) · [TeX](borel-prognostics.tex) | [v1.0.0](RELEASE.md) · [Lean](BorelPrognostics/README.md) | [Notes](RESEARCH.md) |
-| II. Full-domain prognostics and Fubini measures | [PDF](papers/ii-full-domain/main.pdf) · [TeX](papers/ii-full-domain/main.tex) | [v1.4.0](papers/ii-full-domain/RELEASE.md) · [Proof inventory](papers/ii-full-domain/INVENTORY.md) | [Notes](papers/ii-full-domain/RESEARCH.md) |
+| II. Prognostics, Fubini measures and coin-flipping theory | [PDF](papers/ii-full-domain/main.pdf) · [TeX](papers/ii-full-domain/main.tex) | [v2.0.0](papers/ii-full-domain/RELEASE.md) · [Proof inventory](papers/ii-full-domain/INVENTORY.md) | [Notes](papers/ii-full-domain/RESEARCH.md) |
+| III. Strong axioms for coin flipping | [PDF](papers/iii-autonomous-completeness/main.pdf) · [TeX](papers/iii-autonomous-completeness/main.tex) | [v2.1.0](papers/iii-autonomous-completeness/RELEASE.md) · [Proof inventory](papers/iii-autonomous-completeness/INVENTORY.md) | [Notes](papers/iii-autonomous-completeness/RESEARCH.md) |
+| IV. Strong coin flipping and its consistency | [PDF](papers/iv-strong-coin-flipping/main.pdf) · [TeX](papers/iv-strong-coin-flipping/main.tex) | [v2.1.0](papers/iv-strong-coin-flipping/RELEASE.md) · [Proof inventory](papers/iv-strong-coin-flipping/INVENTORY.md) | [Notes](papers/iv-strong-coin-flipping/RESEARCH.md) |
 
-## Paper II. Full-domain prognostics and Fubini measures
+## The series
 
-The comparison of an event with a copy of itself on fewer coordinates is the central step. In ZF the paper characterizes total comparability and derives consequences of Fubini measures for weak choice, volume and random subsets. [Theorem 12.4](papers/ii-full-domain/applications.tex#L609) shows that, given a Fubini measure on a well-ordered cardinal $\kappa$ and no surjection from the reals onto its power set, a random $\kappa$-sequence in $[0,1]$ almost surely has range of Lebesgue outer measure one. If also $\kappa$ embeds in the reals, [Corollary 12.7](papers/ii-full-domain/main.pdf#page=38) shows that under a Fubini measure on real positions, almost surely every vertical and horizontal section of a random square has measure $1/2$ for the induced extension of length. The final section studies stationary patterns in arrays indexed by the reals.
+**II.** Start with the [full-domain correspondence](papers/ii-full-domain/main.pdf#page=2). A qualitative comparison now covers every subset of the space of boards. The examples from Lebesgue measurability and the small random extension illustrate existence. Null ideals, prediction games and cardinal bounds explain the obstructions. The final part develops coin flipping as a logical operation and proves a quasi-categoricity theorem under explicit simulation hypotheses.
 
-See the [guide to the results](papers/ii-full-domain/README.md), [findings and resolutions](papers/ii-full-domain/FINDINGS.md) and [source history](papers/ii-full-domain/history/README.md). Paper II has Protocol_A tracked author verification. The Lean development below covers Paper I only.
+**III.** [Autonomous completeness](papers/iii-autonomous-completeness/main.pdf#page=2) controls the joint behavior of experiments on disjoint blocks. CFA asserts the existence of a Fubini measure on real sites with this property. The paper gives a finite-type formula for CFA, proves a substitution theorem for arbitrary tests and compares it with robustness, pasting and finite-change mass transport.
+
+**IV.** [Strong coin flipping](papers/iv-strong-coin-flipping/main.pdf#page=105) uses countable presentations over Zermelo set theory with Choice. It implies CFA over ZF. The theory ZF + SCFA is equiconsistent with ZFC. The [ideal hierarchy](papers/iv-strong-coin-flipping/main.pdf#page=118) distinguishes null events by how many coins one may prescribe. The [uniqueness theorem](papers/iv-strong-coin-flipping/main.pdf#page=134) passes to a larger symmetric model. Whether uniqueness already holds for the original classifier is open.
+
+The [shared research guide](research/series/README.md) links the mathematical notebooks, abandoned approaches, revision histories, source maps and remaining questions. Each paper has its own ledger of findings and reproducible build instructions. Papers II–IV carry **Protocol_A tracked author verification**. The Lean companion below concerns Paper I only.
+
+Earlier public editions of Paper II remain available at [1.2.1](https://github.com/elliotglazer/coin-flips/tree/prognostics-ii-v1.2.1/papers/ii-full-domain), [1.3.0](https://github.com/elliotglazer/coin-flips/tree/prognostics-ii-v1.3.0/papers/ii-full-domain) and [1.4.0](https://github.com/elliotglazer/coin-flips/tree/prognostics-ii-v1.4.0/papers/ii-full-domain).
 
 ## Paper I. Borel prognostics and Bernoulli probability
 

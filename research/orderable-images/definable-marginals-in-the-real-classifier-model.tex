@@ -1,0 +1,1968 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.95in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\forces}{\Vdash}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Definable marginals]{Definable marginals of the Fubini measure\\in the real-classifier model}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+In the symmetric model with the continuum partition principle and
+autonomous completeness, every marginal on a well-orderable set of
+coins has an intrinsic definition. A set of positive marginal
+probability covers the group by a well-orderable family of translates,
+and conversely. On the countable cube the marginal is the unique
+translation-invariant total countably additive probability. When
+the ground satisfies the continuum hypothesis, every total
+probability on the reals is a function of one real with this law.
+In particular all such probabilities commute under integration.
+On the full real-indexed cube the covering criterion fails even for
+a conull event. Nevertheless, whenever
+an arbitrary relation on a board and a real has a witness, an
+adaptive inspection of countable ordinal length can find one
+almost surely. This gives an intrinsic probability calculation
+for tests with real quantifiers. By matching successively larger
+histories we describe any board-valued function using just
+real quantifiers and well-ordered Boolean operations on bit
+tests, almost surely correctly at every address simultaneously. We extend the calculation to
+linearly ordered parameter sets by bounding their size in the
+surjective cardinal order. Over \(L\) we exhibit a sequence of
+\(\omega_2\) partitions of the reals with no simultaneous choice
+of real classifiers, even on an unbounded subsequence. Choice
+holds for ordinal-indexed families whose members are individually
+surjective images of linear orders. We also construct a normal
+ultrafilter on small sets of reals and give a uniqueness test
+for the full probability in the surrounding choice extension.
+\end{abstract}
+\maketitle
+
+\section{The covering criterion}
+
+Write $T=2^\omega$, $K=2^T$, and let $\oplus$ denote pointwise
+addition modulo two. We work in the particular symmetric model $M$
+of \cite{base}. Its canonical probability on the power set of $K$
+is denoted by $\mu$. The index set in a marginal is identified with
+a set of coins by an injection into $T$. We write $\tau_I$ for the
+resulting probability on $2^I$. Equivalently one can first embed
+$I$ in one half of $T$ and use the marginal there. Splitting and
+permutation invariance make these definitions agree. In particular,
+all injections of a well-orderable $I$ give the same law. 
+
+\begin{theorem}\label{thm:cover}
+In $M$, if $I$ is well-orderable and injects into $T$, then for
+every $E\subseteq 2^I$,
+\[
+  \tau_I(E)>0
+  \quad\Longleftrightarrow\quad
+  \exists A\subseteq 2^I\ \bigl(A\text{ is well-orderable and }
+                                   A\oplus E=2^I\bigr).
+\]
+Here $A\oplus E$ consists of all $a\oplus x$ with $a\in A$ and $x\in E$.
+The family of these marginal probabilities is uniformly definable
+without parameters.
+\end{theorem}
+
+The last assertion follows from the criterion for positivity, applied
+also to $I\times\omega$. For $p\in[0,1]$ let
+\[
+ B(E,p)=\left\{v\in 2^{I\times\omega}:
+       \lim_{N\to\infty}\frac1N\sum_{n<N}\ind_E(v_n)=p\right\},
+ \qquad v_n(i)=v(i,n).
+\]
+The value $\tau_I(E)$ is the unique $p$ for which $B(E,p)$ has the
+covering property of the theorem. Indeed the section identities of the
+Fubini measure make the indicators pairwise independent with common
+mean $\tau_I(E)$. Chebyshev's inequality at square lengths, followed
+by interpolation, proves the asserted almost sure frequency.
+Both $I$ and $I\times\omega$ have allowed size. The empty index set is
+included, with its one-point probability space.
+
+\section{The forcing facts used in the proof}
+
+We recall the precise features of the construction in \cite{base}.
+In its choice ground $V$, put $\kappa=2^{\aleph_0}$,
+$\rho=\aleph_{\kappa^+}$, and $\lambda=(2^\rho)^+$. The full
+extension $W=V[G]$ is obtained from the probability algebra $B$ of
+the construction. In particular the forcing is ccc. The models $M$
+and $W$ have the same reals, $M$ contains the ground, and in $M$
+the least ordinal not injecting into $T$ is $(\kappa^+)^V$.
+A small ground set has size at most $\kappa$.
+
+The basic data are a raw array of independent bits and a family of
+graphs on the reals. Each distinguished sample $f$ is a total
+binary graph on $T$. A support consists of a small closed diagram $D$
+of graphs and a small set $P$ of original raw positions including
+their parameters. The supporting subgroup fixes these graphs and
+raw bits. Every name used for an internal object has such a support,
+and a given forcing condition can be included in the support. We use
+the following facts from the free law, forgetting, small-experiment
+extension, strong support, and frequency arguments of \cite{base}.
+
+\begin{enumerate}
+\item Keep the graphs in $D$, regarding the response tapes of all
+other graphs as extra raw bits. On the full algebra this gives a free
+presentation on $D$. Every Boolean has a countable well-founded term
+in those graphs and the enlarged raw array. The terms use Boolean
+operations, countable joins, and graph applications at real
+arguments built from earlier terms. Raw permutations fixing $P$
+give probability automorphisms preserving the $D$-graphs.
+\item A raw array can be released in batches. Initially it must
+contain the declared parameters and $\kappa$ spare positions. We
+may complete the graphs on the reals so far before releasing another
+infinite batch. At a service the new requests are determined by the
+history and are answered by fresh independent bits. The law on terms
+is independent of the allowed schedule, including the enumerations
+of those requests.
+\item For an internal event with support $D,P$, any ground sequence
+of distinct distinguished samples outside $D$ gives its correct
+limiting frequency with Boolean value one. In particular a fresh
+sample misses each null event with Boolean value one.
+\end{enumerate}
+
+\begin{lemma}\label{lem:wo}
+The full null ideal and all its marginal null ideals in $M$ are closed
+under well-ordered unions.
+\end{lemma}
+\begin{proof}
+For a family $(N_\xi)_{\xi<\gamma}$ of null sets in $K$, fix one
+support for the sequence. Each entry at a ground ordinal has this
+support. A single fresh sample avoids each entry with Boolean value
+one. The meet over all $\xi<\gamma$ is still one, so it avoids the
+union with Boolean value one. Testing the union on a fresh sequence
+gives measure zero. If the hypotheses are given only below a
+condition, enlarge the support to contain the condition and use empty
+events elsewhere. For marginals take inverse images.
+\end{proof}
+
+\begin{lemma}\label{lem:tables}
+The strong support assertion of \cite{base} applies also to tables
+with a small ground list of Boolean or real arguments. Thus a table
+supported by $D,P$ is invariant under every probability automorphism
+fixing the $D$-graphs and $P$. This includes predicates about
+$2^\kappa$ evaluated on lists of $\kappa$ Booleans.
+\end{lemma}
+\begin{proof}
+Here is the change to the proof for real arguments. Given an
+automorphism $\sigma$ as above, start with the terms of the entire
+argument list and the Boolean coefficient at that list, together
+with the support. There are still at most $\kappa$ positions and
+tags after closing under memories. As in the strong support proof,
+close under terms for images and inverse images of all Booleans in
+the successive small algebras, supplying $\kappa$ spare raw positions
+at each successor stage. Each stage has size at most $\kappa$ since
+$\kappa^{\aleph_0}=\kappa$. The union after $\omega_1$ stages is closed
+under the required countable terms and has the individual spare sets
+required by the small-experiment extension lemma. That lemma extends
+the restriction of $\sigma$ to a member of the supporting subgroup
+agreeing with $\sigma$ on the list and the coefficient. Invariance
+under this member proves the assertion.
+\end{proof}
+
+\section{Translating on a well-orderable board}
+
+By transferring indices along a bijection, assume $I$ is a ground
+initial ordinal at most $\kappa$. Its injection into $T$ may be
+chosen in the ground. Work in the presentation retaining $D$ alone.
+
+\begin{lemma}\label{lem:row}
+Let $E\subseteq 2^I$ have support $D,P$ and be forced to have
+positive probability. Arrange distinct raw positions outside $P$
+in rows of shape $I$, in a ground list of length $\omega$.
+With Boolean value one, some row belongs to $E$.
+\end{lemma}
+\begin{proof}
+Use first the restrictions of countably many fresh samples to the
+ground addresses for $I$. At their first service arrange that the
+bits for these addresses occupy specified fixed slots. This is an
+allowed enumeration since all these arguments are already present,
+there are at most $\kappa$ of them, and there are $\lambda$ requests
+at full width. The slots become raw positions when we forget all
+graphs outside $D$. By the frequency assertion some row hits $E$.
+A raw permutation fixing $P$ carries these slots to the proposed
+ones. Apply Lemma~\ref{lem:tables} to the hitting predicate. The
+argument for a specified raw array uses the same free presentation
+on the retained graphs, with the forgotten positions relabelled if
+necessary.
+\end{proof}
+
+\begin{lemma}[Triangular translation]\label{lem:triangular}
+Let $\delta\leq\kappa$ and let $r_\xi$, $\xi<\delta$, be distinct raw
+bits outside $P$. Suppose $b_\xi$ is given by a term over $D$ using
+none of the raw positions for $r_\eta$ with $\eta\geq\xi$.
+There is a probability automorphism preserving the $D$-graphs and
+$P$ that sends $r_\xi$ to $r_\xi\oplus b_\xi$ for every $\xi$.
+\end{lemma}
+\begin{proof}
+Use the freedom of the release schedule. Reserve infinitely many
+padding positions at each step, disjoint from the selected positions,
+$P$, and every raw position occurring in the specified terms. This
+costs at most $\kappa$ positions. Release all unreserved, unselected
+raw positions initially. Before releasing the batch containing
+$r_\xi$, wait to a complete cut for $D$ on the raw positions then
+available. Thus $b_\xi$ belongs to the target history at this cut.
+The batch consists of $r_\xi$ and its padding.
+
+For precision, choose a regular ground cardinal $\theta$ below $\rho$
+larger than the periods of the small diagram and larger than
+$\kappa$. The cuts $\theta(\xi+1)$, followed by releases at their
+successors, suffice. Each such cut has cofinality $\theta$ and all
+the graph services are cofinal there. Even when $\xi$ is a limit,
+there is a complete interval after the supremum of the earlier
+releases. The large horizon leaves room for all these cuts and the
+final completion.
+
+Build an isomorphism from a source copy of this schedule to a target
+copy. Start identically. At a release send the selected source bit
+to the fresh target bit translated by $b_\xi$ in the target history,
+and fix the padding. This preserves the conditional fair-bit law
+and is invertible. At each graph service match requests by the
+isomorphism on the preceding history. The memory graphs and
+parameters have been carried along, so the domain and comparison
+tables give corresponding requests by the local-table and forgetting
+lemmas of \cite{base}. Previously served requests correspond as well.
+Match the new independent responses according to this bijection.
+At limits take the metric completion of the physical histories.
+Cofinality at the final cut gives the full graph identities. Reading
+the resulting map in the original presentation by the free law proves
+the claim. The coefficients $b_\xi$ need not themselves be fixed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover}]
+If $E$ is null, all translates of $E$ are null, so
+Lemma~\ref{lem:wo} rules out the covering property. Suppose it is
+positive. Work below a condition forcing this and default to the full
+event elsewhere. Enlarge the support $D,P$ accordingly.
+
+Choose a ground reservoir $R$ of $\kappa$ original raw positions
+outside $P$. In $M$ let $A$ consist of the $I$-tuples of bits
+obtained by reading the reservoir along all \emph{ground} injections
+$I\to R$. This is well-orderable as the image of a fixed ground
+well-order. The reservoir itself belongs to $M$ by short-sequence
+closure, or directly by its support.
+
+Fix any name for $y\in 2^I$. In the presentation retaining $D$, write
+a countable term for each bit of $y$. Enumerate $\omega\times I$ in
+the ground in order type $\delta\leq\kappa$, and put
+$b_\xi=y(i)$ when position $\xi$ enumerates $(n,i)$. At step $\xi$
+choose a still unused position of $R$ outside the raw positions of
+all the terms for $b_\eta$, $\eta\leq\xi$. Fewer than $\kappa$
+positions are excluded, since $|\xi|<\kappa$ and each term is
+countable. This argument needs no regularity of $\kappa$. All the
+choices are made in the ground on names.
+
+Let $r_\xi$ be the chosen bits, regrouped into rows $x_n\in A$.
+By construction $b_\xi$ uses no chosen position at or after $\xi$.
+Lemma~\ref{lem:row} gives a hit among the rows with Boolean value
+one. Transport the assertion by Lemma~\ref{lem:triangular}, using
+Lemma~\ref{lem:tables} for its invariance. There is a hit among the
+rows $x_n\oplus y$ with Boolean value one. Since this holds for
+each name $y$, it proves $A\oplus E=2^I$ in $M$.
+\end{proof}
+
+\begin{corollary}\label{cor:countable}
+For any $E\subseteq T$ in $M$, $\tau_\omega(E)$ is the unique $p$
+for which there is an array $(x_{\alpha n})_{\alpha<\omega_1,n<\omega}$
+of elements of $T$ with the following property. For every
+$(y_n)_{n<\omega}\in T^\omega$, all but countably many $\alpha$
+satisfy
+\[
+   \lim_{N\to\infty}\frac1N\sum_{n<N}
+         \ind_E(x_{\alpha n}\oplus y_n)=p.
+\]
+\end{corollary}
+\begin{proof}
+Take disjoint raw positions outside the support for all the rows.
+For $p=\tau_\omega(E)$ each row belongs to $B(E,p)$ with Boolean
+value one. This follows either by the fresh frequency assertion
+and raw permutation, or by avoidance of the null complement.
+The countably many bits of a name for $(y_n)$ use altogether only
+countably many raw positions in the retained presentation. At every
+untouched row the translation of Lemma~\ref{lem:triangular} therefore
+works without any dependence on earlier positions of the row. Take
+the assertion for all untouched ordinal indices at once.
+For uniqueness, draw $(y_n)$ under $\tau_{\omega\times\omega}$.
+Translation by any fixed row gives frequency $\tau_\omega(E)$ almost
+surely. By Lemma~\ref{lem:wo} a single $(y_n)$ gives this frequency
+for every row, which proves the result.
+\end{proof}
+
+\subsection*{Uniqueness among invariant probabilities}
+
+The countable marginal has a particularly short definition. We use
+two elementary consequences of the ordinal arithmetic in this model.
+
+\begin{lemma}\label{lem:ulam}
+In \(M\), any countably additive probability on the power set of
+\(\omega_1\) or of \(\omega_2\) is concentrated on a countable
+set. Hence the null ideal of any total countably additive probability
+is closed under unions indexed by either ordinal.
+\end{lemma}
+\begin{proof}
+The ground and the two extensions have the same initial ordinals.
+For \(\theta=\omega\) and then \(\theta=\omega_1\), fix in the
+ground a list of injections \(j_\beta:\beta\to\theta\) for
+\(\beta<\theta^+\). Suppose a total probability on \(\theta^+\)
+vanishes on points. By the preceding case it vanishes on every
+bounded set. For each \(\alpha<\theta^+\), partition the tail above
+\(\alpha\) according to \(j_\beta(\alpha)\), where \(\beta\) is
+the variable point of that tail. Some cell has positive probability,
+by applying the preceding case to the distribution on \(\theta\).
+For a fixed cell index in \(\theta\) the cells for different
+\(\alpha\)'s are disjoint, so at most countably many have positive
+probability. This is impossible since the union of \(\theta\) such
+well-ordered countable lists has size at most \(\theta\). For the
+latter count one can use \(\mathsf{DC}_{\omega_1}\) in \(M\).
+Removing the countably many points of positive mass proves the first
+assertion. For the second, if a union of null sets were positive,
+normalize on it and take the distribution of the first index
+witnessing membership.
+\end{proof}
+
+\begin{theorem}\label{th:uniqueT}
+In \(M\), \(\tau_\omega\) is the unique translation-invariant
+countably additive probability on \(\mathcal P(T)\).
+For every \(E\subseteq T\), positivity is equivalent to covering
+\(T\) by at most \(\aleph_1\) translates of \(E\).
+\end{theorem}
+\begin{proof}
+Let \(\nu\) be any such probability. In Corollary~\ref{cor:countable}
+use the constant shift \(y_n=y\). For each \(y\) the bad rows are
+bounded in \(\omega_1\). The least bound, taken strictly above
+all bad indices, is an ordinal-valued function of \(y\). By
+Lemma~\ref{lem:ulam} its distribution under \(\nu\) is concentrated
+on a countable set. Thus there is one \(\alpha<\omega_1\) for
+which almost every \(y\) gives the asserted limit. By bounded
+convergence and translation invariance,
+\[
+ \tau_\omega(E)
+  =\lim_N\frac{1}{N}\sum_{n<N}
+          \int_T\ind_E(x_{\alpha n}\oplus y)\,d\nu(y)
+  =\nu(E).
+\]
+No interchange of the two probabilities was used.
+For the covering statement take all the \(x_{\alpha n}\) as offsets.
+If the limit is positive, each shift has a hit. The converse follows
+from Lemma~\ref{lem:wo}.
+\end{proof}
+
+\begin{corollary}\label{cor:uniqueWO}
+If the ground satisfies \(\kappa=\aleph_1\) and
+\(2^\kappa=\aleph_2\), in particular if it is \(L\), every
+well-orderable marginal in Theorem~\ref{thm:cover} is the unique
+translation-invariant total countably additive probability on its
+cube.
+\end{corollary}
+\begin{proof}
+Put \(m=\tau_I\). The family of ground injections in the proof of
+Theorem~\ref{thm:cover} has size at most \(\aleph_2\), so every
+\(m\)-positive set covers by at most \(\aleph_2\) translates.
+
+Let \(v\) be another invariant probability. Maximize \(v(N)\)
+over \(m\)-null sets \(N\) by taking a countable union. If the
+maximum is positive, every translate of a maximizer agrees with it
+modulo \(v\)-null sets, since their union is \(m\)-null. The
+normalized restriction of \(v\) to \(N\) is therefore invariant.
+It assigns zero to the \(m\)-conull complement of \(N\), contrary
+to the covering assertion and Lemma~\ref{lem:ulam}. Thus \(v\ll m\).
+
+Fix \(E\) and draw countably many shifts from the array marginal.
+For each fixed \(y\) the limiting frequency in \(E\) after
+translation by \(y\) is \(m(E)\) almost surely. Fubini for the two
+disjoint boards gives one sequence for which this holds for
+\(m\)-almost every \(y\), hence for \(v\)-almost every \(y\).
+Integration as in Theorem~\ref{th:uniqueT} gives \(v(E)=m(E)\).
+\end{proof}
+\subsection*{Which probabilities can be sampled from one real?}
+
+Two total probabilities on \(T\) \emph{commute} if the two iterated
+integrals agree for every bounded function on \(T^2\), or equivalently
+for every indicator. Write \(\tau=\tau_\omega\).
+
+\begin{theorem}\label{th:sampling}
+In \(M\), for a countably additive probability \(\nu\) on
+\(\mathcal P(T)\) the following are equivalent.
+\begin{enumerate}
+\item \(\nu=f_*\tau\) for some \(f:T\to T\).
+\item \(\nu\) commutes with every total countably additive
+probability on \(T\).
+\item \(\nu\) commutes with itself.
+\item The null ideal of \(\nu\) is closed under well-ordered unions.
+\item The null ideal of \(\nu\) is closed under unions of length
+\(\kappa\).
+\end{enumerate}
+If the ground satisfies the continuum hypothesis, every total
+countably additive probability on \(T\) satisfies all five conditions.
+\end{theorem}
+
+The first step uses the same array as in
+Corollary~\ref{cor:countable}. It gives a mixed Fubini theorem
+without any assumption on the second probability.
+
+\begin{lemma}\label{lem:central}
+In \(M\), \(\tau\) commutes with every total countably additive
+probability on \(T\).
+\end{lemma}
+\begin{proof}
+Let \(R\subseteq T^2\) and let \(v\) be the other probability.
+Put \(p(y)=\tau\{x:R(x,y)\}\) and \(g(x)=v\{y:R(x,y)\}\).
+We claim there is an array \((x_{\alpha n})_{\alpha<\omega_1,n<\omega}\)
+such that for every \(\alpha\)
+\[
+    \lim_N\frac1N\sum_{n<N}g(x_{\alpha n})=\int g\,d\tau ,
+\]
+and for each \(y\) and all but countably many \(\alpha\)
+depending on \(y\)
+\[
+    \lim_N\frac1N\sum_{n<N}\ind_R(x_{\alpha n},y)=p(y).
+\]
+Take a common support \(D,P\) and use disjoint raw streams outside
+\(P\) for the entries of the array. For the first assertion apply
+fresh frequencies and raw permutation to the finitely many level
+sets of each dyadic approximation to \(g\). For the second, write
+a name for \(y\) as a real term after forgetting to \(D\). Outside
+countably many rows its positions avoid the row. For any such row
+move the extra positions of the term into the original raw array by
+a raw permutation fixing \(P\) and the row. The moved real now has
+support consisting of \(D,P\) and original positions avoiding that
+row. Its section therefore has correct frequency along the row by
+fresh frequencies and raw permutation. Undo the move using
+Lemma~\ref{lem:tables} for \(R,p\). This proves the two assertions
+with Boolean value one.
+
+As in Theorem~\ref{th:uniqueT}, Lemma~\ref{lem:ulam} gives a single
+row on which the second limit holds for \(v\)-almost every \(y\).
+Integrate it in \(y\) and use the first limit on that row to get
+\(\int p\,dv=\int g\,d\tau\).
+\end{proof}
+
+To obtain sampling on the whole power set, fix a support for the
+probability. The next lemma allows a test set for absolute continuity
+to have an arbitrarily larger support.
+
+\begin{lemma}\label{lem:jointnull}
+Fix a name for a total probability \(\nu\) on \(T\) with support
+\(D,P\). There is a list
+\((f_i:T\to T)_{i<\kappa}\), supported by \(D,P\), such that in
+\(M\)
+\[
+   (\forall i<\kappa)\ \tau(f_i^{-1}N)=0
+                 \quad\Longrightarrow\quad \nu(N)=0
+                 \qquad (N\subseteq T).
+\]
+\end{lemma}
+\begin{proof}
+Include spare raw positions in \(P\). List in the ground all real
+terms in the \(D\)-graphs, the bits in \(P\) and a variable real
+\(t\). Interpret the terms as functions \(f_i\), padding the list
+if needed. The number of terms is at most \(\kappa\) since
+\(\kappa^{\aleph_0}=\kappa\). In a presentation retaining \(D\)
+any real name can be written as \(f_i(w)\) for a stream \(w\)
+of distinct raw positions outside \(P\). Indeed a term mentions
+only countably many raw positions. List the distinct positions
+outside \(P\), pad with unused ones, and reuse the same variable
+whenever a position is repeated.
+
+Let \(\mathcal J\) be the ideal of sets satisfying the premise of
+the display. By countable choice there is \(N\in\mathcal J\)
+attaining \(s=\sup_{B\in\mathcal J}\nu(B)\). Use a name for such
+a maximizer, mixing on a maximal antichain if necessary. The number
+\(s\) has support \(D,P\). Let \(D\cup U,P\cup Q\) support \(N\),
+with the additional sets \(U,Q\) disjoint from the corresponding
+original sets. Enlarge them to include the necessary memories and
+parameters.
+
+We use the disjoint copies argument of \cite{base}, in the
+section on a real-indexed supply of witnesses. Choose \(\omega_1\) copies
+\(D\cup U^\xi,P\cup Q^\xi\) over \(D,P\), with pairwise disjoint
+added tags and pairwise disjoint added positions. Namely, send
+\(Q\) to \(Q^\xi\) by a raw permutation over \(P\), transport
+the declarations of \(U\) in predecessor order and use fresh
+auxiliary tags for the transported declarations. The matching
+lemma gives the required group elements fixing \(D,P\). Let
+\(N^\xi\) be the corresponding images. The whole sequence has a
+small support. All its entries belong to \(\mathcal J\) and have
+\(\nu\)-mass \(s\), since the group elements fix the list,
+\(\tau\) and \(\nu\).
+
+We claim that each real belongs to only countably many \(N^\xi\).
+Here it is important that the residual parameters of the copies
+are disjoint. Put
+\[
+       D^*=D\cup\bigcup_{\xi<\omega_1}U^\xi,\qquad
+       P^*=P\cup\bigcup_{\xi<\omega_1}Q^\xi .
+\]
+The predicate on a real asserting uncountably many memberships has
+strong support \(D^*,P^*\). If it held with positive Boolean value
+at any name, forget to \(D^*\) and move the extra raw positions
+of its term into the original array \(A\) by a permutation over
+\(P^*\). This preserves positivity. It therefore suffices to treat
+a name in \(F_{D^*}(A)\).
+
+A term for that name avoids \(U^\xi,Q^\xi\) except at countably
+many indices. For any avoided \(\xi\), first complete the
+experiment on \(D^*\setminus U^\xi\) with raw array
+\(A\setminus Q^\xi\) before starting \(U^\xi\) and releasing
+\(Q^\xi\). The other copies have no dependencies on these data.
+If needed, postpone unused raw positions as padding. The term
+is already evaluated in this prefix. Forgetting to \(D\) there
+expresses it as \(f_i(w)\) for a stream outside \(P\). Its positions
+are original raw bits outside \(P\cup Q^\xi\) or response slots
+of the other copies in the prefix. These are also raw positions
+outside \(P\cup Q^\xi\) in the presentation retaining
+\(D\cup U^\xi\) of the whole experiment. The two readings agree
+by the delayed release and forgetting lemmas of \cite{base}.
+
+In that presentation \(f_i^{-1}N^\xi\) is a supported
+\(\tau\)-null set. A fresh raw stream misses it with Boolean
+value one by the fresh-sample and permutation argument of
+Lemma~\ref{lem:row}. Thus the given name misses every avoided
+copy with Boolean value one, proving the claim.
+
+Finally, the function sending \(y\) to
+\(\sup\{\xi+1:y\in N^\xi\}\) takes values below \(\omega_1\).
+Its distribution under \(\nu\) is concentrated on a countable
+set by Lemma~\ref{lem:ulam}. All sufficiently late \(N^\xi\)
+are therefore \(\nu\)-null, giving \(s=0\).
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{th:sampling}]
+By Lemma~\ref{lem:central}, (1) implies (2), by composing the
+integrand in one variable with \(f\). Clearly (2) implies (3).
+Suppose (3) holds and a well-ordered union of null sets has positive
+measure. Take the first initial segment with positive union and
+normalize the probability on this union. It still commutes with
+itself. Let \(b(x)\) be the first witnessing index. The initial
+segments \(\{x:b(x)\le\xi\}\) have measure zero for all indices in
+the chosen segment. Thus \(b(x)<b(y)\) has iterated integrals zero
+and one, a contradiction. This proves (4), which implies (5).
+
+Assume (5), and use the list of Lemma~\ref{lem:jointnull}.
+Set \(\rho_i=(f_i)_*\tau\). For each \(i\) choose a \(\rho_i\)-null
+set \(B_i\) of maximal \(\nu\)-mass. Each maximum exists by countable
+unions and the simultaneous choices are permitted by
+\(\mathsf{DC}_\kappa\) in \(M\).
+On \(C_i=T\setminus B_i\) the restriction of \(\nu\) is
+absolutely continuous with respect to \(\rho_i\). The intersection
+of all \(B_i\) is null for each \(\rho_i\), hence for \(\nu\)
+by Lemma~\ref{lem:jointnull}. Thus the \(C_i\)'s cover almost
+everywhere. The distribution of the least covering index is
+concentrated on countably many indices. Indeed only countably
+many fibers have positive mass, and the union of the rest is
+null by (5).
+Consequently \(\nu\ll\rho\) for a countable convex mixture
+\(\rho\) of the corresponding \(\rho_i\)'s, with positive weights.
+
+Such a mixture is sampled from \(\tau\). Use one stream to choose
+the index by intervals of the prescribed lengths and an independent
+one as input to the corresponding \(f_i\). Here and below separate
+streams are given by disjoint infinite lists of coordinates in one
+real. The full Fubini identities apply to arbitrary subsets in the
+resulting finite groupings of streams.
+
+For completeness take the Radon--Nikodym density \(h=d\nu/d\rho\),
+finite off a null set. The usual finite-measure proof uses only
+countable choice of approximants and countable operations, available
+under dependent choice. Partition by \(D_j=\{j\le h<j+1\}\),
+\(j<\omega\), and first select \(j\) with probabilities
+\(\nu(D_j)\). For the selected positive-mass piece, draw successive
+independent pairs \((z,u)\) of laws \(\rho\) and uniform probability
+on \([0,1]\) and accept the first \(z\) satisfying
+\[
+                    z\in D_j,\qquad u<h(z)/(j+1).
+\]
+The probability of accepting in a given trial with value in \(E\)
+is \(\nu(E\cap D_j)/(j+1)\) for every \(E\subseteq T\).
+The geometric series gives the normalized restriction of \(\nu\)
+to \(D_j\). Default on the null event of no acceptance. This is
+a function of one real with law \(\tau\) and its law is \(\nu\)
+on the whole power set.
+
+This proves (1). Under the continuum hypothesis in the ground,
+Lemma~\ref{lem:ulam} gives (5) for every such \(\nu\).
+\end{proof}
+
+\begin{corollary}
+If the ground satisfies the continuum hypothesis, any group
+injecting into \(T\) admits at most one left-invariant total
+countably additive probability in \(M\). If one exists it is also
+right invariant.
+\end{corollary}
+\begin{proof}
+Transfer the commutation assertion along an injection. If \(v,w\)
+are left invariant, the pushforward \(\check w\) under group
+inversion is right invariant. Integrate \(\ind_E(xy)\) with
+\(x\) of law \(\check w\) and \(y\) of law \(v\). The two orders
+give \(v(E)=\check w(E)\). First take \(v=w\), then use arbitrary
+\(v,w\).
+\end{proof}
+\section{The boundary of the argument}
+
+Identify the real-indexed board with $T\times\omega$ via a
+ground-coded bijection, and denote its probability again by $\mu$.
+
+\begin{proposition}\label{prop:obstruction}
+There is a conull $U\subseteq 2^{T\times\omega}$ such that no
+well-orderable family of translates of $U$ covers the board. In
+fact, let
+\[
+  U=\{x:(\forall t\in T)(\exists n<\omega)\ x(t,n)=1\}.
+\]
+For every well-orderable family of boards there is one board
+agreeing with each member on an entire row.
+\end{proposition}
+\begin{proof}
+The all-zero event on a fixed row is null. The rows are disjoint,
+so autonomous completeness proves $\mu(U)=1$.
+
+Let $(a_\xi)_{\xi<\gamma}$ enumerate the given family. Take a support
+$D,P$ of this whole list, and use a fresh raw real $w$ outside $P$.
+For each $\xi$ the name
+\[
+       h_\xi(w)=(a_\xi(w,n))_{n<\omega}
+\]
+is the value of a real-argument table with support $D,P$. By strong
+support and the local-table lemma it belongs to the same small
+algebra $F_D(S)$, with $S$ containing $P$, the positions of $w$,
+and $\kappa$ spare positions. This algebra has at most $\kappa$
+real names. Consequently in the ground there is a partition of
+$\gamma$ into at most $\kappa$ classes on each of which the above
+names agree with Boolean value one.
+
+Give each class $c$ a distinct fresh raw real $w_c$, using disjoint
+streams. The $w_c$ are pairwise distinct with Boolean value one.
+Raw permutations over $P$ show that within each class the names
+$h_\xi(w_c)$ still agree with Boolean value one. In the extension
+put this common row at $w_c$, using the least member of $c$, and fill
+all other rows with zero. The resulting board $y$ belongs to $M$
+by the ground partition, the given list and short-sequence closure.
+For every $\xi$, $y\oplus a_\xi$ has an all-zero row. Thus
+$y\notin\bigcup_{\xi<\gamma}(a_\xi\oplus U)$.
+\end{proof}
+
+The obstruction can also be applied to the frequency criterion on
+the full cube. Group the coins as $\omega\times T\times\omega$.
+At a single $w_c$ record the countable matrix of all trial rows
+instead of one row. The same argument gives a shift making every
+trial of every member of the proposed well-ordered family miss $U$.
+
+\section{Finding witnesses by inspecting bits}\label{sec:witnesses}
+
+We next give an intrinsic probability calculation on the full board.
+Here a rule of length \(\alpha<\delta=(\kappa^+)^V\) is a list
+\[
+   q_\xi:2^\xi\longrightarrow T,\qquad \xi<\alpha .
+\]
+On input \(x\in K\) its replies are defined recursively by
+\(b_\xi=x(q_\xi(b\restriction\xi))\). Repeated questions are
+allowed. An output is an arbitrary fixed function of the reply
+vector. We call the resulting function of \(x\) an inspection
+function. The rule and output function belong to \(M\). No
+definability or regularity restrictions are imposed on their
+dependence on the earlier replies. A test has output in \(2\).
+
+\begin{theorem}[Witnesses]\label{th:wit}
+Let \(Y=2^\beta\), \(\beta<\delta\), and let \(R\subseteq K\times Y\)
+be arbitrary in \(M\). There is an inspection function \(a:K\to Y\)
+such that for \(\mu\)-almost all \(x\),
+\[
+       (\exists y\in Y)\ R(x,y)\quad\Longleftrightarrow\quad
+                               R(x,a(x)).
+\]
+For countable \(\beta\) the inspection has countable length.
+In particular, every event in \(K\) agrees almost surely with a
+test of countable ordinal length.
+\end{theorem}
+
+\begin{proof}
+Take a support \(D,P\) of \(R\) and a fresh distinguished sample
+\(f\). In the choice ground let
+\(b=\|(\exists y\in Y)\ R(f,y)\|\). Choose a name \(v\) with
+\(\|R(f,v)\|=b\). This is legitimate on the set of lists of
+\(\beta\) Booleans by mixing along an antichain and defaulting
+elsewhere. Every such list gives an element of \(M\) by
+short-sequence closure. One can use the same argument below a
+condition included in the support.
+
+Forget to the diagram \(D\cup\{f\}\). The \(\beta\) bits of \(v\)
+have terms in this diagram and the enlarged raw array.
+Together they mention at most \(\kappa\) raw positions. Move all
+of these outside \(P\) into the original raw array outside \(P\)
+by a permutation of the enlarged array fixing \(P\). The scalar
+\(b\) and the table \(y\mapsto\|R(f,y)\|\) have strong support
+\(D\cup\{f\},P\) by Lemma~\ref{lem:tables}. Hence the moved
+list \(v'\) still satisfies \(\|R(f,v')\|=b\).
+
+Interpret the moved terms with the \(D\)-graphs and the indicated
+original raw bits as fixed data, replacing the symbol for \(f\)
+by the input board. These terms give an inspection function.
+Indeed well-order the subterms with dependencies first, compute
+the ordinary Boolean operations and the \(D\)-evaluations from
+the data already available, and ask a question only at an
+application of the input board. At most \(\kappa\) subterms are
+used and only countably many if \(\beta\) is countable. Their
+well-order can be chosen in the ground. The resulting function
+\(a\) has support consisting of \(D\) and original raw positions.
+In particular \(f\) is still fresh for the failure event of
+this rule. At \(f\) the output is \(v'\), so the failure event
+is avoided with Boolean value one. The frequency formula gives
+the assertion. Take \(R\) to be the graph of an indicator for
+the last conclusion.
+\end{proof}
+
+It matters that the moved constants are original raw bits.
+Forgotten response positions used as constants could themselves
+involve the very field at which the rule is tested.
+
+\begin{proposition}[Reply law]\label{prop:reply}
+For a rule of length \(\alpha<\delta\) the law of the replies
+under \(\mu\) has the following description on \emph{all} sets.
+Draw \(u\) with law \(\tau_\alpha\). At time \(\xi\), if the
+question is new use \(u_\xi\), and otherwise give the earlier
+answer at that address. Apply the given output function at the
+end.
+\end{proposition}
+
+\begin{proof}
+We use the change of schedule theorem of \cite[\S3]{adaptive}.
+We specify the use of this result because matching the probabilities
+of finite reply strings alone would give only a Borel comparison.
+The theorem permits inserting specified requests in a free
+experiment when their arguments and comparisons are available
+in the preceding history. Each new request has the conditional
+fair law, and the schedule can be continued exhaustively. A
+regular completion of the earlier graphs can be inserted at
+any stage. On histories complete for these graphs, supported
+tables restrict naturally under isomorphisms preserving them
+and their declared parameters.
+
+The table assertion here is valid also with \(\kappa\) input
+bits. In the restriction proof in \cite[\S3]{adaptive}, the
+initial raw array has width \(\lambda\). The coefficient is
+first expressed over the history and an extra independent array
+by exchanging two such arrays. To move the extra positions into
+the initial raw array while fixing the arguments, avoid in
+addition the term supports of all the input bits. This excludes
+at most \(\kappa\) positions. The extension of a history
+isomorphism by a regular continuation is unchanged. The
+full-width table assertion used there follows from
+Lemma~\ref{lem:tables} and the local-table proof in \cite{base}
+with at most \(\kappa\) term supports. Equivalently one can
+restrict to small subarrays with \(\kappa\) extra spare positions
+beyond the arguments, then compare the readings at full width.
+
+Support the rule, a test of its reply vector, and a localizing
+Boolean condition by \(D,P\). Use two fresh fields \(f,g\) and
+take a ground list of \(\alpha\) distinct real addresses for \(g\).
+Insert the following requests over the full initial raw array.
+Complete \(D\) before each step. At a new question ask \(f\)
+at the prescribed address. At a repetition ask \(g\) at its
+reserved address for that step and use the earlier \(f\)-answer
+in the transcript. The decision and the query are available by
+the table assertion, including at limit steps. Each step thus
+supplies one fresh bit \(u_\xi\) on the whole space. Finish by
+completing \(D\) once more.
+
+Compare this prefix with an experiment on \(D\) in which the
+\(u_\xi\)'s are additional independent raw positions released
+one at a time between the same regular completions. Match each
+new bit to the indicated raw position, and match each completion
+on the corresponding earlier histories. This gives an
+isomorphism by conditional product laws and metric completion.
+For the single-position releases one may include disjoint
+infinite sets of padding bits in both schedules. Explicitly,
+on the physical side add another fresh field with a disjoint
+ground list of unused addresses for the padding at every step.
+Request its bits in the same bank as the fresh bit, with the
+same prescribed histories. On the raw side release the padding
+with that bit. The schedules can use horizons below \(\lambda\)
+by leaving a regular interval above the periods of \(D\) for
+each completion, including the final one.
+
+The two readings of the test agree by naturality on the completed
+\(D\)-histories. On the raw side the vector of the indicated
+additional positions has the internal marginal law for such
+tests, in the localized frequency sense. Indeed reserve the
+bits of a fresh field at the fixed ground addresses for
+\(\alpha\) in the first response bank and forget that field.
+The resulting positions are raw and can be renamed to the
+indicated ones as in Lemma~\ref{lem:row}. Apply the free law
+to their release times. On the physical side the ordinary
+transcript is exactly the one obtained from \(f\). Testing
+against every localizing condition now identifies the two
+internal probabilities by the localized frequency formula
+of \cite{base}.
+\end{proof}
+\section{Probabilities with real quantifiers}\label{sec:logic}
+
+The witness theorem turns the rule for well-orderable marginals
+into a probability calculation for some events on the whole
+board. Here is a precise class of such events. Use variables
+of sorts \(2^\beta\), \(\beta<\delta\), and a single distinguished
+board \(x\). Allow the following operations on predicates.
+\begin{enumerate}
+\item An atomic test may inspect \(x\) by a rule of a fixed
+length \(<\delta\), using the other variables as parameters at
+every step and in the output function. All these functions can
+be arbitrary sets of the indicated types. The board is accessed
+only by the indicated queries.
+\item Take complements and well-ordered disjunctions.
+\item Quantify over any of the sorts \(2^\beta\).
+\end{enumerate}
+Use well-founded set-sized syntax, for example predicates on
+a finite context of the indicated sorts with disjunctions on a
+common context and quantifiers binding a new last variable.
+In particular this allows arbitrary predicates on real parameters
+and arbitrary well-founded iterations of real quantification.
+
+\begin{theorem}\label{th:logic}
+The probability of the event defined by any such closed test is
+uniformly definable in \(M\) without parameters other than its
+code. Equivalently, the restriction of \(\mu\) to all events
+admitting such a code is definable without parameters.
+\end{theorem}
+
+\begin{proof}
+Consider all total countably additive probabilities on \(K\)
+satisfying the following three conditions.
+\begin{enumerate}
+\item They give the reply law of Proposition~\ref{prop:reply}
+for each inspection rule.
+\item They admit the almost sure witnesses of
+Theorem~\ref{th:wit} for all relations there.
+\item Their null ideals are closed under well-ordered unions.
+\end{enumerate}
+This is a parameter-free specification in \(M\). Use
+\(\delta=h(T)\), the least ordinal not injecting into \(T\), and
+Theorem~\ref{thm:cover} for the probabilities in the first
+condition. The canonical \(\mu\) belongs to this class.
+
+Fix two members \(\rho,\sigma\) of the class. We prove by
+induction that after inspection functions are substituted for
+the free variables, each predicate agrees, almost surely for
+\emph{both} probabilities, with a single inspection test.
+This suffices because they already agree on all such tests.
+
+Inspection functions can be performed in succession, keeping
+the previous records. Countably many of them can also be
+performed in succession since \(\delta\) is regular in \(M\),
+as is seen in \(W\). An atomic test with substituted parameters
+is therefore an inspection test. Complementation is immediate.
+
+For a well-ordered union there is a countable subunion agreeing
+almost surely for both probabilities. For each probability
+use countably many finite subunions approaching the supremum
+of the probabilities of finite subunions. Their union \(U\)
+has this supremum as its probability by continuity from below.
+Each member of the original family has null difference from
+\(U\) in the direction outside \(U\), hence the whole union
+does too by well-ordered null completeness. Combine the two
+countable lists. Choose the corresponding inspection tests by
+countable choice in \(M\) and perform them successively.
+
+Finally, for an existential quantifier use the second condition
+for \(\rho\) and for \(\sigma\), obtaining inspection functions
+\(a_\rho,a_\sigma\). The disjunction of the two instances of
+the matrix at these functions implies the existential statement
+everywhere and agrees with it almost surely for each probability.
+Apply induction to the two instances. This proves the claim.
+
+The probability assigned by any member of the specified class
+is consequently independent of the member on these events.
+The definition by existence of a code is also unambiguous,
+since the class contains \(\mu\).
+\end{proof}
+
+For example, let \(t\mapsto(i_{t,\xi})_{\xi<\beta}\) and
+\(t\mapsto E_t\subseteq 2^\beta\) be arbitrary families indexed
+by \(t\in T\), with \(\beta<\delta\). The event
+\[
+  \{x:(\exists t\in T)\
+          (x(i_{t,\xi}))_{\xi<\beta}\in E_t\}
+\]
+has a direct formula for its probability. Take the maximum,
+over all countable ordinal length inspections with real output
+\(a\), of the probability that the displayed test succeeds at
+\(t=a(x)\). Each probability in this maximum is calculated by
+replaying a single inspection with the well-orderable marginal.
+The maximum is attained by Theorem~\ref{th:wit}. There is no
+disjointness assumption on the indicated subboards.
+
+One can also quantify over the subsets of any fixed ordinal
+\(\theta\). Indeed in \(M\) there is a surjection
+\(\gamma\times2^\kappa\to\mathcal P(\theta)\) for some ordinal
+\(\gamma\). For a supported subset of \(\theta\), the Boolean
+values of membership of all ground ordinals belong to a single
+small algebra by scalar restriction. This algebra has at most
+\(\kappa\) elements, so the subset is the inverse image of
+a subset of \(\kappa\) under a ground function
+\(\theta\to\kappa\). Enumerate all such ground functions by a
+ground well-order. The resulting surjection reduces the
+quantifier to the preceding syntax, with the surjection
+available as part of the code.
+
+\begin{remark}
+The last conclusion of Theorem~\ref{th:wit} is a statement about
+equality modulo a particular null ideal. The test representing
+an arbitrary event is obtained using that probability. It does
+not follow that a second probability with the same reply laws
+uses the same representatives for arbitrary events. The proof
+of Theorem~\ref{th:logic} supplies common representatives by an
+induction on the specified syntax.
+\end{remark}
+\section{Linearly ordered parameters}\label{sec:oriented}
+
+We show that quantification over a linearly ordered set can also
+be reduced to the preceding sorts. A set is \emph{orientable}
+if it carries a relation choosing one direction on each pair of
+distinct elements.
+
+\begin{theorem}\label{th:orientation}
+In \(M\), for any nonempty set \(Y\) the following are equivalent.
+\begin{enumerate}
+\item \(Y\) is a surjective image of an orientable set.
+\item \(Y\) is a surjective image of a linearly ordered set.
+\item \(Y\) is a surjective image of \(\gamma\times 2^\kappa\)
+for some ordinal \(\gamma\).
+\item \(Y\) is a partial surjective image of the power set of
+an ordinal.
+\end{enumerate}
+\end{theorem}
+
+The nontrivial implication is from the first assertion to the
+third. It suffices to prove it for an orientable \(Y\) itself.
+The idea is to replace the supporting graphs of each member of
+\(Y\) by the bits of one small history. We need to do so with
+respect to the entire supporting subgroup. An exchange with
+one independent copy alone would give a weaker assertion.
+
+\subsection*{Prescribing a fresh copy while transporting a support}
+Use the notation of the construction in \cite{base}. Write
+\(\Gamma\) for the symmetry group and \(\Gamma_{D,P}\) for the
+subgroup fixing the indicated graphs and raw parameters. Let
+\(A\) be the original array of raw positions. If \(J\supseteq D\)
+is a small closed diagram and \(S\supseteq P\) contains its
+parameters with \(\kappa\) spare positions, write \(H=F_J(S)\)
+for the small history. To fix \(H\) pointwise means to fix
+each of its Boolean values.
+
+We recall the exchange of continuations from
+\cite[\S\S2--3]{ordered}. Finish the \(J\)-graphs on the reals
+of \(H\), and in the subsequent experiment treat all physical
+positions of \(H\) as raw. Each remaining graph supplies only
+arguments or classes not already served on the reals of \(H\).
+A second copy of the remaining \(J\setminus D\) can be added
+over the common remaining \(D\), with the same old data in
+\(H\). The new tags are auxiliary and may avoid any specified
+small diagram. Their original memories can be enlarged to include
+\(J\) and the earlier added tags, using the exact supply. If
+\(\sigma\) exchanges the two copies, then \(\sigma\in\Gamma_{D,P}\)
+fixes \(H\) pointwise and \(\sigma^2\) fixes \(J,S\). For any name
+\(u\) supported by \(J,S\) and any relation \(R\) supported by
+\(D,P\),
+\begin{equation}\label{eq:comparison}
+                   \|u\,R\,\sigma u\|\in H .
+\end{equation}
+In this statement one can include an extra fresh sample in \(J\),
+as in the cited lemma. The extra sample is harmless here. The
+comparison assertion uses independence of the two continuations
+on disjoint supplies of further raw bits over the common history.
+
+\begin{lemma}\label{lem:transport}
+Given \(\pi\in\Gamma_{D,P}\) fixing \(H\) pointwise, one can
+choose the copy in this exchange and
+\(\pi'\in\Gamma_{D,P}\) such that
+\[
+   \pi'\restriction(J,S)=\pi\restriction(J,S),\qquad
+             \pi'\text{ fixes }\sigma(J,S).
+\]
+The first identity refers to the images of the full graph names
+and the individual raw bits.
+\end{lemma}
+
+\begin{proof}
+Enclose \(J,S\) in a small closed diagram \(Q\) and a small set
+\(S_1\) of raw positions so that
+\begin{enumerate}
+\item the images under \(\pi,\pi^{-1}\) of the \(Q\)-graphs
+and \(S_1\)-bits are supported by \(Q,S_1\),
+\item the history \(H_1\) generated by \(Q,S_1\) is invariant
+under \(\pi,\pi^{-1}\),
+\item the individual spare-position bounds of the
+small-experiment extension lemma of \cite{base} hold.
+\end{enumerate}
+For the first requirement use the defining support property of
+\(\Gamma\) in both directions. For the second close under terms
+for images and inverse images of all Booleans at each stage.
+Include the memories, declared parameters and deletion lists and
+add \(\kappa\) new positions after each stage. Iterate for
+\(\omega_1\) stages as in Lemma~\ref{lem:tables}. In particular
+every individual memory has later spare positions. We make no
+claim that a common spare set remains beyond the union of all
+the declared parameters.
+
+We first replace the action of \(\pi\) outside this history.
+On \(C=F_Q(A)\) we shall have an automorphism \(\zeta\) acting
+by \(\pi\) on \(H_1\), fixing all original raw bits outside
+\(S_1\), and acting by \(\pi\) on the supported tables over
+\(Q,S_1\). The last assertion concerns their readings on \(C\).
+
+For a real-argument predicate \(R\) with support \(Q,S_1\) and
+a stream \(w\) on distinct original raw positions outside \(S_1\),
+we have
+\begin{equation}\label{eq:stream}
+   m(\|R(w)\|)=\mathbb E_m\,\tau_\omega(\{t:R(t)\}).
+\end{equation}
+Here \(m\) is the ground Boolean probability. This follows from
+the frequency identity by reading a fresh sample at a fixed
+countable list of ground addresses, then forgetting it and
+permuting its slots to \(w\) as in Lemma~\ref{lem:row}.
+The reading belongs to \(C\) by strong support and locality.
+Conversely every Boolean of \(C\) has this form by writing a
+term and placing its countably many positions outside \(S_1\)
+in the stream, padding if necessary.
+
+Set
+\[
+                  \zeta\|R(w)\|=\|(\pi R)(w)\|.
+\]
+The right side uses the unchanged \(w\). Both \(\pi\) and
+\(\pi^{-1}\) preserve the family of predicates with support
+\(Q,S_1\) by the first requirement. They preserve the marginal
+name by equivariance. Equation~\eqref{eq:stream} therefore gives
+equality of probabilities. To compare two descriptions take a
+single stream containing the positions of both, using the two
+ground projections, and apply the same calculation to the
+symmetric difference. This proves well-definedness. The same
+description preserves Boolean operations, and the inverse is
+given by \(\pi^{-1}\). Hence this is a probability automorphism.
+Constant predicates give the action on \(H_1\) and coordinate
+predicates give the identity on the extra raw positions.
+For any real argument in \(C\), write all its bits as predicates
+on a common stream. Composition with a supported table then
+proves that \(\zeta\) carries the full reading of that table to
+the reading of its \(\pi\)-image.
+
+Reclassify \(H_1\) as raw as in the small-experiment extension
+lemma of \cite{base}. On this presentation the raw action of
+\(\zeta\) is the automorphism of the small product \(H_1\) and
+the identity elsewhere. Images and inverse images of the
+remaining \(Q\)-graphs are supported tables on this base.
+Indeed fixing the bits of \(H_1\) and the remaining graphs
+fixes the original graphs by reconstruction, and hence the
+indicated tables by strong support. Restricting a graph to its
+remaining domain also uses only these data. Thus extension by
+matching applies. It carries the original \(Q\)-graphs to their
+prescribed full images, because the tables on \(C\) have unique
+lifts after the other tags are included. In particular every
+such extension fixes the \(D\)-graphs and \(H\) pointwise in the
+indicated senses.
+
+Choose the second copy for \eqref{eq:comparison} with all its
+new tags outside \(Q\). In the reclassification at \(H_1\) these
+tags survive intact. We can prescribe their pairing to themselves
+in extending \(\zeta\). Here are the details. The declaration of
+a copied tag is the transported original declaration with the
+requests already served on the reals of \(H\) deleted. Its
+reconstructed earlier graphs are the \(\sigma\)-images of the
+original earlier graphs. Its extra old answers are recorded in
+\(H\). An extension fixing \(H\), the \(D\)-graphs and the
+preceding copied tags fixes these reconstructed graphs. Thus
+it fixes the declaration. For the comparison table, conjugate
+by \(\sigma\) to obtain an automorphism preserving the original
+memory graphs and their parameters, and apply the invariance
+of that table. The exclusion of old classes is preserved since
+the reals of \(H\) and their old answers are fixed.
+
+In the matching construction, enlarge the copied memories over
+\(Q\) and the earlier copied tags by forgetting the additional
+graphs. The preceding verification identifies the two readings
+of the transported type on this memory: extend the matching
+already prescribed at earlier tags by any matching of its
+continuations, apply the verification, and restrict back to
+the memory. Hence the next pair may be prescribed identically.
+At limits the small-diagram part of the matching lemma applies
+to the entire family of prescribed pairs. Exact supply on
+memories containing \(Q\) holds after the reclassification.
+Complete the matching, pairing distinguished samples outside
+the enlarged small bases identically. As in the reconstruction
+argument of \cite{base}, the resulting map is in \(\Gamma\).
+It is the required \(\pi'\), since the copied full graphs are
+reconstructed from the fixed \(H\), the common graphs and the
+fixed copied tags.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{th:orientation}]
+Suppose first that \(Y\) itself has an orientation \(R\), taken
+irreflexive. Choose a support \(D,P\) of \(Y,R\). As usual,
+work below a condition on which the hypotheses hold and include
+its support. For any member name \(u\) put \(e=\|u\in Y\|\).
+Choose \(J,S,H\) as above supporting \(u\) and containing \(e\)
+in \(H\). The claim is that for every \(\pi\in\Gamma_{D,P}\)
+fixing \(H\) pointwise,
+\begin{equation}\label{eq:shrink}
+                        e\leq \|u=\pi u\|.
+\end{equation}
+
+Use Lemma~\ref{lem:transport} to choose \(\sigma,\pi'\).
+By \eqref{eq:comparison} the Boolean
+\(b=e\wedge\|u\,R\,\sigma u\|\) belongs to \(H\).
+Thus
+\[
+  b=\sigma b=e\wedge\|\sigma u\,R\,u\|,
+\]
+since \(\sigma^2\) fixes \(u\). The two directions are disjoint,
+so on \(e\) we have \(u=\sigma u\). Now \(\pi'\) fixes
+\(\sigma u\) by its support and carries \(u\) to \(\pi u\).
+It fixes \(e\) as well, proving \eqref{eq:shrink}.
+
+Encode the bits of a ground enumeration of all Booleans in
+\(H\) by a name \(h\) in \(2^\kappa\), padding if necessary.
+For every \(\pi\in\Gamma_{D,P}\), the following local form holds:
+\[
+               e\wedge\|\pi h=h\|\leq\|\pi u=u\|.
+\]
+Indeed, if a positive piece of the difference existed, either
+\(\pi\) would act trivially on the Boolean algebra below it,
+which fixes all names there, or there would be a nonzero
+subpiece \(c\) disjoint from \(\pi^{-1}c\). For the latter
+alternative one can take \(c=a\setminus\pi^{-1}a\) for a
+nonfixed subpiece \(a\), using preservation of probability.
+Exchange \(c,\pi^{-1}c\) by \(\pi^{-1},\pi\), respectively,
+and fix the complement. This map belongs to \(\Gamma_{D,P}\):
+its graph images in each direction are mixtures of the original
+images with the supports of the pieces added. It fixes \(h\)
+globally, hence every Boolean of \(H\). On the target piece
+\(c\) it acts on names as \(\pi\), contradicting
+\eqref{eq:shrink}.
+
+Enumerate in the ground the possible member names in the domain
+of the name for \(Y\) by \(u_\xi\), \(\xi<\gamma\), and choose
+the corresponding \(h_\xi\). Use the pairs
+\[
+                  ((\xi,\pi h_\xi),\pi u_\xi),
+              \qquad \pi\in\Gamma_{D,P},
+\]
+with Boolean coefficient \(\|\pi u_\xi\in Y\|\). This relation
+has support \(D,P\), and its members have hereditarily symmetric
+names. By the local form applied to the relative automorphism
+of any two presentations at the same index it is a partial
+function. The identity presentations cover \(Y\). Fill in the
+unused arguments with one element of \(Y\). Composing with
+a given surjection proves the first-to-third implication.
+
+The product \(\gamma\times 2^\kappa\) is linearly ordered
+lexicographically and embeds in the power set of an ordinal
+by using a separate marker for the first coordinate. A subset
+of a power set of an ordinal is linearly ordered by the least
+differing position. A linear order orients pairs. This proves
+all the equivalences.
+\end{proof}
+
+\begin{corollary}
+In Theorem~\ref{th:logic}, one can also allow quantification
+over arbitrary orientable sets and their surjective images,
+with the corresponding sets available as parameter sorts.
+\end{corollary}
+\begin{proof}
+Use the surjections of Theorem~\ref{th:orientation} to replace
+such variables by ordinal indices and elements of \(2^\kappa\).
+For a single quantifier apply the theorem directly. To avoid any
+simultaneous choice of surjections for a large syntax tree,
+one can instead carry out the common-test induction allowing
+as substitutions all functions of an inspection record with
+values in the relevant sort. At an existential step over \(Y\),
+fix one surjection \(\gamma\times 2^\kappa\to Y\) at that step.
+For each fixed ordinal index the two witness inspections for
+\(2^\kappa\) suffice. The disjunction over the indices reduces
+to a countable subunion for the two probabilities, exactly as
+in Theorem~\ref{th:logic}. Empty sorts require no witnesses.
+\end{proof}
+\subsection*{An explicit failure of choice}
+
+Write \(\delta=\kappa^+\), so \(\delta=\omega_2\) for the
+construction over \(L\). We give a well-ordered family of partitions
+of the reals, each individually classifiable by reals, for which
+one cannot choose classifiers simultaneously.
+
+\begin{lemma}\label{lem:fewvalues}
+For any ordinal-indexed list \((c_i:T\to T)_{i<\gamma}\) in \(M\),
+at most \(\kappa\) distinct functions occur modulo equality
+\(\tau_\omega\)-almost everywhere.
+\end{lemma}
+\begin{proof}
+Support the list by \(D,P\), and take a stream \(r\) of distinct
+original raw positions outside \(P\). All the real names \(c_i(r)\)
+belong to one algebra \(F_D(S)\), where \(S\) consists of \(P\),
+the positions of \(r\), and \(\kappa\) spare positions. Indeed the
+individual bit predicates have the common support by evaluation at
+ground ordinals, so strong support and restriction of tables apply.
+There are only \(\kappa\) sequences of Booleans in this small algebra.
+In the ground partition the indices by equality of these names
+with Boolean value one.
+
+For two indices in the same part, the predicate \(c_i(t)=c_j(t)\)
+holds at \(r\) with Boolean value one. It therefore holds with
+Boolean value one at every fresh original raw stream by permutation.
+Applying the frequency calculation to a fresh list of such streams
+gives \(\tau_\omega\{t:c_i(t)=c_j(t)\}=1\). This holds simultaneously
+for all pairs in each ground part and proves the lemma. A condition
+on which the given list is defined can be included in \(D,P\), using
+constant functions elsewhere.
+\end{proof}
+
+\begin{theorem}\label{th:choicefailure}
+In \(M\) there is a family \((X_\alpha)_{\alpha<\delta}\) of
+nonempty sets of functions \(T\to T\) with no choice function
+even on an unbounded set of indices. The family can be taken
+parameter-free definable in the construction over \(L\).
+\end{theorem}
+\begin{proof}
+In the ground take distinct \(A_\alpha\subseteq\kappa\) for
+\(\alpha<\delta\) and a linearly independent list
+\((b_{\xi n})_{\xi<\kappa,n<\omega}\) in \((T,\oplus)\) over \(\mathbb F_2\).
+For example, enumerate the ground reals and use the characteristic
+functions of their branches through \(2^{<\omega}\), identifying
+the nodes with natural numbers. In a finite list each branch has
+a node belonging to it alone. Put
+\[
+\begin{aligned}
+  H_\alpha&=\operatorname{span}_{\mathbb F_2}
+                \{b_{\xi n}:\xi\in A_\alpha,\ n<\omega\},\\
+  X_\alpha&=\{c:T\to T:(\forall x,y\in T)\
+        [\,c(x)=c(y)\ \longleftrightarrow\ x\oplus y\in H_\alpha\,]\}.
+\end{aligned}
+\]
+The spans are distinct since they have the prescribed intersections
+with the independent list. In the construction over \(L\) use the
+constructible well-order for both ground lists. The definitions
+of \(T\) and \(X_\alpha\) use all the reals and functions in \(M\).
+
+Each \(X_\alpha\) is nonempty by the continuum partition principle
+applied to the partition into cosets. If \(c\in X_\alpha\) and
+\(d\in X_\beta\) for different indices, take
+\(\xi\in A_\alpha\mathbin{\triangle}A_\beta\). For distinct
+\(n,m\), exactly one of \(H_\alpha,H_\beta\) contains the
+translation \(b_{\xi n}\oplus b_{\xi m}\). Consequently the
+translates of \(B=\{x:c(x)=d(x)\}\) by the \(b_{\xi n}\)'s
+are pairwise disjoint. Indeed, agreement at two points differing
+by this translation would force the two classifiers to give the
+same verdict about equality at those inputs. Thus
+\[
+                       \tau_\omega\{x:c(x)=d(x)\}=0.
+\]
+A partial choice on an unbounded set of indices would give a
+well-ordered list of \(\delta\) pairwise inequivalent functions,
+contrary to Lemma~\ref{lem:fewvalues}. Here \(\delta\) remains
+regular since it is regular in \(W\).
+\end{proof}
+
+A graph is a subset of \(T^2\), which is canonically bijective with
+\(T\). Thus the witness can be taken to consist of nonempty subsets
+of \(\mathcal P(T)\). The bound is sharp since \(M\) satisfies
+\(\mathsf{DC}_{<\delta}\).
+
+\begin{proposition}\label{prop:smallchoice}
+In \(M\), for any fixed \(Y\) as in
+Theorem~\ref{th:orientation}, every ordinal-indexed family of
+nonempty subsets of \(Y\) has a choice function. In particular
+this holds for any ordinal-indexed family of nonempty sets of reals.
+\end{proposition}
+\begin{proof}
+It suffices first to take \(Y=2^\kappa\). Fix a support \(D,P\)
+for the family and a set \(S\) of \(\kappa\) original raw positions
+outside \(P\). Enumerate in the ground all \(\kappa\)-lists of
+bit terms over \(D,P\cup S\). Their values give one well-ordered
+list in \(M\) with that support.
+
+At each fixed ordinal index use the forcing maximum principle
+in the ground to take a witness whose Boolean value of membership
+is one. This is a \(\kappa\)-list of Booleans, obtained by mixing
+on a maximal antichain. The data can be made total by defaulting
+to the singleton of the zero vector outside the original condition,
+included in the support before choosing \(S\). In the presentation
+retaining \(D\), the terms of the witness together use at most
+\(\kappa\) raw positions outside \(P\). Move them into \(S\) by
+a permutation fixing \(P\). The membership predicate at this
+index has strong support \(D,P\) by Lemma~\ref{lem:tables}.
+Consequently the moved witness still has membership value one.
+The list therefore meets the member at every index. Take the
+first successful entry at each index.
+
+Finally fix a surjection \(\gamma\times 2^\kappa\to Y\).
+For each member of the family take the least first coordinate
+for which the inverse image has a nonempty section and apply
+the preceding argument to those sections. This makes all the
+choices simultaneously.
+\end{proof}
+\begin{theorem}\label{th:ordinalunions}
+Suppose in \(M\) that \((Y_i)_{i<\eta}\) is a nonempty
+ordinal-indexed family and each \(Y_i\) separately is a nonempty
+surjective image of a linearly ordered set. Then \(\bigcup_i Y_i\)
+is also a surjective image of a linearly ordered set, and the
+family admits a choice function. In particular the conclusion
+holds if each \(Y_i\) separately admits a choice function on its
+pairs.
+\end{theorem}
+
+\begin{proof}
+Use a support \(D,P\) for the family. Work below the supporting
+condition, using singleton defaults elsewhere. We shall prove
+\eqref{eq:shrink} for an arbitrary possible member \(u\) of a
+fixed \(Y_i\), with \(e=\|u\in Y_i\|\) and a suitable history
+\(H\) depending on the member. This suffices. Indeed the ground
+enumeration and local orbit argument of
+Theorem~\ref{th:orientation} can then be carried out on the
+pairs of ground indices and possible member names, using this
+same \(D,P\) throughout. The resulting partial surjection
+covers the union. Proposition~\ref{prop:smallchoice} then gives
+a choice function.
+
+Let \(J_1\supseteq D\) be a small closed diagram supporting
+\(u\), with its raw parameters understood. By
+Theorem~\ref{th:orientation} choose a name for a surjection
+\[
+                    g:\gamma\times2^\kappa\longrightarrow Y_i .
+\]
+One may use a single ground ordinal bound \(\gamma\) by mixing
+on an antichain and padding shorter enumerations. Move the
+support of \(g\) by a group element fixing \(D,P\) so the moved
+diagram \(J_2\) meets \(J_1\) only on \(D\). To do this, use
+the matching lemma over \(D\), taking an unused auxiliary tag
+for each additional tag, with its declaration transported on
+the previously matched memory. This fixes the
+family and preserves surjectivity. We write \(g\) for the moved
+map. The two diagrams are closed and have no dependencies on
+each other outside \(D\). Their raw parameters may overlap.
+
+Put \(J=J_1\cup J_2\). Choose a small set \(S\) of original raw
+positions containing all parameters in these supports and with
+\(\kappa\) spare positions. We may arrange that \(e\) belongs
+to \(H=F_J(S)\) by scalar restriction. There exist an
+ordinal name \(a<\gamma\) and a vector name \(z\in 2^\kappa\),
+both over \(H\), such that
+\[
+                          e\le\|u=g(a,z)\|.
+\]
+Indeed, first take any such pair by mixing, with arbitrary defaults
+off \(e\). The ordinal name uses only countably many Boolean values
+by the ccc. After forgetting to \(J\), move the at most \(\kappa\)
+additional raw positions of both names into the spare positions
+of \(S\), fixing the actual supporting parameters. For each
+ground ordinal the predicate \(u=g(a,z)\) as a function of \(z\)
+has strong support by Lemma~\ref{lem:tables}. Thus this relocation
+preserves the asserted equality on \(e\).
+
+Now let \(\pi\in\Gamma_{D,P}\) fix \(H\) pointwise and use the
+exchange \(\sigma\) and the map \(\pi'\) of
+Lemma~\ref{lem:transport} for \(J,S\). The exchange of the two
+remaining branches of \(J\setminus D\) can also be made on
+\(J_1\setminus D\) alone, keeping both versions of
+\(J_2\setminus D\) fixed. To verify this, use the abstract free
+presentation in the exchange construction before enlarging the
+memories to realize the copied tags. With \(H\) reclassified as
+raw, each remaining declaration on the first side uses only
+\(H\), the common \(D\)-graphs and its predecessors on that side,
+and likewise on the second. Hence the indicated partial exchange
+is a symmetry of this diagram. Memory enlargement preserves the
+law on its terms. Extension by matching over the entire realized
+diagram and reconstruction give an element of \(\Gamma_{D,P}\)
+fixing \(H\) and the original \(J_2\)-graphs, with the same action
+on the original \(J_1\)-graphs and \(S\) as \(\sigma\).
+
+The partial exchange fixes \(g,a,z,e\) and acts on \(u\) as
+\(\sigma\) does. Hence \(e\le\|u=\sigma u\|\). Applying \(\pi'\)
+as in Theorem~\ref{th:orientation} gives
+\(e\le\|u=\pi u\|\), proving the required assertion.
+\end{proof}
+
+Thus in Theorem~\ref{th:choicefailure} one cannot even specify,
+on an unbounded set of indices, nonempty subfamilies of the
+\(X_\alpha\)'s each of which separately is linearly orderable.
+
+\begin{corollary}\label{cor:union}
+In \(M\) a union of surjective images of linear orders is again
+such an image if its index set is a surjective image of a linear order.
+\end{corollary}
+\begin{proof}
+It suffices to consider nonempty sets indexed by
+\(\gamma\times 2^\kappa\). Repeat the proof of
+Theorem~\ref{th:ordinalunions} with one extra step for a member
+of \(Y_{i,t}\), where \(i\) is a ground ordinal and \(t\) a name
+in \(2^\kappa\). Before making the two supports disjoint, move
+\(t\) by an element of \(\Gamma_{D,P}\) to a name in the
+\(D\)-graphs and a small set of original raw positions. Indeed,
+after forgetting to \(D\), a raw permutation over \(P\) can do
+this on the list of its \(\kappa\) Boolean values. The proof of
+Lemma~\ref{lem:tables} supplies a group element agreeing on this
+whole list. Move the member name along with \(t\). Its orbit
+under \(\Gamma_{D,P}\) is unchanged.
+
+Now the support of \(Y_{i,t}\) uses only \(D\) and the original
+raw positions just specified, in addition to \(P\). Fix those
+positions when moving the support of the surjection away from
+the member support. Include them in \(S\) for the small history.
+The exchange still works over \(D\), since it fixes \(H\)
+pointwise. The orbit construction uses \(\Gamma_{D,P}\) as
+before, retaining the same coefficient of membership in the
+respective fiber and transporting its index with the member.
+All members are covered by ranging over ground names for the
+indices and elements, which form a set. Empty summands can be
+discarded since a nonempty subset of a surjective image is itself
+a surjective image. The empty union is immediate.
+\end{proof}
+\section{Simultaneous descriptions on all real arguments}\label{sec:desc}
+
+The following strengthens the last assertion of
+Theorem~\ref{th:wit} when the output is itself a board.
+We use the syntax of Section~\ref{sec:logic}.
+
+\begin{theorem}\label{th:uniform}
+In \(M\), let \(\iota=\omega\) or \(\kappa\). For any relation
+\(R\subseteq K\times 2^\iota\) there is a formula
+\(\varphi(x,t)\) of that syntax such that
+\[
+       \mu\{x:(\forall t\in 2^\iota)\
+                 [R(x,t)\longleftrightarrow\varphi(x,t)]\}=1.
+\]
+Only quantifiers over \(2^\iota\) and inspections of one bit at a
+time are needed. In particular, for every \(F:K\to K\) there is a
+single description of \(F(x)(t)\) using only real quantifiers,
+simultaneously correct for every real \(t\) on one conull set
+of \(x\)'s.
+\end{theorem}
+
+A separate answer for each \(t\) would leave an uncontrolled
+union of exceptional sets. We obtain the simultaneous statement
+by a description of invariant tables in the choice ground.
+
+\subsection*{A language for one fixed diagram}
+Work in the ground in a free experiment \(B=F_J(A)\) of full
+width with \(J\) small. Here \(A\) can include the extra raw
+positions of a forgotten presentation. Fix a small set \(P\)
+of raw parameters including those of \(J\) and \(\kappa\) more
+positions. We may enlarge the original support this way. Write
+\(G\) for the group of all probability automorphisms fixing
+the \(J\)-graphs and these parameters.
+
+Use variables ranging over \(2^\iota\), so a name for a variable
+is a vector in \(B^\iota\). The language has the following
+operations.
+\begin{enumerate}
+\item Read individual bits of the variables and the raw parameters
+in \(P\). At a real argument given by countably many selected
+bits of the variables, read any bit or test definedness of
+a graph in \(J\). Constant bits are allowed.
+\item Take complements and disjunctions indexed by ground ordinals,
+and quantify over another \(2^\iota\) variable.
+\end{enumerate}
+We use well-founded set-sized formulas in finite contexts.
+For a context of \(n\) variables let \(\mathcal C_n\) consist
+of their truth tables, regarded as elements of
+\(B^{(B^\iota)^n}\). This is a complete Boolean subalgebra with
+the pointwise operations. Indeed it is a set by definability of
+evaluation of formula codes. For any set of tables we can take
+a ground list of codes, using least ranks and choice, and form
+a single disjunction. Write \(c(u)\) for the value at a tuple of
+names \(u\). Existential projection takes \(c\in\mathcal C_{n+1}\)
+to the table
+\[
+                 (\exists c)(u)=\bigvee_{v\in B^\iota}c(u,v)
+                        \in B .
+\]
+This join is attained by one \(v\), by mixing on a maximal
+antichain. Formula readings are local under Boolean equality
+and are equivariant under \(G\).
+
+\begin{theorem}[Invariant tables]\label{th:inv}
+Every \(G\)-invariant predicate table of \(n\) such variables
+respecting Boolean equality belongs to \(\mathcal C_n\).
+\end{theorem}
+
+We first explain the comparison of two tuples. For a Boolean
+piece \(e\) let
+\[
+                 L(u,e)(c)=m(e\wedge c(u))
+                      \qquad(c\in\mathcal C_n),
+\]
+where \(m\) is the ground probability of \(B\). Its null elements
+have a largest member, since evaluation preserves arbitrary joins.
+Write \(s(u,e)\) for the complement of this member. The measure on
+the algebra below \(s(u,e)\) is strictly positive. These assertions
+apply also to restrictions by arbitrary pieces of \(B\).
+
+We shall use fresh uniform real variables independent of all
+the readings at any fixed finite list of tuples and pieces.
+Indeed put the tuples and pieces in \(F_J(S)\) for a small
+raw \(S\supseteq P\), with \(|S\setminus P|\le\iota\), by
+term generation. Every formula reading at these tuples belongs
+to this same algebra. To see this, move the countably many
+positions outside \(S\) in a term for that Boolean to a disjoint
+set by a raw permutation over \(S\). The reading is fixed, so
+relative independence puts it in \(F_J(S)\). Here we need
+\(\kappa\) spares beyond the parameters of \(J\) for the
+intersection of the two raw sets, and these are already in \(P\).
+We do not need any spares beyond \(P\) for this argument.
+A stream released after completing \(F_J(S)\) gives the required
+independent uniform variable.
+
+In particular, if a finite measure \(\ell\le L(u,e)\) on
+\(\mathcal C_n\) is prescribed, one can decrease \(e\) to \(b\)
+so that \(L(u,b)=\ell\). Pull the density
+\(d\ell/dL(u,e)\) back under evaluation on \(e\), and keep the
+part where a fresh uniform variable is below that density.
+This argument takes place in the ground with choice. It is
+ordinary integration on a probability algebra, equivalently on
+the Stone space with the measure on the sigma algebra generated
+by its clopen sets.
+
+\begin{lemma}[Extending a comparison]\label{lem:extendcomparison}
+Suppose \(L(u,e)=L(u',e')\). For any further vector name
+\(v\in B^\iota\) there is a vector name \(v'\in B^\iota\)
+with
+\[
+              L((u,v),e)=L((u',v'),e').
+\]
+\end{lemma}
+\begin{proof}
+Suppose first the common mass is positive. Write
+\(\alpha=L((u,v),e)\) and \(s=s((u,v),e)\).
+Since \((\exists s)(u)\) holds on \(e\), the same assertion
+holds at \(u'\) on \(e'\). Choose \(w\) with \(s(u',w)\)
+true on \(e'\). Then \(\beta=L((u',w),e')\) vanishes
+on the complement of \(s\), hence is absolutely continuous
+with respect to \(\alpha\). Take the minimum of the two
+densities with respect to \(\alpha+\beta\). This gives a
+common nonzero submeasure. By thinning we can realize it on
+two pieces \(b\le e\) and \(b'\le e'\), keeping \(v,w\).
+
+Take a maximal family of such matches, disjoint on each
+side, allowing the witness \(w\) to vary. The family is
+countable. The old tuples have the same law on the two
+remainders by subtraction. Positive mass there would give
+another match by the same argument. Thus we can mix the
+witnesses along the pieces of \(e'\) to obtain \(v'\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:inv}]
+Let \(Q\) be an invariant predicate table. Consider the joins in
+\(\mathcal C_n\)
+\[
+       s_+=\bigvee_u s(u,Q(u)),\qquad
+       s_-=\bigvee_u s(u,\neg Q(u)).
+\]
+If these are disjoint, \(s_+\) represents \(Q\), since \(s_+(u)\)
+contains \(Q(u)\) and \(s_-(u)\) contains its complement for
+every \(u\).
+
+Otherwise choose \(u,u'\) for which the corresponding two supports
+overlap. The measures \(L(u,Q(u))\) and \(L(u',\neg Q(u'))\)
+have a common nonzero submeasure, obtained on the overlap
+by taking the minimum of their densities with respect to their sum.
+We can require the two pieces to be disjoint in \(B\) by first
+intersecting them with opposite values of a common independent
+fair bit, which halves both measures. Thin them to get disjoint
+\(e_*\le Q(u)\), \(e'_*\le\neg Q(u')\) with identical positive
+laws.
+
+\smallskip
+\noindent\emph{Alternating extensions.}
+Start with these tuples and pieces. At stage \(l\) choose a
+small \(S_l\supseteq P\) so that \(H_l=F_J(S_l)\) contains
+the current pieces and all bits of both tuples. Take these
+sets increasing, with \(|S_l\setminus P|=\iota\) and infinitely
+many new positions at each step. This is possible since each
+bit has a countable term. As next vector take the raw bits at
+the positions of \(S_l\setminus P\), in a fixed enumeration.
+At even stages prescribe it on the first side, at odd stages
+on the second. Apply
+Lemma~\ref{lem:extendcomparison} to extend the other tuple.
+On the two original pieces the laws agree for every formula
+on any finite stage of the tuples.
+
+Put \(H_*=\overline{\bigcup_l H_l}\), using the probability metric.
+There is a probability isomorphism
+\[
+                H_*\restriction e_*\ \longrightarrow\
+                H_*\restriction e'_*
+\]
+carrying each formula reading on a finite tuple on the first
+side to its counterpart on the second, restricted to the pieces.
+Indeed all these readings lie in bounded stages, as shown above.
+Agreement of the laws gives an isometry of their Boolean algebras,
+since any two formulas can be read in a common finite context.
+
+For density, every Boolean of \(H_l\) is the reading of a formula
+on the vector of raw bits just enumerated at stage \(l\).
+Prove this by induction on a term. Its raw bits are among the
+parameters or the vector bits. For a graph application introduce
+a quantified vector, require its first \(\omega\) bits to agree
+with the earlier formulas for the argument bits, and apply the
+atomic graph test to those bits. Thus all of \(H_l\) is obtained
+on the prescribed side. Alternation gives density on both sides,
+even for \(\iota=\omega\). Extend the isometry by completion.
+Exchange the two pieces by this map and its inverse and fix their
+complement, obtaining an automorphism \(\zeta\) of \(H_*\).
+
+It fixes the parameters in \(P\) by the atomic tests. It carries
+the union of the named real sets \(T_{H_l}\) onto itself and
+preserves all the \(J\)-graphs there. Indeed on \(e_*\), take
+any real name at a bounded stage. All its bits can be read as
+formulas on a single later vector prescribed on the first side.
+The corresponding readings on the second side lie in a single
+bounded stage containing the matching vector. Graph applications
+to the real are carried along by exactly the formula construction
+above. The same reasoning works on \(e'_*\) with the sides
+reversed. On the complement the map is the identity.
+
+\smallskip
+\noindent\emph{The countable limit.}
+It remains to extend this automorphism to the free experiment.
+It would be incorrect to assume that \(H_*\) already contains
+the graph readings at all of its real names. Use the free law
+to release the positions of \(S_l\) in stages. Choose a regular
+cardinal \(\theta\) larger than the periods of \(J\) with
+\(\theta\omega<\lambda\). Release \(S_0\) at time one and
+\(S_{l+1}\setminus S_l\) at time \(\theta(l+1)+1\), and release
+all remaining raw positions at \(\theta\omega+1\). The history
+through \(\theta(l+1)\) is \(H_l\) by completion on that
+interval. Through \(h=\theta\omega\) the physical history is
+exactly \(H_*\).
+
+At \(h\) the requests already served are exactly those coming
+from \(\bigcup_l T_{H_l}\), with equality of arguments for
+binary queries and equality of classes for label queries.
+Every prelimit request occurred by a bounded stage, and every
+argument at a bounded stage was served there if eligible.
+Thus \(\zeta\) preserves the old requests and their answers.
+Release the remaining raw bits by the identity on their slots.
+Continue along the regular services, as in the extension of
+presentations in \cite{base}. At a service the lower memory
+graphs are complete on its history by cofinality and have been
+transported. The original comparison tables on this completed
+memory are natural under the induced isomorphism preserving the
+parameters. Hence the domains and comparisons, including those
+with old representatives, correspond. Match the new independent
+answers by that correspondence. At limits use metric completion.
+This extends \(\zeta\) to a member of \(G\) which we again call
+\(\zeta\). The use of a single fixed diagram \(J\) on both sides
+is essential to this argument.
+
+Finally \(\zeta e_*=e'_*\) and \(\zeta u=u'\) on \(e'_*\).
+Invariance and locality of \(Q\) give \(e'_*\le Q(u')\),
+contradicting \(e'_*\le\neg Q(u')\). This proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:uniform}]
+Give \(R\) a support \(D,P\) and take a fresh sample \(f\).
+The table \(t\mapsto\|R(f,t)\|\) has strong support
+\(J=D\cup\{f\},P\) by Lemma~\ref{lem:tables}. Forget to \(J\)
+and enlarge \(P\) by \(\kappa\) fresh original raw positions.
+Apply Theorem~\ref{th:inv}. The resulting ground formula
+uses the \(D\)-graphs and \(P\) as parameters. Replace every
+application of \(f\) by an inspection of the variable board \(x\).
+Such an application asks one question, while the other
+graph tests are predicates of the parameters alone. This gives
+precisely a formula of Section~\ref{sec:logic}. All the vectors
+of \(\iota\) Booleans used for its quantifiers are interpreted
+in \(M\) by closure under short sequences. The table identity
+therefore gives
+\[
+           \|(\forall t\in 2^\iota)\
+                  [R(f,t)\longleftrightarrow\varphi(f,t)]\|=1 .
+\]
+The formula with the variable board has support \(D,P\), so \(f\)
+is fresh for the failure event. The frequency calculation proves
+the result. For a board-valued function use the relation testing
+an output bit at a real address, with \(\iota=\omega\).
+\end{proof}
+
+\begin{remark}
+The description here is obtained using the canonical sample.
+Another probability could a priori give a different almost sure
+description of the same arbitrary relation. Definability
+of the full probability over \(L\) is addressed separately
+in \cite{fulllaw}, using comparisons between different diagrams.
+\end{remark}
+\subsection*{When a change of variables preserves the full law}
+
+Call a map \(A:K\to K\) describable here if its bit predicate
+\(A(x)(t)=1\) has a formula as in Section~\ref{sec:logic} valid
+everywhere. Substituting such a map for a board in a formula
+of that section gives another formula. For an inspection, quantify
+over the reply vector and require the prescribed answer at each
+stage, using the earlier replies as parameters. This uses one
+allowed vector variable and a well-ordered conjunction. In
+particular the assertion \(B(A(x))=x\) for two such maps is an
+allowed test, by universal quantification over addresses.
+
+\begin{theorem}\label{th:spatial}
+Let \(A:K\to K\) be a bijection. Suppose \(A\) and \(A^{-1}\)
+are describable and \(A\) preserves \(\mu\) on the tests of
+Section~\ref{sec:logic}. Then \(A\) preserves \(\mu\) on every
+subset of \(K\).
+\end{theorem}
+
+\begin{proof}
+Put \(B=A^{-1}\). By the substitution observation \(B\) also
+preserves \(\mu\) on those tests. The proof works as well for
+describable \(A,B\) which preserve the test probabilities and
+are mutual inverses \(\mu\)-almost surely.
+
+Fix any event \(E\subseteq K\). Take a support \(D,P\) for
+\(E\) and both formula codes. Include a condition asserting the
+preceding identities and preservation on tests, defaulting to
+identity maps elsewhere. Let \(f\) be a fresh sample. We shall
+realize substitution \(f\mapsto A(f)\) by a member of
+\(\Gamma_{D,P}\). Use the algebra \(C\) generated by the original
+raw array, \(D\), and \(f\), without the other graphs.
+
+Every Boolean of \(C\) has a description \(\|Q(f)\|\) with
+\(Q\) a test as in Section~\ref{sec:logic} supported by \(D\)
+and original raw positions. Indeed use a term with \(f\) as the
+variable board, as in the proof of Theorem~\ref{th:wit}.
+Conversely the Boolean of any such test belongs to \(C\) by
+strong support and restriction after forgetting the other graphs.
+By fresh frequencies, for every such test,
+\[
+       m(\|Q(A(f))\|)=\mathbb E_m\,\mu(A^{-1}Q)
+                    =\mathbb E_m\,\mu(Q)=m(\|Q(f)\|).
+\]
+The test after substitution again has the indicated support.
+Thus the prescription
+\[
+                 \beta\|Q(f)\|=\|Q(A(f))\|
+\]
+is well-defined by applying the identity to symmetric differences.
+It preserves Boolean operations and probability. The corresponding
+prescription for \(B\) is its inverse, by the inverse identities
+tested at the fresh sample.
+
+Constant tests fix each original raw bit. For a real name on \(C\),
+write its bits as one list of tests. Applying a \(D\)-graph
+to those bits commutes with the substitution, by using the graph
+as a fixed parameter in the formula. Applying \(f\) to them
+becomes an application of \(A(f)\) to the transported argument.
+Consequently \(\beta\) preserves the entire \(D\)-graphs on \(C\)
+and sends \(f\) to \(A(f)\) there. The image and inverse image
+tables of the sample are supported on this base. The matching
+lemma of \cite{base} now extends \(\beta\) to the promised group
+element, pairing the other distinguished samples identically.
+The lifted tables on the full algebra are the indicated ones
+by strong support and uniqueness of restriction.
+
+The group element fixes \(E\), so
+\(m(\|A(f)\in E\|)=m(\|f\in E\|)\).
+For any further Boolean condition include it in the support
+and use a sample fresh for that enlarged support. The same
+calculation localized to the condition gives
+\(\mu(A^{-1}E)=\mu(E)\) by the localized frequency identity
+of \cite{base}. This proves the theorem.
+\end{proof}
+
+\begin{corollary}
+Suppose that \(\nu\) agrees with \(\mu\) on the tests of
+Section~\ref{sec:logic} and that each map \(K\to K\) agrees
+\(\nu\)-almost surely with a describable map.
+If \(F_*\mu=\nu\) for some \(F\) injective on a \(\mu\)-conull set,
+then \(\nu=\mu\).
+\end{corollary}
+\begin{proof}
+Use the inverse on the image of this conull set and default
+elsewhere to get \(G:K\to K\). By Theorem~\ref{th:uniform}
+and the assumption on \(\nu\), replace \(F,G\) by describable
+maps \(A,B\) agreeing almost surely for their respective input
+laws. Then \(A_*\mu=\nu\) and \(B_*\nu=\mu\), and the inverse
+identities hold almost surely for the respective laws.
+By substitution both identities hold \(\mu\)-almost surely,
+and each map preserves \(\mu\) on the specified tests. Apply
+the almost sure version of Theorem~\ref{th:spatial}.
+\end{proof}
+
+The corollary imposes no invariance on \(\nu\). If \(\nu\)
+is known in advance to be translation invariant, even a
+many-to-one representation \(F_*\mu=\nu\) suffices by elementary
+integration: the two probabilities commute by applying \(F\)
+to one of two independent \(\mu\)-boards. Integrating
+\(\ind_E(x\oplus y)\) in the two orders gives equality.
+\section{A filter on small sets of reals}\label{sec:clubs}
+
+Let $\mathcal H=[T]^\kappa$. The set $\mathcal H$ is the same in
+$M$ and in $W$, by closure of $M$ under sequences of length $\kappa$
+from $W$. In this section call $C\subseteq\mathcal H$ an
+$\omega_1$-club if it is cofinal under inclusion and closed under
+unions of increasing chains of length $\omega_1$. We expressly
+require closure at this length. Closure at the end of an increasing
+$\omega$-sequence is a different condition.
+
+\begin{theorem}\label{th:club}
+The collection
+\[
+  \mathcal U=\{A\in\mathcal P^M(\mathcal H):
+          A\text{ contains an }\omega_1\text{-club in }W\}
+\]
+belongs to $M$. In $M$ it is a fine normal ultrafilter closed under
+all well-ordered intersections. More precisely, for every family
+$(A_t)_{t\in T}$ in $\mathcal U$,
+\[
+     \{H\in\mathcal H:(\forall t\in H)\ H\in A_t\}\in\mathcal U.
+\]
+\end{theorem}
+
+\begin{proof}
+We first give two facts in the full extension. Any two
+$\omega_1$-clubs intersect. In fact, given a list of at most
+$\kappa$ such clubs, start with any prescribed member of
+$\mathcal H$ and extend it independently into each club. Take
+the union of the extensions and iterate for $\omega_1$ steps,
+using unions at limits. The final set is the union of an increasing
+$\omega_1$-chain from each club. The same construction works for
+a diagonal intersection of clubs $C_t$ indexed by $T$. At each
+step extend into all $C_t$ for $t$ already present. For any $t$
+ultimately present the resulting chain in $C_t$ has a tail of
+length $\omega_1$. Closure of the diagonal intersection follows by
+the same tail argument.
+
+We also use a simple approximation property. If $Z$ is a subset
+of a ground set and $Z\cap a\in V$ for every countable ground
+subset $a$, then $Z\in V$. Indeed $B\times B$ is ccc as a forcing
+product, since incompatible pairs give disjoint positive rectangles
+in the product probability space. If a condition forced a new set
+with all the indicated approximations, at stage $\xi<\omega_1$ first
+decide its restriction to the countably many points chosen at
+earlier stages. Below this condition choose two refinements deciding
+membership of some new point in opposite ways. A split is possible
+since the set is forced new. These pairs form an uncountable
+antichain in the product.
+
+Now give $A\subseteq\mathcal H$ a supported name with support $D,P$.
+In the presentation retaining $D$, partition the raw positions
+outside $P$ into disjoint countably infinite streams indexed by a
+ground set $J$ of size $\lambda$. For $S\in[J]^\kappa\cap V$
+let $H_S$ be the reals of the free subexperiment on $D,P$ and the
+streams indexed by $S$. These sets have size $\kappa$, by counting
+terms and using the ground reals. They form an $\omega_1$-club in $W$.
+Indeed each list of $\kappa$ reals has names using together at most
+$\kappa$ streams, so the family is cofinal. Moreover
+\[
+        H_S\subseteq H_{S'}\quad\Longleftrightarrow\quad S\subseteq S'.
+\]
+For the reverse implication from an inclusion of real sets, a
+missing stream is an independent real over the other experiment,
+by delayed release of the missing positions. It differs from every
+real of the other experiment with Boolean value one.
+
+An increasing $\omega_1$-chain of these real sets corresponds
+therefore to an increasing chain of ground $S$'s. Its union $S_*$,
+taken in $W$, meets every countable ground set in a ground set:
+the intersection stabilizes along the chain. The approximation
+property gives $S_*\in V$, and it has size $\kappa$ by preservation
+of cardinals. Every real term on its streams already occurs at a
+bounded stage. Thus the union of the real sets is $H_{S_*}$.
+
+It remains to see that the entire family of $H_S$'s takes one
+truth value for membership in $A$. The predicate on $\kappa$-lists
+of reals saying that their range belongs to $A$ has the strong
+support of Lemma~\ref{lem:tables}. Hence the Boolean
+$b_S=\|H_S\in A\|$ is transported to $b_{\pi S}$ by each ground
+permutation $\pi$ of the streams. It depends on only countably
+many streams, by term generation. If $S\cap S'$ has size $\kappa$,
+first move those of its term streams in $S$ into $S\cap S'$, and
+those outside $S$ out of $S\cup S'$, preserving $S$ as a set.
+The resulting term still reads $b_S$. Now send $S$ to $S'$ fixing
+all streams of this term. This proves $b_S=b_{S'}$. In general
+compare both with $S\cup S'$. Consequently $A$ or its complement
+contains the whole club just constructed.
+
+The displayed definition of $\mathcal U$ is made first in $W$.
+It gives a symmetric name in the ground: use the invariant name
+for the internal power set, retaining a member on the Boolean
+condition that it contains such a club in the full extension. This
+last forcing predicate is equivariant under every group element.
+Thus $\mathcal U\in M$. The club intersection and diagonal
+intersection arguments prove properness, fineness and normality.
+For a well-ordered family in $M$, regardless of length, take a
+single support for its enumeration. The same club of $H_S$'s works
+simultaneously for all entries. This proves the additional
+completeness.
+\end{proof}
+
+\begin{remark}
+The proof constructs $\mathcal U$ externally and verifies membership
+in $M$ by symmetry. Over $L$ the last corollary of \cite{fulllaw}
+also gives ordinal definability of $\mathcal U$ inside $M$,
+since the displayed name is fixed by the whole symmetry group.
+\end{remark}
+
+\section{An external uniqueness test}
+
+The full choice extension $W$ admits a different test. The set $K$
+and the events considered here are those of $M$. In $W$ the relevant
+sequences of length $\omega$ from $K$ still belong to $M$.
+
+\begin{proposition}\label{prop:external}
+For each $E\subseteq K$ in $M$, the number $\mu(E)$ is the unique
+$p$ for which in $W$ there is an array
+$(x_{\alpha n})_{\alpha<\lambda,n<\omega}$ in $K$ such that for
+every $y\in K^\omega$ at most $\kappa$ indices $\alpha$ fail
+\[
+  \lim_{N\to\infty}\frac1N\sum_{n<N}
+          \ind_E(x_{\alpha n}\oplus y_n)=p.
+\]
+\end{proposition}
+\begin{proof}
+Partition the distinguished samples into $\lambda$ disjoint
+countable lists in the ground. For a fixed name for $y$ take a
+common small support with $E$. At most $\kappa$ lists meet the
+support. On every other list translate the samples by the
+corresponding supported masks. The simultaneous version of the
+sample symmetry in \cite{base} fixes the event and its probability,
+so the translated list gives the correct frequency with Boolean
+value one. This proves existence for all $y$ by the forcing theorem.
+
+For uniqueness take two proposed arrays and choose $\kappa^+$
+rows of the first. Each is exceptional for at most $\kappa$ rows
+of the second when used as the shift. Since $\lambda>\kappa^+$,
+one row of the second works against all the chosen rows. Used as
+the shift in the first array, this row works for at least one of
+the chosen rows. Commutativity of addition now identifies the two
+proposed limits.
+\end{proof}
+
+\begin{remark}
+This test uses an array in $W$. A well-orderable family of boards
+in $M$ has a common support, and Proposition~\ref{prop:obstruction}
+rules out the corresponding internal frequency test with even one
+successful row required for each shift. Neither the external test
+nor the fact that the measure name has empty support settles ordinal
+definability of the full probability inside $M$. The argument in
+\cite{fulllaw} uses the countable marginal and the matching of
+formula distributions to obtain an internal definition over $L$.
+\end{remark}
+
+\begin{thebibliography}{1}
+\bibitem{base} \emph{Fubini measures with autonomous completeness,
+mass transport, and the continuum partition principle},
+research manuscript, December 2026. See the construction of the
+real-classifier model, in particular the free law, strong support
+for tables, changes of sample fields, and the frequency definition
+of the total probability.
+\bibitem{adaptive} \emph{Adaptive block predictions on a random
+binary board}, research manuscript, December 2026, \S3,
+change of schedule and comparison of histories.
+\bibitem{ordered} \emph{Linear orders and simultaneous bisection
+in the real classifier model}, research manuscript, December
+2026, \S\S2--3, exchange of continuations.
+\bibitem{fulllaw} \emph{Ordinal definability of the Fubini measure
+in the real-classifier model}, research manuscript, December 2026.
+\end{thebibliography}
+\end{document}

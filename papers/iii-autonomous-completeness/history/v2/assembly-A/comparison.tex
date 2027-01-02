@@ -1,0 +1,341 @@
+\section{Comparison of full laws}\label{cmp:section}
+
+Substitution identifies two laws with identical one-site
+probabilities. We now allow the probabilities to differ, and ask
+for agreement of null ideals, absolute continuity, or singularity.
+The distinction matters even for a countable sequence. A cylinder
+calculation does not in general control the probability assigned to
+an arbitrary set of streams, as the example at the end of
+Section~\ref{sec:streams} shows. Our extra hypothesis here is that
+different reports within each list use disjoint inputs.
+
+Throughout this section the underlying measure is the same Fubini
+measure on $X$ for both experiments. The lists may be realized on
+overlapping inputs. For a comparison of laws we may instead run
+them on disjoint copies. At index $i$ let both reports take values
+in $D_i=\{0,\ldots,d_i-1\}$ with $1\le d_i<\omega$. For the two
+array laws $P,Q$ and a finite set $F$ of indices put
+\[
+ d(F)=\frac12\sum_u |P_F(u)-Q_F(u)|,\qquad
+ h(F)=\sum_u\sqrt{P_F(u)Q_F(u)}.
+\]
+Here $u$ ranges over $\prod_{i\in F}D_i$, the subscripts indicate
+the projected laws and the argument $u$ denotes a singleton.
+For the empty list $d(\varnothing)=0$ and $h(\varnothing)=1$.
+Write $h_i=h(\{i\})$. We have
+\begin{equation}\label{cmp:finite}
+ 1-h(F)\le d(F)\le\sqrt{1-h(F)^2},
+ \qquad h(F)=\prod_{i\in F}h_i.
+\end{equation}
+Indeed $d(F)$ is one minus the sum of the smaller masses at each
+word. Bound these by the geometric means for the first inequality.
+For the second express each difference of masses as a difference
+of squares and apply Cauchy--Schwarz. The factorization follows
+by finite independence.
+
+\subsection*{Countably many observations}
+
+\begin{lemma}\label{cmp:countable}
+For two sequences of reports as above, without assuming $\Auc$, put
+$d=\lim_n d([0,n))$. Then
+\[
+             \sup_E |P(E)-Q(E)|=d
+\]
+where $E$ runs through \emph{all} sets of sequences. A Borel test
+attains this supremum. If $d=1$, one such test separates the two
+laws almost surely.
+\end{lemma}
+
+\begin{proof}
+The test of positive differences on a finite initial segment gives
+exactly its distance. Hence the distances are nondecreasing and
+give the lower bound. If $d=1$, for each $j\ge1$ use the first
+prefix length at which this test $E_j$ has
+$P(E_j)-Q(E_j)>1-2^{-j}$. Then $\liminf_j E_j$ has $P$-mass
+one and $Q$-mass zero by the two summable error bounds.
+
+Suppose $d<1$. By \eqref{cmp:finite}, the prefix products of
+$h_i$ are bounded below by $1-d$. Thus the affinity of every
+finite interval far enough out is uniformly close to one. Given
+$\epsilon>0$ divide $\omega$ into consecutive nonempty finite
+intervals $J_0,J_1,\ldots$ so that
+$\sum_{j>0}d(J_j)<\epsilon$. For the start of interval $j\ge1$
+take the least index beyond the preceding start such that every
+finite interval from there on has distance less than
+$\epsilon 2^{-j}$.
+
+For each $J=J_j$ draw two lists of $m=m_j$ independent words
+from the original experiments on that interval. Use separate
+inputs throughout. Match the occurrences of each common word
+in order, then match the leftovers in order, giving a permutation
+$\pi_j$ from the first list to the second. The fraction of
+mismatches is the distance between the empirical laws. Its
+expectation is at most
+\[
+                    d(J)+\frac{|\mathcal W_J|}{2\sqrt m},
+\]
+where $\mathcal W_J=\prod_{i\in J}D_i$. Indeed each empirical
+frequency has variance at most $1/(4m)$, so the bound follows by
+the triangle inequality. Choose the least $m_j$ making the extra
+term less than $\epsilon 2^{-j-1}$.
+
+Give each position in each first list a fresh independent stream
+of priorities. Let $K_j$ be the position of least priority, breaking
+ties in order. Almost surely no tie occurs, by countable additivity.
+Read position $K_j$ on the first side and position $\pi_j(K_j)$
+on the second.
+
+Both readouts have their prescribed full laws. For the first side
+fix the priorities. Taking the indicated copies is one injection
+of the original input sites. For the second side fix both lists
+on every interval first. The array $(\pi_j(K_j))_j$ has the law
+of $(K_j)_j$ on every event, since relabeling the priority streams
+in each list is one permutation of sites. We may therefore read
+$K_j$ on the second side as well and integrate in the other order.
+Each $K_j$ is uniform, so the probability of any discrepancy is
+at most $d+2\epsilon$ by summing the expected fractions of
+mismatches. This gives the upper bound on every test upon letting
+$\epsilon$ decrease to zero.
+
+For attainment put $W=(P+Q)/2$. For a prefix $u$ of length $n$
+write $a=P_{[0,n)}(u)$ and $b=Q_{[0,n)}(u)$ and put
+\[
+                     s_n(u)=\frac{a-b}{a+b},
+\]
+taking zero at $a+b=0$. Regard $s_n$ as a function of the entire
+sequence. On each prefix of positive $W$-mass the average of $s_m$
+for $m\ge n$ equals $s_n$ by finite summation. Hence
+\[
+         \int(s_m-s_n)^2\,dW=\int s_m^2\,dW-\int s_n^2\,dW.
+\]
+The right side tends to zero uniformly for $m\ge n\to\infty$.
+Use least suitable cutoffs to take a subsequence with summable
+successive $L^1$ differences. This subsequence converges almost
+surely, since the integral of the sum of the absolute differences
+is finite. Its limit $s$, with default zero on failure, is Borel.
+By bounded convergence $\int |s|\,dW=d$ and $\int s\,dW=0$.
+
+In fact on every set $A$,
+\begin{equation}\label{cmp:identity}
+            \frac{P(A)-Q(A)}2=\int_A s\,dW .
+\end{equation}
+For $s_n$ in place of $s$ the difference between the two sides
+contributed by prefix $u$ equals
+\[
+       \frac{ab}{a+b}\bigl(P_{\ge n}(A_u)-Q_{\ge n}(A_u)\bigr)
+\]
+with the same zero convention. Here $A_u$ is the tail section and
+the factorization uses disjoint inputs for prefix and tail.
+The absolute difference of tail probabilities tends uniformly to
+zero by the bound just proved, applied on each tail and using
+\eqref{cmp:finite}. The coefficients sum to at most $1/2$.
+Pass to the limit along the subsequence to get \eqref{cmp:identity}.
+The event $s>0$ attains the distance.
+\end{proof}
+
+\subsection*{Which stream came from fair coins?}
+
+\begin{theorem}\label{cmp:recognize}
+Draw a fair stream $r_0$. Use disjoint inputs, also disjoint from
+$r_0$, for the bits of a stream $r_1$ with individual success
+probabilities $p_i=1/2+c_i$. There exists a function on unordered
+pairs identifying $r_0$ almost surely if and only if
+\[
+                          \sum_{i<\omega}c_i^2=\infty .
+\]
+More precisely, take $P$ and $Q$ to be the laws of $(r_0,r_1)$
+and $(r_1,r_0)$, read as sequences of pairs of bits. The greatest
+probability of success is $(1+d)/2$ with $d$ from
+Lemma~\ref{cmp:countable}. A Borel rule attains it.
+\end{theorem}
+
+\begin{proof}
+The two streams agree through $n$ digits with probability $2^{-n}$,
+so the diagonal is null. We may take the output to be one of
+the two entries by using the smaller one in lexicographic order
+as a default. If $A$ is the event that the first entry is chosen
+and the success probability is $a$, then $P(A)=a$ and $Q(A)=1-a$.
+Thus $2a-1\le d$. The one-step affinities satisfy
+\[
+ h_i=\tfrac12+\sqrt{\tfrac14-c_i^2},\qquad
+       c_i^2\le 1-h_i=\frac{c_i^2}{h_i}\le2c_i^2 .
+\]
+Since $h_i\ge1/2$, the product vanishes exactly in the divergent
+case, equivalently $d=1$ by \eqref{cmp:finite}. In that case
+apply the separating test in both orders, choosing the first
+entry of the unique accepted order when there is one. Break
+ties lexicographically.
+
+For $d<1$ the functions $s_n$ and hence $s$ in the proof of
+Lemma~\ref{cmp:countable} are antisymmetric under exchange of
+the entries. Choose the first entry when $s>0$, the second when
+$s<0$ and the lexicographically smaller in a tie. The integral
+over the first-entry event equals $d/2$, giving the required
+success probability by \eqref{cmp:identity}.
+\end{proof}
+
+For example $c_i=1/(i+3)$ has divergent sum but permits no
+almost sure identification. Independence of the fair stream
+from the other inputs matters. One could otherwise use
+$r_1(i)=r_0(i)\lor B_i$ with independent auxiliary bits of
+probabilities $2/(i+3)$. The same biases now give a strictly
+larger stream in the coordinatewise order almost surely, since
+the chance of no strict increase before digit $n$ is $2/(n+2)$.
+
+\subsection*{Arbitrary autonomous families}
+
+For a nonnegative family the sum over $I$ is the supremum of
+the finite subsums. Write $P\ll Q$ if every $Q$-null test is
+$P$-null, and $P\perp Q$ if a test has probability one under $P$
+and zero under $Q$.
+
+\begin{theorem}[Full-law comparison]\label{cmp:general}
+Assume $\Auc$. Let $P,Q$ be the laws of two families of reports
+on the same list of finite alphabets $(D_i)_{i\in I}$, each family
+using specified disjoint supports. Let $p_i,q_i$ be the individual
+distributions. Define the squared Hellinger distances in the
+normalization
+\[
+ H_i=\sum_{a\in D_i}(\sqrt{p_i(a)}-\sqrt{q_i(a)})^2=2(1-h_i),
+ \qquad H=\sum_{i\in I}H_i .
+\]
+Then
+\begin{equation}\label{cmp:tv}
+     \sup_{E\subseteq\prod_{i\in I}D_i}|P(E)-Q(E)|
+            =\sup_{F\subseteq I\ {\rm finite}}d(F).
+\end{equation}
+In particular the full laws agree if and only if all individual
+distributions agree. Moreover $P$ is uniformly absolutely
+continuous with respect to $Q$ if and only if $H<\infty$ and
+$p_i\ll q_i$ for every $i$. Here uniform absolute continuity
+means
+\[
+  (\forall\epsilon>0)(\exists\delta>0)(\forall E)
+       \quad Q(E)<\delta\ \Longrightarrow\ P(E)<\epsilon .
+\]
+
+Suppose also that every infinite subset of $I$ contains a countably
+infinite subset. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $P\perp Q$ if and only if $H=\infty$ or some $p_i,q_i$
+have disjoint supports.
+\item $P\ll Q$ if and only if $H<\infty$ and $p_i\ll q_i$
+for every $i$.
+\item The two laws have the same null tests if and only if
+$H<\infty$ and the supports of $p_i$ and $q_i$ agree at every $i$.
+\end{enumerate}
+The extra assumption is unnecessary if $H<\infty$ or if divergence
+is witnessed on a countable subfamily. In all cases covered by
+\textup{(i)}--\textup{(iii)} the supremum on the left of
+\eqref{cmp:tv} is attained by a Borel test of countably many reports.
+\end{theorem}
+
+\begin{proof}
+Let $D$ be the right side of \eqref{cmp:tv}. It is a lower bound
+on the left side by the optimal finite tests. A disjoint pair
+of one-site supports gives $D=1$ and a separating test, with the
+remaining claims immediate. Henceforth exclude this case.
+
+The set $J=\{i:p_i\ne q_i\}$ embeds into $T$. Indeed in each
+family, on rows with nondeterministic distribution, use the
+indicator of the least answer of probability strictly between zero
+and one. Lemma~\ref{lem:index} embeds the set of these rows into
+$T$. The union of the two sets embeds into $T$ by tagging, and
+covers $J$ since unequal deterministic answers have already been
+excluded.
+
+If $H=\infty$ then $D=1$, since
+\[
+    1-d(F)\le\prod_{i\in F}h_i
+        \le\exp\left(-\frac12\sum_{i\in F}H_i\right).
+\]
+This proves \eqref{cmp:tv} even without the extra assumption.
+For every $\epsilon>0$ a finite test has $P$-mass above
+$1-\epsilon$ and $Q$-mass below $\epsilon$, ruling out uniform
+absolute continuity. For a single separating test it suffices to find a countable
+subfamily with divergent sum and apply Lemma~\ref{cmp:countable}.
+If some $J_m=\{i:H_i\ge1/m\}$, $m\ge1$, is infinite, invoke the
+extra assumption there. Otherwise all the $J_m$ are finite and
+their union is countable. Indeed fix the injection of $J$ into
+$T$ just obtained, and list the new members of each successive
+level lexicographically. A separating test also precludes absolute
+continuity in either direction.
+
+Now take $H<\infty$. Each $J_m$ is finite, so the same enumeration
+works for $J$. On $I\setminus J$ the two families have the same
+full law by Theorem~\ref{th:main}. Within either family this part
+uses inputs disjoint from the rest. Freeze its outcome, apply
+Lemma~\ref{cmp:countable} on $J$ to the corresponding section and
+integrate by Fubini. The resulting upper bound is attained by
+a test on $J$ alone. For a finite or empty $J$ use the finite
+calculation. This proves \eqref{cmp:tv}.
+
+All $h_i$ are positive, and $\prod_{i\in J}h_i>0$ since
+$\sum_{i\in J}(1-h_i)<\infty$. Indeed on a sufficiently late
+tail the product is bounded below by one minus the tail sum.
+Thus $D<1$ by \eqref{cmp:finite}, proving \textup{(i)}.
+
+Testing a single site proves necessity of the support condition
+even for ordinary absolute continuity. Conversely suppose
+$p_i\ll q_i$ for every $i$. Let $F_n$ be the first $n$ sites of
+$J$, taking all available sites if there are fewer. Put
+\[
+ C_n=\max_{u:Q_{F_n}(u)>0}\frac{P_{F_n}(u)}{Q_{F_n}(u)},
+ \qquad
+ \eta_n=\sqrt{1-\prod_{i\in J\setminus F_n}h_i^2}.
+\]
+By \eqref{cmp:tv} applied to the remaining reports and
+\eqref{cmp:finite}, the two probabilities of every tail test
+differ by at most $\eta_n$. Apply this to each section of $E$
+at a word $u$ on $F_n$, and average against $P_{F_n}$. Since
+$P_{F_n}\le C_n Q_{F_n}$, this gives
+\[
+                          P(E)\le C_n Q(E)+\eta_n .
+\]
+Now $\eta_n\to0$, so choosing $n$ first gives uniform absolute
+continuity. This proves \textup{(ii)} as well. Apply it in both
+directions for \textup{(iii)}.
+\end{proof}
+
+\subsection*{The square-sum test for bits}
+
+For binary reports now write $p_i,q_i$ for the success
+probabilities. Under the hypotheses of
+Theorem~\ref{cmp:general}\textup{(iii)}, the criterion for
+agreement of the null ideals is precisely
+\[
+ \theta(p)-\theta(q)\in\ell^2(I),\qquad
+ p_i=q_i\ \text{whenever either one is deterministic},
+ \qquad \theta(t)=\arcsin\sqrt t .
+\]
+Indeed the squared distance between the two square-root vectors is
+\[
+ H_i=4\sin^2\left(\frac{\theta(p_i)-\theta(q_i)}2\right).
+\]
+Equivalently one can weight the original differences. With
+$m_i=(p_i+q_i)/2$ we have
+\[
+ \frac{(p_i-q_i)^2}{4m_i(1-m_i)}
+       \le H_i\le
+ \frac{(p_i-q_i)^2}{2m_i(1-m_i)},
+\]
+where $0/0$ denotes zero. Rationalize the differences of square
+roots and use $a+b\le(\sqrt a+\sqrt b)^2\le 2(a+b)$.
+
+Thus the familiar unweighted criterion $p-q\in\ell^2(I)$ applies
+when both families stay in $[\eta,1-\eta]$ for some $\eta>0$.
+It also applies when one family is fair and the other has no
+deterministic entries.
+
+For a counterexample near an endpoint choose distinct $t_n\in T$
+and put
+\[
+ p_{t_n}=\frac1{n+3},\qquad q_{t_n}=\frac1{(n+3)^2},
+ \qquad p_i=q_i=\tfrac12\quad(i\in T\setminus\{t_n:n<\omega\}).
+\]
+Realize the bits by thresholds on disjoint streams.
+The differences are square-summable, but infinitely many of the
+$t_n$ succeed almost surely under $P$ and only finitely many
+under $Q$. Under $P$ the chance of no success from $n$ through
+$k$ is $(n+2)/(k+3)$, whereas under $Q$ the tail sum tends to
+zero. This example needs no choice principle for infinite sets.

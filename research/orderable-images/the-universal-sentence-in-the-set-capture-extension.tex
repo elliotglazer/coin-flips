@@ -1,0 +1,239 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.95in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\CPP}{\mathsf{CPP}}
+\newcommand{\POW}{\mathcal P}
+\newcommand{\au}{\mathsf{AuC}}
+\newcommand{\val}[1]{\lVert #1\rVert_{\rm sym}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[The universal sentence under set capture]{The universal sentence in the set capture extension}
+\date{December 28, 2026}
+\begin{document}
+\begin{abstract}
+The symmetric model captured over Goldberg's canonical model
+satisfies the universal fourth-order sentence of the real-classifier
+construction. The prescribed probability is the original probability,
+including its finite-change mass transport property. We specify
+the Boolean restriction which forces these conclusions and give
+a simultaneous transfer for finite-order arithmetic.
+\end{abstract}
+\maketitle
+\section{The sentence and the captured model}
+
+Use the hypotheses and the mathematical inputs of
+\cite[\S7]{capture} and \cite[Theorem~1.1]{univ}. In particular
+the ambient universe \(V\) satisfies \(\ZFC\) with a proper class
+of supercompact cardinals, and \(K=N^V\) is Goldberg's canonical
+model. Write \(T=2^\omega\), \(\Omega=\POW(T)\). The four sorts
+are numbers, reals, boards \(x\in\Omega\), and events
+\(E\subseteq\Omega\).
+
+Use \(\Psi\) for the sentence called \(\Phi\) in \cite{univ}.
+It is \(\Pi^3_1\) in the convention in which a real has type one.
+It asserts \(\DC\) for relations on subsets of \(\Omega\) and
+\[
+ \forall C\,\forall Z\,
+       (\operatorname{Record}(C)\ \Longrightarrow\
+                         \operatorname{Axioms}(C,Z)).
+\]
+The record verifies a simultaneous recursion. The axioms test the
+resulting prescription \(v\) on events for the Fubini identities,
+invariances, countable additivity, normalization and autonomous
+completeness. The two quantified variables code events.
+Write \(\Phi_{\rm cap}\) for the distinct sentence of \cite[\S7]{capture}
+asserting \(\CPP\) and the existence of a Fubini measure with
+autonomous completeness and the specified finite-change mass transport.
+
+\begin{theorem}\label{thm:main}
+In the auxiliary universe of \cite[\S7]{capture} the captured
+symmetric model \(W\) satisfies \(\Psi\). Its \(v\) is the
+canonical measure of the real-classifier model \(S\).
+Over \(K\) the symmetric system can be chosen to force
+\[
+ \Phi_{\rm cap}\ \wedge\ h(\R)=\Theta=\omega_2\
+ \wedge\ \DC_{<\Theta}\ \wedge\ \Psi\ \wedge\ \operatorname{MT}(v),
+\]
+where \(\operatorname{MT}\) includes autonomous products of
+marginal-preserving block involutions. The full forcing can
+still be countably distributive, preserve \(\DC\), and add no reals.
+\end{theorem}
+
+\begin{proof}
+Use the choice ground obtained by arranging \(\CH\) in
+\cite{capture}. Write \(U\) for its full probability extension,
+\(S\) for the real-classifier symmetric model, \(K'=N^U\) and
+\(\delta=\omega_2^U\). For a supercompact \(\zeta>\delta\)
+in \(U\) put \(\gamma=(\zeta^+)^U\). The construction gives
+\[
+ B=V_\gamma^S,\qquad W=K'(B),\qquad
+ K'\subseteq W\subseteq S,\qquad V_\gamma^W=V_\gamma^S.
+\]
+In particular \(V_{\omega+\omega}^W=V_{\omega+\omega}^S\).
+Both models interpret the four sorts by exactly the same sets.
+Tuples of boards, records, test relations and codes for sequences
+are the same. Induction on formulas therefore gives agreement on
+\(\Psi\). This argument applies to formulas of any fixed finite
+order, with common parameters.
+
+The choice-ground theorem of \cite{univ} gives \(S\models\Psi\)
+and \(v^S=\mu^S\), the canonical measure of \cite{base}.
+For every event and every rational, the cut test for \(v\) has
+the same truth value in \(W\) and \(S\). Thus \(v^W=\mu^S\)
+as functions on their common event algebra. In particular the
+transport theorem applies to this very function. For a partition
+of \(T\) the family of block maps can be represented by a relation
+giving the output bit at \(t\) for an input board. All marginal
+tests, finite differences, section counts and dyadic approximations
+to the integrals have rank below \(\omega+\omega\).
+The same holds for the graph of the probability.
+
+Now use the countable enumeration theorem of
+\cite[\S6]{capture} in \(U\) with the strengthened target in the
+statement. This is one fixed first-order sentence of set theory,
+using the rational cut formula for the graph of \(v\).
+All hypotheses concerning \(W\), its closure and its reals are
+unchanged. The resulting existence assertion about a symmetric
+system holds in \(K'\). The elementary equivalence \(K'\equiv K\)
+used in \cite[\S7]{capture} transfers that assertion to \(K\).
+The identification with the particular \(\mu^S\) was made
+inside the auxiliary universe.
+\end{proof}
+
+\subsection*{The explicit choice of a cutoff}
+For the last construction of \cite[\S7]{capture} let \(b_\chi\)
+be the Boolean value defined there. Use instead
+\[
+       b_\chi^*=b_\chi\wedge
+                   \val{\Psi\wedge\operatorname{MT}(v)}
+\]
+and take the least initial ordinal \(\chi>\omega_1\) for which
+the construction is defined and
+\(b_\chi^*>0\). Indeed the diagram generic coding the enumeration
+of \(B\cup\{B\}\) at a sufficiently large cutoff has symmetric
+interpretation \(W\). Its filter contains the additional value by
+the truth lemma. Thus a successful cutoff exists in \(K'\), and
+hence in \(K\). The extra value is invariant because the sentence
+has no parameters. The relative algebra therefore works with
+the same group action and supports. If only \(\Psi\) is desired,
+use just \(\val{\Psi}\) as the extra factor.
+
+The witness \(W\) already satisfies the sentence before any change
+of target. The argument supplies positivity at some cutoff.
+It leaves open whether the original least successful cutoff and
+the entire original \(b_\chi\) already force \(\Psi\).
+
+\section{Simultaneous transfer}
+
+For a transitive model \(D\) put \(Y^D=V_{\omega+\omega}^D\)
+with the membership relation. The following additional assertion
+can be included in the same Boolean restriction. All references
+to satisfaction in it are to set structures.
+
+\begin{proposition}\label{prop:local}
+The model \(W\) satisfies the following assertion. For every
+sequence of length at most \(\omega_1\) in \(Y^W\) there are a
+transitive set \(P\models\ZFC+\CH\), a real-classifier symmetric
+extension \(D\) of \(P\) as in \cite{base}, and an elementary
+embedding
+\[
+                            j:Y^D\longrightarrow Y^W
+\]
+whose range contains the sequence's entries. The sets \(P,D\)
+and the full generic can be taken of hereditary size at most
+\(\aleph_1\) in \(W\). For countable sequences one can use
+countable witnesses. The assertion can also be forced over \(K\)
+together with the conclusions of Theorem~\ref{thm:main}.
+\end{proposition}
+\begin{proof}
+Work in \(U\), writing \(V_0\) for the choice ground of the
+real-classifier construction and \(G\) for the full generic.
+Take an inaccessible \(\alpha\) of \(V_0\) high enough that
+\(P_0=V_\alpha^{V_0}\) contains the symmetric system, the data of
+its construction, and names for every member of \(Y^S\).
+For the name bound one can use, for each member, the least
+rank of a hereditarily symmetric ground name evaluating to it
+and take the supremum in \(U\). Equivalently use names of bounded
+rank for each successive power set. There are arbitrarily large
+inaccessibles in the choice ground.
+
+The system is a real-classifier system also in \(P_0\). Its
+cardinals, diagrams, probability algebras, tables, automorphisms
+and supports are set data. Take \(\alpha\) above their ranks
+and those of the construction sequences. Then the power sets
+and function spaces used to verify the construction are the
+same in \(P_0\) as in \(V_0\). The given \(G\) is generic over
+\(P_0\). Hereditary symmetry for names in \(P_0\) is absolute
+by recursion on the names. Its symmetric interpretation \(D_0\)
+is contained in \(S\), and the choice of the name bound gives
+\(Y^{D_0}=Y^S=Y^W\).
+
+In \(U\) take a sufficiently high rank containing this data and
+an elementary substructure containing \(P_0,G,D_0\), the system
+and \(Y^W\), and containing each prescribed entry as an element.
+Use size at most \(\aleph_1\), or countable size in the countable
+case. Collapse the substructure transitively. The images of
+\(P_0,G,D_0\) give \(P\), its generic and \(D\). Indeed the
+ground satisfaction predicate, genericity over that set ground
+and the evaluation of its symmetric names are set calculations
+in the chosen rank and are preserved by the collapse. The
+inverse collapse on the image of \(Y^W\) gives the required
+elementary embedding by relativizing formulas to that structure.
+
+Finally these witnesses are in \(W\). The closure calculation of
+\cite[\S7]{capture} gives \(({}^\eta W)^U\subseteq W\) for
+\(\eta<\delta\). The transitive collapse has a code in \(U\)
+by a well-founded extensional relation on an ordinal of size at
+most \(\aleph_1\), which can be taken to be \(\omega_1\) or
+smaller. Its code belongs to \(W\) by this closure. Collapsing
+there gives the same transitive set. Enumerate the graph of \(j\)
+in \(U\) by at most \(\omega_1\) pairs of members of \(W\) and
+apply closure again. The witness size bounds follow by the same
+enumerations. Truth for the specified set structures is absolute.
+This proves the assertion internally, and the transfer of
+Theorem~\ref{thm:main} applies to its conjunction with the
+previous target.
+\end{proof}
+
+In particular a single forced assertion suffices for all
+parameter-free sentences of finite-order arithmetic true in
+every such real-classifier extension. Each has a fixed
+translation into the membership language of \(Y\). The
+embeddings also fix each real in their domain.
+
+\begin{remark}
+With the usual projective meaning of \(\Pi^1_3\), a sentence
+uses only numbers and reals. Every such sentence has the same
+truth value in \(K',W,S,U\), since they have the same reals.
+No such sentence true here can imply the measure assertion over
+\(\ZF\). In \(U\), choice gives a transversal of the countable
+group of finite bit changes acting on \(2^\omega\). Its disjoint
+translates cover \(2^\omega\), contradicting countable additivity
+and translation invariance of the countable marginal.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{capture}
+\emph{Set forcing over Goldberg's canonical model and a Fubini
+measure without new reals}, working draft, December 28, 2026.
+\bibitem{univ}
+\emph{A universal fourth-order sentence for the real-classifier
+model}, research manuscript, December 2026.
+\bibitem{base}
+\emph{Fubini measures with autonomous completeness, mass
+transport, and the continuum partition principle}, research
+manuscript, December 2026.
+\end{thebibliography}
+\end{document}

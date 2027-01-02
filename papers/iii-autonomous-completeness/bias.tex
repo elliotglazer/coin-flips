@@ -1,0 +1,87 @@
+\subsection*{Biased boards}
+
+\begin{corollary}\label{cor:bias}
+Let $S$ be nonempty with a specified bijection $S\times\omega\to S$.
+Let $\nu$ be a countably additive probability on $\mathcal P(2^S)$
+invariant under permutations of $S$. Suppose that for a splitting
+into two copies of $S$ both marginals are $\nu$ and both section
+identities hold for every subset of the product. Then autonomous
+completeness is equivalent to substitution for autonomous families
+of bits, and also to substitution for the finite alphabets of
+Theorem~\ref{th:finite}.
+
+Suppose these properties hold and write $p$ for the common probability
+of a one. At $p=0,1$ the board is almost surely constant. For
+$0<p<1$ there is a law $\lambda$ on $2^S$ with the same properties,
+invariant also under all fixed translations, such that
+\[
+       \nu=\operatorname{law}
+           \big((\mathbf 1_{\{\beta(V_s)<p\}})_{s\in S}\big),
+       \qquad (V_s)_{s\in S}\ \text{a $\lambda$-array of streams}.
+\]
+For any autonomous family of finite reports indexed by $J\hookrightarrow S$, the joint
+report law is given by interval sampling from these fair streams.
+In particular, $p=1/2$ already implies $\nu=\lambda$.
+\end{corollary}
+
+\begin{proof}
+Substitution for bits gives autonomous completeness by comparison
+with empty events. Assume autonomous completeness. The endpoint
+assertion follows by applying it to the exceptional singleton tests.
+In these endpoint cases equality of the individual laws therefore fixes the whole vector of answers, proving substitution. The section identities and independence of the embedding for
+subarrays follow as before, by exchanging positions in the two
+copies.
+
+For $0<p<1$, at each $s$ compare two fresh streams of $\nu$-bits
+lexicographically and report which comes first. The probability of
+a tie through $n$ digits is $(p^2+(1-p)^2)^n$. Almost surely there
+are no ties anywhere, by autonomous completeness. The comparison
+bits have a law $\lambda$ invariant under fixed translations,
+since any such translation is implemented by interchanging specified
+pairs of streams. Reindexing entire pairs gives permutation
+invariance. The section identities and autonomous completeness pull
+back to the disjoint sets of source positions. In particular we can
+integrate in either order between $\nu$-inputs and auxiliary fair
+arrays drawn on separate positions.
+
+For $J\hookrightarrow S$ use the proof of Theorem~\ref{th:finite}
+with copies of the given $\nu$-inputs and auxiliary $\lambda$-streams.
+All the addresses fit. We need countably many copies of the original
+supports and countably many auxiliary positions per row, since the
+word histories, the priority tables and the reduced words of each
+shift group have specified enumerations. The finite orbit argument
+for the return times uses only permutations of whole packets, each
+consisting of a copy of the given input and a fair stream. The group
+averages likewise permute whole copies. These permutations lift to
+fixed permutations of the source positions. The changes of finite
+words and translations of fair digits use only the auxiliary
+streams. The finite-dimensional shift calculation uses just the
+joint distribution on finite lists and shift invariance. Thus the
+same comparisons give the asserted interval law without any
+translation hypothesis on $\nu$. Apply this to the singleton tests
+indexed by $S$. At $p=1/2$ the threshold samples the complement of
+the first digit off the null binary endpoint exceptions. Autonomous
+completeness and translation invariance of $\lambda$ give the
+identity of the two laws.
+
+For completeness, the comparison of two families does not require
+that $J$ embed in $S$. Discard deterministic rows as before. At
+each remaining row take the indicator of its least answer of
+probability strictly between zero and one. To manufacture any
+auxiliary fair digit, compare two fresh streams of trials of that
+indicator as above. All such trials fit by taking countably many
+copies of the original disjoint supports, with no selection of a
+position in any support. The joint auxiliary law is invariant under
+translations and under every prescribed reindexing of the digits
+within rows. Both operations lift to permutations of copies, up to
+the simultaneous null tie event. These are all the symmetries used
+above, since every priority relabelling and every copy permutation
+takes place within a row. Ties in different priority tables are
+again autonomous on the disjoint source packets. The section
+identities and autonomous completeness pass to these arrays.
+The two families yield the same fair array law on $J\times\omega$
+after the deterministic rows are removed, since adding independent
+arrays from the two constructions modulo two and integrating in
+opposite orders gives both laws. Their interval samples therefore
+agree in law on all sets.
+\end{proof}

@@ -1,18 +1,43 @@
-# Part II · Findings for version 1.4.0
+# Findings and resolutions for Part II
 
-[Proof inventory](INVENTORY.md) · [D13 inputs](history/D13/SOURCES.sha256) · [Release](RELEASE.md)
+Part II · 2 January 2027 · 75 pages · Public version 2.0.0
 
-**F29. A conull event for every line.** Applying Theorem 14.1 to each vertical separately leaves a real-indexed union of exceptions. The common witness and disjoint blocks in [Lemma 12.5](applications.tex#L681) handle the simultaneous quantifier. A witness is used only for a single section of a specified event. Resolved in D13.
+[Manuscript](main.pdf) · [TeX](main.tex) · [Scope](PROJECT.md) · [Verification](INVENTORY.md) · [Findings](FINDINGS.md) · [Research](RESEARCH.md) · [Source history](WORK.md) · [Release](RELEASE.md)
 
-**F30. Which height law?** Reversal of integrals requires the actual law of an array of samples, with commutation. [Theorem 12.6](applications.tex#L711) assumes a point-null pushforward of the same board law. [Corollary 12.7](applications.tex#L769) uses the associated binary pushforward. Theorem 14.1 continues to allow any fixed total extension of length for its single-board conclusion.
+## Public release check
 
-**F31. Conditional distributions.** For fixed heights the summands can have different laws. Their means are zero after pointwise centering. The variance calculation needs only pairwise independence and the uniform bound. In the other order, one witness at a fixed bad board gives a common nonzero mean. [SQ3–SQ4](INVENTORY.md) check the reversal and extension from dyadic tests. Allowing the whole test family to depend on the sample would fail by the graph example on page 38. The [additional review](research/sections/ROW-AVERAGING-CHECK.md) reported no outstanding gap for the fixed-family statement.
+**II-P1. Historical coverage.** The two predecessors have different application sections. The new paper incorporates the later public developments, including full outer measure and simultaneous vertical-section conclusions. The [D13 record](history/D13/SOURCES.sha256) and the [D3–D13 map](history/VERSIONS.tsv) preserve those inputs. The D10 bibliographic edit is carried forward with both original and distributed hashes [as before](history/EDITIONS.tsv).
+
+## Findings for version 2
+
+- **II-F20, random forcing.** Names for the digits give an embedding below a condition. [The tail lemma](random-extension.tex) identifies the remaining extension by reweighting and extending the embedding in both directions. See the [author record](review/v2/random-extension.md) and [separate check](review/v2/random-independent.md).
+- **II-F21, scope of the spectrum.** An ordinal obstruction leaves sites incomparable with $\kappa$. The [site check](review/v2/random-sites-independent.md) handles these by a well-ordered family of partial readings, a common local model and identification by a cylinder. The law proves nullity but never appears as a parameter of the exceptional event. Corollary 6.5 is an author deduction from that calculation.
+- **II-F22, collision and stopping.** Choosing an identical pair could depend on a missing column. Use eventual equality throughout. For countably many tables the common pair reduces the thresholds to a finitely supported family. Increasing finite time bounds cover every terminal record. See the [games review](review/v2/games-size-check.md).
+- **II-F23, cardinal bound.** A Fubini measure on one arbitrary site does not automatically supply laws on its quotients. The abstract, §1 and §9 state the family hypotheses. No simultaneous choice of laws is needed.
+- **II-F24, expanded schemes.** A proper class of boards cannot serve as a set parameter. Use definable rules on each orbit and induction on actual formulas. The first draft omitted common binder data in the converse with all ambient predicates. The corrected §11 codes them on one set. The earlier countable example and Example 11.7 are documented in [the coherence record](review/v2/coherence.md).
+- **II-F25, isomorphism.** Requiring a new report for each instance would be vacuous. The report must be fixed across parameters. The swap argument gives fullness before agreement of the integers, and induction on the represented image gives surjectivity without external standardness. Averaging translates of a fixed frequency test identifies the probabilities even though individual reports can be biased. The [independent review](review/v2/rigidity-independent.md) covers this order of proof.
+- **II-F26, quotients.** Pulling back by a quotient map can concentrate on a null class of coded boards. No identification of laws on arbitrary quotient sites from that coding is claimed. Theorem 12.2 gives the exact additional report criterion, and 12.8–12.12 give partial substitutes. Full preservation from the single report without further hypotheses remains open. This is a restriction of scope.
+- **II-F27, notation.** In the final assembly the zero class of a comparator is $\mathcal Z$ and the null ideal of a probability is $\mathcal N_\nu$. Only the notation changed in the retained comparison proofs. All conclusions use the same definitions as before.
+
+See the dated [working record](WORK.md) and [reviews](review/v2/) for the affected inputs, their hashes, the alternatives tested and the stated qualifications. The current text supersedes provisional assertions in the drafts.
+
+## Previous record
+
+The following is the [public 1.4.0 record](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/FINDINGS.md), including its earlier history. Numeric references and verdicts apply to those inputs. Links to superseded components refer to the saved sources or to the immutable earlier release.
+
+[Proof inventory](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/INVENTORY.md) · [D13 inputs](history/D13/SOURCES.sha256) · [Release](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/RELEASE.md)
+
+**F29. A conull event for every line.** Applying Theorem 14.1 to each vertical separately leaves a real-indexed union of exceptions. The common witness and disjoint blocks in [Lemma 12.5](history/public-1.4.0/applications.tex#L681) handle the simultaneous quantifier. A witness is used only for a single section of a specified event. Resolved in D13.
+
+**F30. Which height law?** Reversal of integrals requires the actual law of an array of samples, with commutation. [Theorem 12.6](history/public-1.4.0/applications.tex#L711) assumes a point-null pushforward of the same board law. [Corollary 12.7](history/public-1.4.0/applications.tex#L769) uses the associated binary pushforward. Theorem 14.1 continues to allow any fixed total extension of length for its single-board conclusion.
+
+**F31. Conditional distributions.** For fixed heights the summands can have different laws. Their means are zero after pointwise centering. The variance calculation needs only pairwise independence and the uniform bound. In the other order, one witness at a fixed bad board gives a common nonzero mean. [SQ3–SQ4](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/INVENTORY.md) check the reversal and extension from dyadic tests. Allowing the whole test family to depend on the sample would fail by the graph example on page 38. The [additional review](research/sections/ROW-AVERAGING-CHECK.md) reported no outstanding gap for the fixed-family statement.
 
 ---
 
 # Part II · Findings for version 1.3.0
 
-[Proof inventory](INVENTORY.md) · [D12 inputs](history/D12/SOURCES.sha256) · [Release](RELEASE.md)
+[Proof inventory](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/INVENTORY.md) · [D12 inputs](history/D12/SOURCES.sha256) · [Release](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/RELEASE.md)
 
 **F26. Uniformity in the cover.** Proving the miss probability zero for one positive test would leave an unjustified real-indexed union. The [row construction](research/outer-measure/range.md) instead considers a single event on the product with $2^\kappa$. When the rows in $A$ have been fixed, the witness is needed only to bound the probability on the complementary rows. The existential event is measurable before selecting any witness. The author checked the order of the integrations and the use of Lemma 4.1 in OZ1–OZ3.
 
@@ -26,7 +51,7 @@ These were author checks of the new proof. The earlier reviews retain their orig
 
 # Part II · Findings for version 1.2.1
 
-[Proof inventory](INVENTORY.md) · [Current source list](history/D11/SOURCES.sha256) · [Release](RELEASE.md)
+[Proof inventory](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/INVENTORY.md) · [Current source list](history/D11/SOURCES.sha256) · [Release](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/RELEASE.md)
 
 **F24. Access to the comparison on page 44.** D10 gave a pointer to the finite-tuples lemma of Part III. That manuscript is outside this release. The proof of the two-row case in the SP4 record suffices. D11 includes the argument in the text and retains a bibliographic reference for attribution. The author checked the support issue, the two full-law integrations and the last countable union in P2. No input from Part III remains necessary.
 
@@ -36,7 +61,7 @@ These were author checks of the new proof. The earlier reviews retain their orig
 
 # Part II · Findings for version 1.2.0
 
-[Inventory](INVENTORY.md) · [Research](RESEARCH.md) · [D10 source list](history/D10/SOURCES.sha256)
+[Inventory](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/INVENTORY.md) · [Research](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/RESEARCH.md) · [D10 source list](history/D10/SOURCES.sha256)
 
 **F19. Width and uniformity.** The exploratory question asked for the least regular width whose power set escapes surjection from the reals. This alone does not provide the well-ordered family of masks used here. The [initial reduction](research/patterns/stationary-patterns.md) also needed a stationary partition. In D6–D9, (25) is one simultaneous family indexed below the surjective bound. Lemma 15.1 derives the cofinality width and the separating functions directly. The construction uses neither a stationary partition nor a choice of representatives. No leastness is claimed. See SP1–SP2 and the [ordinal note](research/patterns/uniform-injections.md).
 
@@ -60,9 +85,9 @@ Read version-specific references in the record below alongside [the D5 source li
 
 # Part II · Findings for version 1.1.0
 
-[Inventory](INVENTORY.md) · [Handoff](RESEARCH.md) · [Final source list](history/D5/SOURCES.sha256)
+[Inventory](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/INVENTORY.md) · [Handoff](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/RESEARCH.md) · [Final source list](history/D5/SOURCES.sha256)
 
-The D3 source list hashes to `6cae46f9bff143ade2efb5b0d272b119c2ea9a06f816a5de46fcb3fd709fb788`. The first integrated PDF hashed to `8d4ca658eaa17a8f334ede2faa2cbdc2d88ff3dcac6e440a7b927d9a0be365d5`. Its seven additions or changed sources survive in [history/D3](history/D3/). Use D2 for the other six inputs. The [D4 source list](history/D4/SOURCES.sha256) hashes to `1f4b5980487dfd9969372ed6921e2cdb3cd4ec550d6cdc555ff0e2ed11dde5df` and the 42-page D4 PDF to `ab92a8121423229393cfa0db3736369b8f21bd9442b6fbea4e7a195fbabd9bad`. The [release record](RELEASE.md) binds D5.
+The D3 source list hashes to `6cae46f9bff143ade2efb5b0d272b119c2ea9a06f816a5de46fcb3fd709fb788`. The first integrated PDF hashed to `8d4ca658eaa17a8f334ede2faa2cbdc2d88ff3dcac6e440a7b927d9a0be365d5`. Its seven additions or changed sources survive in [history/D3](history/D3/). Use D2 for the other six inputs. The [D4 source list](history/D4/SOURCES.sha256) hashes to `1f4b5980487dfd9969372ed6921e2cdb3cd4ec550d6cdc555ff0e2ed11dde5df` and the 42-page D4 PDF to `ab92a8121423229393cfa0db3736369b8f21bd9442b6fbea4e7a195fbabd9bad`. The [release record](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/RELEASE.md) binds D5.
 
 **F13. Totality at general biases.** The earlier F07 reduction did not imply that general totality was insufficient. The [new proof](totality.tex) in D3 and D4 uses totality to order the centered functions, reflect multiplication by an integer, and sample bounds on both sides. The first test for use of the theorem being proved is Proposition 4.2, which was proved without the new equivalence. D4 also makes the immediate converse (v) to (iv) explicit. The argument does not infer comparability from trial-null reflection alone. See [the sign argument check](research/extensions/TOTALITY-TEX-CHECK.md) and [the assembly check](research/extensions/II-1.1-CHECK.md).
 
@@ -76,7 +101,7 @@ The D3 source list hashes to `6cae46f9bff143ade2efb5b0d272b119c2ea9a06f816a5de46
 
 **F18. Category and cardinal notation.** D5 adds 13.4 and 14.4, with both conclusions in the abstract. A single meager set is fixed before choosing any well-orderable set. A single probability-one event handles all intervals. The notation for both beth numbers was inserted in 12.3. The quotient hypothesis and the proof are unchanged. See C1 and C2 and the [D5 review](research/extensions/CATEGORY-CHECK.md).
 
-**Author recheck.** D4 passes the [focused §14 check](research/extensions/SUBSETS-CHECK.md). I also checked the revised title, abstract, labels, references and proofs through Appendix A against [the updated inventory](INVENTORY.md). The D3 reviews apply at their stated hashes. The final source has no unresolved premise within the claimed scope.
+**Author recheck.** D4 passes the [focused §14 check](research/extensions/SUBSETS-CHECK.md). I also checked the revised title, abstract, labels, references and proofs through Appendix A against [the updated inventory](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/INVENTORY.md). The D3 reviews apply at their stated hashes. The final source has no unresolved premise within the claimed scope.
 
 ---
 
@@ -86,7 +111,7 @@ The next ledger records the D2 verdict at its original scope. F13 above updates 
 
 # Part II. Findings and final checks
 
-[Author inventory](INVENTORY.md) · [Independent mathematical review](review/FINDINGS.md) · [Review history](review/HISTORY.md) · [Application findings](research/laws/FINDINGS.md) · [Research notes](WORK.md)
+[Author inventory](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/INVENTORY.md) · [Independent mathematical review](review/FINDINGS.md) · [Review history](review/HISTORY.md) · [Application findings](research/laws/FINDINGS.md) · [Research notes](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/WORK.md)
 
 1 January 2027. The full issue records II-A01 through II-A27 in the linked review and LA01 through LA09 in the linked application findings form part of this ledger. They are preserved at the versions they describe. The crosswalk below gives the dispositions in the assembled paper. Earlier arguments and alternatives have different scopes. Where a stronger result replaces an earlier one, the earlier review is not taken to establish the improvement.
 
@@ -130,8 +155,8 @@ The [component inventory](research/laws/INVENTORY.md) binds the N1, A1 and A2 te
 
 ## Final author examination
 
-D1 to D2 changes only the statement and stream files. The former changes are F04 and F12. The added explanation in the latter is F06. Rechecked the reported consumers of I2, including ordinary ingredients of the star construction and the full transfer step, and compared all remaining files to D1. The author checks in [the inventory](INVENTORY.md) cover the assembled results and abstract. The additional review covers the earlier sources, D0, D1 and the two final changed files at the hashes stated in [the review inventory](review/INVENTORY.md). Its [D1 report](review/ASSEMBLED.md) retains the two wording issues and the [appendix A3](review/FINDINGS.md) records their closure.
+D1 to D2 changes only the statement and stream files. The former changes are F04 and F12. The added explanation in the latter is F06. Rechecked the reported consumers of I2, including ordinary ingredients of the star construction and the full transfer step, and compared all remaining files to D1. The author checks in [the inventory](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/INVENTORY.md) cover the assembled results and abstract. The additional review covers the earlier sources, D0, D1 and the two final changed files at the hashes stated in [the review inventory](review/INVENTORY.md). Its [D1 report](review/ASSEMBLED.md) retains the two wording issues and the [appendix A3](review/FINDINGS.md) records their closure.
 
-Each checkpoint was built with two passes of pdfTeX 3.141592653-2.6-1.40.27, MiKTeX 25.3, using the flags in [PROJECT.md](PROJECT.md) and a separate output directory. The final log had no unresolved references or overfull boxes. The package notice about disabled shell escape is expected. The title, coupling and bibliography pages were inspected on D1 and the closing pages again on D2. No computational result enters the mathematical proof.
+Each checkpoint was built with two passes of pdfTeX 3.141592653-2.6-1.40.27, MiKTeX 25.3, using the flags in [PROJECT.md](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/PROJECT.md) and a separate output directory. The final log had no unresolved references or overfull boxes. The package notice about disabled shell escape is expected. The title, coupling and bibliography pages were inspected on D1 and the closing pages again on D2. No computational result enters the mathematical proof.
 
 The author check found no unresolved required input for the assertions as stated. The conditional scope of Theorem 1.5 remains as recorded in F07. This is tracked author verification with additional mathematical review, without formal verification or a claim of freedom from error.

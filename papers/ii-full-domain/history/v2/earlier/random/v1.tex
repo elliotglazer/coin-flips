@@ -1,0 +1,213 @@
+\subsection{An example on any infinite well-ordered cardinal}\label{re:example}
+
+For an infinite cardinal $\theta$, let $m_\theta$ be fair product
+probability on the Baire sets of $2^\theta$ and $\mathbb B_\theta$
+its measure algebra. Forcing uses the nonzero elements, ordered by
+inclusion modulo null sets. Adding $\theta$ random reals means using
+this single probability algebra, by a bijection between
+$\theta\times\omega$ and $\theta$.
+
+\begin{theorem}\label{re:model}
+Let $\kappa$ be any infinite cardinal in $L$, put
+$\lambda=(\kappa^+)^L$, and add $\lambda$ random reals over $L$.
+In the full extension $W=L[G]$ put
+\[
+                  A=\Pow(\kappa)^W,\qquad M=L(A).
+\]
+Then $M$ satisfies $\ZF+\mathsf{DC}_{<\kappa^+}$ and carries a
+Fubini measure on $\kappa$ extending fair product probability on
+all Baire codes. The measure is definable in $M$ from $\kappa$.
+\end{theorem}
+
+We give the proof. The distinction between the two models matters.
+They have the same points of $K=2^\kappa$. We will represent
+each event of $M$ by a Baire set on all points random over a
+suitable small extension of $L$. The graph of the resulting
+measure must itself belong to $M$.
+
+\smallskip\noindent\emph{Codes and parameters.}
+We use the constructible hierarchy over the transitive closure of
+$\{A\}$ and the Boolean forcing theorem
+\cite[(13.24), Theorems 14.29 and 14.34]{re:Jech}.
+Each Boolean has a Baire representative on countably many
+coordinates, coded by countable unions and complements starting
+from finite cylinders. Codes are always interpreted on the
+current set of points. Their probabilities are absolute.
+Indeed compute the probabilities of finite Boolean combinations of
+subcodes recursively, replacing a countable union by its increasing
+finite approximations. This recursion decreases the finite multiset
+of code ranks at each step.
+
+By the countable chain condition $L$ and $W$ have the same
+cardinals, hence so does the intervening $\ZF$ model $M$.
+Every point of $K$ in $W$ belongs to a coordinate extension on at
+most $\kappa$ ground coordinates, by taking the supports of its
+$\kappa$ digit values. The same holds for $\kappa$ such points
+together. Each member of $M$ is definable in $W$ from $A$,
+ordinals and finitely many members of $A$. Indeed, recursively
+substitute definitions of the finitely many earlier parameters
+at each successor stage of the hierarchy. A finite record of
+formulas and stage indices suffices, using satisfaction only on sets.
+These records can be evaluated in $M$ as well.
+
+It follows that every $\kappa$-sequence in $W$ of members of $M$
+belongs to $M$. Choose records in $W$. All their ordinal entries
+are covered by a single set of size at most $\kappa$ in $L$, by
+countable antichains deciding each entry. An enumeration of that
+set in $L$ permits the whole array of records, including the
+subsets of $\kappa$, to be coded by a single member of $A$.
+Decode in $M$. This gives the stated dependent choice principle
+by following any serial rule in $W$, since every partial history
+and the resulting sequence of length at most $\kappa$ lie in $M$.
+The same applies to any ordinal below $\kappa^+$ by reindexing.
+
+\smallskip\noindent\emph{Random points and the remaining forcing.}
+A point random over a choice model avoids every null Baire code
+of that model. This is equivalent to genericity for its measure
+algebra. Indeed, membership in any coded set of the ground has
+its class as Boolean value, by induction on codes. Conversely,
+avoidance makes membership independent of the representative
+and meets every ground maximal antichain since it is countable.
+A pair of points is random for the joint product precisely when
+the first is random and the second is random over the extension
+by the first. This is the coordinate form of iterated random forcing
+\cite[551Q, 552P]{re:Fremlin}. To see the identification, send a
+joint Baire set to the name for its section at the first point.
+The kernel is the product null ideal by ordinary Fubini. Every
+name for a Boolean on the second block has such a representation.
+Approximate it in measure within $2^{-n}$ by finite cylinder
+unions. Each such name is a countable mixture by the chain
+condition, giving a joint Baire set. The lower limit of these
+sets works by summability of the errors in the second block.
+The identification takes each coordinate to the corresponding
+generic bit.
+
+\begin{lemma}\label{re:tail}
+If $g\in K$ is random over $L$ and belongs to $W$, then $W$
+is a $\mathbb B_\lambda$-generic extension of $L[g]$, with the
+algebra computed in $L[g]$.
+\end{lemma}
+\begin{proof}
+Work in $L$. Write $g$ as the value of a name read by a map
+$f:2^\lambda\to 2^\kappa$ with Baire digits, using at most
+$\kappa$ coordinates altogether. Take a condition $p$ in the
+actual generic filter forcing that the name avoids all ground
+null codes. Under normalized probability on $p$ the law $\rho$
+of $f$ is absolutely continuous with respect to $m_\kappa$.
+Write $d=\dd\rho/\dd m_\kappa$ and $r=\{0<d<\infty\}$, using
+the Radon--Nikodym theorem \cite[232F]{re:Fremlin}.
+Reweight normalized probability on $p$ by
+\[
+                     \frac{1}{m_\kappa(r)\,d(f)}
+\]
+on $f^{-1}r$, which has full measure there. This changes no
+null sets and gives $f$ normalized product law on $r$.
+Thus inverse image embeds the measure algebra below $r$
+isometrically into the reweighted algebra below $p$.
+
+Adjoin $\lambda$ independent bits on the source, leaving the
+map on the first block fixed. We extend the map to an isomorphism
+between the entire enlarged source and target by back and forth on
+the coordinates for $\lambda$ stages, taking metric closures at
+limits. To extend a current isomorphism of closed subalgebras by
+one event $b$, take the conditional probability of $b$ on its
+side. This is the density of $a\mapsto m(a\cap b)$ relative to
+the current subalgebra's probability $m$. Transport it by simple
+function approximation to a function $u$ on the other subalgebra.
+There take the event that an independent uniform variable is below
+$u$. Its intersections with all old events have exactly the
+required measures. This extends the isometry to the Boolean
+algebras generated by the respective extra events and hence to
+their closures. For the reverse step interchange the two sides.
+
+An independent uniform variable is always available from countably
+many unused bits. The initial supports, including $p$, $f$ and
+the change of density, use at most $\kappa$ bits. Each subsequent
+step adds only countably many, and the algebra on a fixed set of
+bits is metrically closed. Thus fewer than $\lambda$ bits are used
+at any proper stage. At the end the coordinates generate both
+algebras, since the new measure below $p$ is equivalent to the old
+one. Pull back the actual generic below $p$ by the isomorphism.
+Its first point is $g$ and it yields the same full extension. The
+product factorization now gives the lemma.
+\end{proof}
+
+\smallskip\noindent\emph{Representing the events.}
+Call $U=L[g]$ as in Lemma~\ref{re:tail} a local model, and let
+$R_U$ consist of the points of $K$ in $W$ random over $U$.
+Any $\kappa$ points in $W$ belong together to a local model by
+padding their joint coordinate support to size $\kappa$.
+In particular local models can be enlarged to include any
+$\kappa$ given local generators. If $x\in R_U$, then $U[x]$
+is local by interleaving $g,x$. Every positive Baire code of $U$
+contains a point of $R_U$. Indeed in the remaining forcing take
+countably many disjoint blocks of size $\kappa$. The probability
+that every block misses the coded set is zero.
+
+For every $E\subseteq K$ in $M$ there are a local $U$ and
+a $U$-coded Baire set $B$ such that
+\begin{equation}\label{re:rep}
+                         E\cap R_U=B\cap R_U .
+\end{equation}
+In $W$ write $x\in E$ as $\varphi(x,a,\Pow(\kappa))$, where
+$a$ consists of the ordinal and point parameters of a record
+as above. Choose $U$ containing them. If $x\in R_U$, the tail
+lemma applied to $U[x]$ shows that this assertion is equivalent
+to the following test in $U[x]$,
+\[
+      \mathbf 1_{\mathbb B_\lambda}\Vdash
+                   \varphi(\check x,\check a,\Pow(\check\kappa)).
+\]
+Here the power set is computed in the forcing extension.
+The assertion is decided by the top condition since any two
+positive conditions can be made compatible by moving their
+countable supports apart. In $U$ take a Baire representative of
+the $\mathbb B_\kappa$ Boolean value of this test for the generic
+point. It gives \eqref{re:rep}.
+
+Put $\nu(E)=m_\kappa(B)$. Two representations agree in measure.
+Indeed take a common local extension of their local models.
+Its random points avoid the symmetric difference, so the latter
+is null. Moreover this prescription defines $\nu$ in $M$.
+The classes $L$ and $L[g]$ are absolute here, and all Baire codes
+on $\kappa$ and the points testing them are coded by subsets of
+$\kappa$. Thus $M$ can quantify over $g$ random over $L$,
+test membership in $R_{L[g]}$, and verify \eqref{re:rep} for an
+$L[g]$-code. Separation gives the entire graph in $M$.
+
+\smallskip\noindent\emph{The probability and its sections.}
+Each Baire code belongs to some local model and represents its own
+event. Also $\nu(R_U)=1$, using the full space as representative.
+For a disjoint sequence choose representations in $W$ and put their
+generators and codes together into one local model. On points
+random over it all the representations hold. Their union represents
+the union and their pairwise overlaps are product null by the
+positive-code observation. This proves countable additivity.
+A translation or coordinate permutation can be included as a
+parameter in the local model, since its graph data are coded by
+a subset of $\kappa$. Its inverse images preserve product
+probability on Baire codes, so it sends random points over that
+model to random points over the same model. Pulling back
+\eqref{re:rep} proves invariance.
+
+Finally represent $D\subseteq K^2$ in $M$ by a Baire set $B$
+over $U$, using a constructible interleaving. Thus the two sets
+agree on all product-random pairs over $U$, and the joint
+probability of $D$ is the product measure of $B$. For each
+$x\in R_U$ and $y\in R_{U[x]}$ the pair $(x,y)$ is product-random
+over $U$. The Baire section $B^x$ has a code in the local model
+$U[x]$, giving
+\[
+                      \nu(D^x)=m_\kappa(B^x)
+                      \qquad(x\in R_U).
+\]
+In $W$ the right side is a Baire function by ordinary product
+integration \cite[252D]{re:Fremlin}, or by the monotone class
+argument on Baire rectangles. Its dyadic cuts have codes in $M$.
+Integrating their simple approximations gives
+\[
+ \int \nu(D^x)\dd\nu(x)=\int m_\kappa(B^x)\dd m_\kappa(x)
+                        =m_{\kappa\times 2}(B).
+\]
+Interchanging the two blocks gives the other identity and completes
+the proof of Theorem~\ref{re:model}.

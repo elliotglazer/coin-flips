@@ -1,0 +1,366 @@
+\section{Elementary presentations and transfer}\label{sec:presentations}
+
+An assertion about a numerical valuation on all events might
+appear to require quantifying a function whose domain is an
+entire fourth sort. The prescription above avoids that quantifier.
+We now give a single principle which transfers this result and
+other universal assertions about events. It refers only to
+countable models and to elementary maps of three-sorted structures.
+
+\subsection*{The language and the ground}
+
+For \(Z\subseteq K\) put
+\[
+ \mathfrak A_Z=(\omega,T,K;0,1,+,\cdot,\in_{01},\in_{12},Z).
+\]
+Here \(\in_{01}\) reads a digit of a real, \(\in_{12}\) tests
+membership of a real in a board and \(Z\) is a unary predicate
+on boards. A \(\Pi^3_1\) sentence in the convention of the
+introduction has the form \(\forall Z\,\theta(Z)\), where
+\(\theta\) is first order in this language. A countable sequence
+of boards is coded by one board, using addresses
+\(0^n{}^\frown 1{}^\frown x\) for column \(n\), with the unused
+address \(0^\omega\) set to zero. Finite or countable tagging can
+be checked on digits. Numbers and reals can be put in their own
+columns by using singleton boards and fixed distinct recursive
+real codes for the numbers. Include a type and length marker when
+needed. To code predicates on finite tuples as one event, give
+each tagged tuple its canonical board code, retaining in the event
+just the codes on which the corresponding predicate holds. All
+decoding uses only the three displayed sorts.
+
+The choice of the ground theory \(F\) will be explicit. The
+following convention applies also when the ground has only a fixed
+fragment of \(\ZFC\). In a real-classifier system as in
+Definition~\ref{def:m-system} let \(N_0\) be the set of check names
+for the natural numbers. Given \(N_i\), take as \(N_{i+1}\)
+all hereditarily symmetric names with one Boolean coefficient at
+each member of \(N_i\). Keep zero entries throughout. We use just
+three steps. The requirement that the four domains exist in the
+ground and be these sets is part of a presentation. Write
+\[
+ D_i=\{\sigma^g:\sigma\in N_i\}\qquad(0\le i\le3)
+\]
+at a generic filter \(g\) for the full probability algebra. Use
+\(\mathfrak A^{D}_{Z_0}\) for the structure on \(D_0,D_1,D_2\)
+with the actual arithmetic and incidence relations and predicate
+\(Z_0\in D_3\).
+
+\begin{definition}[Strong coin flipping]\label{def:scfa}
+For a fixed recursively specified ground theory \(F\), the
+elementary strong coin-flipping axiom \(\SCFA(F)\) asserts that
+for every event \(Z\) and every specified countable list of
+parameters in the three sorts there are
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item a countable transitive set \(P\models F\), a real-classifier
+system with its construction data and the four name domains as
+computed in \(P\),
+\item a filter \(g\) for the full algebra generic over \(P\),
+and a \(Z_0\in D_3\),
+\item an elementary embedding
+\[
+                 j:\mathfrak A^D_{Z_0}\longrightarrow\mathfrak A_Z
+\]
+whose range includes every parameter on the list.
+\end{enumerate}
+\end{definition}
+
+Only existence of the listed construction and domains as computed
+in \(P\) is required in (i). No probability assertion about the
+resulting interpretation is stipulated. The order of quantifiers
+allows different presentations for different predicates and lists.
+
+\begin{lemma}\label{lem:syntax}
+For finite \(F\), for \(\ZFC\), and for the other recursive
+theories below, Definition~\ref{def:scfa} is expressible by one
+parameter-free \(\Pi^3_1\) sentence.
+\end{lemma}
+\begin{proof}
+In addition to \(Z\), universally quantify a putative satisfaction
+relation for \(\mathfrak A_Z\). A formula number and a finite
+assignment have a board code. Thus the relation uses one event
+and its compositional clauses use only lower quantifiers. Apply
+the subsequent test only to a relation satisfying these clauses.
+Recursion on formula length in \(\ZF\) constructs one, and
+induction gives uniqueness. Quantify the parameter list by a board.
+
+For the witnesses, a real codes a relation on a subset of \(\omega\),
+a distinguished list of indices and a subset of indices for the
+filter. Require extensionality and well-foundedness, testing
+nonempty subsets for a minimal member. The membership structure
+collapses to \(P\) by well-founded recursion. Its satisfaction table,
+coded by a real, checks \(F\) and all the fixed definitions, including
+the four domain recursions. Check the filter laws and meeting every
+dense set in this countable structure. Evaluation can be given by
+a second well-founded extensional countable structure and an
+assignment from the indices of the names and their subnames to
+its indices. For each name, require exactly the images of the
+subnames paired with coefficients in the filter to be the
+predecessors of its image. These tests use only indices. Induction
+identifies the actual evaluations. Conversely the required codes
+exist from any enumerated \(P\) by taking the range of this
+evaluation, using first indices for repetitions. No sequence of
+enumerations has to be chosen.
+
+Check the satisfaction table on the countable evaluated sorts by
+the same recursion. A board codes the images of the countably
+many arguments of \(j\). Require the prescribed range inclusions
+and agreement of the two satisfaction tables on every formula
+number and finite assignment. This includes the atomic equalities,
+so the maps of the sorts are injective. All tests after the two
+initial event variables are lower-sort tests. The initial variables
+can be combined by tagging.
+\end{proof}
+
+\subsection*{A fixed finite amount of ground theory}
+
+\begin{theorem}[Elementary transfer]\label{th:presentations}
+Fix a finite list of \(\Pi^3_1\) sentences
+\(\Psi_l=\forall Z\,\theta_l(Z)\) which \(\ZFC\) proves hold in
+the symmetric interpretations of every system of
+Definition~\ref{def:m-system}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is a finite fragment \(F_0\) of \(\ZFC\) such that
+for each \(F\supseteq F_0\),
+\[
+          \ZF+\SCFA(F)\ \vdash\ \bigwedge_l\Psi_l .
+\]
+\item The real classifier over any choice ground satisfies
+\(\SCFA(F)\) for each fixed finite fragment \(F\) of \(\ZFC\).
+One may add all of Zermelo set theory with Choice and the
+assertion that every set belongs to a rank \(V_\alpha\) with
+the hierarchy through that rank available as a set.
+\item If the ground has an inaccessible above the ranks of
+the construction, its verifying data and the four name domains,
+then the classifier also satisfies \(\SCFA(\ZFC)\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Work first in \(\ZFC\). The four name domains are sets invariant
+under the group by induction. For any hereditarily symmetric
+name \(\tau\), its table on \(N_i\) is given by the coefficients
+\(\val{\sigma\in\tau}\), for \(\sigma\in N_i\). Equivariance gives
+the resulting name at least the stabilizer of \(\tau\). Its value
+at \(g\) is exactly \(\tau^g\cap D_i\), even when several indices
+give the same object. Thus the \(D_i\) exhaust the corresponding
+sorts of the symmetric model. The name with coefficient one
+everywhere on a domain shows that its set of values is itself
+present. For a fixed first-order matrix, evaluate the quantifiers
+using these domains of names, membership and equality by the
+atomic Boolean recursions and arithmetic by the standard numeral
+operations. The hypothesis gives the following ordinary
+first-order theorem of \(\ZFC\), universally quantified over the
+systems:
+\begin{equation}\label{eq:finite-ground}
+  (\forall\tau\in N_3)\quad
+             \bigwedge_l\ \val{\theta_l(\tau)}=1 .
+\end{equation}
+Indeed induction on each finite formula compares this calculation
+with its symmetric interpretation. There is no truth predicate
+for the universe here.
+
+For (a), take the axioms of a finite proof of
+\eqref{eq:finite-ground}, including proofs of the following
+auxiliary assertions. The four sets \(N_i\), the atomic recursions
+on their subnames and the evaluations of the finitely many
+subformulas exist and satisfy their defining equations. The
+algebra has the Boolean operations and laws used in those
+equations. For every family \(A\) occurring at a join, with
+\(b=\bigvee A\), there is a dense set of positive conditions
+below \(\neg b\) or below some member of \(A\). In fact for any
+family and any proposed join these last alternatives define a
+set by Separation, dense when the proposed join is correct.
+Include also the corresponding finite requirements for the
+numeral and coding conventions. These are fixed first-order
+assertions with universally quantified inputs. Their ordinary
+proofs use only finitely many instances of the axiom schemes.
+One can fix a bound without optimizing it. In a recursive
+enumeration of \(\ZFC\) take the initial segment through the
+last axiom used in the first proof of this conjunction in an
+enumeration of formal proofs. Existence of the proof suffices
+for this convention. In particular the resulting fragment
+contains only axioms of \(\ZFC\), with none of the intended
+conclusions added as axioms.
+
+Now work in \(\ZF\) and take a presentation with \(P\models F\)
+for \(F\) containing this fragment. The internal equation
+\eqref{eq:finite-ground} holds in \(P\). For each join used there,
+\[
+                  b\in g\quad\Longleftrightarrow\quad
+                               g\cap A\ne\varnothing .
+\]
+The dense set in \(P\) proves the forward implication, and the
+other follows by upward closure. This applies to the Boolean
+complements used for meets as well. There is no requirement that
+the algebra in \(P\) be externally complete. The transitive
+ground has standard integers. By external induction on the
+well-founded names the two atomic recursions give equality
+and membership of their evaluations. Induction on the finite
+matrices using the join test now gives
+\(\mathfrak A^D_{Z_0}\models\theta_l\) for each \(l\).
+Elementarity yields \(\mathfrak A_Z\models\theta_l\).
+The event was arbitrary. This proof does not require the entire
+symmetric interpretation over the fragment to satisfy \(\ZF\).
+
+For (b), work in an arbitrary choice ground \(V\) with the fixed
+classifier. Choose a limit \(\alpha\) with \(P_*=V_\alpha^V\)
+containing all its data and the four domains, satisfying the
+prescribed finite fragment and computing the specified system
+and domains correctly. Here is the needed finite reflection
+argument. Close the finite list of formulas to be reflected
+under subformulas, using existential quantification and negation.
+Above a starting rank containing the parameters, go to a larger
+rank containing witnesses to each true existential instance with
+arguments from the preceding rank. The least witness ranks form
+a set by Replacement. Iterate for \(\omega\) steps. Induction on
+the formulas proves agreement at the limit. At any such limit
+rank, above \(\omega\), all actual subsets of an element belong
+to the rank. This gives full Separation and Power Set, and the
+well-orders from \(V\) give Choice. The other Zermelo axioms and
+the indicated rank assertion hold since each fixed earlier rank
+has room above it for the graph of the hierarchy through that
+rank.
+
+For (c), take \(\alpha\) inaccessible as in the hypothesis.
+This rank satisfies \(\ZFC\). Indeed every lower rank has size
+less than \(\alpha\) by strong limit and regularity, so each
+instance of Replacement has bounded range there. The construction
+tests agree. They use the supplied ordinals, indexed histories,
+tables, actions, subgroups and name domains, their powersets,
+function spaces and well-founded recursions on the given sets.
+All these sets and their subsets and functions are present, and
+the same witnesses and comparisons check the cardinal and supply
+requirements. In particular a quantifier over all admissible types
+on a specified memory uses tables over the supplied algebra and
+its real names. No quantifier over the proper class of symmetric
+names is needed for these tests.
+
+In either case let \(G\) be full generic over \(V\). It is generic
+over \(P_*\), since the order is the same and denseness is
+absolute. In \(W=V[G]\) the four evaluations over \(P_*\) are
+exactly the actual symmetric sorts by our common domains. Take
+\(Z\) and the specified list in \(M\). In \(W\) form a countable
+elementary substructure of a sufficiently high rank containing
+\(P_*\), the system, \(G\), the domains and their evaluations,
+\(Z\) and every listed entry. For precision include the evaluation
+map on all relevant subnames, satisfaction for \(P_*\), and
+satisfaction for the three-sorted structure with its predicate.
+Such a substructure is obtained by closing the initial countable
+set for \(\omega\) steps under first witnesses in a well-order,
+for all formulas and finite tuples. The witness property gives
+elementarity by induction.
+
+Collapse by replacing each element \(x\) of this substructure by
+the set of replacements of its members there. Extensionality
+follows from the witness property, hence the recursion is
+injective. The image \(P\) of \(P_*\) satisfies the desired
+theory and has the indicated system. The image \(g\) of \(G\)
+is generic over \(P\). These facts follow by relativization to
+the set structures in the hull. The image evaluation map satisfies
+the same recursion, so evaluates the collapsed name domains at
+\(g\). The inverse collapse on the three sorts therefore gives
+the elementary embedding with the required range, the collapsed
+event supplying the predicate.
+
+Finally, the countable well-founded codes and generic can all be
+coded by a real of \(W\), hence belong to \(M\). The images of
+the map form a countable list of elements of \(M\), which also
+belongs to \(M\) by Theorem~\ref{thm:consistency}. The well-founded
+collapses agree, and satisfaction for the indicated set structures
+is absolute by formula induction, since the domains are the same.
+The witnesses thus work in \(M\).
+\end{proof}
+
+\begin{corollary}\label{cor:level}
+For a single sufficiently large fixed finite fragment \(F\),
+\(\ZF+\SCFA(F)\) implies \(\Phi\), the approximation
+\eqref{eq:inner}, and all the universal assertions of
+Theorem~\ref{c:classifier}, with the \emph{same} prescribed
+probability \(v\) in every assertion using it. The same implication
+holds with the full ground theory. These presentation principles
+pass down to any transitive inner model of \(\ZF\) with the same
+reals and boards.
+\end{corollary}
+\begin{proof}
+Take the union of the finite requirements of
+Theorem~\ref{th:presentations}(a) for the displayed assertions,
+including the prescription in Theorem~\ref{th:prescription}.
+After transfer, \(\mathsf{DC}(K)\) yields the common correct
+record of Lemma~\ref{lem:rank}. In particular the argument applies
+to the marginal tests before invoking Corollary~\ref{cor:testing}.
+For the downward assertion every test predicate of the smaller
+model is available in the larger one. The matrix uses identical
+lower sorts, so its truth agrees in the two models.
+\end{proof}
+
+\begin{corollary}[Consistency strength]\label{cor:equicon}
+For each fixed finite fragment \(F\) of \(\ZFC\), the theory
+\(\ZF+\SCFA(F)\) is equiconsistent with \(\ZFC\), even with the
+extra ground requirements of Theorem~\ref{th:presentations}(b).
+One may simultaneously require in the ambient model all the
+conclusions of Theorems~\ref{thm:consistency} and~\ref{thm:H},
+and prescribe \(\Theta=\omega_2\). The result holds also for the
+external scheme of all fixed finite fragments.
+\end{corollary}
+\begin{proof}
+For the forward construction start with \(\ZFC\). If the indicated
+value of \(\Theta\) is desired, first force a surjection from
+\(\omega_1\) to the old reals by countable partial functions,
+ordered by extension. Each value and each argument is covered
+by a dense set. A decreasing sequence of conditions of length
+\(\omega\) has its union as a lower bound. Recursively deciding
+the terms of any proposed countable sequence of ordinals and
+taking such a bound shows that no such new sequences occur.
+Hence \(\omega_1\) and the reals are unchanged, and the resulting
+choice ground satisfies CH. Now apply the Boolean-valued
+construction above. All assertions are verified in the symmetric
+interpretation with Boolean value one. A proof of a contradiction
+would use only finitely many of these assertions and axioms,
+and the Boolean interpretation of its successive lines would
+give value one to falsehood in a nontrivial algebra. For the
+scheme the finitely many fragments in any proof are covered by
+a single fixed fragment.
+
+For the converse we recall why passing to \(L\) is sufficient over
+\(\ZF\). Starting with the empty set, use at successors the subsets
+definable over the preceding level from finitely many parameters,
+and at limits take unions. The levels are nested and transitive by
+induction and contain all earlier ordinals. The finite reflection
+argument above works for the class \(L\) and its levels using
+formulas relativized to this definable class and least levels
+of witnesses. It requires no selection of the witnesses.
+
+Extensionality and Foundation follow by transitivity, and Infinity,
+Pairing and Union follow by taking definable subsets of sufficiently
+high levels. For Separation reflect the required formula above the
+parameters and the set, and take the defined subset at the next
+level. For Replacement, first bound the levels of the uniquely
+specified outputs by ambient Replacement, then reflect above
+this bound to form the range. For Power Set, bound the levels
+of the constructible subsets of the given set by applying ambient
+Replacement to their subfamily of the ambient power set. The set
+of these subsets is definable over a sufficiently high level.
+This gives \(\ZF\) in \(L\). The construction of the levels is
+absolute there by induction and absoluteness of satisfaction for
+set structures. In \(L\) well-order each level coherently by placing
+new elements after old ones in order of least defining code
+(first formula number, then parameter tuple in the previous
+well-order), taking unions at limits. Every set belongs to a
+well-ordered transitive level, so \(L\) satisfies Choice.
+\end{proof}
+
+The full version has an additional strength requirement.
+Already the empty predicate gives a countable transitive model
+of \(\ZFC\). In fact every real belongs to one. Include it among
+the parameters. The elementary map fixes the natural numbers
+and hence every real of its domain, by digit tests. The real
+therefore belongs to the countable transitive full extension
+\(P[g]\), a model of \(\ZFC\) by the ordinary forcing theorem.
+Even the single internal assertion that presentations exist for
+the first \(n\) ground axioms for \emph{every} \(n\) implies the
+arithmetic assertion \(\operatorname{Con}(\ZFC)\). A proof of
+contradiction would use a bounded list, whose soundness in the
+corresponding transitive ground follows by induction on the
+proof. This distinction is the reason for keeping the finite
+scheme external.

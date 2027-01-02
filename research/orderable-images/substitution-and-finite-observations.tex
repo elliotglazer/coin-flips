@@ -1,0 +1,667 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.12in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\theoremstyle{plain}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Law}{\operatorname{law}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\omega}
+\newcommand{\res}{\restriction}
+\newcommand{\TV}{\mathrm{TV}}
+\title[Substitution and finite observations]{Autonomous substitution and finite observations}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We consider a total Fubini probability on the cube of bits
+indexed by the reals. Under autonomous completeness we prove
+substitution for arbitrary families of countable-valued tests on
+disjoint streams when almost every answer is determined by a
+finite initial segment. The length may depend on the stream
+and the outcome. A common sequence of fair bits encodes when
+two systems of finite observations can be matched. For completely
+arbitrary tests on disjoint blocks we couple repeated experiments
+so that every row has only finitely many discrepancies, with
+one exceptional null set for all rows. For fair tests the differences of any finite number of
+independent patterns from the first pattern jointly have
+the original coin law, without any regularity assumption.
+The companion paper \emph{Generalized autonomous
+substitution for Fubini measures} proves the full substitution
+theorem and supersedes the corresponding comparisons here.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+Work in $\mathsf{ZF}$ and put $T=2^\omega$. A \emph{Fubini
+measure} is a countably additive probability $\mu$ on
+$\Pow(2^T)$ invariant under fixed translations modulo two
+and permutations of positions, with the following property.
+Upon splitting $T$ into two copies of itself by the first
+bit, the two resulting boards have marginal $\mu$ and
+both iterated integrals compute the probability of every
+event on their product.
+
+Write $\mu_I$ for the law on $2^I$ obtained using an injection
+$I\to T$. This does not depend on the injection. Indeed,
+by splitting, one can put each of two proposed images into
+a half of $T$. The complements are then both equipotent to
+$T$, so that the correspondence extends to a permutation.
+One can likewise integrate over any two disjoint groups of
+positions in either order. All uses of independence below
+include these Fubini identities. In particular, we can draw
+countably many copies of a board on a single board. Put
+$\tau=\mu_\omega$.
+
+A family of experiments is \emph{autonomous} if there are
+specified pairwise disjoint sets of positions, one for each
+experiment, which determine the corresponding outputs.
+We assume \emph{autonomous completeness} throughout: the
+union of an autonomous family of null events is null.
+We denote this assumption by $\mathrm{AuC}$.
+
+Generalized Autonomous Substitution asserts that any two
+autonomous families of bits with the same individual
+probabilities of success have the same joint law. The two
+families may use completely different supports. The assertion concerns \emph{all} events of the output pattern. For example,
+knowing its finite marginals does not suffice.
+
+A stream is a sequence of bits with law $\tau$. Its cylinders
+are denoted by $[s]$ for $s\in 2^{<\omega}$. By translations
+each has probability $2^{-|s|}$. Say that $f:T\to\omega$ is
+\emph{finitely decided almost surely} if for $\tau$-almost
+every $x$ there is an $m$ such that $f$ is constant on
+$[x\res m]$. The exceptional null set can depend on $f$.
+This is continuity almost everywhere with the discrete
+topology on the answers.
+
+\begin{theorem}\label{th:exact}
+Let $J$ embed in $T$, and let $f_j,g_j:T\to\omega$ be
+finitely decided almost surely, with
+\[
+          \tau(f_j=k)=\tau(g_j=k)\qquad(j\in J,\ k<\omega).
+\]
+If $(U_j)_{j\in J}$ has the marginal on $J\times\omega$, then
+\[
+             (f_j(U_j))_{j\in J}\ \sim\ (g_j(U_j))_{j\in J}
+                         \quad\text{on }\Pow(\omega^J).
+\]
+One can couple two arrays $U,V$, each with this full marginal,
+so that all the equalities $f_j(U_j)=g_j(V_j)$ hold simultaneously
+almost surely.
+\end{theorem}
+
+There is no prescribed upper bound on the decision time,
+even in one row. For a binary test the comparison includes
+the usual threshold at any $p_j\in[0,1]$, using the binary
+value of the stream. For countable answers one can use
+successive intervals of the given lengths. The endpoints
+and the value $1$ are a null exception.
+
+\begin{theorem}\label{th:tail}
+Let $(Y_{jn})$ and $(Z_{jn})$, $j\in J$ and $n<\omega$, be
+two autonomous families of $\omega$-valued experiments.
+Within each family all the supports, including those at
+different dates, are disjoint. Suppose
+\[
+                \Law(Y_{jn})=\Law(Z_{jn})\qquad(j,n).
+\]
+The supports can have arbitrary size. There is a coupling
+of the two full array laws in which
+\begin{equation}\label{eq:tail}
+   \PP\big\{\,\forall j\in J\ \exists m<\omega\
+                \forall n\ge m\quad Y_{jn}=Z_{jn}\,\big\}=1.
+\end{equation}
+Consequently the two laws agree on every set of arrays
+invariant under changing finitely many entries in each row.
+\end{theorem}
+
+The second assertion makes no regularity assumption and
+does not require identical distributions over time. The
+order of quantifiers in \eqref{eq:tail} matters. In particular,
+this coupling need not give an entire common column. For arbitrary fair
+tests there is also an exact law for differences, proved in
+Theorem~\ref{th:xor}.
+
+\section{Permuting finite words}
+
+We record how to use auxiliary finite randomness on all
+rows at once. We include proofs since the conclusions are
+stronger than ordinary product measure statements.
+
+\begin{lemma}\label{lem:tri}
+On each of a family of disjoint streams indexed by a subset
+of $T$, divide the bits into consecutive finite nonempty
+words of specified lengths. Permute each word by a permutation
+depending on the preceding input words of its own stream.
+All these operations together preserve the full array law.
+This includes a single finite word on each of the streams,
+with the other bits unchanged.
+\end{lemma}
+\begin{proof}
+For each row, word number, history of earlier words and
+possible current word give a fresh stream of priorities.
+The set of addresses embeds in $T$. At each history use the
+word of lexicographically least priority, breaking ties by
+word order. At one history ties are null by finite independence
+and diffuseness. The different histories, including their
+row and word numbers, have disjoint priority tables. By
+$\mathrm{AuC}$ there are no ties anywhere almost surely.
+
+Recursively generating the words gives a law invariant under
+each indicated change. In fact such a change $h$ induces
+a bijection on histories by recursion. Relabel the priorities
+by moving the entry at $(s,a)$ in each table to
+$(h(s),h_s(a))$, where $h_s$ is the permutation for the word
+after $s$. This is a fixed permutation of raw positions,
+and the generated array is changed by $h$ on the no-tie event.
+
+In particular the generated law is translation invariant.
+Add an independent array with the original marginal law.
+Integrating first in one array and then in the other shows
+that the two laws agree on every set.
+\end{proof}
+
+The lemma also applies to the inverses of the described
+maps, since the old words are recovered in order. Reordering
+the bits by a fixed permutation before or after such a map
+is allowed. We use these facts for the two changes of
+coordinates in the next section.
+
+\section{A common stopping time}
+
+We first give a finite observation about two partitions
+of the same probability space. Think of a cell on each side
+as having the same mass $a$, and of the mass flowing between
+cells as split further according to the common answer $k$.
+
+\begin{lemma}\label{lem:flow}
+Suppose $p_{ilk}\ge0$ for $1\le i,l\le q$ and $k<\omega$,
+with every row sum $\sum_{l,k}p_{ilk}$ and column sum
+$\sum_{i,k}p_{ilk}$ equal to a positive dyadic rational $a$.
+There are finitely supported nonnegative dyadic numbers
+$d_{ilk}$ with row and column sums $a/2$ and
+\[
+                         d_{ilk}>0\ \Longrightarrow\
+                         d_{ilk}< p_{ilk}.
+\]
+\end{lemma}
+\begin{proof}
+Normalize by $a$ and first forget $k$. The resulting doubly
+stochastic matrix is a convex combination of finitely many
+permutation matrices supported on its positive entries.
+Indeed, any set of rows of a matrix with equal positive row
+and column sums has at least as many neighboring columns.
+Use the finite marriage theorem and subtract the minimum
+along a matching. The new row and column sums agree, and
+some positive entry disappears. Repeat until the matrix
+is zero.
+
+Approximate the coefficients by nonnegative dyadic numbers
+summing to one, using the same permutations. To do so round
+down to a sufficiently fine common grid and assign the
+remainder to the first coefficient. Multiply by $a/2$.
+Each positive entry of the resulting matrix is strictly
+below $\sum_k p_{ilk}$, for sufficiently close approximation.
+In each such cell a finite initial segment of the $p_{ilk}$
+already has sum strictly greater than the desired entry.
+Choose dyadic capacities strictly below its positive terms
+with total still greater, and fill the desired entry in
+order up to these capacities.
+\end{proof}
+
+All finite choices in this proof can also be made by taking
+the first witness in an enumeration of finite dyadic tables.
+
+\begin{proof}[Proof of Theorem~\ref{th:exact}]
+First work on one row and write $f,g$ for its tests.
+We build two encodings of a stream, one for each test.
+They use the same increasing sequence of word boundaries
+\[
+                       0=b_0<b_1<b_2<\cdots .
+\]
+The first bit of each encoded word will be called a signal.
+We stop at the first signal equal to one. The other bits of
+each word are retained as data. The construction will have
+the following properties.
+\begin{enumerate}
+\item Each encoding is a permutation of finite words as in
+Lemma~\ref{lem:tri}.
+\item For a stop at word $n$, the answers are determined by
+the first $b_{n+1}$ bits on the two sides. There is a bijection
+between the two lists of data words through $n$ pairing equal
+answers. After the stop both encodings copy future words.
+\end{enumerate}
+
+At the start of word $n$, on either side the part which has
+not stopped is partitioned by its previous encoded data.
+Each cell is one input cylinder of length $b_n$, by the first
+property through word $n-1$. There are $q=2^{b_n-n}$
+cells on each side, each of mass $a=2^{-b_n}$. Write the two
+lists as $C_i,D_l$. We maintain that the two remaining parts
+have equal mass at each answer $k$, initially by hypothesis.
+Call that mass $w_k$. Form the array
+\[
+   p_{ilk}=
+   \frac{\tau(C_i\cap\{f=k\})\,\tau(D_l\cap\{g=k\})}{w_k}
+       \quad(w_k>0),
+\]
+putting zero in the other entries. Its row and column sums
+are $a$. Take the dyadic quantities $d_{ilk}$ of
+Lemma~\ref{lem:flow}.
+
+Inside $C_i$ choose disjoint clopen pieces of masses
+$d_{ilk}$ on which $f=k$, one for each positive entry.
+This is possible because for every $(i,k)$ with positive
+demand,
+\[
+               \sum_l d_{ilk}<\tau(C_i\cap\{f=k\}).
+\]
+The right hand mass is exhausted by cylinders contained
+in that set, by finite decision almost surely. Taking a
+sufficiently long common length gives room for all the
+dyadic demands. Do the same inside the $D_l$ for $g$.
+Choose $b_{n+1}>b_n$ long enough on both sides and refine
+all pieces to cylinders of this length. Pair their cylinders
+within each triple $(i,l,k)$. This matches exactly equal
+answers.
+
+In each old cell the selected cylinders account for exactly
+half its mass. Permute the next word to give them signal
+one and give the rest signal zero, ordering each half
+lexicographically. On histories already stopped use the
+identity. The matching of selected cylinders induces the
+desired bijection of the data through this stop. We have
+removed the same mass at every answer on both sides, so
+the induction continues. The least possible lengths and
+first finite lists at those lengths suffice. In particular
+this construction is uniform across the rows.
+
+Now encode the entire first array. It has the original law
+by Lemma~\ref{lem:tri}. Separate its signal bits from its data
+bits. Almost surely every row has a first signal one, by
+$\mathrm{AuC}$. For \emph{fixed} signals apply the indicated
+bijection to the finite data word through the stop in each
+row, copying the later data. On nonstopping rows take the
+identity. For these fixed signals the data law is preserved
+by Lemma~\ref{lem:tri}, since the lengths are now prescribed.
+By Fubini the entire encoded array still has its original
+law. Decode by the inverse of the second encoding. This
+gives the required $V$, and all answers match on the
+simultaneous stopping event.
+\end{proof}
+
+The information exposed before the stop need not be preserved
+by the matching. Only the signals must agree. This is why
+the finite calculation imposes both row and column sums.
+
+\begin{corollary}\label{cor:prefix}
+In each row suppose a map $h$ replaces prefixes $s_i$ by
+prefixes $t_i$ of the same respective lengths, leaving the
+remaining bits alone. On each side the cylinders are pairwise
+disjoint and cover a conull set. The simultaneous application
+of all these maps preserves the entire array law, regardless
+of the definitions off the specified cylinders.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{th:exact} with the labels $i$ of the paired
+prefixes. One can enumerate the pairs by their finite word
+codes. In that proof, after refining to length $b_{n+1}$,
+equal labels alone would not ensure that the extra bits
+agree. We give the modification ensuring this.
+
+Maintain that $h$ takes the remaining part on the first side
+onto the remaining part on the second, modulo the exceptional
+sets. Use in Lemma~\ref{lem:flow} the actual masses
+\[
+                 p_{il0}=\tau(C_i\cap h^{-1}D_l)
+\]
+on the specified domain and zero for other answer indices.
+Each positive cell is exhausted by cylinders on which $h$ is
+a fixed prefix replacement. Select cylinders of the required
+dyadic mass on the first side within each such cell and pair
+each with its \emph{own} image. After refinement to a common
+length these are cylinders of equal length, and $h$ copies
+all subsequent bits. The same encodings and data bijections
+therefore realize $h$ itself almost surely. Apply
+$\mathrm{AuC}$ to the exceptional sets.
+\end{proof}
+
+\begin{corollary}\label{cor:rev}
+Consider disjoint rows of packets, each packet a finite
+binary word of a fixed length for that row. In each row let
+$N$ be an almost surely finite positive stopping time.
+Suppose reversal of the first $N$ packets leaves $N$
+unchanged. Simultaneously reversing through the respective
+stopping times preserves the full array law.
+\end{corollary}
+\begin{proof}
+The stopped words form a prefix-free set. Reversal permutes
+that set preserving lengths. Apply Corollary~\ref{cor:prefix}.
+\end{proof}
+
+For example take two tests on each successive packet, with
+equal single-trial success probabilities, and stop at the
+first positive time when their counts agree. The differences
+of the two indicators are independent over packets and
+have equal probabilities of the two nonzero signs. Thus a
+return occurs almost surely. Indeed after the first positive
+step the probability of reaching $m$ before $0$ is $1/m$,
+by the mean value equation for the walk stopped at these
+boundaries. Absorption in the finite interval follows by
+considering stretches of $m$ consecutive negative steps.
+The negative case is symmetric, and an initial tie needs
+no argument. Reversing an excursion negates its partial
+sums in reverse order, so the stopping time is preserved.
+This is the reversal through a return, including the
+last trial.
+
+\section{Repeated experiments on arbitrary supports}
+
+We give the details of the indexing issue in $\mathsf{ZF}$.
+In particular, a partition into nonempty subsets of $T$
+need not come with representatives.
+
+\begin{lemma}\label{lem:index}
+In an autonomous family of $\omega$-valued experiments
+the set of indices with nonconstant law embeds in $T$.
+\end{lemma}
+\begin{proof}
+For such an index $i$ use the indicator of the least answer
+of probability strictly between zero and one. Produce a
+stream $R_i$ by using, for each bit, fresh pairs of trials
+of that indicator. Use the first bit in the first unequal
+pair, with default zero. For each fixed index failures to
+find a pair are null by independence. The construction uses
+only countably many copies of the whole original board.
+
+For each $i$ the stream has law $\tau$. Indeed, to translate
+by any fixed mask swap both trials in each pair used for
+the indicated digits. This is a fixed permutation of raw
+positions. Thus the stream law is translation invariant,
+and adding an independent $\tau$-stream and integrating in
+both orders identifies it with $\tau$.
+
+For a fixed cut $C$ of the indices, the range of $(R_i)_{i\in C}$
+omits each specified real almost surely, by $\mathrm{AuC}$
+and diffuseness. Integrating against an independent stream
+makes this range $\tau$-null almost surely. With the data on
+$C$ fixed and the range null, all the streams across the cut
+avoid this range simultaneously almost surely, again by
+$\mathrm{AuC}$. Thus almost surely no collision crosses the
+fixed cut. Now take the cut from the initial digits of an
+independent copy of all the streams. For every array with a
+collision the probability of separating some colliding pair
+is at least $1/2$, by considering just one such pair. Fubini
+shows that there is almost surely no collision at all.
+Any such array gives the injection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:tail}]
+The constant-law entries can be restored at the end, by
+$\mathrm{AuC}$. Index the others by $i=(j,n)$ and fix an
+embedding of these indices into $T$ by Lemma~\ref{lem:index}.
+Put $\delta_n=2^{-n-2}$. At index $i$ let $p$ be the common
+law, choose an integer $K$ with $p([K,\infty))<\delta_n$,
+and then a power of two $N=N_i$ with $K/\sqrt N<\delta_n$.
+Use the least choices.
+
+Independently draw two tables, one of candidate inputs for
+$Y$, one for $Z$. At index $i$ give each table $N_i$ copies
+of the corresponding raw block. Also give each index a fresh
+uniform word $L_i$ naming one of the $N_i$ places. Use the
+given array law for all these draws. Even when the sizes
+$N_i$ are unbounded the tables fit in countably many copies
+of the original boards.
+
+Fix the tables temporarily. At each index match the candidate
+lists by a permutation $\pi_i$ maximizing the number of
+equal answers, taking the first such permutation. Use the
+candidate of rank $L_i$ in the first list and the candidate
+of rank $\pi_i(L_i)$ in the second. For either side the
+entire array of selected indices has the original word law
+for \emph{every} pair of fixed tables, by Lemma~\ref{lem:tri}.
+Hence each array of indices separately is independent of
+the two tables in both Fubini orders. For each fixed array
+of indices the selected raw blocks, taken together, are a
+single coordinate injection of the original support union.
+They have exactly the original law. Thus both marginals of
+this coupling are correct, including on arbitrary sets of
+patterns.
+
+For one index let $\widehat p,\widehat q$ be the empirical
+distributions in the two lists. The fraction of mismatches
+is
+\[
+           \|\widehat p-\widehat q\|_{\TV}
+              =\tfrac12\sum_{k<\omega}
+                    |\widehat p(k)-\widehat q(k)| .
+\]
+Indeed for each value the smaller of the two counts can
+be matched. Each empirical frequency has variance at most
+$1/(4N)$. Bounding the first $K$ terms by the expected
+absolute deviations from $p(k)$ and the rest by their total
+masses gives
+\[
+       \PP(Y_{jn}\ne Z_{jn})
+          \le \frac{K}{2\sqrt N}+p([K,\infty))
+          <2\delta_n .
+\]
+Consequently for each fixed $j$ the chance of infinitely
+many mismatches is zero. The events of infinitely many
+mismatches in different rows depend on disjoint parts of
+both tables and of the word array. Applying $\mathrm{AuC}$
+once to these events proves \eqref{eq:tail}.
+\end{proof}
+
+\begin{remark}
+For binary tests we can use $N_i=4^{n+1}$ regardless of
+the probabilities. Match by sorting the two lists, with
+ties broken by candidate number. The expected mismatch
+fraction is at most $1/\sqrt{N_i}$ by the two standard
+deviations. The same proof with an arbitrarily small total
+error budget over a \emph{countable} index set proves exact
+equality of the full laws on that set. It uses countable
+additivity in place of $\mathrm{AuC}$ in Lemma~\ref{lem:tri}
+for countably many finite word permutations.
+\end{remark}
+
+We can strengthen the conclusion for repeated experiments
+in a different direction, keeping whole packets as outputs.
+
+\begin{proposition}\label{prop:packets}
+Suppose a disjoint array of blocks is indexed by $(j,n)$,
+where $J$ embeds in $T$. In each block there is a sequence
+of packets of identical shape, possibly uncountable.
+Let $H_{jn}$ be reversal through an almost surely finite
+stopping time preserved by reversal, with the identity used
+at infinity. The original raw array and the array obtained
+by applying all the $H_{jn}$ have the same law on every
+event unchanged by altering finitely many entire blocks
+per row.
+\end{proposition}
+\begin{proof}
+We first justify simultaneous permutations inside finite
+orbits. For each block $i=(j,n)$ fix a finite initial list
+of packets of length $m_i$. Let $G_i$ be its symmetric group,
+acting on that block. A fixed element of $\prod_i G_i$ acts
+by a permutation of raw positions. Draw a random element
+$g$ of this product by attaching fresh stream priorities
+to the members of each $G_i$ and taking the least. All
+ties are excluded at once by $\mathrm{AuC}$. The full law
+of $g$ is invariant under any simultaneous family of fixed
+permutations of the individual finite sets $G_i$, by
+reindexing the priorities.
+
+Suppose $H$ applies to every block a bijection $H_i$
+permuting each $G_i$-orbit. For a fixed array $x$, the map
+$g_i\mapsto g_i x_i$ has equal finite fibers over the orbit.
+Consequently a permutation of $G_i$ carries $g_i x_i$ to
+$H_i(g_i x_i)$, by matching the corresponding fibers in the
+order of the finite permutations. Thus $H(gx)$ and $gx$
+have the same law in $g$ for each fixed $x$. For each
+fixed $g$, the array $gx$ has the original law in $x$.
+Fubini proves that $H$ preserves it.
+
+At $(j,n)$ choose the least $m_i$ so that the probability
+of stopping later is less than $2^{-n-1}$. Perform the
+reversal if it stops by $m_i$ and otherwise do nothing.
+This is a bijection within each of the above finite orbits,
+so the resulting array has the original full law. In each
+row it differs from the untruncated result at only finitely
+many dates almost surely by summability. The row exceptions
+are autonomous. This proves the proposition.
+\end{proof}
+
+\section{The differences of independent fair patterns}\label{sec:xor}
+
+For fair tests there is an exact conclusion without finite
+decision or any regularity assumption. Write $+$ for
+coordinatewise addition modulo two. A raw fair pattern on $J$
+means a pattern of law $\mu_J$.
+
+\begin{theorem}\label{th:xor}
+Let $2\le d<\omega$. For $r<d$ let $X^r$ be an autonomous
+family of fair bits indexed by $J$, and put the $d$ families
+on disjoint boards. The experiments can be different in
+every family. Then
+\[
+              \bigl(X^r+X^0\bigr)_{1\le r<d}
+                       \ \sim\ \mu_{\{1,\ldots,d-1\}\times J}.
+\]
+In particular, if $\nu,\rho$ are any two laws of autonomous
+fair patterns on $J$, then
+\[
+                              \nu*\rho=\mu_J .
+\]
+Here convolution is computed by the given Fubini law on
+independent inputs.
+\end{theorem}
+
+For two copies the idea is that it suffices to complement
+\emph{one} answer in each row. We complement the answer with
+the earlier return, using the other return as an external
+finite bound. In the general case one answer can be left
+alone in each row.
+
+\begin{proof}
+Lemma~\ref{lem:index} gives an embedding of $J$ in $T$.
+Give each experiment an infinite sequence of trials,
+starting with the given one. Its packet is the entire raw
+input of that experiment. In one such sequence let $N$ be
+the first positive time at which the number of ones equals
+the number of zeros among its answers. This is the first
+return of a simple symmetric random walk, finite almost
+surely by the argument following Corollary~\ref{cor:rev}.
+Reversing through this return preserves $N$ and complements
+the initial answer. Indeed the last step of the excursion
+has the opposite sign to its first. All $N^r_j$ are finite
+simultaneously almost surely by $\mathrm{AuC}$.
+
+Let $v^r\in 2^J$ for $1\le r<d$ be any fixed masks and
+write $v^0=0$. For each $j$ choose $b(j)$ to maximize
+$N^r_j$, breaking ties by the least index. In row $j$
+reverse precisely those sequences $r$ with
+\[
+                        v^r_j+v^{b(j)}_j=1.
+\]
+Do nothing in a row with an infinite return time.
+The maximizing sequence is always left unchanged. The
+prescription for each row depends only on the list of its
+return times, which none of the reversals changes.
+
+Perform the changes in $d$ passes. In pass $r$, hold fixed
+the other $d-1$ boards of trials. In each row the return
+of sequence $r$ must occur by the fixed finite bound
+$\max_{s\ne r}N^s_j$ in order for it to be changed. If any
+of these other times is infinite, use the identity there.
+The rule within the finite bound is an involution permuting
+packets inside a finite orbit, because reversal preserves
+the return time. The finite group argument in the proof of
+Proposition~\ref{prop:packets} applies to all the rows at
+once. Fubini therefore proves preservation of the entire
+law in this pass. Since every pass preserves the list of
+return times, the composition implements exactly the
+prescription.
+
+The resulting difference in position $(r,j)$ is
+\[
+      X^r_j+v^r_j+v^{b(j)}_j+X^0_j+v^0_j+v^{b(j)}_j
+                        = X^r_j+X^0_j+v^r_j
+\]
+almost surely simultaneously. The difference array is
+thus invariant under every translation. Adding an independent
+array of its target marginal law and integrating in both
+orders identifies the laws.
+\end{proof}
+
+The same proof gives the joint law with the list of return
+times. Indeed the translations above fix the entire list.
+Averaging an independent translation shows that the differences
+are independent of this list on all joint events.
+
+\begin{corollary}\label{cor:translate}
+Let $\nu,\rho$ be as in Theorem~\ref{th:xor} and fix an
+arbitrary $H\subseteq 2^J$. Then
+\[
+                     \rho(x+H)=\mu_J(H)
+                           \qquad\text{for $\nu$-almost every }x .
+\]
+\end{corollary}
+\begin{proof}
+Take $X\sim\nu$ and two independent copies $Y,Z$ of law
+$\rho$, all on separate boards. The first moment of
+$\rho(X+H)$ is $\mu_J(H)$ by the two-family case. Its second
+moment is the probability that both $X+Y$ and $X+Z$ belong
+to $H$. This is $\mu_J(H)^2$ by the three-family case.
+\end{proof}
+
+The null exception here may depend on $H$. In particular,
+the corollary does not permit inserting $H=x+E$ as the
+test for the very same $x$. Nor does the convolution identity
+by itself supply a cancellation argument for the individual
+laws.
+
+\section{The scope of these arguments}
+
+The first theorem permits a different finite decision time
+at every input outside a null set. In contrast, mere
+approximation in probability by tests of finite words does
+not supply the cylinders used in the proof. For instance,
+one can put disjoint closed nowhere dense sets of positive
+ordinary coin measure inside every basic cylinder, two at
+each stage of an enumeration, avoiding the finitely many
+previous sets. To obtain such a closed set inside a cylinder,
+remove a dense open subset of less than half its measure,
+using a summable list of subcylinders. The union of the first
+sets in the pairs and its complement then both have positive
+mass in every cylinder. This test is Borel and has no almost
+everywhere equal version finitely decided almost surely.
+
+The second theorem allows even such tests on arbitrary blocks,
+but its conclusion is about simultaneous rowwise eventual
+agreement. A test of an entire specified column can distinguish
+arrays related by finitely many changes per row. These arguments alone do not give unrestricted substitution.
+A further argument using two return times and a finite flow
+on a free product proves the unrestricted binary case and
+the finite-answer extension in the companion paper
+\emph{Generalized autonomous substitution for Fubini measures}.
+Replacement after infinitely many adaptive batches remains
+a separate question.
+\end{document}

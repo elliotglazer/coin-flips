@@ -1,0 +1,17 @@
+# Findings for the marked probability
+
+The [claim inventory](INVENTORY.md) gives the tests for Appendix B. The identifiers in the [component review](review/REVIEW.md) describe three sources. The two local filenames number **only** the new drafts, starting at zero.
+
+|Review|File|SHA-256|
+|---|---|---|
+|M0|[Predecessor](../../../../research/orderable-images/autonomous-completeness-and-one-bit-changes.tex)|`54ddeed0bd126e9e79d57856631ea6393451d6b44e5b223aa041dca1fb94c38b`|
+|M1|[Provisional source](history/M0.tex)|`64b7dacd8a95b6578ba98cda6d76cd221fef7d1911ef1ffe0d16fa8da24d159c`|
+|M2|[Revised source](history/M1.tex) and [published input](../../marked.tex)|`cbfb4f79b4160e8572ea3dd0d6735d6b81341407424faa361682d99be7eedd5a`|
+
+1. **H1–H4.** [An earlier development report](../../../../research/orderable-images/development/od-progress-1.md) mentions four earlier checks. Individual full texts and version assignments of those reports were unavailable. The first table in the component review tests the surviving repairs to projection, prefix dependence, malformed codes and the two-label fixed algebra. The earlier [revision archive](../../../../research/prognostics-revisions/README.md) contains the source changes. The numbered checks in the component review cover M0 directly.
+2. **New events.** The earlier [handoff](../../../../research/prognostics-handoff.md) asked for examination of the larger event algebra and both orders of integration. The comparison is under the initial condition and the projection is tested on every coefficient. See M8–M10 of the component review, M4–M7 of our inventory and the [unary check](../review/UNARY.md). No unresolved objection to the stated separation emerged.
+3. **Generality.** M1 separates the ground cardinal for supports from the clock. No regularity of the continuum is assumed. Names of products, the conditional atom calculation and convex averaging replace the previous external proof references. The component review verifies these changes and identifies the shared inputs. See the [main inventory](../../INVENTORY.md) for set forcing, symmetric names and the constructible universe.
+4. **Display references.** M1 lost numbering on 21 labelled displays. Four references to the old star no longer led to the allocation formula. M2 numbers the 21 displays and replaces all four references with the allocation label. It states the exact countable choice used, removes repeated words and corrects heading levels. The component review checked the diff and recorded 154 uses of labels. The [assembly check](../review/ASSEMBLY.md) covers the surrounding manuscript.
+5. **Terminal applications.** The [additional claims](review/INVENTORY.md) distinguish an invariant mean definable from old parameters from an arbitrary mean in the extension. The stronger obstruction is to the prescribed law, with its required definability. The separate [proof text](review/marked-laws.tex) has SHA-256 `a202657e615dc18b68d9eee9f966eb1d77a62e189e0ca3f2c91638a16e7ffa0e`. Reindexing can preserve the very same exceptional event while producing singular measures. The [corresponding note](review/WORK.md) also describes the failed stronger conclusion about joint readings.
+
+This is the author record of the work above. The auxiliary notes and earlier drafts have the status specified in their own records. None is assumed as a substitute for a proof in the released text.

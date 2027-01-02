@@ -1,0 +1,35 @@
+# Paper IV. First review findings
+
+See [INVENTORY.md](INVENTORY.md) for locations, applications and manuscript hashes and [SOURCES.md](SOURCES.md) for the original project hashes. [WORK.md](WORK.md) contains the underlying mathematical notes. A later check can refer to the identifiers here while preserving these earlier verdicts. The original sources were used to inspect the derivations and their scope. They do not serve as published external theorems.
+
+## IV-F01. Polarity of autonomous marginal preservation
+
+**Substantive gap in the abbreviated argument in H §2, repaired for the paper.** The universal transfer of transport does not follow just by coding the maps and the transported relation by one predicate. Full marginal preservation is universal over additional events, and occurs as a hypothesis. Negating it produces an existential event. The model proof in M is independent of this objection. The repair in [WORK.md](WORK.md) §1 uses the inner approximation by board-coded sections and then their projections. The core01 testing.tex, SHA-256 46ace917acb8933f6e29fb288f302ad38d87d46c4ab81c14a2d415cef6844419, proves the marginal test. T1 adds the uniform lower-cut property for all anchors beyond the original ground reals. U1 549–584, 869–905 supply that property. I checked T1 and its use in A1 275–295 and consequences.tex 1720–1740 at SHA-256 78b464e6ac6ebfa2221d464a224abb16fcf3a384f621d4cb112487403463dfa5. The formula uses only lower quantifiers once the one common record, graphs and events have been supplied. This is an extra transferable assertion. No consequence for mass transport from the bare probability sentence alone was used.
+
+## IV-F02. Finite fragments versus full grounds
+
+**Scope clarified.** In the partial presentation draft d765cfdec6cadddd9d09fc31a9edc063b5395e9e32342dc2f147df5a7833c377 and core01 draft a5349581f5688b34c738f966aeafd583a63eb768f8ef2643bb2f037c44a2eb5e, the inaccessible hypothesis should specify a strong inaccessible because the rank argument uses a strong limit. The equiconsistency assertion should concern the internal conclusions of the symmetric and hereditary structures. Closure relative to the full extension is an external comparison. A1 states both qualifications. The converse through \(L\) and the separate caveat for internal numerical schemes are included. Zermelo with Choice and existence of ranks can be added alongside the fixed finite fragment. This does not prove the same transfer over an arbitrary witness of Zermelo theory alone, a literal short rank using the old schedule, or a full ZFC ground from the same consistency assumption. See [WORK.md](WORK.md) §2 and IV-R24–28.
+
+## IV-F03. Density and quotient inputs
+
+**Direct proofs supplied.** The matching and change-of-ground arguments require a common nonzero dominated measure and the actual conditional product after factoring. Reading these as automatic would leave open whether new sequences in the intermediate extension have a common ground presentation. [Measure lemmas](measure.tex) 16–127 prove both claims by finite partitions and mixing. IV-R03–04 and [WORK.md](WORK.md) §3 check their applications. These are original supporting proofs by this reviewer, included in the reviewed paper as D.
+
+## IV-F04. Forcing source notation
+
+**No change to the forcing claim.** In the extracted text of the proof of Jech 14.34, p. 220, one displayed union appears indexed by \(\alpha<\kappa\) where the preceding definition of \(A_\alpha\) only ranges over the domain \(\lambda<\kappa\). The theorem statement is clear. The counting argument takes at most countably many possibilities for each index of the domain and unions them over the domain. A regular uncountable target therefore has bounded range for any shorter named function into it. M 127–132 uses this direct argument. The external statement, edition and links are in IV-R02. This is a caution about the extracted line, not a claim of a confirmed printing error.
+
+## IV-F05. Closure and the comparison on countable histories
+
+**Objection tested and resolved in the current construction.** Removing only previously answered reals could wrongly give a second label to an old class with a new representative. Also, at a countable limit a term may use all preceding stages. M 711–913 and the assembly in M 1695–1860 keep entire represented classes and use additional services at the intervening stages. P 677–1140 distinguishes the fixed real-extension comparison from the enlarged formula language, uses a fresh batch before the next arbitrary extension and continues past countable limits. It requires one common match for one countable collection of coefficients, with no assertion that every comparison shares the same match. The rebase comparison U1 331–584 also extends in both directions. The checks are in [WORK.md](WORK.md) §4, IV-R07 and IV-R13–21. No earlier source claiming an invalid shortcut is needed.
+
+## IV-F06. Projection across a small Boolean presentation
+
+**Potential ambiguity resolved.** An existential cannot be evaluated by a union of values from different Boolean algebras. Q 159–194 and 269–285 keep the exact embeddings of the old indices and compare upper bounds of each extended value in the original algebra. The apparent quantification over a large set of all extensions is first-order quantification over the individual small codes, relative to the preceding table. Thus it does not require that the entire set of extensions belong to the ground hereditary structure. The cofinality calculation at Q 37–65 uses only the uncountable cofinality of the ground continuum, verified by the diagonal argument there.
+
+## IV-F07. An extra constructibility assertion
+
+**Published input identified.** At consequences.tex SHA-256 78b464e6ac6ebfa2221d464a224abb16fcf3a384f621d4cb112487403463dfa5, lines 284–287, the example of a constructible choice ground uses GCH in \(L\), beyond the ZFC interpretation proved in A1. I checked Gödel's theorem in Jech, the same edition as IV-R02, [Chapter 13](https://doi.org/10.1007/3-540-44761-X_13), [Theorem 13.20, p. 190](https://www.liutianren.com/discrete/ref/Logic%20and%20Set%20Theory/Jech%20-%20Set%20Theory.pdf#page=190). A ground satisfying \(V=L\) has \(2^{\aleph_\alpha}=\aleph_{\alpha+1}\) for every \(\alpha\). The two applications are exactly \(\alpha=0,1\) in that ground. The comparison in the symmetric model uses the family of ground injections and the preservation of initial ordinals. The example can equally well be omitted without changing the conditional corollary. The author has the precise reference.
+
+## Scope remaining at this checkpoint
+
+The assembled introduction and final dependencies, later manuscript changes, and the full range of proposed extensions in height are separate checks. The first review does not certify those texts in advance. There is no unresolved mathematical input for IV-R01–28 as scoped above. The autoreview of D and the additional component reviews elsewhere are mathematical checks, without a formal verification claim.

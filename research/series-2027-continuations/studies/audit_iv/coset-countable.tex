@@ -1,0 +1,182 @@
+\subsection{The size of the edits}\label{cs:edits}
+
+We can also vary the equivalence relation used in the support.
+The proof uses Theorem~\ref{ad:replacement} in the original
+model, before changing the filter. Let \(\zeta\) be any infinite
+ground cardinal with \(\zeta\le\kappa\). Write \(x\sim_\zeta y\)
+if their disagreement set has cardinality at most \(\zeta\).
+Use \(H_\zeta(D,P,L)\) as in Section~\ref{cs:model}, with
+\(\sim_\zeta\) in place of \(\sim\) in the old symmetric
+semantics. Allow the same coset supports \(|L|\le\delta\),
+and denote the resulting model by \(M^{(\zeta)}\).
+The proof of normality and short closure is unchanged.
+
+\begin{theorem}\label{cs:editthreshold}
+The models \(M^{(\zeta)}\) have the same boards as \(M\).
+They satisfy the conclusions about choice, classifiers,
+uniqueness and autonomous completeness in
+Theorem~\ref{cs:main}, as well as the transport conclusion
+of Proposition~\ref{cs:mt}. They have exactly the same
+subsets of \(\xi\times T^\eta\) as \(M\) for every ordinal
+\(\xi\) and every \(\eta<\zeta^+\). If \(\zeta<\kappa\)
+they have new subsets of \(2^{\zeta^+}\).
+Consequently these models decrease strictly as \(\zeta\)
+increases, ending with \(M^{(\kappa)}=M^+\).
+\end{theorem}
+
+\begin{lemma}\label{cs:displace}
+For any list of at most \(\zeta\) Booleans in the full
+forcing algebra there is a member of \(H_\zeta(D,P,L)\)
+sending them to Booleans having one ordinary small support
+whose diagram misses \(L\setminus D\).
+\end{lemma}
+\begin{proof}
+Take a small closed diagram \(J\supseteq D\) and small
+\(S\supseteq P\) with all parameters of \(J\) and
+\(\kappa\) spares, so the given Booleans have terms
+on \(F_J(S)\). Put \(I=J\cap(L\setminus D)\).
+By Lemma~\ref{lem:a4} forget all graphs on this node except
+\(D\cup I\), giving the remaining physical slots as extra raw
+bits \(V\). Choose new terms for the Booleans on \(D,I,S,V\).
+They use at most \(\zeta\) positions of \(V\).
+
+Adjoin \(\kappa\) further original spare raw positions \(S'\),
+released after a complete cut for the old node. In
+\(F_J(S\cup S')\) the same forgetting retains all the old
+positions of \(V\) and the new expressions still hold.
+Permute the used positions of \(V\) to distinct positions
+in \(S'\) by transpositions in this last presentation.
+The action preserves the \(D,I\) graphs and their declared
+raw parameters and fixes \(P\). By Lemma~\ref{lem:a6},
+using \(D\cup I\) as the protected diagram, it lifts to
+\(\Gamma\) fixing these graphs on the entire domain and
+fixing every distinguished sample outside \(J\).
+Thus it lies in \(H_\zeta(D,P,L)\).
+Our Booleans now have terms involving only \(D\), original
+raw bits and at most \(\zeta\) distinguished samples
+\(g_i\), \(i\in I_0\subseteq I\).
+
+For each \(i\in I_0\) choose a different fresh sample \(h_i\)
+outside \(J\cup L\). We claim that we can transfer all the
+displayed terms from the \(g_i\)'s to the \(h_i\)'s while
+changing each \(g_i\) at at most \(\zeta\) sites.
+Read the pairs as designated rows of one ordinary matrix
+sample, with pairwise distinct ground row labels. To pass
+between these presentations use the simultaneous row exchange
+as in \eqref{cs:blockfreq}, now for both lists and one further
+fresh matrix. It exchanges the named samples with the designated
+rows and leaves all other rows alone. This preliminary change
+of presentation need not preserve the required cosets.
+
+On an arbitrary matrix in \(M\), run the list of terms twice,
+once on each lane of the paired rows. Choose a ground
+well-order of the occurrences of subterms respecting their
+dependencies. There are at most \(\zeta\) occurrences.
+An address of a sample call is known from the preceding values,
+the \(D\)-graphs and the indicated original raw bits.
+At each call inspect both lanes at that address in its pair,
+reusing known replies. Equivalently skip all computations
+requiring no further openings until the next unopened pair
+or the end. This is an inspection of the kind in
+Theorem~\ref{ad:replacement}. Its opened set \(U\) is a
+union of pairs, has size at most \(\zeta\), and is determined
+by its record.
+
+Swap the two lanes exactly on \(U\). This sends the first
+run to the second and conversely, by induction through each
+run. In particular it leaves their combined opened set
+unchanged and is an involution. It preserves \(\mu\).
+Indeed swapping just the \emph{unopened} pairs preserves the
+law by Theorem~\ref{ad:replacement}. After independent
+refilling the record is unchanged, and at each fixed record
+the swap on the refill is a fixed site permutation.
+Compose with the global lane swap, also a site permutation,
+to obtain the required operation.
+
+By Lemma~\ref{lem:b1} applied to the constant family of
+this involution and by Lemma~\ref{lem:a5}, this operation
+on the fresh matrix lifts to a member of \(\Gamma\)
+fixing the \(D\)-graphs, the original raw bits and every
+other distinguished sample. The formula for the involution
+uses only the \(D\)-graphs and a small set of original
+raw bits, so the lifting hypothesis on supported tables
+holds. Conjugate back by the row exchange.
+The resulting map fixes the additional matrix, moves only
+the two lists among distinguished samples and respects
+every required coset. It indeed acts on the terms as
+claimed because both changes of presentation fix the
+background parameters used in the inspection.
+The transformed terms on \(D\), the \(h_i\)'s and the
+original raw bits have the desired common ordinary support.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cs:editthreshold}]
+Consider the membership table \(c_t\) of a new set of tuples
+of reals of length \(\eta<\zeta^+\), at a fixed ground
+ordinal index and with enlarged support \(H_\zeta(D,P,L)\).
+Take \(\sigma\in\Gamma\cap A(D,P)\).
+Include all bits of \(t,\sigma t\) and the two Booleans
+\(c_t,\sigma c_t\) in Lemma~\ref{cs:displace}.
+For the resulting map \(\gamma\), the transported data
+have a common small ordinary support missing
+\(L\setminus D\).
+Write \(\rho=\gamma\sigma\gamma^{-1}\).
+Use Lemma~\ref{lem:a8} to take an ordinary sample permutation
+\(\pi\) over this common support and \(D,P\), exchanging
+the indices in \(L\setminus D\) moved by \(\rho\)
+with distinct new distinguished indices outside all these
+data and \(L\), fixed by \(\rho\).
+Thus \(\pi\rho\pi^{-1}\in H_\zeta(D,P,L)\).
+Since \(\pi\) fixes all four transported data, invariance
+under this conjugate gives
+\[
+        c_{\gamma\sigma t}
+         =(\pi\rho\pi^{-1})c_{\gamma t}
+         =\gamma\sigma c_t.
+\]
+Cancel \(\gamma\). This proves ordinary support for the
+table, hence also full strong support by Lemma~\ref{lem:a7}
+with the whole small tuple as in Lemma~\ref{c:lem:tables}.
+The ordinary support is common to all ordinal indices,
+giving the stated equality of power sets.
+
+The model contains \(M^+\). It has the same reals, boards
+and binary real relations as \(M\). The short closure, CPP
+and choice assertions therefore follow as before.
+The enlarged frequency proof and autonomous completeness
+only used strong support for scalar and real tables,
+and changes fixing the protected samples exactly.
+Thus both apply unchanged here. The same holds in
+Proposition~\ref{cs:mt}. For uniqueness we may still use
+the lists \eqref{cs:cosets} of the coarser classes, which
+are present since \(M^+\) is included. Well-orderability
+of a subset of reals has the same meaning in these models,
+since all its witnessing binary relations are old.
+The proof of Lemma~\ref{cs:avoid} and the final separation
+in Theorem~\ref{cs:main} now apply to all new events.
+
+Suppose \(\zeta<\kappa\) and let \(s:\zeta^+\to T\)
+be a ground injection. In \(2^{\zeta^+}\) take the union
+of the classes modulo at most \(\zeta\) changes of
+\(g_i\circ s\) for a ground list of \(\delta\) different
+distinguished indices \(i\). This union belongs to
+\(M^{(\zeta)}\) by the coset support. Indeed each individual
+class is old, and the assertion about the size of the
+edit set is absolute by the short closure.
+The restrictions of any two distinct distinguished samples
+disagree unboundedly in \(\zeta^+\) with Boolean value one:
+above each bound test a countably infinite ground list of
+different positions at their initial services. The successor
+cardinal is regular even in \(W\). Thus the classes for all
+ground labels are pairwise disjoint simultaneously.
+
+If the union had an old name on a positive piece, include
+the piece in its small support. Exchange one fresh index
+in the list with another outside it, keeping that support.
+The first restriction belongs to the old set on the piece,
+so the second must also, a contradiction. This proves
+sharpness. Nestedness follows from inclusion of the edit
+relations and the definition of the filters. Finally
+well-orderable subsets of \(T\) in \(M\) have size at most
+\(\kappa\), giving \(M^{(\kappa)}=M^+\).
+\end{proof}

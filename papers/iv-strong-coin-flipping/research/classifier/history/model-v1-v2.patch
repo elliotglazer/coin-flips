@@ -1,0 +1,39 @@
+--- model-v1.tex
++++ model-v2.tex
+@@ -115,7 +115,7 @@
+ 
+ For the full set forcing we use the Boolean-valued model over a
+ complete Boolean algebra. An existential assertion is the supremum
+-of the instance values. An antichain carrying witnesses below that
++of the instance values. A maximal antichain carrying witnesses below that
+ supremum gives a single witness by mixing, multiplying the coefficients
+ of each name by its piece and taking their joins.
+ We use the full forcing theorem and preservation by ccc
+@@ -1000,8 +1000,7 @@
+ belongs to \(M\). For each entry of a sequence name, take a
+ maximal antichain on the part on which it can equal a
+ hereditarily symmetric name. Choose one such name on each piece.
+-The required name ranks can be bounded in the ground by least
+-ranks for the possible Boolean values and Collection.
++The required name ranks can be bounded in the ground by least ranks for the possible Boolean values and Collection.
+ The ccc makes each antichain countable. The union of supports
+ of the chosen names and conditions over all entries has size
+ at most \(\kappa\), also after closing under memories. Mix the
+@@ -1060,7 +1059,7 @@
+ in the same \(F_D(S)\), where \(S\) contains \(P\) and \(\kappa\)
+ spare positions and has size \(\kappa\). This algebra has at most
+ \(\kappa\) real names. The ccc preserves the ground cardinals,
+-so there can be no such injection even in the full extension.
++so even in \(W\) there is no injection from \(\delta\) into the named set of reals of this small algebra.
+ Every smaller ordinal injects into the ground reals by a ground
+ injection. Thus \(h(T)=\delta\). A surjection \(T\to\alpha\)
+ gives the partition into nonempty fibers. CPP injects that set
+@@ -2631,7 +2630,7 @@
+ finite-sequence coding. In \(M\) use satisfaction for the set structure \(H\) to
+ request a witness for every true existential instance, using a default for the other
+ instances. Section~\ref{sec:h8} gives a set in \(H\) of witnesses. Form \(K_{n+1}\) by
+-adjoining it and taking transitive closure. The sequence of structures can be chosen
++adjoining it and taking transitive closure. The sequence of sets \(K_n\) can be chosen
+ in \(W\) and belongs to \(H\) by Lemma~\ref{lem:h1}. Its union belongs to \(H\), is
+ transitive and is elementary.
+ Indeed every existential assertion true in the larger structure

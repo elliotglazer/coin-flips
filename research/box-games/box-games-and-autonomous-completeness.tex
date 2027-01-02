@@ -1,0 +1,360 @@
+% Compile with pdfLaTeX twice to resolve the cross-references.
+\documentclass[11pt,reqno,oneside]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.95in,
+            headheight=14pt,headsep=18pt,footskip=26pt]{geometry}
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Box games and autonomous completeness},
+            pdfsubject={Set theory},
+            pdfkeywords={dependent choice, Fubini measures, partition principles, box games}}
+\pagestyle{plain}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dc}{\mathsf{DC}}
+\newcommand{\zf}{\mathsf{ZF}}
+\newcommand{\sm}{\setminus}
+\setlength{\emergencystretch}{1em}
+
+\raggedbottom
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\clubpenalty=6000
+\widowpenalty=6000
+\newcommand{\cpp}{\mathsf{CPP}}
+\newcommand{\auc}{\mathsf{AuC}}
+\newcommand{\cfp}{\mathcal F}
+\title{Box games and autonomous completeness}
+\date{}
+\begin{document}
+\begin{abstract}
+The continuum partition principle and autonomous completeness for
+a law of fair coins indexed by the reals imply a winning strategy in
+the two-player box game with closed nowhere dense guesses. More
+precisely, if the continuum partition principle holds
+and the game has no winning strategy, a family of null events on
+disjoint countable blocks covers the entire cube. Each event can
+be taken to be a dense $G_\delta$ on its block. We describe a filter
+of sets of failing indices and prove a consistency lower bound. In
+the presence of dependent choice below $\Theta$, a Fubini measure
+on the real index set and failure of the closed nowhere dense game
+already imply that $\Theta$ is inaccessible in $L$.
+\end{abstract}
+\maketitle
+\section{The games}
+
+Write $T=2^\omega$, with addition modulo two and fair coin probability
+$m$ on Borel sets. We use the two-player box game of \cite{G},
+allowing sets as guesses. There are real-indexed boxes containing
+arbitrary real numbers. Each player may open sets of boxes, using
+the observations to decide what to open next. The players do not
+communicate during play. Each finally names a box left unopened by
+that player and a set of possible values for it. They win if at
+least one guess contains the value in the designated box. We consider
+two rules, closed nowhere dense guesses and Lebesgue outer-null
+guesses. All the winning strategies constructed below use just
+countably many boxes.
+
+We write $\cpp$ for the assertion that every quotient of $T$ by
+an equivalence relation injects into $T$. A family of events is
+\emph{autonomous} if there is a partition of the coin positions
+such that different events depend on different parts of the
+partition. Autonomous completeness asserts that the union of any
+autonomous family of null events is null. For the first result only
+disjoint countably infinite blocks are needed.
+
+\begin{theorem}\label{t:cover}
+Work in $\zf$ and assume $\cpp$. If there is no winning strategy with
+closed nowhere dense guesses, there is a family $(N_t:t\in T)$
+of dense null $G_\delta$ subsets of $T$ such that
+\begin{equation}\label{cover}
+  \text{for every }z\in T^T \text{ there is a }t\in T
+                                  \text{ with } z(t)\in N_t.
+\end{equation}
+In fact, for any ordinal $\eta$ and any family $(z_\xi:\xi<\eta)$
+in $T^T$ the set of $t$ for which $z_\xi(t)\in N_t$ for every
+$\xi<\eta$ maps onto $T$.
+\end{theorem}
+
+\begin{proof}
+On the space $T^\omega$ of rows write $r\sim s$ for eventual
+agreement. Interleaving the bits identifies this space with $T$.
+By $\cpp$ fix a function $c:T^\omega\to T$ with kernel $\sim$.
+
+Fix open dense sets $U_n\subseteq T$ of measure at most $2^{-n-2}$.
+For instance enumerate the finite strings $s_k$, choose inside
+each $[s_k]$ the cylinder given by padding by zeros to length at
+least $n+k+4$, and take the union. Put $K_n=T\sm U_n$. For a row
+$r=(r_n:n<\omega)$ let
+\[
+          H_r=\bigcap_{j<\omega}\bigcup_{n\ge j}(r_n+U_n).
+\]
+This is a dense $G_\delta$ by the elementary nested-cylinder
+argument. Its measure is zero by the summable tail bound. It is
+unchanged by a finite modification of the row. On the indices
+$t=(u,c(r))$, using a fixed bijection $T^2\simeq T$, put $N_t=H_r$.
+Use $H_{\mathbf 0}$ on the remaining indices. The definition is
+independent of representatives. It does not choose a code for
+each $H_r$.
+
+Fix $u\in T$. Suppose no $t=(u,c(r))$ has the simultaneous
+membership property in the theorem. For each row define $\xi(r)$
+to be the first $\xi<\eta$ such that
+\[
+                     w(r)=z_\xi(u,c(r))\notin H_r .
+\]
+Both $\xi(r)$ and $w(r)$ are unchanged by finite modifications.
+Let $k(r)$ be the least integer from which
+$r_n\in w(r)+K_n$ always holds.
+
+Use two disjoint rows, assigning one to each player. Each player
+reads the opposite row $s$, takes $k=k(s)$, opens all of the home
+row $r$ except position $k$, and guesses $w(r)+K_k$ at that
+position. To compute $w(r)$ insert any default in the hole. The
+player fails only if $k(s)<k(r)$. The two strict inequalities
+required for both failures are incompatible.
+
+For real contents, pass to binary expansions of the fractional parts
+with a fixed convention at dyadic points. For a closed nowhere
+dense guess in Cantor space take its compact image in $[0,1]$
+under binary summation and then the union of its integer translates.
+The image has empty interior since within any open subinterval one
+can find a dyadic interval, and then a subcylinder missing the
+original guess. The interior of the corresponding subinterval
+misses the image. The periodic union is locally finite and closed
+nowhere dense. Thus the strategy would also win for real contents.
+The contradiction proves the simultaneous assertion for every
+$u$. Projection onto $u$ gives the claimed surjection.
+\end{proof}
+
+\begin{corollary}\label{t:auc}
+In $\zf+\cpp$, let $\mu$ be a countably additive probability on all
+subsets of $2^{T\times\omega}$ giving fair product marginals on the
+blocks $\{t\}\times\omega$. If $\mu$ satisfies autonomous completeness,
+the players have a winning strategy with closed nowhere dense guesses.
+It is enough that a family of blockwise null $G_\delta$ events cannot
+cover the entire space.
+\end{corollary}
+\begin{proof}
+Read a point as $z\in T^T$. The events $\{z:z(t)\in N_t\}$ of
+Theorem~\ref{t:cover} are null and are supported on different blocks.
+Their union is the entire space by \eqref{cover}. Conversely, a
+point outside the union gives a shift $w(r)=z(u,c(r))$ for a fixed
+$u$ in the proof above. This is already a strategy.
+\end{proof}
+
+In particular the obstruction applies to a Fubini measure on the
+real index set, since translation invariance forces uniform cylinder
+probabilities and $T\simeq T\times\omega$. The section law is
+unnecessary for this corollary.
+
+\begin{proposition}\label{dual}
+Under $\cpp$, failure of the game with null guesses similarly gives
+a family of meager sets $M_t\subseteq T$ with the simultaneous
+membership property of Theorem~\ref{t:cover}.
+\end{proposition}
+\begin{proof}
+Take a fixed dense null $G_\delta$ set $C$, for example
+$\bigcap_n U_n$. Replace $H_r$ by
+\[
+              \{w:r_n\notin w+C\text{ for infinitely many }n\}.
+\]
+This is a subset of the meager set $\bigcup_n(r_n+(T\sm C))$,
+and depends only on the eventual agreement class. The same strategy
+uses $w(r)+C$ at every position. Binary summation carries a null set
+to a null set by cylinder covers, and the periodic extension of this
+coded guess remains null.
+\end{proof}
+
+
+\section{A filter of failing indices}
+
+For the rest of the paper assume $\zf+\dc_{<\Theta}$, where
+$\Theta$ is the least nonzero ordinal not a surjective image of $T$.
+Dependent choice here allows a choice at each stage to depend on the
+whole preceding sequence. In particular it gives choice for every
+family indexed by an ordinal less than $\Theta$.
+
+A \emph{Fubini measure} on an infinite index set $I\simeq I\times 2$
+is a countably additive probability $\mu$ on the full power set of
+$2^I$, invariant under translations and coordinate permutations,
+such that splitting the coordinates along a bijection $I\times 2\to I$
+gives, for every subset $D$ of the space of pairs, probability
+\[
+                    \int\mu(D_x)\,d\mu(x)
+                           =\int\mu(D^y)\,d\mu(y).
+\]
+Permutation invariance makes the bijection immaterial. We use the
+index set $T$ and read the sample as $z\in T^T$ by a fixed bijection
+$T\times\omega\to T$.
+
+\begin{lemma}\label{lemma:unions}
+A well-ordered union of null sets for a Fubini measure is null.
+\end{lemma}
+\begin{proof}
+Otherwise take the first positive initial union $U$. Its length is
+a limit, and $U\times U$ has positive probability. For each point
+of $U$ take its least hitting index. On the part of $U\times U$ where
+the first index is at most the second, every section obtained by
+fixing the second point is null by minimality of the length. Hence
+this part is null, as is the part with the reverse inequality.
+\end{proof}
+
+\begin{theorem}\label{filter}
+Suppose $\cpp$ holds and the closed nowhere dense game has no
+winning strategy. For the family of Theorem~\ref{t:cover} put
+\[
+        B_z=\{t\in T:z(t)\in N_t\},\qquad z\in T^T .
+\]
+These sets generate, by intersections of length less than $\Theta$
+and passage to supersets, a proper filter $\cfp$ on $T$ closed
+under intersections of length less than $\Theta$. Each of its
+members maps onto $T$. If a Fubini measure $\mu$ on $T$ exists, then
+for every ordinal-indexed family $(f_\xi:\xi<\alpha)$ of maps from
+$T^T$ to $T$ one has
+\[
+   \text{for $\mu$-almost every $z$},\qquad
+   \mu\{x:f_\xi(x)\in B_z\}=0 \quad\text{for every }\xi<\alpha .
+\]
+In particular the filter has a null member for the common real
+marginal of the measure.
+\end{theorem}
+\begin{proof}
+The Hartogs number $h(T)$ is $\Theta$. Indeed choice below $\Theta$
+provides an injection into $T$ from each smaller ordinal by
+choosing from the fibers of a surjection. An injection from
+$\Theta$ itself would give the forbidden surjection. The cardinal
+$\Theta$ is regular. Otherwise, along a shorter cofinal sequence
+choose injections into $T$ of its successive initial bounds, and
+also inject the length into $T$. Pairing the code of the first
+applicable index with the value of the corresponding injection
+would inject $\Theta$ into $T$.
+
+The simultaneous assertion of Theorem~\ref{t:cover} proves properness
+and the assertion about surjections. For an intersection of length
+less than $\Theta$, choose witnessing sequences for the sets being
+intersected and concatenate them, using regularity.
+
+Fix one $f_\xi$. Consider the relation on pairs
+\[
+                    z(f_\xi(x))\in N_{f_\xi(x)} .
+\]
+For each $x$ it is null in $z$, since just one countable block is
+tested against a fixed null $G_\delta$. Reverse the order of the
+integrals and use Lemma~\ref{lemma:unions} on the exceptional sets
+of $z$ for all $\xi$. A projection onto one block gives the last
+assertion.
+\end{proof}
+
+\begin{remark}
+The family in Theorem~\ref{t:cover} cannot have a simultaneous list
+of $G_\delta$ codes. Given such a list, write each null set as a
+decreasing intersection of coded open sets. Take the first open set
+on the list of measure less than $1/2$ and the lexicographically
+least point of its closed complement. These points would give a
+function avoiding every section. This is why it matters that a family
+of events can be specified as actual sets without a family of codes.
+\end{remark}
+
+\section{The inaccessible lower bound}
+
+A $Q$-set is a set of reals all of whose subsets are relatively
+$G_\delta$. We include the trace argument since it shows exactly
+where the two orders of integration enter the lower bound.
+
+\begin{theorem}\label{lower}
+Suppose the closed nowhere dense game has no winning strategy and
+there is a Fubini measure on the real index set. For every infinite
+cardinal $\nu<\Theta$, almost every $\nu$-sequence of real samples
+obtained on disjoint countable blocks is injective with $Q$-set
+range. In consequence $\Theta$ is a regular limit cardinal and is
+strongly inaccessible in $L$. If also $\cpp$ holds, then
+\[
+           2^\nu\simeq T^\nu\simeq T\qquad(\omega\le\nu<\Theta).
+\]
+\end{theorem}
+\begin{proof}
+First every well-orderable subset of $T$ is outer-null. Otherwise let
+$W$ be a well-ordered set of outer measure greater than $\epsilon>0$.
+Choose the sets $U_n$ in the proof of Theorem~\ref{t:cover} with
+$\sum_n m(U_n)<\epsilon$. For any row $r$ there is a $w\in W$
+outside $\bigcup_n(r_n+U_n)$. Take the first $w\in W$ outside
+$H_r$, so that this choice is unchanged by finite modifications.
+The strategy using the two cutoffs wins. This part does not use a
+classifier. Likewise failure of the null game implies that every
+well-orderable set is meager, since the intersection
+$\bigcap_n(r_n+C)$ from Proposition~\ref{dual} is comeager.
+
+Fix $\nu$ as in the theorem and embed it in $T$ by dependent choice
+below $\Theta$. The complement of any well-orderable subset of $T$
+has size $|T|$. In fact the complement contains a positive closed
+set by the preceding nullity, and one obtains a copy of Cantor space
+there by recursively splitting positive cylinders into two positive
+subcylinders. Thus any two lists of $\nu$ distinct bits are conjugate
+by a permutation. Projection gives a Fubini measure $\lambda$ on
+$\nu$. To check the doubling law use one copy of the list in each
+half of the full cube and apply the two section identities to the
+pullback of the test.
+
+Use one copy of $2^\nu$ as an array $X=(X_\alpha:\alpha<\nu)$
+of elements of $T$ and a second copy as a selection $Z\subseteq\nu$.
+Consider the assertion
+\begin{equation}\label{trace}
+   \exists H\text{ a null }G_\delta\subseteq T\qquad
+                    Z=\{\alpha:X_\alpha\in H\}.
+\end{equation}
+For fixed $Z$ this holds for almost every $X$. Indeed draw the
+selected rows from one copy of the array and the unselected rows
+from an independent copy. The combined array has the original law
+since its list of bits in the doubled cube has complement of
+cardinality $\nu$, as does the list giving the first copy.
+Fix the selected rows. Their range is well-orderable and has a
+null $G_\delta$ cover by the first paragraph and countable choice.
+Each unselected row avoids this cover almost surely, and all do
+so simultaneously by Lemma~\ref{lemma:unions}. Integrate the
+assertion that \emph{some} cover works. No uniform choice of covers
+is required.
+
+Now reverse the order on $X,Z$ in \eqref{trace}. For almost every
+$X$, the family $\mathcal H_X$ of the realized traces has full
+$\lambda$-measure. For each such $X$ the family
+\[
+         \mathcal G_X=\{Z:Z\in\mathcal H_X,\
+                                \nu\sm Z\in\mathcal H_X\}
+\]
+also has full measure by translation invariance. Each member is both
+a $G_\delta$ and an $F_\sigma$ trace. Every translate of
+$\mathcal G_X$ meets $\mathcal G_X$, so every subset of $\nu$ is a
+symmetric difference of two members. The two types of trace taken
+together are preserved by finite Boolean operations. Thus every
+subset is a $G_\delta$ trace. Singletons imply injectivity of $X$.
+
+Real codes for the traces now give a surjection from $T$ onto
+$\mathcal P(\nu)$ and hence onto $\mathcal P(\nu^2)$. Reading
+well-orders on subsets of $\nu$ gives a surjection onto $\nu^+$.
+Thus $\nu^+<\Theta$ for every such $\nu$. Regularity was proved in
+Theorem~\ref{filter} using only dependent choice below $\Theta$.
+Regularity and the limit cardinal property pass down to $L$, where
+GCH gives strong inaccessibility. Finally $\cpp$ applied to the
+kernel of the trace map gives an injection of $\mathcal P(\nu)$ into
+$T$. Use $\nu\times\omega\simeq\nu$ and Cantor--Bernstein.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{G}
+Elliot Glazer,
+\emph{A choiceless box game paradox},
+preprint, 2022.
+\href{https://arxiv.org/abs/2211.10474}{arXiv:2211.10474}.
+\end{thebibliography}
+\end{document}
+

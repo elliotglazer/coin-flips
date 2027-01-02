@@ -1,0 +1,281 @@
+\section{Quasi-categoricity under simulation}\label{rig:section}
+
+Recall that $\mathsf{Cov}$ asserts that $T=2^\omega$ exists
+and maps onto every nonempty set. We study an interpretation in
+which a single experiment in the interpreting universe reports
+the outcomes of many coin flips in the interpreted universe.
+We shall need very little control of the individual reports.
+The issue is uniformity as the parameters of a test vary.
+
+Let $M$ interpret $N$ by formulas in the expanded language, possibly
+with parameters. For every fixed formula of $N$, including formulas
+with random quantifiers, we have its interpretation in $M$ with all
+parameter instances. The assertions below are schemes in this sense.
+We use no truth predicate for either universe.
+
+Call the interpretation \emph{set-like} if for each $Y$ in $N$
+there is an $M$-set covering its members by representatives modulo
+interpreted equality. Taking the quotient gives an $M$-set $D_Y$
+of labels, one per member. When $b\subseteq Y$ in $N$, let $[b]$
+be its trace on $D_Y$. For a definable event $E$ in $N$ on $Y$,
+let $[E]$ be the class of traces of boards satisfying $E$.
+This test is definable in $M$ by existential quantification over
+interpreted boards. It is unambiguous by extensionality in $N$.
+A change of labels gives a definable bijection between the two
+sets of labels, by Separation on their product. We use the
+numerical presentation of Definition~\ref{cfp:numerical}.
+
+\begin{definition}\label{rig:report}
+A \emph{report} for $Y$ is a definable rule in $M$ taking an
+input board $z\subseteq Z$, for some set $Z$ in $M$, to a subset
+$A(z)$ of $D_Y$. We ask that
+\begin{equation}\label{rig:positive}
+ P_Y^N(E)=1\quad\Longrightarrow\quad
+ P_Z^M\{z:A(z)\in[E]\}>0
+\end{equation}
+for every definable event $E$ on $Y$ in $N$, with parameters.
+The rule is fixed as the test and parameters vary.
+A report is \emph{autonomous} if $M$ has a family
+$(B_i:i\in D_Y)$ of pairwise disjoint subsets of $Z$ such that
+the bit at $i$ depends only on $z\restr B_i$.
+\end{definition}
+
+In particular \eqref{rig:positive} follows if the report detects
+nullity in both directions. It also follows if null events pull
+back to null events and the output has positive probability of
+being a trace, by taking complements among traces.
+
+\begin{theorem}[Quasi-categoricity]\label{rig:main}
+Suppose $M\models\mathsf{CFP}+\mathsf{Cov}$ and $N$ is a
+set-like interpretation in $M$ satisfying $\mathsf{CFP}$ with a
+set of all reals. Assume that the real sites $T^N$ have an
+autonomous report satisfying \eqref{rig:positive}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is a unique $M$-definable isomorphism $c$ from the
+underlying membership structure of $N$ onto that of $M$.
+Thus $N$ also satisfies $\mathsf{Cov}$. The probability of every
+interpreted event on sites injecting into $T^N$ is preserved,
+even if its defining formula uses random quantifiers on other sites.
+\item The isomorphism preserves the full coin-flipping language
+if and only if every quotient of $T^N$ in $N$ has a report
+satisfying \eqref{rig:positive}. For sufficiency it is enough
+to require these additional reports just for quotients $Q$ with
+$|T^N|<|Q|$ and $|Q\times\omega|=|Q|$ in $N$.
+They need not be autonomous.
+\end{enumerate}
+\end{theorem}
+
+Here preservation of probabilities means $c(P_Y^N(E))$ equals
+the $M$-probability of $[E]$, using the induced bijection of
+labels with $c(Y)$. For interpretations by a quotient, a definable
+isomorphism is a definable functional relation modulo the
+interpreted equality. Strict comparison of sizes here is by
+injections.
+
+\begin{proof}
+\emph{Two reports.}
+Write $I=D_{T^N}$ and let $S$ be the class of traces of all boards
+on $T^N$. Use an $N$-bijection $T^N\times T^N\to T^N$ to view
+each board as a square of bits. It induces a bijection
+$\pi:I\times I\to I$ in $M$.
+
+In $N$, for any fixed board $b$, almost every board $b'$
+differs from $b$ in \emph{every} row. To see this add the same
+fresh board $v$ to all the rows of $b'$, writing $+$ for
+symmetric difference. At fixed $v$ this preserves the law.
+At fixed $b'$ the forbidden values of $v$ form the set
+$\{b_i+b'_i:i\in T^N\}$. Every set of real-site boards is null.
+Indeed for such a set $D$ the sum $D+D$ is a set, and no
+finite union of its translates can exhaust the boards by
+Theorem~\ref{cfp:size}(ii). Inductively one obtains arbitrarily many
+disjoint translates of $D$. Fubini proves the row assertion.
+
+Take independent inputs $z,z'$ for the real-site report $A$.
+Let $G$ be the event that both outputs belong to $S$ and differ
+in every row. We claim $P^M_{Z\sqcup Z}(G)>0$. The first output
+is a trace with positive probability by \eqref{rig:positive}
+for the certain event. At each such first output, the preceding
+row assertion and \eqref{rig:positive} give a positive probability
+of success on the second input. Apply Fubini. A nonnegative
+function positive on a positive event has positive integral,
+as is seen by taking its level sets above $1/n$ for $n\ge1$.
+
+\smallskip
+\emph{Fullness by row exchange.}
+For any $x\subseteq I$ in $M$, exchange the two inputs on the
+set of positions
+\[
+                  \bigcup_{i\in x,\ j\in I}B_{\pi(i,j)}.
+\]
+This permutation $\sigma_x$ preserves the law. It exchanges
+exactly the indicated rows of the two reports and leaves all
+other rows unchanged. Moreover $\sigma_x\sigma_y=\sigma_{x+y}$.
+If a pair and its image both belong to $G$, the original and
+the exchanged first outputs are traces of two boards in $N$.
+The rows on which those two boards differ form an $N$-set by
+Separation. Its trace is exactly $x$.
+
+Suppose $x\notin S$. Put $x_i=\{\pi(i,j):j\in x\}$.
+For distinct $i,k\in I$ one has $x_i+x_k\notin S$, since
+taking the $i$-section in $N$ would recover $x$. Thus the
+events $\sigma_{x_i}G$ for $i\in I$ are pairwise disjoint and
+have the same positive probability. In $M$ recurse through the
+interpreted integers from zero by successor, obtaining an
+injection $j:\omega^M\to D_{\omega^N}$ by induction in $M$.
+Composing with an interpreted injection of the integers into
+the reals gives arbitrarily long internally finite lists of
+distinct elements of $I$. Finite additivity in $M$ gives
+a contradiction. Thus every $M$-subset of $I$ lies in $S$.
+
+\smallskip
+\emph{The two integer orders.}
+Let $e$ be the interpreted injection of the integers into the
+reals. Its image of $j[\omega^M]$ exists in $M$ by Replacement.
+Fullness supplies an $N$-set with this trace. Taking its preimage
+under $e$ in $N$ gives a set of integers containing zero and
+closed under successor. Induction in $N$ proves that $j$ is
+onto. Neither model need have externally standard integers.
+
+Applying the same construction to the image of each subset
+of $\omega^M$ identifies $T^M$ with $I$. In the reverse direction
+pull back the bits of any interpreted real by $j$, using
+Separation in $M$. Write $T$ for the identified real sorts.
+All $M$-subsets of $T$ and $T^2$ are now represented in $N$,
+using the interpreted pairing for the latter assertion.
+
+\smallskip
+\emph{Covers and collapse.}
+For each nonempty $a$ in $N$ take a surjection $l:T\to D_a$
+in $M$. In $N$ take by Theorem~\ref{cfp:size}(iii) an injection $q$ from
+$a$ into a set of subsets of $T$. Form in $M$ the relation
+\[
+                 B(s,t)\quad\Longleftrightarrow\quad
+                            t\in[q(l(s))],
+\]
+where $l(s)$ labels the argument of $q$. Fullness represents $B$
+in $N$. There send $s$ to the unique member of $a$ whose $q$-code
+is $B_s$. This maps $T$ onto $a$ in $N$. In particular, every
+$M$-subset of $D_a$ is represented in $N$, by taking its preimage
+under this last cover, applying fullness and taking the image
+inside $N$.
+
+For $a$ in $N$, use the $M$-labels of the elements of
+$\operatorname{tc}(\{a\})^N$ with the interpreted membership
+relation. The relation is extensional by transitivity, and
+well-founded in $M$ since every nonempty subset of its domain
+is represented in $N$, where Foundation applies. Collapse the
+relation in $M$ by assigning each node the set of values assigned
+to its predecessors. Well-founded recursion on a set uses only
+Replacement and Separation here. This gives a definable value
+$c(a)$, independent of the labels because the change of labels
+is an isomorphism. Collapsing two transitive closures together
+shows that $c$ is injective and preserves and reflects membership.
+Its range is transitive. It acts on the integers by $j^{-1}$
+and on the reals by the identification just made.
+
+For any $x$ in $M$ take a surjection $u:T\to\operatorname{tc}(\{x\})$.
+Code equality and membership of the $u$-values by two relations on
+$T$ and mark one argument with value $x$. Both relations and the
+marked point are in the range of $c$. In that transitive class,
+take the quotient by coded equality and collapse. The quotient
+is computed correctly, since each equivalence class is a section
+of the same relation on the same $T$. Well-foundedness is downward
+absolute. The collapse at the marked point gives $x$ by uniqueness,
+proving surjectivity. Two $M$-definable isomorphisms would yield
+an $M$-definable automorphism of $M$, necessarily the identity
+by set induction in the expanded language. Indeed a counterexample
+would have a minimal counterexample in its transitive closure
+with the point itself adjoined.
+
+\smallskip
+\emph{Averaging translations.}
+Identify the set universes by $c$. Take any site set $Q$ with a
+report as in \eqref{rig:positive}, and identify its labels with
+$Q$. If $C$ is a conull $N$-event there, then so is each
+translate by a fixed mask $x\subseteq Q$. Every $M$-mask is
+available as an $N$-parameter. Thus
+\begin{equation}\label{rig:avg}
+\begin{split}
+ 0&<\int P_Z^M\{z:A(z)+x\in[C]\}\dd P_Q^M(x)\\
+  &=\int P_Q^M\{x:x+A(z)\in[C]\}\dd P_Z^M(z)
+    =P_Q^M([C]).
+\end{split}
+\end{equation}
+This uses Fubini in $M$ and translation invariance at each fixed
+input $z$. It makes no assertion that the report has the fair law.
+
+Suppose $Y\times\omega$ injects into $Q$. Given an $N$-event
+$E$ on $Y$ of probability $p$, let $C$ assert on the chosen
+positions of $Q$ that
+\[
+                 \lim_{k\to\infty}\frac1k
+                 \sum_{n<k}\1_E(u_n)=p,
+\]
+where $u_n$ is the board on the $n$th copy of $Y$. This is
+conull by Corollary~\ref{cfp:frequency} and coherence. The numerical
+limit in $[C]$ is interpreted correctly by the identification
+of the integers and reals. In $M$ the frequency of $[E]$ tends
+almost surely to $P_Y^M([E])$. By \eqref{rig:avg} the two limits
+agree. This proves (a) using $Q=T$, since $T\times\omega$
+injects into $T$ by prefix coding.
+
+For (b), given $Y$ not injecting into $T$, take
+$Q=T\sqcup(Y\times\omega)$. This is an image of $T$ by
+$\mathsf{Cov}$, hence in bijection with a quotient. Also
+$|Q|>|T|$ and $|Q\times\omega|=|Q|$ by pairing integers and
+prefix coding. Transport the given report by the bijection.
+The preceding argument gives agreement on events on $Y$.
+Induction on formulas now gives preservation of the full
+language. At a random quantifier the induction hypothesis
+identifies the interpreted matrix with the matrix in $M$, and
+the probability comparison just proved applies. Conversely,
+given preservation of the full language, the native experiment
+on each set of labels is a report, by transport through $c$.
+\end{proof}
+
+\begin{corollary}\label{rig:cpp}
+Assume the hypotheses of Theorem~\ref{rig:main}. If either
+model satisfies the continuum partition principle, that every
+quotient of $T$ injects into $T$, then $c$ preserves the full
+language. In all cases the interpretation cannot have a set
+as its entire domain of representatives.
+\end{corollary}
+\begin{proof}
+The partition principle transfers under the underlying
+isomorphism. By $\mathsf{Cov}$ every site set then injects
+into $T$, so part~(a) applies at every binder.
+For the second assertion, a set of representatives covering
+the entire universe of $N$ would in particular give, by
+Separation and Replacement, a set of traces of all its boards
+on $T$. This would exhaust the boards in $M$, contradicting
+Theorem~\ref{cfp:size}(ii).
+\end{proof}
+
+\begin{remark}
+When both models satisfy $\mathsf{Cov}$, it is enough that the
+interpreted real sort have an $M$-set of labels with a definable
+correspondence modulo interpreted equality. A cover of each
+nonempty $Y$ by reals in $N$ gives labels for $Y$ by taking the
+quotient of $I$ by equality of the images. The proof uses only
+these labels, and the step deriving covers in $N$ is then
+unnecessary. The collapse may quantify over covers in $N$ since
+its result is independent of the cover.
+\end{remark}
+
+\begin{remark}
+The row argument uses a common autonomous report for the tests
+of disagreement as the reference board varies, including the
+certain test. The averaging argument needs a common report for
+all translates of each fixed frequency test. No consistency
+between reports on different quotients is required.
+Allowing a new report for every parameter instance would make
+\eqref{rig:positive} vacuous, since a constant report could hit
+a chosen point of any given conull event. Even two-way null
+preservation by one report permits biased bits. In the identity
+interpretation replace one bit by its conjunction with an independent
+spare bit and leave the rest unchanged. Both values still have
+positive probability, so the same two sections must be null, but
+the new bit has probability $1/4$.
+\end{remark}
+
+\input{rigidity-sampling}

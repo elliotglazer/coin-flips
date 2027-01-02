@@ -1,0 +1,43 @@
+\subsection*{The coin-flipping axiom}
+The \emph{coin-flipping axiom} $(\mathsf{CFA})$ asserts the
+existence of a Fubini measure on $X=2^T$ satisfying $\Auc$.
+The coins are fair, since translation by a single bit interchanges
+its two outcomes. Here $\Auc$ is a property of the witnessing law.
+
+Over $\ZF$, $\mathsf{CFA}$ can be expressed by a single
+parameter-free $\Sigma^4_1$ sentence. Count numbers, streams,
+boards and events as types zero through three, respectively,
+with arithmetic and incidence. A set of events has type four.
+Existentially quantify one such set coding the graph of $\mu$.
+Indeed, viewing a board as a subset of $T$, tag a board $x$
+by $a(x)=\{0^\frown t:t\in x\}$ and a stream $r$ by
+$b(r)=\{1^\frown r\}$. The event
+\[
+                    a[E]\cup\{b(r)\}
+\]
+codes the pair of an event $E$ and a value in $[0,1]$ with
+strict rational cut coded by $r$. Totality, uniqueness and
+all the tests below use only quantifiers of types at most three.
+
+By interleaving, permutations of $T$ have board codes.
+Translations are specified by boards. Sequences of events and
+relations $D\subseteq X^2$ have event codes. Countable
+additivity uses only a numerical limit. For $D_u=\{v:(u,v)\in D\}$ the table $u\mapsto\mu(D_u)$
+has an event code for its graph on $X\times T$. Check each
+entry against the law. The first integral in
+Definition~\ref{def:law} is the limit of
+\[
+       2^{-n}\sum_{k=1}^{2^n}\mu\{u:\mu(D_u)\ge k2^{-n}\},
+\]
+and likewise in the other order.
+
+To test $\Auc$ take an equivalence relation on $T$ and
+$U\subseteq T\times X$, coded by a board and an event.
+Require a null union when the sections $U_t$ are null,
+constant on classes and supported on their respective classes.
+This tests arbitrary index sets. In an autonomous family of
+null events discard empty supports, whose events are empty. Repeat each
+remaining event at every site of its support and give unused
+sites singleton classes with the empty event. Conversely,
+take one index per class by using the class itself, with its
+common section. Neither direction requires a transversal.

@@ -1,0 +1,115 @@
+\subsection{Simultaneous agreement under a new probability}
+\label{cs:stab}
+
+The preceding argument starts with a probability in \(M\).
+We can also start with an arbitrary probability in \(M^+\)
+whose space belongs to \(M\). The following local conclusion
+does not require its restriction to the old events to belong
+to \(M\).
+
+\begin{theorem}\label{cs:stabilization}
+Let \(Y\in M\), and in \(M^+\) let \(\beta\) be a probability
+on \(Y\) closed under well-ordered null unions.
+\begin{enumerate}
+\item For every ordinal list of subsets \(E_i\) of \(Y\)
+in \(M^+\), there is an old list \(A_i\) with
+\(E_i\cap C=A_i\cap C\) for all \(i\) on one
+\(\beta\)-conull set \(C\).
+For any \(Z\in M\), each map \(Y\to Z\) in \(M^+\)
+agrees \(\beta\)-almost surely with a map in \(M\).
+\item For every such list \(E_i\) there is a single
+old probability \(\nu\) satisfying
+Theorem~\ref{cs:extendible} such that
+\[
+                    \beta(E_i)=\nu^+(E_i)=\nu(A_i)
+                         \qquad\text{for all }i.
+\]
+One may take \(C\) conull also for \(\nu^+\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Work on names as in Theorem~\ref{cs:extendible},
+with common enlarged support \(H(D,P,L)\) and ordinary
+support \(d=(D,P)\) for \(Y\), removing \(D\) from \(L\).
+In the map assertion also include \(Z\) and a fixed default
+element of it in \(d\).
+Write \(\mathcal J=[L]^{\le\kappa}\cap V\), with a
+fixed ground well-order. Each countable subfamily in \(W\)
+has an upper bound there under inclusion, by covering its
+indices by a countable ground list using the countable
+chain condition.
+
+First consider the events
+\[
+  C_J=\{y\in Y:\ \forall J'\in\mathcal J\
+       (J'\supseteq J\ \Longrightarrow\
+       \forall i\ (y\in E_i\longleftrightarrow y\in B_{J'}(E_i)))\}.
+\]
+This is a single family in \(M^+\) by \eqref{cs:oldfix}.
+It is increasing under inclusion of \(J\) and covers \(Y\).
+Indeed any old name of a point has a support meeting \(L\)
+in some \(J\in\mathcal J\), so \eqref{cs:oldagree} applies
+for all the indicated tests at once.
+Partition by the first successful \(J\) in the fixed order.
+Only countably many pieces have positive mass, and their
+union has mass one by the closure hypothesis.
+An upper bound of their indices therefore gives \(J\)
+with \(\beta(C_J)=1\).
+For this \(J\), and any larger one, the old list
+\((B_J(E_i))_i\) has the required simultaneous agreement.
+
+For a map \(F\) apply the same argument to the demand
+\((y,F(y))\in B_{J'}(\operatorname{graph} F)\)
+for all \(J'\supseteq J\). To see coverage include the
+support of an old name of \(F(y)\) as well as that of \(y\).
+Each retracted graph is single-valued on its domain.
+Otherwise move a triple witnessing failure off
+\(L\setminus J'\) over \(d_{J'}\), and use
+\eqref{cs:oldagree} on both pairs.
+Fill the undefined values by the fixed default.
+
+It remains to recover probabilities. Put
+\(\mathcal A=\mathcal P(Y)^M\), an old set, and take
+\(B_J\) of the relation on \(\mathcal A\times\mathbb Q\)
+given by \(r<\beta(A)\). For any old \(A\) named with
+support missing \(L\setminus J\) the resulting cuts
+agree with those of \(\beta(A)\). They define in \(M\)
+a probability \(\nu_J\) on \(\mathcal A\) with ordinary
+support \(d_J\), closed under well-ordered null unions.
+Indeed any old witness to a defect in the cuts, additivity
+or closure can be moved off \(L\setminus J\) over \(d_J\).
+For a sequence or ordinal list so moved, its individual
+entries and union also have supports missing those tags.
+The indicated defect would therefore hold for \(\beta\).
+We have proved
+\begin{equation}\label{cs:stab-prob}
+                   \val{\nu_J(A)=\beta(A)}=1
+\end{equation}
+whenever \(A\) has such a support.
+
+Each \(\nu_J\) commutes with \(\chi\).
+In fact if commutation fails, take the old witness relation
+in the necessity proof of Theorem~\ref{cs:extendible} and
+move it off \(L\setminus J\) over \(d_J\), on a positive
+piece. One can include the support of the piece in the
+move. Choose the \(\delta\) distinguished indices fresh
+over the moved data and outside all of \(L\).
+Every individual old event \(N_\alpha\) of that proof
+has support missing \(L\setminus J\). Thus on the moved
+piece, cofinally many \(\beta(N_\alpha)=\nu_J(N_\alpha)\)
+are positive by \eqref{cs:stab-prob}.
+The same pointwise bound and closure argument as there
+contradicts this in \(M^+\). This use of necessity only
+asks for agreement on the specified individual events.
+
+Now take any \(J\) with \(\beta(C_J)=1\).
+For \(A_i=B_J(E_i)\) we have \(\beta(E_i)=\beta(A_i)
+=\nu_J(A_i)\) by \eqref{cs:stab-prob}.
+Use the extension theorem with ordinary data \(d_J\)
+and remaining list \(L\setminus J\).
+Its empty-index old test for \(E_i\) is precisely \(A_i\)
+by uniqueness in \eqref{cs:oldagree}, so
+\(\nu_J^+(E_i\mathbin{\triangle} A_i)=0\).
+Take \(C\) to be the set of simultaneous agreements
+for this one \(J\). It is conull for both laws.
+\end{proof}

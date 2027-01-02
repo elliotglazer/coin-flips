@@ -1,0 +1,783 @@
+\subsection*{How much ground theory do the event assertions use?}
+
+We now show that \(\ZC\) suffices for the applications in this
+paper. There are two distinct issues. Collection is convenient
+even for the construction of a single complicated name. Power
+Set is used in forming whole spaces of names, but these spaces
+are needed only over a particular set of data. We obtain
+Collection by changing the representation of sets and then
+verify a bound on the power sets. We keep the given construction,
+the given generic and the given elementary map throughout.
+
+Write \(\ZC\) for Zermelo set theory with Choice, including the
+full Separation scheme. We use no axiom assigning a rank to
+each set of the presenting ground. The first step is a coding
+lemma.
+
+\begin{lemma}[Bounded hereditary diagrams]\label{zc:hull}
+Let \(P\) be a transitive model of Zermelo set theory with
+Choice. Let \(D\in P\) admit injections of \(\omega\) and
+\(D\times D\) into \(D\) in \(P\). In this lemma all size
+comparisons and subsets are taken in \(P\). There is a set
+structure \(H_D=(U,E)\) in \(P\) satisfying \(\ZFC\) without
+Power Set, with full Collection. Put
+\[
+                  e(u)=\{v\in U:vEu\}.
+\]
+Then \(e\) is a bijection from \(U\) onto
+\(\{C\subseteq U:C\preccurlyeq D\}\).
+
+Every transitive \(A\preccurlyeq D\) has a canonical copy in
+\(H_D\), with all predecessors. Further carriers of size at
+most \(D\) may be copied as sets of distinct labels.
+These copies extend to products, tagged sums, relations,
+functions, quotients and power sets whenever the spaces
+required as sets still have size at most \(D\). Bounded
+tests in these sorts agree, including tests of
+well-foundedness in \(P\).
+\end{lemma}
+
+\begin{proof}
+Work in \(P\). We use well-orders of sets, without needing
+ordinal types for them. For instance, given a choice on the
+nonempty subsets of a set, consider all well-orders of parts
+of the set that choose each entry from the complement of its
+strict predecessors. They form a set by Separation. Any two
+agree up to the end of the shorter one. Indeed the union of
+all common initial segments cannot omit a next entry on
+both sides, as these entries would be the same choice. Their union exhausts the set, since otherwise
+it could be extended by the next choice.
+
+Use all pointed well-founded graphs on subsets of \(D\).
+The nodes need not be extensional. For two such graphs compare
+nodes \(s,t\) by requiring that each predecessor of either
+have a matching predecessor of the other, using the same
+comparison at the earlier pairs. The relation of simultaneous
+predecessors on the product is well founded, by projection
+on the first coordinate. This is a recursion into \(2\) on a
+fixed set. To see its existence in Zermelo set theory, take
+the union of the solutions on predecessor-closed subdomains.
+These are drawn from a power set, and agree on intersections
+by induction. A minimal omitted argument would allow an
+extension by one pair. The same argument works for any prescribed set of
+values.
+
+Induction gives reflexivity and symmetry of the comparison.
+For transitivity, match predecessors through the middle graph
+and apply induction on the middle node. Take \(U\) to be the
+set of equivalence classes of pointed graphs for this
+comparison at their distinguished nodes. It exists by
+Separation in the power set of the set of codes. Declare
+the elements of a class to be the classes obtained by moving
+its point to a predecessor. The comparison makes this
+well-defined and gives Extensionality. Foundation follows
+by taking, in a graph for a nonempty object, a minimal node
+among \emph{all} nodes whose classes are elements of that
+object.
+
+Each \(e(u)\) has size at most \(D\) by choosing a node
+representing each member in a single graph. Conversely,
+given \(C\subseteq U\) of size at most \(D\), choose one graph
+for each member. Put the disjoint copies below one new point
+with exactly their distinguished nodes as predecessors.
+This graph is well founded, fits on \(D\) and has precisely
+\(C\) as its set of predecessor classes at the new point.
+Indeed adding a point above a graph leaves all comparisons
+at its old nodes unchanged. The choices and the disjoint union
+can be made by Separation on products of the indicated sets.
+Here we use \(D\times D\preccurlyeq D\), which also allows a
+spare point. This proves the assertion about \(e\).
+
+The empty set, pairs and unions now exist, since a union
+of at most \(D\) subsets of \(U\), each of size at most \(D\),
+again has size at most \(D\) by Choice. For any fixed formula
+relativize it to \((U,E)\). Separation in \(P\) then gives
+Separation in this structure. For Collection, a total
+relation so defined on \(e(u)\) has a choice of witnesses
+in \(U\) by Choice in \(P\). Its range has size at most \(D\)
+and so is \(e(v)\) for some \(v\). This proves Collection
+without any bound on ranks of witnesses. A well-order of
+\(e(u)\) gives an internal well-order by coding its pairs,
+since every internal subset gives a subset in \(P\).
+
+For transitive \(A\preccurlyeq D\) use the membership graph
+on \(A\cup\{A\}\), renamed onto a subset of \(D\). Induction
+and Extensionality show that the pointed classes \(\bar a\)
+of its nodes are distinct and
+\(e(\bar a)=\{\bar b:b\in a\}\). In particular the copy of
+\(\omega\) gives Infinity. For additional labels, a well-order
+of \(D\) gives distinct internal ordinals at its nodes by
+the same graph construction. One may pair each with \(\bar A\)
+to put the new labels outside the copy of \(A\), by transitivity
+and Foundation. Give different sorts tags as necessary. Only
+equality and the specified relations on the labels are used.
+
+For any copied set \(X\) with bijection \(b:X\to e(u)\),
+every \(Y\subseteq X\) has exactly one copy with elements
+\(b[Y]\). Conversely each internal subset of \(u\) arises
+this way. If \(\Pow(X)\preccurlyeq D\), the collection of
+these copies itself has a representative by the assertion
+about \(e\). The correspondence is a set map in \(P\) by
+Separation in \(\Pow(X)\times U\). Ordered pairs give the
+product correspondence, and restriction to graphs gives
+the one for functions. The same argument gives indexed
+families from their tagged graphs, and quotients from
+their classes as subsets. Thus one can iterate any specified
+finite list of these operations within the size bound.
+Induction on formulas proves the assertion about bounded
+tests. In particular both interpretations test all the same
+subsets for a minimal member. A recursion specified by a
+graph between copied carriers has the same equations on
+both sides.
+\end{proof}
+
+Here is how this comparison applies to the name domains
+of Definition~\ref{def:scfa}. Copy the algebra with its
+operations, the action, and the supporting groups as set
+data. Use the corresponding algebra elements for the
+coefficients in the numeral check names, then copy each
+table on \(N_i\) by carrying its arguments and coefficients
+across. These are bijections onto the corresponding domains
+in \(H_D\) provided the indicated spaces fit the bound.
+Indeed the tests of invariance use the same groups and
+actions, and the lower names have already been checked.
+No transitive closure of a label of the supplied algebra
+is needed.
+
+The atomic Boolean equations on these names use only
+subnames from the four domains. They agree by induction
+on the subname recursions, starting with the numeral names. A family
+of Boolean values and its supremum correspond by the
+order test for least upper bounds. Thus the Boolean values
+for any fixed first-order matrix on the three sorts agree
+under this identification, by formula induction. This
+comparison requires neither external well-foundedness of
+\(H_D\) nor the evaluation of any of its other forcing
+names.
+
+\subsection*{Boolean calculations with local power sets}
+
+Here is the forcing fact used to work in a coded ground. In this
+argument \(\ZFC^-\) includes full Separation, Collection and the
+well-ordering principle. All cardinal and rank bounds on names are
+internal to the ground. The assertions about models of axiom
+schemes are understood instance by instance.
+
+\begin{lemma}\label{zc:forcing}
+Let \(C\models\ZFC^-\) and, in \(C\), let \(B\) be a complete
+Boolean algebra, \(\Gamma\) a group of automorphisms of \(B\)
+and \(\mathcal F\) a normal filter of subgroups. For a \(C\)-generic
+filter \(g\) let \(W\) and \(M\) be the interpretations of all
+names and of the hereditarily symmetric names, respectively.
+Then \(W\models\ZFC^-\) and \(M\models\ZF^-\) with Collection.
+Both have the ground ordinals, and \(M\) is transitive relative
+to \(W\).
+
+If \(B\) is ccc, every Boolean has supporting stabilizer and
+\(\mathcal F\) is closed under intersections of at most \(\kappa\)
+members for an infinite cardinal \(\kappa\), then every sequence
+in \(W\) of length at most \(\kappa\) of elements of \(M\) belongs
+to \(M\).
+
+Suppose \(\mu\) is an infinite ground cardinal bounding
+\(|B|\) and \(|\Gamma|\), and \(\Pow^C(\mu)\) exists. For
+\(a\in M\) of size at most \(\mu\) in \(W\), the power set of
+\(a\) exists in \(M\) and has size at most
+\(|\Pow^C(\mu)|^C\) in \(W\). The corresponding assertion for
+\(W\) requires no group bound. Thus a finite sequence of ground
+power sets gives the corresponding local power sets in both
+interpretations.
+\end{lemma}
+
+\begin{proof}
+Within \(C\) each name has a set of subnames, obtained by
+iterating the domain operation through the finite depths and
+taking a union. Well-founded recursion on these sets is available
+by Collection and Separation. This gives atomic Boolean values
+and the action on names. The predicate for hereditary symmetry
+tests the stabilizers throughout this set, including the name
+itself. For a fixed formula, calculate existential values over
+either class of names by taking the join of the subset of \(B\)
+defined by
+\[
+          \exists \sigma\ \bigl(\sigma\text{ in the class}
+                    \ \land\ b=\val{\varphi(\sigma,\vec\tau)}\bigr).
+\]
+The earlier formula value in this definition is given by induction.
+Separation gives the set of values and Collection gives a set
+of witnesses covering the values. No rank level containing all
+candidate names is needed. The atomic calculations give
+substitution of equals by induction on names, and the formula
+calculation preserves it. Equivariance follows by the same
+inductions and normality.
+
+For a possibly externally ill-founded \(C\), use classes of
+names modulo Boolean equality in \(g\), reading membership by
+the atomic value. For each ground family \(A\subseteq B\), the
+conditions below \(\neg\bigvee A\) or below some member of \(A\)
+are dense. Thus a ground join belongs to \(g\) exactly when one
+term does. Induction on the actual formulas gives the truth
+lemma for both interpretations. In particular the members of
+the class of \(\tau\) are represented by entries of its domain
+whose coefficients belong to \(g\). This proves relative
+transitivity and, by the equality recursion, Extensionality.
+All inductions on arbitrary name ranks take place in \(C\).
+
+One may read the argument entirely in Boolean values below an
+arbitrary positive condition. An existential formula is forced
+there exactly when pieces carrying individual witnessing names
+are dense below that condition. In the symmetric interpretation
+one need not have a single witnessing name on the whole
+condition. To compare full,
+symmetric and intermediate interpretations, restrict each
+quantifier to the corresponding class of names, using the common
+atomic values in the larger algebra. The same Separation and
+Collection argument applies. Internal inductions are in the
+language of the relevant ground or interpretation. We use no
+external induction along an arbitrary order of the interpretation.
+
+Here are the axiom checks. Below a condition forcing
+\(\tau\ne\varnothing\), consider all names reached by taking
+entries recursively, at every positive finite depth. Among these
+take one of least name rank whose membership in \(\tau\) is
+possible there. Strengthen to
+force membership. No entry of that subname can then belong to
+\(\tau\), by minimality. This proves Foundation by density.
+Check names give the empty set and Infinity. Pairing and union
+use the two-entry name and the name obtained by multiplying
+successive coefficients and joining at repetitions. These
+operations commute with the action. Separation intersects the
+old coefficients with the formula values. For Collection take
+for each domain member a set of witnesses covering the
+existential values. Collect these sets in \(C\) and, in the
+symmetric case, close their union under the common stabilizer of
+the inputs. Listing the resulting names with coefficient one
+gives a collecting set. Unwanted entries can be removed by
+Separation. In \(W\) the ground well-order of the domain of a
+name gives a well-order of its value by first occurrences. The
+evaluation map on the domain is represented by the pairs of
+each checked index with its entry. Ground ordinal well-orders
+remain well-orders, by the ordinal recursion for check names.
+Conversely induction in \(C\) bounds the forced rank of each
+name's value by its checked name rank. Any ordinal it names
+therefore belongs to a checked ordinal and is a ground ordinal
+by the join test.
+
+For the sequence assertion let \(\dot f\) be a full name of the
+given sequence. For each ground index \(i\), form the join of
+conditions on which \(\dot f(\check i)\) equals some hereditarily
+symmetric name. Below the join take a maximal antichain of
+such conditions, by scanning a well-order of \(B\). Collect
+witnesses and choose one on each piece. Mix the names on that
+antichain, with the empty name elsewhere. The antichain is
+countable. The mixed name is hereditarily symmetric since we
+can fix all the chosen names and the Boolean pieces. The same
+holds for the entire sequence by closure of \(\mathcal F\).
+Each join belongs to \(g\) by hypothesis, so the sequence is
+correct at every index.
+
+For the power set assertion choose a hereditarily symmetric
+name \(\tau\) of \(a\). There is \(p\in g\) and a full name
+\(\dot f\) such that \(p\) forces its domain to be \(\check\mu\)
+and its range to cover \(\tau\). Allow an extra dummy entry for
+the empty set. In \(C\), for each \(\xi<\mu\) and positive
+\(q\le p\) for which this is possible, choose \(0<r\le q\)
+and \(\sigma\in\operatorname{dom}\tau\) with
+\[
+          r\le \tau(\sigma)\wedge
+                      \val{\dot f(\check\xi)=\sigma}.
+\]
+These choices are dense witnesses wherever the corresponding
+value is in \(\tau\). Restrict \(\tau\) to the orbit of the
+chosen entries under its own stabilizer, leaving the old
+coefficients. The restricted name \(\tau_0\) is hereditarily
+symmetric, its domain has size at most \(\mu\), and it equals
+\(\tau\) below \(p\). The orbit may move \(p\), which causes
+no problem since all entries were already in the name.
+
+On this domain collect every hereditarily symmetric coefficient
+table bounded by \(\tau_0\). These tables form a set by coding
+their graphs in \(\Pow^C(\mu)\). Listing all of them with
+coefficient one gives a name fixed by the stabilizer of
+\(\tau_0\). For any hereditarily symmetric \(\eta\) the table
+\[
+         \sigma\longmapsto
+              \tau_0(\sigma)\wedge\val{\sigma\in\eta}
+\]
+has the common support and reads the intersection with
+\(\eta\). Thus the list gives exactly the required power set.
+Counting its domain in the ground gives the stated bound in
+\(W\). The full calculation uses the trivial group.
+\end{proof}
+
+In particular, whenever \(\Pow(\kappa)\) is available,
+the sets of hereditary size at most \(\kappa\) form a set.
+Collapse all well-founded extensional relations with marked point
+on subsets of \(\kappa\), using Replacement on this set of codes.
+For \(H\) in the symmetric interpretation use \(T\) as carrier
+instead and code the relations using \(T\times T\into T\).
+This calculation does not use a rank segment \(V_\alpha\).
+
+One may also thin names hereditarily. If \(p\) forces that
+\(\operatorname{tc}(\{\tau\})\) has size at most \(\mu\), use
+the same selection, with the enumerating name now covering
+that transitive closure. If a single enumeration has not been
+chosen, first take a maximal antichain below \(p\) deciding
+witnessing names and mix in the full calculus. This does not
+require the enumeration to be symmetric. Induct in \(C\) on
+name rank. Below each chosen \(r\) the same hereditary bound
+holds for \(\sigma\), so replace it by a name of no larger
+rank equal to it below \(r\), with at most \(\mu\) subnames
+including itself. Give the replacement coefficient \(r\).
+Close these weighted entries under the stabilizer of \(\tau\)
+and join coefficients at repetitions. Every added entry implies
+membership in \(\tau\) on its own piece by equivariance.
+Density still gives equality below \(p\). Collection and Choice
+suffice to choose the replacements, and the union of the sets
+of subnames has size at most \(\mu\). If the coefficients also
+have a common transitive envelope of size \(\mu\), the name as
+an ordinary set has hereditary size at most \(\mu\).
+For the full extension by a subalgebra of size at most \(\kappa\),
+renumber its carrier by an ordinal at most \(\kappa\). Taking
+\(\mu=\kappa\) gives ground names of hereditary size at most
+\(\kappa\) for all members of the intermediate
+\(H_{\kappa^+}\).
+
+\subsection*{A local transfer criterion}
+
+In the next proposition an infinite set \(S\) covers the input
+if all the following sets inject into \(S\). Include the
+ordinals specified by the construction, the slots and tags,
+the carriers of the supplied diagrams, histories and algebras,
+the names and tables in the supplied lists, the group and the
+support filter. Include the indexing sets as well. Families of
+carriers can be treated as one sort by taking their tagged union.
+The carriers in this convention remember the displayed relations
+and functions on them. The set membership of a bare slot, an
+index or an algebra label plays no role.
+
+For such an \(S\) let \(\mathsf L(S)\) consist of \(\ZFC^-\)
+with Collection and well-ordering, together with the separate
+axioms
+\[
+             \Pow^j(S)\text{ exists}\qquad(j=1,2,\ldots).
+\]
+Here \(j\) is a fixed natural number in each axiom. There is no
+assertion of a sequence containing all these sets. We include
+the supplied system as parameters with the indicated hypotheses.
+
+\begin{proposition}[Local transfer]\label{zc:transfer}
+Suppose the Boolean equation \eqref{eq:finite-ground} for a
+fixed finite list can be proved in \(\mathsf L(S)\), for any
+covering \(S\). Then the conclusion of
+Theorem~\ref{th:presentations}\textup{(a)} for this list holds
+with \(\SCFA\). In fact a fixed finite subtheory of \(\ZC\)
+suffices in the presentation.
+\end{proposition}
+\begin{proof}
+The proof in the hypothesis uses just finitely many of the
+power set axioms, say through \(j=m\). Work in a presenting
+\(P\models\ZC\). Take the disjoint union \(L\) of the input
+sorts and \(\omega\), and take \(S=L^\omega\). In forming \(L\)
+one needs only finite unions, products, Separation and a fixed
+finite depth of unpacking the supplied records. In particular
+the ordinal data can be included with all their predecessors
+by Union. The systems are specified by the tables described
+after Definition~\ref{def:m-system}. No transitive closure of
+the tuple of inputs is being taken.
+
+Take \(D=\Pow^{m+r}(S)\), where \(r\) is a fixed finite
+allowance for the sorts in the construction tests. Interleaving
+gives \(S^2\into S\), and if \(Y\) has room for two disjoint
+copies of itself then \(\Pow(Y)^2\into\Pow(Y)\). Thus
+Lemma~\ref{zc:hull} applies. Copy the inputs in \(H_D\). Use
+the transitive copy for the ordinals, separate labels for the
+raw sorts, and the induced copies for sets and maps on these
+sorts. In this way an element used both as a table and as an
+argument in a later table is carried to the same table in
+both occurrences. The copy of \(S\) can be taken as a carrier
+of labels with the required injections. All the powers
+through \(m\) of this carrier exist.
+
+Here are details that justify a fixed \(r\). Subsets, graphs
+between fixed sorts and quotients have the comparison in
+Lemma~\ref{zc:hull}. Finite products, finite lists and countable
+sequences of elements of \(S\) inject into \(S\) by interleaving.
+For a power set in place of \(S\) one records the list as a single
+relation with an extra index. Thus each displayed space of
+relations costs at most one more power after taking the largest
+level of its arguments. This includes functions comparing the
+specified cardinals, the list of cardinals up to \(\rho\) and the
+calculation of \((2^\rho)^+\) using the supplied ordinals.
+For a service at a time below a prescribed horizon, an ordinal
+product in the calendar can be checked by an isomorphism of the
+ordered set of blocks with the prescribed initial segment, with
+both factors bounded by the horizon for a nonzero product.
+The checks for a small closed memory, its raw parameters,
+a well-founded term, a probability algebra and a real name
+use subsets of the supplied carriers, finite or countable
+lists and relations on them. Admissibility then uses maps of
+the algebra, exclusion lists and comparison tables. The
+universal tests of supply range over those sorts. The group
+and filter tests add sets of maps and families of their
+subsets. Each run is checked by its entries at cuts, with
+one graph for the history indexed by the specified time order.
+A later cut refers to previous entries by index. The number
+of sorts is independent of the order type of that order.
+The same applies to a run indexed by all small diagrams.
+Finally use the three coefficient spaces in the definition of
+the name domains. These are finitely many steps on the input
+sorts. In particular all subsets needed to test well-foundedness
+and all competitors in a universal test are compared in both
+directions.
+
+Consequently the copied system passes the same tests. The proof
+in the hypothesis now gives \eqref{eq:finite-ground} in \(H_D\).
+The comparison following Lemma~\ref{zc:hull} returns this equation
+to \(P\). Interpret it in the original generic as in the proof
+of Theorem~\ref{th:presentations}\textup{(a)} and apply the given
+elementary map. Equivalently, the transported generic meets every
+dense set of the copied algebra in \(H_D\), since each pulls back
+to a dense subset in \(P\).
+
+For the last assertion, for each axiom instance used in the
+finite proof take the corresponding proof in \(\ZC\) about the
+graph structure. Relativization here is to one set structure
+for each fixed formula. The construction checks, the comparison
+of Boolean recursions and the dense sets for the fixed matrices
+also have finite proofs. Only finitely many Separation instances
+of \(\ZC\) occur in the resulting argument.
+\end{proof}
+
+The criterion concerns a given proof. We make no claim that
+every theorem of \(\ZFC\) about Boolean values satisfies its
+hypothesis.
+
+\subsection*{The Boolean equations for coin flipping}
+
+\begin{theorem}\label{zc:applications}
+The local transfer criterion applies to \(\Phi\), the tests of
+Lemma~\ref{lem:tail-test} and Corollary~\ref{cor:testing}, and
+the event assertions giving Theorem~\ref{c:classifier}. It applies
+also to the inspection test of Corollary~\ref{ad:transfer},
+the joint overwrite test \eqref{id:joint}, the quotient test in
+Theorem~\ref{id:quotients} and the sentence of
+Corollary~\ref{co:syntax}.
+\end{theorem}
+
+\begin{proof}
+We verify the hypothesis of Proposition~\ref{zc:transfer}.
+We give the details because using the full symmetric model theorem
+for an arbitrary name would introduce a power set for which we
+have given no bound.
+
+Work in \(\mathsf L(S)\). Put \(b_0=|S|\) and write
+\(b_{i+1}=|\Pow(b_i)|\) for each fixed \(i\). We call a
+space bounded in this proof if its size is at most \(b_i\) for
+some fixed \(i\). In a symmetric interpretation the size test
+is made in the full extension. Each use of this convention gives
+a finite expression for a bound from those of the inputs.
+
+In the choice ground finite products and finite lists on
+carriers bounded by \(b_i\) still have that bound. Relations,
+functions and power sets cost at most \(b_{i+1}\), by coding
+graphs. The power set of any individual set injecting into
+\(b_i\) is obtained by pulling back subsets of \(b_i\).
+Lemma~\ref{zc:forcing} gives the same bounds after full forcing
+of size at most \(b_0\), and for the symmetric interpretation
+since \(|\Gamma|\le b_0\). We use these bounds for ccc forcing,
+which preserves the cardinals in question. Indeed, for each
+coordinate of an ordinal-valued map, a countable antichain
+bounds its possible values by a countable ground set. Collection
+and ground Choice give the list of these bounds. Quotients and
+subsets of bounded spaces are bounded in the full extension.
+Recursion along a set relation, or Collection for a particular
+formula, has no size restriction. Only an operation asking for
+\emph{all} subsets or maps requires the extra bound.
+
+\smallskip
+\noindent\emph{Experiments and their symmetries.}
+In Sections~\ref{sec:main}--\ref{m:rows} the supplied cardinal
+parameters and all smaller ordinals are available. All comparisons
+of sizes below \(\lambda\), including regularity, and the
+calculation of \(\lambda^\kappa\) use subsets or maps on the
+given ordinals. Countable supports, finite cylinders, Cauchy
+sequences and their equivalences give the complete algebras
+on the indicated slots. For the calculations on a fresh array
+of size at most \(\lambda\), an element or a real name uses just
+countably many slots. There are at most
+\(\lambda^{\aleph_0}=\lambda\) such codes. A term can be written
+on a well-founded tree on a subset of \(\omega^{<\omega}\)
+with labelled nodes. Substitution and evaluation take place by
+recursion on the tree. A table on a finite tuple of arguments
+is a graph on these codes with values in the algebra. The
+same countable coding covers individual conditional densities
+via their rational cuts. There are at most \(\lambda\) entries in
+each such table, while the space of tables may have size
+\(2^\lambda\).
+
+In the free construction, record an allocation by the slot
+and the Boolean pieces assigning it at a specified cut. A
+history is a relation on these spaces and the service order.
+The rectangle comparison uses two time indices. The ordinary
+periods can be chosen below \(\rho\). The additional cuts and matrices
+use orders of cardinality at most \(\lambda\). A sparse schedule
+may use, for example, an order of length \(\lambda\cdot\lambda\).
+We only use its cardinality for this estimate. The histories
+at earlier cuts are restrictions of these records.
+Similarly the transport in predecessor order, the changes of
+presentation and the assembly of the row maps record a map on
+term codes at each index. Their limits use the same carriers.
+A declaration consists of small index sets, parameters, terms
+and Boolean tables. Thus the collection of declarations, the
+possible memories, the automorphisms and the families of
+subgroups are obtained by finitely many spaces of relations.
+This also suffices to run the supply construction afresh when
+needed. At a successor stage all candidate tables are on the
+same kinds of arguments. At a limit one takes unions of the
+records. The auxiliary raw arrays can all be treated on a fixed
+tagged carrier of size \(\lambda\). For a comparison first
+renumber the union of the arrays, retaining their intersections,
+then conjugate the maps back by naturality. The number of
+successive power sets used is independent of the length of
+the run.
+
+For the symmetric interpretation use Lemma~\ref{zc:forcing}
+in place of unrestricted Power Set in Section~\ref{sec:a7}.
+At the choices of representatives there and in
+Lemma~\ref{lem:h1}, collect witnesses over the set of attainable
+Boolean values and the requested indices, then choose within
+the resulting set. No set of all names up to a given rank is
+invoked. With the zero entries retained, \(N_0\) and \(N_1\)
+have sizes at most \(b_0\), using \(|B|\le\lambda\) and the
+countable coding above for \(N_1\). The next two sizes are at
+most \(b_1,b_2\). Indeed these are coefficient functions with
+values in \(B\), thinned by the support test. It follows that
+\(T,K,\Pow(K)\) are bounded. Sample sequences, the frequency
+test, the graph of the resulting valuation, arbitrary sections,
+the blocks of an autonomous family and the graphs of the block
+involutions and finite edits all use relations on products of
+these sets. For arbitrary disjoint supports use one copy per
+site as in the proof of Theorem~\ref{th:prescription}. Thus
+the probability and transport calculations take place on these
+spaces.
+
+\smallskip
+\noindent\emph{Hereditary size.}
+In Section~\ref{sec:h1} the structure \(H\) is a surjective
+image of a set of board codes and is bounded. An element of
+\(H\) injects into \(T\), so its internal power in \(M\) is
+available by restriction of \(K\). Well-founded collapse,
+transitive closure and ranks of individual sets use set
+recursions. The changes of support in
+Lemmas~\ref{lem:h4}--\ref{lem:h6} again use real names,
+tables and automorphisms of the same experiment. The new
+lists of tags and the disjoint copies are indexed by sets
+of size at most \(\kappa\). Hence all the coverings and the
+comparison of chains apply. A chain of length \(\delta\)
+is analyzed with names in the ground and built in the full
+extension. Only its
+proper initial segments are being counted as small. In particular
+the argument gives the assertion
+\eqref{c:eq:supply}. For choices along an order of cardinality
+at most \(\kappa\), the histories on boards and on hereditary
+codes are relations on bounded spaces. A play can be taken
+in the full extension, since every preceding segment lies
+in the symmetric interpretation by short-sequence closure.
+This proves the required clauses on small sets and choice.
+The deduction of the whole Collection scheme over \(H\)
+from the single covering assertion is made in ambient \(\ZF\)
+as in Theorem~\ref{c:classifier}.
+
+\smallskip
+\noindent\emph{Infinitary formulas and the prescription.}
+In Sections~\ref{sec:invariant}--\ref{sec:ground} the arguments
+of the Boolean tables are normalized real, board and event names
+and lists of length \(\kappa\) of such arguments. Even allowing
+lists of event names gives the bound \(b_3\) on assignments in
+a finite context. Thus \(b_4\) bounds the set of possible
+Boolean tables, also when we take the two readings together in
+a comparison. The subclass of readings of well-founded formulas
+exists by Separation, since evaluation of a code is a set
+recursion. For a disjunction in Section~\ref{sec:comparison}
+use Collection on the required tables followed by Choice of
+representatives. For a comparison do this on the joint tables.
+Thus there is one disjunction with the prescribed readings in
+both experiments. No rank segment of formulas is needed.
+
+Equivalently one can use trees on \(b_4^{<\omega}\) for these
+tables. At a disjunction keep one child per distinct joint
+reading, applying induction first to its children. Grafting the
+resulting trees below one node preserves well-foundedness and
+the branching bound. The other formation rules are finitary.
+The resulting codes and evaluation graphs lie in bounded spaces.
+The matching of distributions uses pieces of these table
+algebras, lists of pairs and countable continuations. The
+change of support and substitution arguments use the original
+well-founded syntax of the chosen representatives. The separate
+argument for generation of the entire universe is not needed.
+
+For the small descriptions, \(H_\delta\) in the choice ground
+is obtained from pointed relations on subsets of \(\kappa\).
+Their set has size at most \(2^\kappa\). The individual histories
+of Lemma~\ref{m:shortclock} have hereditary size at most \(\kappa\).
+The separation rules of Lemma~\ref{lem:sep} are on tuples of
+these descriptions and Boolean entries. In particular the set
+of values used at a disjunction is a subset of one small
+algebra and belongs to \(H_\delta\). On the interpreted side the
+simultaneous calculation of Section~\ref{sec:anchors} has
+arguments and assignments coded by boards. Both iterations
+stabilize using only Replacement. For an increasing iteration
+on a set of arguments \(X\), perform the recursion up to
+each ordinal. Separate in \(X\) the arguments admitted at
+some stage and take the supremum of their least stages plus
+one. By then all possible admissions have occurred. Truth
+values at first admission are obtained by the same recursion.
+In passing from finite subunions to the basis in \eqref{eq:read},
+all sections for a fixed parameter use the support of that
+parameter, since the codes lie in the choice ground. No union
+of \(2^\kappa\) unrelated supports is used.
+
+\smallskip
+\noindent\emph{Intermediate grounds.}
+For Section~\ref{sec:basechange} it suffices to factor over
+complete subalgebras \(C\subseteq B\) of size at most \(\kappa\).
+Their collection is bounded. In \(V_0=V[G\cap C]\), the quotient
+algebra uses classes of old elements of \(B\). In fact for a
+\(C\)-name \(\dot A\) for a family of these classes put
+\[
+ u_b=\val{[b]\in\dot A}_C,\qquad
+ a=\bigvee_{b\in B}(u_b\wedge b).
+\]
+Then \([a]\) is its join. It covers \([b]\) on \(u_b\), and
+if \(h\in C\) forces \([d]\) to be an upper bound, then
+\(h\wedge u_b\wedge b\le d\) for all \(b\), whence
+\(h\wedge a\le d\). This uses the quotient order, for which
+\(h\) forces \([b]\le[d]\) exactly when \(h\wedge b\le d\).
+The conditioning, mixing and approximation arguments therefore
+use a bounded algebra and names for sequences and real values
+on that algebra. The small subalgebra has a common support,
+so its full interpretation lies in the symmetric one.
+
+The continuum of \(V_0\) is still \(\kappa\) by the bound
+\(\kappa^\omega=\kappa\) in the ground on canonical names for reals.
+Counting coefficient functions on \(\rho\) likewise preserves
+\(2^\rho\). The reference experiment over \(V_0\) may thus be
+built on \(\lambda\) using the same finite operations as above,
+with the finite power sets given by Lemma~\ref{zc:forcing}.
+For Lemma~\ref{lem:match} a new list of at most \(\kappa\)
+old indices has an old cover of size at most \(\kappa\) by
+countable antichains. The two possible new tags per step and
+all their predecessors again have this bound. Small intermediate
+codes have small ground names by the last observation after
+Lemma~\ref{zc:forcing}. The ground calculations on such names
+use their real or small-algebra entries, and the conditional
+laws use the same probability tables as before. This justifies
+the change of base for each individual \(C\).
+
+In recognizing the grounds, the generator at
+Proposition~\ref{prop:grounds} is a list of \(\kappa\) names
+for reals, and countable Boolean terms in their digits suffice.
+The product antichain of Lemma~\ref{lem:approx} is a list on
+\(\omega_1\) of pairs of quotient elements. The codes for the
+small structures, their well-foundedness tests and all possible
+assignments use relations on reals or boards. A well-founded
+relation in \(V_0\) has an ordinal rank function by set recursion.
+This ranking persists in the larger interpretation, as does
+any old witness to ill-foundedness. The same applies to ground
+syntax trees. The two collapses of a well-founded code agree
+by uniqueness of the set recursion. Thus the recognition argument, the record
+and both the strict cut and inner approximation tests go through.
+
+\smallskip
+\noindent\emph{Universal tests.}
+We specify which parts of the deduction of
+Theorem~\ref{c:classifier} are needed locally. For the probability
+and transport clauses the approximation test avoids quantification
+over all events in the antecedent. The assertion on unions uses
+a prewellorder on a subset of \(K\). Every relation and every
+candidate assignment occurring here belongs to a bounded space.
+For the translate obstruction in Proposition~\ref{c:prop:obstruction}
+the order can be on any subset of \(K\). Its type can be decided
+on Boolean pieces. It is below the ground successor cardinal
+of \(|N_2|\), since in the full extension \(K\) is covered
+by \(N_2\). This successor exists by well-ordering
+\(\Pow(|N_2|)\) and Cantor's theorem. After the decision,
+take the coordinate tables of the one supported enumeration.
+Include the deciding condition in its support and give the
+tables a common default away from that condition. This retains
+one support at every position, even for a long order.
+The fresh-row argument needs only these names and their comparison in
+one small algebra.
+
+For laws on \(T\) use the array of
+Corollary~\ref{c:cor:countable} with \(\omega_1\) rows,
+Theorem~\ref{c:th:uniqueT}, Lemma~\ref{c:lem:central}
+and the implication \textup{(5)} to \textup{(1)} of
+Theorem~\ref{c:th:sampling}. The array, the disjoint copies
+in Lemma~\ref{c:lem:jointnull} and the lists of terms and
+maximizing sets have lengths at most \(\kappa\). The laws,
+the sets being maximized over, the functions and their cuts use
+relations on \(K,T\) and numbers. The remaining implications
+and the corollaries about prognostics may then be proved in
+ambient \(\ZF\).
+
+For resampling use the proof of Theorem~\ref{c:th:resample}
+for index and value sets contained in \(K\), and also for an
+index set \(K/D\) with binary values, where \(D\) is an
+equivalence relation on \(K\). In the latter case a single
+index is a subset of \(K\) with a name in \(N_3\). To include
+all well-orderable changes, append to the index either a blank
+or a member of \(T^\kappa\). These lists are linearly orderable,
+and their ranges, with the empty case added, give all the masks
+required in Theorem~\ref{c:th:union}. In the quotient case
+the enlarged space is again a quotient of \(K\) when nonempty.
+Code a board representative and a mask list by two boards, using
+a fixed injection of \(\kappa\) into \(T\), then pack the boards
+together and send unused codes to one fixed value. The empty
+case is immediate. The exchange proof compares a pair of outputs by
+one Boolean predicate on their names. Its two continuations
+and the realizing experiment use a finite number of arrays of
+width \(\lambda\) and the same types of histories as before.
+The final contradiction uses a countable list of samples. This
+gives the resampling test and the quotient test, without choosing
+representatives for the quotient. The prediction and pattern
+consequences then follow as in Section~\ref{c:transfer}.
+
+For the inspection assertion work with the predicate on
+\(K\times T^2\) in Corollary~\ref{ad:transfer}. The next
+nonempty batch can be read on the zero completion of the
+answers so far. Its order on any one run has length less than
+\(\delta\), since otherwise the round map gives a surjection
+of \(T\) onto \(\delta\). For each truncation below \(\delta\)
+the list of fresh samples and the list of decision tables
+have size at most \(\kappa\). Each table can have up to
+\(\lambda\) real-name arguments.
+The increasing stopping events cover \(K\), so by
+Lemma~\ref{m:ord} and regularity of \(\delta\) one truncation
+suffices almost surely. This proves the test for
+\eqref{ad:law} without forming a space of all strategies.
+
+For \eqref{id:joint} use the same argument with the reading
+in Lemma~\ref{id:read}. The size of a well-orderable set of
+sites is decided on pieces as some \(\eta\le\kappa\). The
+possible reports use lists of \(\eta\) real names. At infinite
+\(\eta\) the union of the \(\eta\) countable term trees has
+size at most \(\eta\), which gives the required inspection
+bound. For Corollary~\ref{co:syntax} the only further
+classifier calculation is Lemma~\ref{co:short}. Its two compared
+diagrams and their restrictions have the algebra bounds above.
+The putative injection asks for \(\delta\) representative
+names chosen in the ground. This uses Collection and ground
+Choice, and their supports still leave a fresh stream because
+\(\delta<\lambda\).
+
+We have used the symmetric interpretation only for fixed formulas
+and the indicated local powers. For each matrix the four domains
+exhaust the sorts by the coefficient argument of
+Theorem~\ref{th:presentations}. Thus the Boolean calculations
+give \eqref{eq:finite-ground} in \(\mathsf L(S)\). The arguments
+about arbitrary ranks, the surjection of
+Theorem~\ref{c:th:upper} and the later consistency constructions
+are independent of this verification.
+\end{proof}

@@ -1,0 +1,298 @@
+\section{Packing and reindexing fresh unary fields}
+\label{sec:rr-mark-reindexing}
+
+We use the old unary probability algebra \(\mathbb C\), with fields
+\((F_i)_{i\in I}\), symmetric model \(M\), and full choice extension
+\(W\). Put \(T=2^\omega\), \(K=2^T\), and \(\kappa=\omega_1\).
+The old full law \(\mu\) on \(K\) is invariant under internal
+coordinate permutations and fixed XOR translations. The old stream
+law is \(\tau\). Column sets used as supports or as lists of native
+rows below are ground sets of size at most \(\kappa\). Write
+\(A_D\) for the full field stabilizer of \(D\) and
+\(H_D=\Gamma\cap A_D\) for its intersection with the old symmetric
+group. Thus a \(D\)-supported object is fixed by \(H_D\).
+For a row list \(R\) put \(P_R=R\times T\). All cells of a raw tuple
+are indexed by this tagged set.
+
+\begin{lemma}\label{lem:rr-mark-absolute-pack}
+For each nonempty \(R\) as above one can fix a bijection
+\(e_R:P_R\to T\) whose definition and inverse commute with passage
+between the intermediate real sets of the unary tower. If \(j\)
+is a fresh label outside \(R\), there is an involution in \(\Gamma\)
+fixing all fields outside \(R\cup\{j\}\) and satisfying
+\[
+  (\eta F_j)(e_R(i,u))=F_i(u),\qquad
+  (\eta F_i)(u)=F_j(e_R(i,u))\quad(i\in R).
+\]
+\end{lemma}
+
+\begin{proof}
+In the ground model fix distinct real tags \(a_i\) for \(i\in R\)
+and one \(i_0\in R\). Interleave \(a_i,u\) to inject \(R\times T\)
+into \(T\), and inject \(T\) in the other direction by
+\(u\mapsto(i_0,u)\). Use the Cantor--Bernstein bijection obtained
+from the forward iterates of the part of the first domain outside
+the second image. Its tests for membership in the two images just
+read the row label or look up the even subsequence in the fixed tag
+table. The partial inverses use the odd subsequence and the row
+coordinate. Membership in the union of the iterates is existence of
+a finite backward chain ending outside the second image. Every step
+and its terminal test are absolute between intermediate extensions.
+Thus evaluation of \(e_R\) and its inverse at arguments available in
+an intermediate real set uses only that real set. This remains true
+locally on each Boolean event of membership in an earlier real set.
+In particular, for fixed \(i\), \(u\) and \(e_R(i,u)\) enter the
+tower at the same stage.
+
+In the original tower construction, at every fresh round interchange
+the cell \((j,e_R(i,u))\) with \((i,u)\), transporting the real
+arguments by the automorphism of the preceding algebra. The lookup
+in the ground table commutes with this transport. Stage preservation
+makes the interchange a bijection of the named fresh cells. A
+variable inverse row label is a name for a ground label and can also
+be treated on its Boolean pieces. The conditional fair product
+extends the preceding automorphism. Take the induced isomorphism of
+metric completions at limits. The resulting full-field identities
+are those displayed in the lemma. Applying them twice fixes every
+field, hence fixes the algebra that the fields generate. The images
+and inverse images of the affected fields under these identities are
+fixed by \(A_{R\cup\{j\}}\), which fixes the tag table. Therefore
+the involution normalizes this stabilizer and belongs to \(\Gamma\).
+\end{proof}
+
+For \(x\in2^{P_R}\), set
+\(\operatorname{pack}_R(x)(e_R(i,u))=x(i,u)\).
+The old raw law on \(2^{P_R}\) is the pullback of \(\mu\) by this
+packing. Changing the packing by an internal position bijection
+preserves this law. A finite collection of such arrays can be
+regarded as one larger tagged list. Packing, fixed coordinate
+permutations and the old splitting and Fubini theorems identify its
+law with the iterated full laws of the arrays. More explicitly, pack
+each component into a separate \(T\)-board and combine these boards
+by iterated binary splitting. The resulting packing differs from
+that of the larger list by a permutation of \(T\).
+
+We recall the one-field substitution argument used in passing from
+ground packings to internal maps. If \(U:K\to K\) is a \(D\)-supported
+\(\mu\)-preserving bijection and \(j\notin D\), there is
+\(\sigma\in H_D\) sending \(F_j\) to \(U(F_j)\) and fixing all
+other field labels. In fact every old Boolean value has the form
+\(c_E=\|F_j\in E\|\), with \(E\) supported away from \(j\).
+Replace \(F_j\) by a variable in a countable Boolean query expression
+for the value, taking Boolean liminf along summably accurate
+subsequences at metric limits. The remaining columns support \(E\).
+If \(m\) denotes the probability on \(\mathbb C\), the old frequency
+identity gives \(m(c_E)=\int\mu(E)\,dm\). Apply this also to
+symmetric differences. It follows that
+\(c_E\mapsto c_{U^{-1}[E]}\) is well defined, preserves the Boolean
+operations and the metric, and has the inverse given by \(U^{-1}\).
+Representing the bits of a real argument in the same way shows that
+a query at this argument goes to the query at its transported
+argument, with \(U(F_j)\) substituted in the distinguished row.
+This proves the full-field identities. Strong support for masks
+makes \(U(F_j)\) and \(U^{-1}(F_j)\) invariant under
+\(A_{D\cup\{j\}}\). The two field identities therefore give both
+normalizer inclusions for this stabilizer, proving membership in
+\(\Gamma\).
+
+\begin{proposition}\label{prop:rr-mark-row-lift}
+Let the row labels of \(R\) be disjoint from \(D\), and let
+\(h:P_R\to P_R\) be an internal \(D\)-supported bijection.
+There is \(\gamma\in H_D\) fixing every field outside \(R\) and
+satisfying
+\[
+                 (\gamma F_i)(u)=F_k(v)
+                 \quad\text{if }h(i,u)=(k,v).
+\]
+One may also XOR the right side with a specified \(D\)-supported bit
+mask on \(P_R\). For a \(D\)-supported injection
+\(h:P_{R_0}\to P_{R_1}\) with both lists disjoint from \(D\), the
+same identities hold on \(R_0\) using the union of the lists and
+one additional fresh row as the allowed affected rows. Pullback by
+this injection takes the full raw law of the target to the full raw
+law of the source.
+\end{proposition}
+
+\begin{proof}
+For a bijection conjugate its position map by \(e_R\) on \(T\).
+Pullback of a single board by the resulting permutation, followed
+if prescribed by XOR with the packed mask, is a \(D\)-supported
+\(\mu\)-preserving bijection of \(K\). Apply one-field substitution
+on a spare label \(j\), then conjugate that automorphism by the
+involution of Lemma~\ref{lem:rr-mark-absolute-pack}. The involution
+fixes the support \(D\) and hence the given map and mask.
+Conjugation gives the required action on the entire functions
+\(F_i\), and fixes the temporary label \(j\).
+
+For the injection take an arena consisting of \(R_0\cup R_1\) and a
+fresh row. The complements of the source positions and of their
+prescribed images both contain the fresh row. Each complement
+injects into \(T\) by packing the arena. Composing with the injection
+of \(T\) into the other complement's spare row gives injections in
+both directions. The Cantor--Bernstein construction on these
+injections gives a \(D\)-supported bijection of the complements.
+Complete \(h\) with it and apply the bijection case. The marginal on
+an arbitrary nonempty sublist in this arena has its full raw law:
+pack that sublist separately, then split it from the remaining
+boards as above. The same marginal statement for projected target
+inputs therefore follows from invariance under the completed
+permutation. The empty sublist has the one-point law.
+\end{proof}
+
+The formula in the proposition is an identity of functions evaluated
+at the displayed \(u\). Applying \(\gamma\) to a Boolean query
+\(F_i(u)\) also transports the argument to \(\gamma u\). For a
+prefix of a packed chart, the decision property of the corresponding
+native closed pair transfers by this automorphism, with its domain
+the transported prefix inventory. This avoids treating one prefix
+of a single packed label as if it supplied every other prefix.
+
+Here is the fresh-tuple form of the frequency test. Let a native
+tuple indexed by \(R\) be disjoint from an old support \(D\) of
+an event \(E\subseteq2^{P_R}\). If a Boolean condition \(a\) has
+its support in \(D\), then
+\[
+       m\bigl(a\wedge\|(F_i)_{i\in R}\in E\|\bigr)
+                =\int \mathbf1_a\,\mu(\operatorname{pack}_R[E])\,dm .
+\]
+Indeed the packing involution fixes \(a,E\), and on an additional
+fresh label the equality is the old conditional frequency identity.
+In particular agreement throughout \(a\) with the event, or with
+its complement, forces its old raw probability to be respectively
+one or zero on \(a\). Conversely a probability forced to be one
+on \(a\) gives agreement there. The support can be enlarged to
+include any additional parameters while keeping the tested rows
+fresh.
+
+\begin{lemma}\label{lem:rr-mark-frozen-twins}
+Suppose a fresh tuple \(J=(F_i)_{i\in R}\) is disjoint from \(D\).
+A scalar real parameter \(t\) and a Boolean condition \(a\) may
+use its columns. There are a fresh twin tuple \(J'\) and an
+involution \(g\in H_D\) fixing \(t,a\), such that \(gJ\) agrees
+with \(J'\) outside a single internally well-orderable set of
+tagged positions. One can freeze any given small node containing
+the parameters.
+\end{lemma}
+
+\begin{proof}
+Choose a ground set \(H\) of size at most \(\kappa\) containing
+\(R,D\), the requested node's column support, and the supports of
+\(a\) and the bits of \(t\). Take distinct twins outside \(H\).
+Start the query schedule at \(\mathbb C_H\); the real set
+\(T_H=T_{\mathbb C_H}\) has a ground well-ordered enumeration of
+names of length at most \(\kappa\). Evaluating this enumeration
+well-orders its range in \(M\) by least indices. Every original row
+in \(R\) has been assigned exactly \(T_H\) in this history.
+Release the twin rows on \(T_H\) by one old query round. Now both
+members of each pair have the same assigned domain. Fix the
+resulting base pointwise. At subsequent synchronous rounds in all
+columns, transpose paired labels at the fresh cells and transport
+their arguments, using pure argument transport in the other rows.
+Within each pair the assigned domains remain equal and are
+preserved by the base automorphism. The fresh conditional product
+and fair-schedule theorem give the full automorphism, with
+\[
+            (gF_i)(u)=
+            \begin{cases}
+               F_i(u),&u\in T_H,\\
+               F_{i'}(u),&u\notin T_H
+            \end{cases}
+\]
+and the reverse formula for its twin \(i'\). Here \(g\) fixes \(T_H\)
+and \(\mathbb C_H\). It is an involution by the field identities.
+For the small set consisting of \(H\) and the twin labels, its
+full stabilizer fixes \(T_H\) and all ingredients of the displayed
+pastes. Hence \(g\) normalizes this stabilizer, fixes the other
+rows, and belongs to \(\Gamma\). It fixes the fields in \(D\).
+The one cache \(R\times T_H\) has an internal well-order by the
+given enumerations.
+\end{proof}
+
+For later use we give the precise effect of this cache on private
+query expressions. A well-orderable edit of a tuple means an edit
+on a jointly well-orderable subset of its tagged board. A fixed
+coordinate injection pulls back every such edit to a well-orderable
+edit, by restriction of the injection. Fixed XOR preserves the
+disagreement set. Splicing a pair by the same fixed mask before and
+after the edits gives a subset of the union of the two original
+tagged disagreement sets.
+
+\begin{lemma}\label{lem:rr-mark-atom-cache}
+Let \(Y,Y'\) be old field arrays on the same tagged board and suppose
+they agree outside a well-orderable set \(N\). For a countable
+well-founded private query expression in \(Y\), scalar parameters
+and a stream \(r\) of law \(\tau\), its class in
+\(\mathcal P(T)/\operatorname{Null}(\tau)\) has a spelling over
+\(Y'\) with additional scalar parameters. One may retain any common
+background fields. In particular the two inventories agree. For the
+original spelling itself to agree almost surely, it suffices that
+\(Y\) and \(Y'\) also agree on the positive-mass atoms of the
+tagged address at every query node, with addresses computed in the
+original expression.
+\end{lemma}
+
+\begin{proof}
+For any one address function \(v(r)\), its mass on \(N\) is carried
+by its positive-mass atoms there. To see this, restrict the law to a
+hypothetical positive atomless remainder of \(N\), normalize, and
+push the restriction along a well-order of \(N\). The law of two
+independent such readings has full Fubini, by restriction and
+pushforward of two independent old streams. Take the least ordinal
+initial segment of positive mass and normalize on it. Every strict
+initial segment now has mass zero. Each of the two strict orderings
+of two independent samples consequently has probability zero by
+Fubini, and so does equality by atomlessness. This is impossible.
+The positive atoms of a probability on the tagged board form a
+countable set: at each positive threshold there are only finitely
+many, which may be sorted using the ground row tags and lexicographic
+order of reals.
+
+At each query node record the positive atoms in \(N\) and the
+original bits at those positions. The countably many lists can be
+coded into a real, using the row tags and the old countable choice
+available in \(M\). In the spelling over \(Y'\), test the argument
+against that node's list, return the recorded bit on a match, and
+read \(Y'\) otherwise. On original arguments this gives the
+original answer almost surely. Induct up the countable
+well-founded expression, retaining one conull set for the bits
+of each real argument and the countably many nodes. Thus the
+spelling represents the same class. Reversing \(Y,Y'\) proves the
+inventory equality. Under the stated agreement at all positive
+atoms the original spelling performs the same computation almost
+surely without inserting the records. In particular, when an
+automorphism fixes a real recording these atoms, their queried
+values and the scalar inputs, this last assertion applies to its
+well-orderably edited image wherever the two arrays agree at the
+recorded atoms.
+\end{proof}
+
+For example a query constantly at \(u_0\) reads \(Y_i(u_0)\) on
+every stream. An edit of that one cell can change its class. The
+normalized-code theorem handles this atomic part by coding its
+actual value at an earlier level. On the surviving part of a new
+query the address avoids every constant address up to a null set;
+the proof of Lemma~\ref{lem:rr-mark-atom-cache} then shows that it
+misses the entire well-orderable cache almost surely. In invoking
+static signature for a normalized decoder we use the separate
+theorem that validity and the normalized code of each \emph{fixed
+class} are preserved under such edits. Inventory equality alone
+would give no identification of the two code names. The decoded
+representatives in a fixed legal code then agree as
+\(\tau\)-classes; subsequent evaluation of their bits at designated
+mark streams is handled by the sampling argument.
+
+To apply these facts to a supported comparison involving a
+sample-dependent scalar \(t\), first freeze \(t\) and the Boolean
+condition by Lemma~\ref{lem:rr-mark-frozen-twins}, for all raw
+columns in the comparison together. If the position injections or
+splice masks are given by a \(D\)-supported table at \(t\), the
+involution fixes the selected maps. Their pullbacks and splices of
+the transported tuples differ jointly on well-orderable sets from
+the corresponding readings of the fresh twins. On the twins,
+Proposition~\ref{prop:rr-mark-row-lift} applies with the support of
+\(t\) included in the background. Thus the twin reading is an
+exact transported native chart, and the preceding edit and
+normalized-code assertions apply when passing back to the original
+reading. Together with fresh-tuple frequency, these are the inputs
+to simultaneous static signature for scalar-indexed tests. This
+order permits \(t\) to use any of the original raw columns.

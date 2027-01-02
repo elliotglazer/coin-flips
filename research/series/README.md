@@ -1,0 +1,38 @@
+# Research guide for Papers II–IV
+
+The editions below share one set of research materials. The dated notes document the work behind the proofs, including failures and objections. A statement in a working text may have been superseded. The linked project files give the hypotheses of the release.
+
+| Release | Development and objections | Source maps |
+|---|---|---|
+| [Paper II, v2.0.0](../../papers/ii-full-domain/PROJECT.md) | [Research](../../papers/ii-full-domain/RESEARCH.md) · [Findings](../../papers/ii-full-domain/FINDINGS.md) | [D0–D13](../../papers/ii-full-domain/history/README.md) · [A–E](../../papers/ii-full-domain/history/V2-SOURCES.tsv) |
+| [Paper III, v2.1.0](../../papers/iii-autonomous-completeness/PROJECT.md) | [Research](../../papers/iii-autonomous-completeness/RESEARCH.md) · [Findings](../../papers/iii-autonomous-completeness/FINDINGS.md) | [Earlier sources](../../papers/iii-autonomous-completeness/WORK.md) · [F–I](../../papers/iii-autonomous-completeness/history/V21-SOURCES.tsv) |
+| [Paper IV, v2.1.0](../../papers/iv-strong-coin-flipping/PROJECT.md) | [Research](../../papers/iv-strong-coin-flipping/RESEARCH.md) · [Findings](../../papers/iv-strong-coin-flipping/FINDINGS.md) | [Earlier sources](../../papers/iv-strong-coin-flipping/WORK.md) · [F–I](../../papers/iv-strong-coin-flipping/history/V21-SOURCES.tsv) |
+
+## Reading order
+
+1. **From comparisons to measures.** Begin with the [December notes](../prognostics-handoff.md). The [early random-model calculation](../../outputs/prognostics-random-model-2026-12-02/fubini-random-model.tex), the [game argument](../box-games/box-games-and-autonomous-completeness.tex) and the [cardinal obstruction](../../outputs/prognostics-cardinal-bound-2026-12-01/fubini-cardinal-bound.tex) motivate the choice of boards in II. The [internal theory studies](../series-2027-continuations/native-cft/) examine recovery from a quantifier and the much stronger demand of simulating one model in another. The [current findings](../../papers/ii-full-domain/FINDINGS.md) identify the quantifiers and support conditions that survived.
+2. **From a single law to disjoint experiments.** The [recovery notes](../prognostics-revisions/README.md) identify the 16-page substitution argument and the later revisions. The [supplements](../series-2027-supplements/README.md) test truncation and adaptive commands. Compare the [first formulation of CFA](../../papers/iii-autonomous-completeness/history/v21/working/formulation.tex) with the [incidence argument](../../papers/iii-autonomous-completeness/main.tex). No transversal of a partition of the sites is supplied.
+3. **From a prescribed law to an axiom.** The [classifier corpus](../classifiers/) and [older transfer calculations](../canonical-n/vp-symmetric/) separate validity of a formula in one symmetric model from transfer through an elementary presentation. The [obstruction analysis](../../papers/iv-strong-coin-flipping/review/v21/zc-obstacles.md) explains why finite fragments alone did not settle the ZC case. The [local proof](../../papers/iv-strong-coin-flipping/bounded.tex) interprets sufficient Collection using hereditary diagrams, counts the power sets needed in each application and returns to the given Boolean values. The [indexed ideals](../../papers/iv-strong-coin-flipping/ideals.tex) use the prescribed law only. Earlier drafts use other index conventions.
+4. **Changing the support filter.** The [coset studies](../series-2027-continuations/studies/COSETS.md) explain both the gain in uniqueness and the loss of the elementary presentation axiom. For the original model the unresolved step is whether another real-site law could escape the obstruction. One would need control of its extension to new events, or a direct argument in the old domain. A new transfer application would separately need bounds for the tests it introduces.
+
+## How to recover the inputs
+
+[ORIGINS.tsv](ORIGINS.tsv) gives paths from the repository root, the kind of record, the source and distributed SHA-256 values and any editorial treatment. Its entries are the files drawn from the mathematical working collections for these editions. Files already present in the earlier public releases retain their [historical map](../../papers/ii-full-domain/history/README.md). New editorial guides and checkers are covered by [the series manifest](SHA256SUMS) and the paper manifests. The [repository manifest](../../SHA256SUMS) covers everything tracked except itself.
+
+* `supplement` denotes a shared mathematical source. `prior` denotes a proof, check or study from a preceding assembly. `assembly` identifies a TeX component preserved because it changed. `draft` and `review` are the ZC and CFA working documents. `current` denotes a compiled paper or current proof source. `record` includes ledgers, maps and checkers.
+* Equal digests mean a byte copy of the saved input. Some inputs were themselves historical recoveries or mathematical extracts. The [December recovery account](../prognostics-revisions/README.md) explains the reverse edits, their limits and the separate digest of the first substitution text. The [null-reflection review](../prognostics-review-notes.md) describes its reconstruction. The first coset width proof joins original fragments as specified in [IV](../../papers/iv-strong-coin-flipping/RESEARCH.md). [Paper II's edition table](../../papers/ii-full-domain/history/EDITIONS.tsv) records earlier bibliographic edits.
+* `navigation` records an edited copy with references to earlier project locations replaced by available texts, attribution to an assembly clarified or a link to an excluded study removed. `locators` and `revision checker` update paths and checks for the retained bytes. `current guide` marks a newly edited release record. Historical line references and input digests refer to the source version. For a changed copy, check the distributed digest separately. [Editorial changes](LINKS.md) describes the omissions and lists the affected files.
+* This selection includes the manuscripts, research inputs, objections, counterexamples, working proofs and substantive revisions behind the results. It omits communications, administrative records, unpublished outside inputs, unrelated studies and machine-specific material. Some older overwritten drafts and the earliest PDF of the short substitution manuscript were unavailable. The TeX of the latter was recovered. Private source assessments, later exploratory work on separate unsolved problems and unrecorded edits are outside the handoff. No theorem in the release depends on access to them. Background source identifications and conditional hypotheses are distinguished in each inventory.
+
+## Reproduce the checks
+
+From the repository root with a complete checkout and Python 3.10 or later run
+
+```text
+python -B research/series/verify.py
+python -B research/prognostics-revisions/recover.py
+python -B papers/iv-strong-coin-flipping/history/replay.py
+python -B papers/iv-strong-coin-flipping/research/classifier/history/replay.py
+```
+
+The first command checks the repository files, the three current packages, the recorded historical dependencies, the source sets and the input tables for the reviews. The others replay the archived edits and exercise the negative tests. For the three PDF rebuilds use each paper's [II](../../papers/ii-full-domain/RELEASE.md), [III](../../papers/iii-autonomous-completeness/RELEASE.md) and [IV](../../papers/iv-strong-coin-flipping/RELEASE.md) release instructions. Documentary identity, mathematical review and formal proof are distinct. The release standard for II–IV is **Protocol_A tracked author verification**.

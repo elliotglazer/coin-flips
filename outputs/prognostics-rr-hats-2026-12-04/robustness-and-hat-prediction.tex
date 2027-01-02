@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\sat}{\operatorname{Sat}_{\mathrm{fin}}}
+\title{Prognostic analysis\\\large Robustness of randomness and hat prediction}
+\author{}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Working in ZF, we prove that a Fubini measure on the real index set
+satisfying robustness of randomness and autonomous completeness makes
+every real-coloured hat strategy fail at every player almost surely.
+The proof uses two candidate hats and one selector coin for each
+player. Autonomous completeness rules out guesses of unused candidates.
+A correct guess becomes an unused-candidate guess after flipping one
+selector coin, so robustness rules it out as well.
+In fact, autonomous completeness can be replaced by the single
+assertion that a random arrangement almost surely contains no all-zero
+hat.
+\end{abstract}
+
+\section{The measure and the game}
+
+All sets, functions, and quantifiers are internal to a model of ZF.
+Put $T=2^\omega$ and $K=2^T$. A Fubini measure on $T$ is a countably
+additive probability $\mu:\Pow(K)\to[0,1]$ invariant under all pointwise
+translations and all permutations of the coin coordinates, with the
+full self-Fubini property
+\[
+ \mu(s^{-1}D)=\int_K\mu(D_f)\,d\mu(f)
+            =\int_K\mu(D^g)\,d\mu(g)
+ \qquad(D\subseteq K^2),
+\]
+where
+\[
+ s(f)=\bigl(t\mapsto f(0^\frown t),\ t\mapsto f(1^\frown t)\bigr).
+\]
+The pushforward $s_*\mu$ is thus a specified total product measure,
+including on subsets outside the usual product sigma-algebra.
+
+\begin{definition}
+For $E\subseteq K$, let
+\[
+ \sat(E)=\{f\in K:\exists e\in E,\
+             \{t\in T:f(t)\ne e(t)\}\text{ is finite}\}.
+\]
+Robustness of randomness, abbreviated RR, asserts
+$\mu(E)=0\Rightarrow\mu(\sat(E))=0$.
+
+Autonomous completeness, abbreviated AuC, asserts that the union
+of any family of null events supported on pairwise disjoint blocks
+of a partition of the coin coordinates is null.
+An event is supported on a block when its membership depends only
+on the restriction to that block.
+\end{definition}
+
+Let
+\[
+ \Omega=T^T\cong2^{T\times\omega}
+\]
+be the space of hat arrangements. Fix an explicit bijection
+$T\times\omega\cong T$ and transport $\mu$ to a measure $\nu$ on
+$\Pow(\Omega)$. Every finite collection of distinct coin coordinates
+is uniformly distributed: translation by its point masks permutes
+its finitely many patterns transitively. In particular, for a fixed
+player $x$ and a fixed real $r$,
+\begin{equation}\label{eq:single}
+ \nu\{h:h(x)=r\}=0.
+\end{equation}
+Indeed agreement on the first $n$ bits has measure $2^{-n}$.
+
+A strategy is a function $g:T\times\Omega\to T$ satisfying
+\begin{equation}\label{eq:blind}
+ h\restriction(T\setminus\{x\})
+   =h'\restriction(T\setminus\{x\})
+ \quad\Longrightarrow\quad g(x,h)=g(x,h').
+\end{equation}
+Its success event is
+\[
+ W_g=\{h\in\Omega:\exists x\in T,\ g(x,h)=h(x)\}.
+\]
+All success events and all the auxiliary events below are measurable
+because the measures have full power-set domains.
+
+\begin{lemma}[Reindexing and finite products]\label{lem:products}
+The axioms may be used on any explicitly bijective copy of the coin
+index set. The law on a finite collection of disjoint copies of $T$
+is the corresponding iterated total product law.
+In particular one can jointly sample two hat arrangements $A,B$
+and a selector $S\in2^T$ with their product law, and this joint law
+satisfies RR on its underlying coin coordinates.
+\end{lemma}
+\begin{proof}
+Coordinate bijections preserve finiteness of differences and send
+partitions to partitions, so RR and AuC transport with the measure.
+The canonical split gives the assertion for two factors.
+Iterate the split to obtain any fixed finite number of factors;
+coordinate-permutation invariance gives the same law under other
+fixed identifications. For the stated application the underlying
+index set is
+\[
+ I=(\{0,1\}\times T\times\omega)\ \sqcup\ T,
+\]
+which has an explicit bijection with $T$. Use two blocks for the
+candidate hats and the third for the selectors.
+The resulting product law is a transported copy of $\mu$.
+No countable choice is needed for these fixed codings.
+\end{proof}
+
+\section{From one constant strategy to every strategy}
+
+Put
+\[
+ N_0=\{h\in\Omega:\exists x\in T,\ h(x)=0^\omega\}.
+\]
+
+\begin{lemma}\label{lem:avoidance}
+AuC implies $\nu(N_0)=0$. More generally, if $\nu(N_0)=0$, then
+for every fixed profile $a\in\Omega$,
+\[
+ \nu\{h:\exists x,\ h(x)=a(x)\}=0.
+\]
+\end{lemma}
+\begin{proof}
+Each event $\{h:h(x)=0^\omega\}$ is null by \eqref{eq:single}
+and is supported on the block $\{x\}\times\omega$.
+These blocks form a partition, so AuC gives the first assertion.
+For the second, translate by the fixed binary array $a$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Suppose $\mu$ is a Fubini measure satisfying RR.
+Then the following are equivalent:
+\begin{enumerate}
+\item $\nu(N_0)=0$.
+\item For every strategy satisfying \eqref{eq:blind},
+      $\nu(W_g)=0$.
+\end{enumerate}
+Consequently Fubini, RR, and AuC imply that every strategy for the
+real-indexed, real-coloured hat game fails at every player almost surely.
+\end{theorem}
+\begin{proof}
+The second assertion implies the first by taking the constant-zero
+strategy. Assume the first and fix $g$.
+
+First consider independent hat arrangements $H,U$. For a fixed $h$,
+the profile $a_h(x)=g(x,h)$ is an element of $\Omega$, defined by
+replacement. Lemma~\ref{lem:avoidance} gives
+\[
+ \nu\{u:\exists x,\ u(x)=g(x,h)\}=0.
+\]
+Full Fubini therefore gives
+\begin{equation}\label{eq:unusedind}
+ (\nu\otimes\nu)\{(h,u):\exists x,\ u(x)=g(x,h)\}=0.
+\end{equation}
+
+Now sample independent $A,B\in\Omega$ and $S\in2^T$ using
+Lemma~\ref{lem:products}. Define the worn and unused hats by
+\[
+ H_S(x)=
+ \begin{cases}A(x),&S(x)=0,\\B(x),&S(x)=1,\end{cases}
+ \qquad
+ U_S(x)=
+ \begin{cases}B(x),&S(x)=0,\\A(x),&S(x)=1.\end{cases}
+\]
+For each fixed $s$, the map
+\[
+ (A,B)\longmapsto(H_s,U_s)
+\]
+is a permutation of the underlying hat-coin coordinates.
+It swaps the two entire rows at $x$ when $s(x)=1$.
+Thus it preserves $\nu\otimes\nu$.
+Apply Fubini first with respect to the fixed selector to conclude
+from \eqref{eq:unusedind} that
+\begin{equation}\label{eq:unused}
+ \mathbb P(\mathcal N)=0,\qquad
+ \mathcal N=\{(A,B,S):\exists x,\ g(x,H_S)=U_S(x)\}.
+\end{equation}
+The same argument shows that $H_S$ has law $\nu$.
+The invariance of the selector-dependent transformation has been
+proved by conditioning on $s$; it is not assumed to be a fixed
+coordinate permutation of the full three-factor space.
+
+Suppose $(A,B,S)$ has a successful player $x$:
+\[
+ g(x,H_S)=H_S(x).
+\]
+Flip the single selector coin at $x$, giving $S'=S\triangle\{x\}$.
+The worn arrangements $H_S,H_{S'}$ agree at every other player.
+The blindness condition gives
+\[
+ g(x,H_{S'})=g(x,H_S)=H_S(x)=U_{S'}(x).
+\]
+Hence $(A,B,S')\in\mathcal N$.
+This proves the pointwise inclusion
+\begin{equation}\label{eq:inclusion}
+ \{(A,B,S):H_S\in W_g\}\subseteq\sat(\mathcal N).
+\end{equation}
+Only one selector coin was changed. The fact that the decoded
+real-valued hat changes in infinitely many bits is immaterial:
+RR is being applied to the underlying candidate-and-selector coins.
+
+By RR and \eqref{eq:unused}, the right side of \eqref{eq:inclusion}
+is null. Since $H_S$ has law $\nu$, we obtain $\nu(W_g)=0$.
+
+No choice of a successful player as a function of the sample is
+required. For each successful sample, the existence of one player
+supplies the existential witness for the inclusion
+\eqref{eq:inclusion}. Every construction and every integral above
+is available in ZF under the stated axioms.
+\end{proof}
+
+\section{Consequences and the exact role of the axioms}
+
+\begin{corollary}\label{cor:robust}
+Under Fubini, RR, and AuC, for every fixed strategy $g$,
+almost every arrangement has no finite coin modification on which
+any player guesses correctly. In particular,
+\[
+ \nu\left\{h:\forall x\in T,\
+   \{n:h(x)(n)\ne g(x,h)(n)\}\text{ is infinite}\right\}=1.
+\]
+\end{corollary}
+\begin{proof}
+The theorem makes $W_g$ null. Apply RR on the hat-coin space to
+obtain $\nu(\sat(W_g))=0$.
+If a player's guess differs from their own hat in only finitely many
+bits, correct exactly those bits. Their guess remains unchanged by
+\eqref{eq:blind}, so the modified arrangement belongs to $W_g$.
+\end{proof}
+
+The proof separates the uses of the assumptions. Translation
+invariance gives fair finite patterns and avoidance of any fixed
+profile from avoidance of the zero profile. AuC supplies that zero
+profile avoidance using the disjoint player rows. Coordinate-permutation
+invariance and full Fubini justify the random swapping of candidate
+hats. RR applies once to the null unused-candidate event, using only
+one-coin modifications.
+
+In particular, the proof does not apply AuC to the overlapping
+success events of the original strategy. It does not use supports,
+a forcing presentation, local-query automorphisms, a wellordering of
+the players, or a measurable choice of a winner. It therefore gives
+the requested abstract implication for any measure satisfying the
+axioms, including the measure of the previously constructed model
+once its RR and AuC properties have been established.
+
+\end{document}
+

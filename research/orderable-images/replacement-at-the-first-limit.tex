@@ -1,0 +1,2649 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.12in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Law}{\operatorname{law}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\omega}
+\title[Replacement at the first limit]{Replacement at the first limit}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Consider a total Fubini probability on the binary cube indexed by the reals.
+An inspection rule chooses a batch of positions in each of countably
+many rounds, using the replies to all earlier requests.
+Does resampling the uninspected positions preserve the law on every set?
+We give partial results in $\mathsf{ZF}$. On countably many
+positions the full question is equivalent to invariance under
+complementing a single branch of the binary tree chosen by
+progressively discarding incompatible nodes. Under autonomous
+completeness and the existence of a nontrivial tail event on
+a binary stream, the countable question also covers arbitrary
+Borel tests of a real parameter chosen at each round on the
+large board. We prove replacement directly under criteria on
+possible dates, on approximating the final hidden sets, and
+on the effect of reordering subtrees. We also give two
+identities for randomized rules. A failure of replacement
+would allow a player to recover every common translation
+of the uninspected streams on a single conull set.
+Finally, we distinguish replacement from substitution of
+events of equal probability and reduce the latter question
+to thresholds of a single function on binary streams and
+involutions changing one bit per stream.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Put $T=2^\omega$. For $I$ equipped with an injection into $T$,
+write $X_I=2^I$, with addition modulo two. Write $X=X_T$.
+A \emph{Fubini measure} is a countably additive probability $\mu$
+on $\Pow(X)$ invariant under translations and coordinate permutations,
+such that splitting a board into two boards gives the two Fubini
+identities for every subset of $X^2$. We use the split of $T$ by
+its first bit. Write $\mu_I$ for the marginal on $X_I$.
+
+Here are details justifying our use of arbitrary disjoint arrays.
+Under the canonical split each half has law $\mu$. For an injection
+$j:T\to T$, compose $j$ with the inclusion into the first half.
+The composite extends, on the first copy of $T$ in a split, to a
+permutation of $T$, since its range has complement equipotent to $T$.
+Thus reindexing by $j$ preserves $\mu$. In particular two embeddings
+of $I$ give the same marginal, as one can first move both into a half.
+Move two disjoint sets of positions into separate halves, reserving
+room for the rest. Both orders of integration now hold for every
+test on the two blocks. We use this also for functions of such
+blocks. A product in the paper always has this meaning, including
+when the two factors are themselves arrays.
+
+An inspection rule $\rt$ on $I$ chooses disjoint sets $A_n(x)\subseteq I$,
+$n<\omega$. The decision at $n$ is a function of the earlier pairs
+$(A_j(x),x\restriction A_j(x))$, $j<n$. Pad a stopped play with
+empty requests. Write $s(x)$ for the full record and set
+\[
+          U(x)=I\setminus\bigcup_{n<\omega}A_n(x).
+\]
+Changing $x$ on $U(x)$ preserves the record by induction.
+For $B\subseteq I$ write $x[B\gets z]$ for $x$ with the bits on $B$
+taken from $z$. We ask whether for independent $x,z$ of law $\mu_I$
+\begin{equation}\label{eq:replace}
+             \Law(x[U(x)\gets z])=\mu_I .
+\end{equation}
+This identity includes the joint law with the record, since the
+record is a function of either board. Unless otherwise specified,
+tests throughout are arbitrary subsets, without any regularity
+hypothesis.
+
+The extra hypothesis of \emph{autonomous completeness} says that
+the union of null events on pairwise disjoint specified coordinate
+sets is null. We indicate explicitly when we use this hypothesis. No forcing
+presentation of the measure is assumed.
+
+\begin{lemma}\label{lem:flip}
+Identity \eqref{eq:replace} is equivalent to preservation of $\mu_I$
+by every map $L_v(x)=x+v\one_{U(x)}$, $v\in X_I$.
+If it holds, one can apply any record-dependent translation on
+the uninspected bits. One can also resample any part of them
+specified by the record.
+\end{lemma}
+\begin{proof}
+On $x[U(x)\gets z]$ a translation on the uninspected bits is
+implemented by translating $z$ by a vector fixed when $x$ is
+fixed. Apply Fubini and \eqref{eq:replace}. Conversely average
+$L_v(x)$ in $v$. At fixed $x$ the result has the law of
+$x[U(x)\gets z]$. The same averaging argument gives the assertion
+about a selected part.
+\end{proof}
+
+\section{Triangular changes of variables}
+
+\begin{lemma}\label{lem:table}
+Let $\lhd$ be a well-founded strict partial order on $D$, and put
+$P_i=\{j:j\lhd i\}$. Suppose
+\[
+                     \{(i,u):i\in D,\ u\in 2^{P_i}\}
+                                \ \hookrightarrow\ T .
+\]
+For arbitrary $\phi_i:2^{P_i}\to 2$ the map
+\[
+               (g_\phi x)_i=x_i+\phi_i(x\restriction P_i)
+\]
+preserves $\mu_D$.
+\end{lemma}
+\begin{proof}
+These maps form a group $G$. The restriction of $g_\phi x$ to $P_i$
+is computed from $x\restriction P_i$ by transitivity, and one
+recovers the input by well-founded recursion. Draw a bit for each
+$(i,u)$ from the indicated marginal to obtain a law $\lambda$ on $G$.
+For fixed $g_\psi$, the table of $g_\phi g_\psi$ is
+\[
+                (i,u)\longmapsto
+             \phi_i(g_\psi^{P_i}u)+\psi_i(u)
+\]
+where $g_\psi^{P_i}$ denotes the induced permutation of $2^{P_i}$.
+Thus $\lambda$ is right invariant by a permutation and translation
+of the table. For two independent draws $g,h$, integrate the indicator
+of $gh^{-1}\in B$ in both orders. For fixed $h$ the probability is
+$\lambda(B)$, and for fixed $g$ it is $\lambda(B^{-1})$. The two
+draws are functions of disjoint arrays, so the probabilities agree
+for every $B\subseteq G$. Hence $\lambda$ is also left invariant.
+The law of $g(0)$ is $\mu_D$, since these are the distinct table
+entries $(i,0)$. Left invariance finishes the proof.
+\end{proof}
+
+For a countable $D$ with a specified enumeration the table always
+fits. So does a family of such tables on disjoint countable sets
+with supplied enumerations indexed by reals. The table construction
+uses the measure on the real-indexed cube even when the object
+under study uses only countably many coordinates.
+
+We give a second way to use the lemma. It imposes no restriction
+on the size of the earlier replies.
+
+\begin{definition}
+A sequence of batches has \emph{countable controls} if there are
+additive maps
+\[
+               H_n:2^\omega\longrightarrow X_I
+\]
+and functions $r_n$ of the record strictly before $n$ into $2^\omega$
+such that $\one_{A_n}=H_n(r_n)$ on every play. The maps and lifts
+are part of the hypothesis.
+\end{definition}
+
+For example, at round $n$ take any fixed partition indexed by a
+subset of $\omega$ and allow arbitrary unions of its cells.
+The partition may vary with $n$. The choice of cells may depend
+arbitrarily on all earlier bits. For countable $I$ every rule has
+countable controls.
+
+\begin{lemma}\label{lem:large}
+Let $D=\bigsqcup_{n<\omega}D_n$ admit an injection into $T$. Consider
+the change $x_n\mapsto x_n+H_n(r_n(x_{<n}))$ on $X_D$,
+where $x_n=x\restriction D_n$, each $H_n:2^\omega\to 2^{D_n}$ is
+additive and each $r_n$ is arbitrary. It preserves $\mu_D$.
+The corresponding assertion holds for swapping two independent
+boards on $D_n$ according to such a mask read from the two earlier
+boards.
+\end{lemma}
+\begin{proof}
+Take independent $a\in X_D$ and $c\in 2^{\omega\times\omega}$
+with their marginal laws, and form $x_n=a_n+H_n(c_n)$.
+For fixed $c$ this is a translation of $a$. For fixed $a$ the
+required change is realized by
+\[
+                         c_n\longmapsto c_n+r_n(x_{<n}).
+\]
+Apply Lemma~\ref{lem:table} to $c$, ordering the bits by row.
+Fubini gives the claim. For the swap, change the two inputs
+$(x,y)$ to $(x,d)=(x,x+y)$, again an independent pair.
+Fix $d$. Swapping the two bits on the selected positions adds
+$d_nH_n(r_n)$ to $x_n$, with pointwise multiplication.
+Absorb $d_n$ into the additive map. Recover the other board by
+adding $d$.
+\end{proof}
+
+\begin{theorem}\label{th:bounded}
+Suppose the rule has countable controls. Give each $t\in I$
+a fixed list $J_t\subseteq\omega$ of allowed inspection dates,
+with $|J_t|\le k$ for a common natural number $k$. Then
+\eqref{eq:replace} holds, including for every selection
+$V(x)\subseteq U(x)$ specified by the record.
+\end{theorem}
+\begin{proof}
+We prove the assertion for selections by induction on $k$.
+For $k=0$ the selection is fixed. For the step take three
+independent boards $a,b,z$. Simulate the rule using $a(t)$
+if $t$ is opened at its first allowed date and $b(t)$
+if it is opened later. Let $C$ be the set actually opened
+at the first allowed date, and put
+\[
+                             y=b[C\gets a].
+\]
+This assembled board gives the simulated record. Write
+$D_n=\{t:\min J_t=n\}$, omitting empty lists. At date $n$
+the decision on $D_n$ is the restriction of $H_n(r_n)$ to $D_n$,
+using only the input pairs on earlier $D_j$. Thus $y$ has law
+$\mu_I$ by Lemma~\ref{lem:large}. Empty lists may be put aside
+as independent extra coordinates on which there is no swap.
+
+Fix $a$. We now have a rule on $b$ with the first entry deleted
+from each nonempty list. The requests answered from $a$ can be
+simulated from the earlier record on $b$ and this fixed parameter.
+The new mask in round $n$ is the old mask multiplied by the
+fixed indicator of $I\setminus D_n$, so the rule still has
+countable controls. Its uninspected set includes $V(y)$, which it
+can determine from its record. By induction
+$b'=b[V(y)\gets z]$ has the original law at every fixed $a$.
+Consequently $(a,b')$ has the original pair law.
+The simulation with $a,b'$ gives the same record and the same $C$.
+Its assembled board is $y[V(y)\gets z]$, since $V(y)$ misses $C$.
+This proves the induction step.
+\end{proof}
+
+\begin{corollary}\label{cor:menu}
+With the same bound on dates, suppose there is a specified
+countable menu $(B_{n,j})_{j<\omega}$ of possible batches at
+each $n$. The choice can use the entire earlier record. Then
+replacement holds, without any assumption about tail events.
+\end{corollary}
+\begin{proof}
+Let $i_n$ be the first menu index of the actual batch. For
+$\eps>0$ choose the least $m_n$ with
+$\PP\{i_n\ge m_n\}<\eps 2^{-n-1}$. Stop before the first
+out-of-range request. The modified rule has countable controls,
+using
+\[
+             H_n(c)=\sum_{j<m_n}c(j)\one_{B_{n,j}}
+\]
+with a unit vector for the selected batch and zero when
+stopped. It agrees with the original play except on a set
+of probability at most $\eps$. Apply Theorem~\ref{th:bounded}
+and use a common fresh board. For a selection from the hidden
+positions take the empty selection on a stopped play caused
+by the truncation. Let $\eps$ tend to zero.
+\end{proof}
+
+\begin{corollary}\label{cor:local}
+The same conclusion holds without countable controls if for each
+$t$ we are given a countable set $P(t)$ with a specified injection
+into $\omega$ such that $t\in P(t)$, $P(u)\subseteq P(t)$ for
+$u\in P(t)$, and each decision to inspect $t$ is determined by
+the earlier record restricted to $P(t)$.
+\end{corollary}
+\begin{proof}
+Use the same induction. Among nonempty lists order $u$ before
+$t$ when $u\in P(t)$ and the first date of $u$ is strictly earlier.
+This is a transitive well-founded relation. The first-date
+decision at $t$ is determined by the pair of boards on these
+predecessors, by simulating the earlier decisions in $P(t)$.
+Fix the difference of the boards and apply Lemma~\ref{lem:table}
+to the first, using the supplied injections to code predecessor
+assignments. The rule with the first dates deleted still has
+the same local dependence, since at fixed $a$ each omitted
+answer needed in $P(t)$ can be simulated within $P(t)$.
+\end{proof}
+
+
+\section{Recomputing the first possible dates}
+
+There is no need to make a single list of possible dates
+before the experiment. The next criterion successively removes
+requests while retaining the timing of the remaining ones.
+In particular, a box having infinitely many possible dates
+can sometimes be dealt with in two steps.
+
+For a rule $\mathcal S$, let $d_{\mathcal S}(t)$ be the least
+round at which $t$ is requested on \emph{some} input, or
+$\infty$ if there is none. Given a fixed board $a$, form a
+new rule $\mathcal S[a]$ on a board $b$. Simulate $\mathcal S$,
+answering a request for $t$ from $a$ if it occurs at
+$d_{\mathcal S}(t)$, and otherwise requesting $t$ on $b$.
+Only the latter requests count as requests of $\mathcal S[a]$.
+The simulation remembers both kinds. Given a sequence of
+independent boards $a_i$, set
+\[
+         \mathcal S_0=\rt,\qquad
+         \mathcal S_{i+1}=\mathcal S_i[a_i].
+\]
+The first possible dates at step $i+1$ are computed afresh,
+with the earlier $a_j$ fixed. Write $p_k$ for the probability
+that $\mathcal S_k$ makes at least one request. This is a
+property of $a_0,\ldots,a_{k-1}$ alone. The first nonempty
+request, if any, is independent of the board on which the
+rule is run.
+
+\begin{theorem}\label{th:recompute}
+For a rule with countable controls and every $k<\omega$,
+\[
+ \sup_{E\subseteq X_I}
+ \big|\PP\{x[U(x)\gets z]\in E\}-\mu_I(E)\big|\le p_k.
+\]
+Consequently replacement holds if the rules $\mathcal S_k$
+almost surely become empty at a finite step, with no uniform
+bound on the step. The same conclusions hold with a specified
+countable menu per round in place of countable controls.
+\end{theorem}
+\begin{proof}
+Write $C$ for the positions in the simulation of $\mathcal S$
+answered from $a$, and put
+\[
+                 J_{\mathcal S}(a,b)=b[C\gets a].
+\]
+The first-date calculation of Theorem~\ref{th:bounded}
+shows that $J_{\mathcal S}$ sends two independent boards to a
+board of law $\mu_I$. That calculation used no bound on the
+later dates. For a countable menu, use the same swap on the
+first-date blocks except that at round $n$ we omit it if
+the simulated batch lies beyond a finite cutoff in its menu.
+Take the least cutoffs making the probabilities of omission
+sum to at most $\eps$, using the original simulation on
+the pair. The resulting swaps have finite menus on each
+row, hence additive lifts, and depend on the earlier input
+pairs alone. Let $\eps$ tend to zero. Either control
+hypothesis is inherited by $\mathcal S[a]$ since the
+excluded positions in each round are fixed.
+
+Start with an independent board $b_k=b$ and assemble
+backwards, putting
+\[
+                  b_i=J_{\mathcal S_i}(a_i,b_{i+1})
+                        \qquad(i=k-1,\ldots,0).
+\]
+For fixed $a_0,\ldots,a_{i-1}$ the law of $b_i$ is $\mu_I$
+in the remaining variables. This follows by descending
+induction and Fubini. In particular $b_0$ has the required
+law. Each simulation produces the same answers as the
+corresponding assembled board. Thus on the event that
+$\mathcal S_k$ makes no requests, the entire original record
+is fixed by $a_0,\ldots,a_{k-1}$, and $b_0$ uses $b$ on
+precisely the uninspected positions. Conditional on these
+fixed boards on that event, replacement does not change the
+law. The complementary event costs at most $p_k$. The
+events defining $p_k$ decrease, proving the result.
+\end{proof}
+
+For example, at time $2i$ a rule may decide whether to
+read a whole stream $A_i$, using all preceding replies. If
+read, this stream schedules a second batch from a disjoint
+panel $B_i$ at time $2i+1+2h_i(A_i)$, for any integer-valued
+function $h_i$. At this time it may decide which part of
+$B_i$ to read using all replies so far. If $A_i$ was skipped
+then $B_i$ is skipped. Simultaneous requests are combined.
+Take countable panels. Every requested $A_i$ comes from
+$a_0$. For fixed $a_0$, a position of $B_i$ still requiring
+a request has only one possible date. Thus $p_2=0$, even
+when the range of every $h_i$ is infinite. Whether a later
+stream $A_j$ is read can itself depend on earlier replies
+from the $B_i$.
+
+\begin{remark}
+All $p_k$ can equal one even when replacement holds.
+On the binary tree keep the left child at the first step and
+inspect the entire right subtree. At each subsequent step use
+the bit at the root of the last discarded subtree to choose
+the next child to keep, inspecting the opposite subtree.
+At the first step all inspected nodes are at their first
+possible date. At the second step both possible discarded
+subtrees consist of nodes at their first possible date, since
+either choice is possible. Every later request is strictly
+past its first possible date. Thus fixing $a_0$ removes
+exactly the first two steps and leaves a copy of the same
+rule in the surviving subtree, with a prescribed initial
+direction. Iterate this observation. Nevertheless every
+individual decision is a finite calculation, so the
+approximation argument below applies.
+\end{remark}
+
+\section{Approximating the decisions}
+
+We include the finite-batch argument from \emph{Adaptive block
+predictions} for use in the next theorem.
+
+\begin{lemma}\label{lem:finite}
+If all batches are finite, then \eqref{eq:replace} holds.
+\end{lemma}
+\begin{proof}
+We first record the finite-alphabet version of
+Lemma~\ref{lem:table}. On countably many successive finite
+blocks one may apply any permutation of the words in each
+block, depending on all preceding input blocks. To draw a
+random such map give every letter at every finite history
+an independent binary stream and use the lexicographic
+ranks of the streams to permute the letters. Ties have
+probability zero simultaneously, since there are countably
+many comparisons. Right composition by a fixed map permutes
+the labels of histories and letters. The inverse-law argument
+of Lemma~\ref{lem:table} gives left invariance. The image
+of zero therefore has translation-invariant law, equal to
+the original marginal by adding an independent board and
+integrating in both orders. Hence every indicated map preserves
+that marginal.
+
+At each finite stage only finitely many histories are possible,
+so all boxes that can be used form a countable set $C$.
+The inherited linear order on $T$ sorts each finite set of new
+possibilities. Work on $C$, using distinct positive integer
+indices $k(t)$. For $\eps>0$, choose the least $d(t)$ such that
+the probability of inspecting $t$ after $d(t)$ is below
+$\eps 2^{-k(t)}$. Stop before any request violating these
+deadlines. The alteration affects the entire record with
+probability at most $\eps$.
+
+Let $e(t)$ be the earliest date of $t$ in the original rule.
+Starting with $n_0=0$, $n_1=1$, take $n_{j+2}>n_{j+1}$
+above all deadlines with $e(t)<n_{j+1}$. There are only
+finitely many. Write $I_j=[n_j,n_{j+1})$ and
+$B_j=\{t:e(t)\in I_j\}$. A box in $B_j$ can now be
+used only during $I_j$ or $I_{j+1}$.
+
+Use independent boards $a,b,z$ on $C$. For $t\in B_j$ answer
+from $a$ in $I_j$ and from $b$ in $I_{j+1}$. Let $D_j\subseteq B_j$
+be those used in $I_j$ and $U_j$ those never used. Form $y$
+from $a$ on the $D_j$ and from $b$ elsewhere. On the pair
+$a,b$ exchange the bits in $B_j\setminus D_j$ for each $j$.
+With previous input blocks fixed, this is an involution
+of the finite current pair. Indeed, in $I_j$ the only bits
+read from this pair are the bits of $a$ on $D_j$.
+The first output $y$ thus has the original law.
+
+Now fix $a$ and swap $b,z$ on each $U_j$, obtaining $b',z'$.
+The simulation through $I_{j+1}$ uses $b$ only through $B_j$,
+and no bit of $b$ on $U_j$. The current operation is again
+an involution for fixed earlier pairs. Thus $b'$ has the
+original law for fixed $a$. The assembly with $a,b'$ gives
+the replacement of $y$ and has the original law by Fubini.
+The unused coordinates off $C$ can be integrated separately.
+Let $\eps$ decrease to zero, using the same fresh board for
+the original and modified play.
+\end{proof}
+
+\begin{theorem}\label{th:approx}
+Suppose $I$ is countable, with an enumeration. Write
+$D_{n,t}(x)=\one_{\{t\in A_n(x)\}}$ and
+\[
+            Z_{n,t}(x)=
+        \begin{cases}
+             x(t)&t\in A_n(x),\\
+             *&t\notin A_n(x).
+        \end{cases}
+\]
+If every $D_{n,t}$ can be approximated in probability to arbitrary
+accuracy by a Boolean function of finitely many $Z_{m,u}$ with
+$m<n$, then \eqref{eq:replace} holds. In particular it suffices
+that the decision sets belong to the completion of the
+$\sigma$-algebra generated by the earlier $Z_{m,u}$.
+\end{theorem}
+\begin{proof}
+The last assertion follows since the events approximable in
+probability by a given countable Boolean algebra form a
+$\sigma$-algebra closed under completion. For a countable
+union first truncate to a finite union up to a prescribed
+error, then approximate its terms. No countable choice is
+needed, since the approximants have integer codes.
+
+Assign distinct positive integer indices $k(n,t)$ to the tasks
+$(n,t)$. Fix $\eps>0$. For each task take the first finite
+Boolean table in a fixed enumeration with error below
+$\eps 2^{-k(n,t)}$. The table specifies a finite set of earlier
+tasks. The closure of a single task under these prerequisites is
+finite, since the time index strictly decreases along each edge.
+
+In order of the assigned indices, compute each task not yet
+computed, first computing its prerequisites in increasing time
+order, breaking ties by the indices. To compute a task, use its
+table on the answers already recorded. If the table gives zero,
+record $*$. If it gives one, inspect $t$ and record the bit,
+reusing an earlier answer if necessary. This is a rule with
+at most one new box per step and at most $\omega$ steps.
+Every task is reached in finite time.
+
+With probability at least $1-\eps$, every table is correct on
+the \emph{original} replies. On this event, induction through the
+computation gives exactly those replies, so the two rules have
+identical uninspected sets. With a common fresh board the two
+replacement outputs agree there as entire boards. Lemma~\ref{lem:finite}
+bounds the discrepancy for any test by $\eps$. Let $\eps$ tend
+to zero.
+\end{proof}
+
+One may also use this result for large batches. Let $p:I\to\omega$
+be fixed and suppose $U$ is always a union of its fibers.
+Fix $a,v\in X_I$ and simulate the rule on
+\[
+                        y(t)=a(t)+v(t)c(p(t)).
+\]
+Inspect $c(j)$ on the first visit to fiber $j$. If the
+hypothesis of Theorem~\ref{th:approx} holds in every such
+simulation, then \eqref{eq:replace} holds on $I$. In fact for
+fixed $a$ we may complement all the untouched control bits
+by Lemma~\ref{lem:flip}. This realizes $L_v(y)$. For fixed $c$
+the board $y$ is a translate of $a$. Integrate in both orders
+and apply Lemma~\ref{lem:flip} once more.
+
+\section{A criterion for large batches}
+
+We next remove the countability restriction on the set of
+boxes in Theorem~\ref{th:approx}. Only the information needed
+to describe the final set and to decide which bits may be used
+in the description will be approximated. The batches can
+overlap across plays in arbitrary ways.
+
+Call an event \emph{approximable} if it can be approximated in
+$\mu_I$-probability to any accuracy by events on fixed finite
+sets of coordinates. The following point matters in $\mathsf{ZF}$.
+
+\begin{lemma}\label{lem:canonical}
+For an approximable event there is a uniform prescription for
+choosing finite approximations at all positive rational precisions,
+even on $I=T$. For an event also determined by the record
+through a given finite number of rounds, these approximations
+can be taken to be finite tables on the corresponding recorded
+symbols $Z_{m,t}$.
+\end{lemma}
+\begin{proof}
+For the first assertion take the Walsh coefficients of the
+indicator $f$ at finite sets $S\subseteq I$, using
+$\chi_S(x)=(-1)^{\sum_{t\in S}x(t)}$. For each $k\ge1$ only
+finitely many coefficients have absolute value at least $1/k$,
+by the finite orthogonality inequality. The partial sum using
+all of these coefficients tends to $f$ in $L^2$. Indeed the
+indicator can be approximated by a finite Walsh polynomial.
+On its finite set of modes the partial sum eventually includes
+all the nonzero coefficients of $f$, and orthogonal projection
+minimizes the error. Threshold the partial sums at $1/2$ and
+take the first $k$ meeting the requested precision.
+
+For the second assertion let the finite approximation be $g$
+on $F\subseteq I$, with error less than half the requested
+precision. Average $g$ over new bits on those places of $F$
+still uninspected, retaining the inspected bits. The average
+is a function of the recorded symbols on $F$. Its $L^1$ error
+against $f$ is at most the original error. To see this, fix all
+bits outside $F$ and partition the finite cube on $F$ by the
+record through the specified rounds. Each cell fixes exactly
+the inspected bits in $F$ and is uniform under resampling the
+others. The function $f$ is constant in each cell. Now integrate
+over the outside bits. Thresholding the average at $1/2$
+costs at most a factor of two.
+\end{proof}
+
+\begin{corollary}\label{cor:topology}
+Every event in the $\sigma$-algebra generated by the product
+topology is approximable, also on an uncountable board.
+\end{corollary}
+\begin{proof}
+The approximable events form a $\sigma$-algebra by truncation
+of countable unions. Let $O$ be open and let $Q$ be the union
+of the finite sets with nonzero Walsh coefficient for
+$\one_{X_I\setminus O}$. The orthogonality argument above
+enumerates $Q$ without assuming approximability.
+For a basic cylinder $B\subseteq O$ on a finite set $F$,
+let $B'$ forget the requirements outside $Q$. Expansion of
+the two cylinder indicators in the finite Walsh basis gives
+\[
+             0=\mu_I(B\setminus O)
+                  =2^{-|F\setminus Q|}\mu_I(B'\setminus O).
+\]
+There are only countably many possible projected cylinders.
+Their union covers $O$ and differs from it by a null set.
+It is approximable by finite unions of cylinders.
+\end{proof}
+
+\begin{theorem}\label{th:largecode}
+Let $\rt$ be an arbitrary $\omega$-round rule on $I$.
+Suppose each decision event $\{t\in A_n(x)\}$ is approximable.
+Then resampling $U(x)\cap D$ preserves the law for every
+fixed countable $D\subseteq I$. In particular full replacement
+is valid for any test of the record together with the bits on
+$D$, including an arbitrary subset of the space of these pairs.
+
+Suppose in addition that for some $r:X_I\to 2^\omega$ with
+approximable bits and some $H:2^\omega\to\Pow(I)$ one has
+\[
+                            U(x)=H(r(x))
+                     \quad\text{almost surely}.
+\]
+Then \eqref{eq:replace} holds for every test. Neither the code
+$r$ nor the decoding $H$ needs to be part of the inspection
+rule.
+\end{theorem}
+\begin{proof}
+Under the additional hypothesis there is a fixed countable
+$D\subseteq I$ and a function
+$J:2^D\to\Pow(I)$ such that $U(x)=J(x\restriction D)$
+almost surely. Indeed, approximate each bit of $r$ by the
+tables in Lemma~\ref{lem:canonical} at summable errors. Take
+the eventual values, with default zero, and apply $H$. The
+finite supports have a specified enumeration since finite
+sets of addresses can be sorted. This argument uses no
+regularity of $H$.
+
+For the first claim start with any fixed countable $D$.
+Enlarge $D$ to a countable $C$ as follows. For each $t$
+already included, each $n$ and each positive rational
+precision, include every box in the recorded-symbol
+approximation to $D_{n,t}$ from Lemma~\ref{lem:canonical}.
+Iterate this operation $\omega$ times. The finite lists at
+every step are given uniformly, so finite integer strings
+enumerate $C$. On $C$ perform the computation from
+Theorem~\ref{th:approx}, choosing all the tables with total
+error at most $\eps$. The computation may use boxes in
+$C\setminus D$. Write $V(x)$ for all positions left
+uninspected by the computation, including $I\setminus C$.
+With probability at least $1-\eps$,
+\begin{equation}\label{eq:control}
+              U(x)\subseteq V(x),\qquad
+              V(x)\cap D=U(x)\cap D .
+\end{equation}
+
+It follows first that resampling $U(x)\cap D$ preserves
+$\mu_I$. Indeed resampling $V(x)\cap D$ does so by
+Lemmas~\ref{lem:finite} and \ref{lem:flip}. The two operations
+agree except with probability at most $\eps$, and $\eps$ is
+arbitrary. This suffices for the stated tests since that partial
+replacement and full replacement give the same pair.
+
+Now take $D,J$ as in the first paragraph. For an independent board $b$,
+\[
+       J\big(x[U(x)\cap D\gets b]\restriction D\big)=U(x)
+                               \quad\text{almost surely}.
+\]
+Here we have used the invariance of the original record under
+changes in $U(x)$. This is why no record hypothesis on $r$
+is necessary.
+
+Finally, for fixed $b$ the set
+\[
+      V(x)\cap J\big(x[V(x)\cap D\gets b]\restriction D\big)
+\]
+is a selection from the uninspected set of the computation
+determined by its record. Resampling it from a third board
+preserves the law. Integrate also over $b$. On
+\eqref{eq:control} the displayed set equals $U(x)$ almost
+surely. This bounds the discrepancy in \eqref{eq:replace}
+by $\eps$ for any test. Let $\eps$ decrease to zero.
+\end{proof}
+
+For example, a rule may repeatedly descend a binary tree
+of subsets of $T$, leaving a branch as its terminal set.
+If its branch bits and its individual decisions are
+approximable, the result applies even if it inspects continuum
+many boxes at every step. The sets along a branch need not
+have a common countable partition into which all the batches
+decompose.
+
+\begin{remark}
+The approximation hypothesis is substantive. For example,
+suppose there is a function $p:2^\omega\to 2^\omega$ whose
+fibers are exactly the equivalence classes modulo finite
+changes. This is an instance of the continuum partition
+principle. Some bit event of $p$ has probability strictly
+between zero and one for the stream marginal, since the
+fibers are countable and null. This event is invariant under
+all finite changes, so it is independent of every event on a
+fixed finite set of bits, by averaging over the finitely many
+flips there. It cannot be approximable. A rule can use such a
+bit after a single infinite batch.
+\end{remark}
+
+\section{Approximation by finitely many whole blocks}
+
+We give a criterion with neither a bound on the sizes of the
+batches nor a bound on possible dates. Even the order of
+inspection can be omitted. The only consistency property needed
+of the proposed hidden set is
+\begin{equation}\label{eq:stable}
+    y\restriction(I\setminus U(x))=x\restriction(I\setminus U(x))
+                         \quad\Longrightarrow\quad U(y)=U(x).
+\end{equation}
+For a genuine rule this follows by induction on the rounds.
+
+\begin{theorem}\label{th:whole}
+Partition $I$ into $B_j$, $j<\omega$, of arbitrary sizes.
+Suppose that for each $j$ a list $(M_{j,i})_{i<\omega}$ of
+subsets of $B_j$ is given. Write $U_j=U\cap B_j$.
+Assume \eqref{eq:stable} and the following approximation
+property. For every $j$ and $\delta>0$, a function of the
+bits on finitely many whole blocks, taking values in a
+finite initial segment of the list, predicts $U_j$ with
+error below $\delta$. Then \eqref{eq:replace} holds on every
+set.
+\end{theorem}
+
+The predictors can look at the very block being predicted.
+They need not specify a consistent rule or even a consistent
+partition into subcubes. For example the hypothesis holds when
+each $U_j$ is almost surely on its list and the tests of its
+individual listed values belong to the completion of the
+$\sigma$-algebra generated by all events on finite unions of
+blocks. Indeed the approximable tests form a $\sigma$-algebra,
+by truncation of countable unions. Truncate the list and
+approximate the finitely many tests to a sufficiently small
+total error. This imposes no regularity on tests within a
+finite union.
+
+\begin{proof}
+Fix $v\in X_I$ and $\eps>0$. For every $j$ take a predictor
+with error below $\eps 2^{-j-1}$. We can make these choices
+uniformly. Given positive integers $m,k$ and the input on the
+first $m$ blocks, integrate over the other blocks to compute
+the probabilities of $U_j=M_{j,i}$ for $i<k$. Use the least
+maximizer. Fubini shows that this minimizes the error for
+these bounds. Take the first pair of bounds in a fixed integer
+enumeration meeting the error requirement. Denote the resulting
+bounds by $m_j,k_j$. Use the first index of a value in case
+the list has repetitions.
+
+Choose $0=n_0<n_1<\cdots$, with $n_1=1$ and
+$n_{r+2}\ge m_j$ whenever $j<n_{r+1}$. This requires only a
+finite maximum at each step. Group the block indices into
+intervals $J_r=[n_r,n_{r+1})$. Fix one parity of $r$ and
+write $D$ for the union of the blocks in its intervals.
+A predictor in $J_r$ uses only the current and earlier
+intervals of this parity, together with bits outside $D$.
+We claim that
+\[
+                      L_{v,D}x=x+v\one_{U(x)\cap D}
+\]
+is within $2\eps$ in probability of an exactly law-preserving
+map on an enlarged space, in the sense of the coupling below.
+
+For one interval $J_r$ of the chosen parity write $D_r$ for
+the union of its blocks. The vector of predictions there
+is a tuple $i=(i_j)_{j\in J_r}$ in the finite set
+$K_r=\prod_{j\in J_r}[0,k_j)$. Put
+\[
+                M_{r,i}=\bigcup_{j\in J_r} M_{j,i_j}.
+\]
+Let $b_r$ be the probability of some incorrect prediction
+in $J_r$. Use an independent board $a$ on $I$ and a fresh
+bit $c_{r,i}$ for each such interval and tuple. Set
+\[
+              x=a+\sum_{r,i}c_{r,i} v\one_{M_{r,i}} .
+\]
+Each entry uses only a finite sum. At fixed $c$ this is a
+translation, so $x$ has the original law.
+
+Instead fix $a$. In increasing order of the chosen intervals
+consider the input words $c_r$. Given all earlier input
+words the predicted tuple $i$ is a function of the current
+word. Propose to flip $c_{r,i}$. Do so only if the same
+tuple is predicted at the proposed word. This is a permutation
+of the finite word space, since it pairs the accepted words
+and fixes all other words. Apply all these permutations,
+using the earlier \emph{input} words. By the finite-block
+argument in Lemma~\ref{lem:finite} the new words have their
+original joint law at fixed $a$. Hence the board $x'$ assembled
+from the new words has the original law.
+
+We bound the cost of the check at the proposed word.
+Whenever the tuple was correct at $x$, the proposed change
+corresponds to adding $v\one_{M_{r,i}}$ to the original board.
+On the class where the true set $U\cap D_r$ is $M_{r,i}$,
+this fixed translation maps the class onto itself by
+\eqref{eq:stable}. Thus the probability that the prediction is
+correct but rejected is at most $b_r$. Indeed, translate
+each such event into the error set, summing over distinct
+masks. These images are disjoint since the true masks are
+unchanged. A repetition of a mask gives the same canonical
+tuple. This estimate uses the unconditional law of $x$,
+without conditioning on earlier words.
+
+Except on a set of probability at most $2\sum_r b_r\le 2\eps$,
+all the proposed changes have the correct masks and are
+accepted. On this event $x'=L_{v,D}x$. This proves the claim.
+Applying the construction separately to each parity gives a
+discrepancy of at most $4\eps$ on every test for the composition
+of the two true maps. Indeed one may test the first comparison
+on the inverse image of the test under the second map.
+The composition equals $L_v$ by \eqref{eq:stable}.
+Let $\eps$ decrease to zero and apply Lemma~\ref{lem:flip}.
+\end{proof}
+
+For singleton blocks this shows that it is enough to approximate
+the \emph{final} hidden flags by finite raw observations.
+The time of an inspection need not itself be approximable.
+For instance, if the hidden flags have this property even
+though the rule computes intermediate nonapproximable decisions,
+the conclusion on all tests is unchanged.
+
+
+\subsection*{A test with two independent boards}
+
+One can dispense with all the lists and predictors in
+Theorem~\ref{th:whole}. The following formulation also allows the
+possible masks to vary with a large auxiliary parameter.
+
+\begin{theorem}\label{th:collision}
+Assume \eqref{eq:stable}, and colour the blocks $B_j$ by
+finitely many colours. For a colour $c$ put
+$D_c=\bigcup\{B_j:j\text{ has colour }c\}$ and
+$D_{c,m}=\bigcup\{B_j:j\ge m,\ j\text{ has colour }c\}$.
+Take independent boards $x,z$. For each $j$ of colour $c$
+suppose
+\begin{align}
+  &\PP_z\{U_j(x[D_c\gets z])=U_j(x)\}>0
+                      &&\text{for almost every }x,\label{eq:atom}\\
+  &\PP_{x,z}\{U_j(x[D_{c,m}\gets z])\ne U_j(x)\}
+                            \longrightarrow 0 &&(m\to\infty).
+                                      \label{eq:collision}
+\end{align}
+Then replacement holds. With just one colour the two conditions
+are equivalent to the existence of the lists and approximations
+in Theorem~\ref{th:whole}.
+\end{theorem}
+\begin{proof}
+First use one colour. For every $j$ write $p_j(M)=\PP\{U_j=M\}$.
+By \eqref{eq:atom} the masks of positive mass carry the entire
+law. To list them simultaneously, sample a sequence of independent
+boards $(z_i)_{i<\omega}$. For each $j$ and $k\ge 1$, there are
+at most $k$ masks of mass at least $1/k$. The probability of
+missing any such mask in the first $l$ draws is at most
+$k(1-1/k)^l$. Almost surely, for every $j,k$, none is missed
+in the sequence. Fix such a sequence and take $M_{j,i}=U_j(z_i)$.
+There is no choice of enumerations of finite sets of subsets of
+$T$ in this argument.
+
+Given $\delta>0$, take $m$ so that the probability in
+\eqref{eq:collision} is below $\delta/2$. By Fubini some fixed
+tail substituted for the blocks of index at least $m$ yields
+a predictor with that error bound. Truncate its outputs to
+a finite part of the list, using the first entry as default.
+This costs at most the probability that the true mask is not
+in that finite part, which can be made less than $\delta/2$.
+Theorem~\ref{th:whole} now applies. Conversely, the stated
+predictors force the law to be concentrated on the list, and
+the union of the zero-mass entries is null. A predictor with
+error $\eta$ uses only blocks below some $m_0$. For $m\ge m_0$
+the same prediction is made at both inputs in
+\eqref{eq:collision}, each of which has the original law.
+The discrepancy is at most $2\eta$.
+
+For several colours, fix one colour $c$. Conditional on the
+bits off $D_c$, condition \eqref{eq:atom} holds on almost
+every section by Fubini. For \eqref{eq:collision}, for each
+$j$ pass to a subsequence with summable discrepancies by taking
+successive least indices. On almost every section the
+conditional discrepancies then tend to zero along that
+subsequence. This suffices for the predictor argument, and
+there are only countably many $j$. Apply the one-colour result
+on each good section to $U\cap D_c$, which satisfies
+\eqref{eq:stable} there. No lists need be chosen across
+sections. Thus the partial flip on $D_c$ preserves the law.
+Compose over the colours as in Theorem~\ref{th:whole}.
+\end{proof}
+
+In \eqref{eq:atom} it suffices that, for almost every fixed
+outside board, the range of the corresponding mask be
+well-orderable. Indeed a probability obtained from a board
+and taking values in a well-orderable set is concentrated
+on its positive-mass points. Otherwise restrict to the
+remaining set and take the least initial segment of positive
+mass. For two independent samples restricted to that segment,
+the probability of strict inequality is zero in one order
+of integration and one in the other, since every proper
+initial segment and every singleton have measure zero.
+No well-orderings need be supplied uniformly.
+
+For example, each block may have an arbitrary mask determined
+by the \emph{entire} array of the opposite colour together
+with the choice of an integer. The integer can depend on
+arbitrary properties of all the opposite-colour blocks
+and finitely many same-colour blocks. Subject to
+\eqref{eq:stable}, the conclusion follows even if the
+unconditional distribution of every mask is atomless.
+\section{A bounded number of other blocks}
+
+Autonomous completeness gives a useful finite colouring
+argument in the absence of choice. The bound is on outgoing dependencies. There is no restriction
+on how many other blocks may use a particular block.
+
+\begin{lemma}\label{lem:graph}
+Suppose $J$ embeds into $T$.
+Let $d<\omega$ and let $g_0,\ldots,g_{d-1}$ be partial
+functions $J\to J$ with no fixed points. Under autonomous
+completeness there is a colouring of $J$ by $3^d$ colours
+in which $j$ and $g_i(j)$ have different colours wherever
+$g_i(j)$ is defined.
+\end{lemma}
+\begin{proof}
+We prove the assertion for one partial function $g$.
+Give the vertices random real labels $\ell_j$ using disjoint
+streams of fair bits.
+We will need the labels on adjacent vertices to differ.
+In fact all pairs of distinct labels differ
+simultaneously almost surely. Indeed separate the two indices
+by disjoint basic cylinders in $T$. For a fixed first label
+use autonomous completeness on the second cylinder. Then fix
+the labels on that cylinder and use Fubini and autonomous
+completeness on the first. Take the countable union over
+the pairs of cylinders.
+
+Say two vertices are equivalent if their forward orbits
+meet. The orbits include their starting vertices and stop
+at undefined values. This is an equivalence relation since
+two paths agree after a meeting, up to a difference of
+starting times. In each class with a nonrepeating infinite
+orbit consider the event that along such an orbit the
+labels are eventually strictly monotone in lexical order.
+It is the same event for every starting point in that
+class. It is null, since for any fixed start the probability
+of a specified strict order on $m$ successive labels is
+$1/m!$. The classes are disjoint, and the event for a
+class is supported on the streams in that class. Autonomous
+completeness therefore excludes all these events at once,
+without selecting a starting point from every class.
+
+Fix labels with the stated properties. Mark each terminal
+vertex and each $j$ such that
+\[
+                    \ell_j<\ell_{g(j)}>\ell_{g^2(j)}
+\]
+when both iterates exist. Adjacent vertices cannot both
+be marked. On an infinite forward path a mark is eventually
+reached, since otherwise the labels would eventually be
+strictly monotone. This includes an eventually periodic
+path, on which strict monotonicity is impossible.
+Give the marked vertices colour $2$ and every other vertex
+the parity of its distance forward to the next mark. These
+three colours work. For the given finite family use the
+tuple of colours.
+\end{proof}
+
+\begin{theorem}\label{th:graph}
+Assume autonomous completeness. Partition $I$ into sets
+$C_j$, with the set $J$ of indices embeddable in $T$.
+For each $j$ give a list of at most $d$ other indices,
+with a common finite bound $d$. Suppose that which
+positions of $C_j$ are left uninspected is determined by
+the original bits on the blocks in this list. The function
+of those bits can be arbitrary. Then replacement holds.
+There is no bound on the possible dates of an inspection.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:graph} on the partial functions giving
+the successive entries of the lists. For a colour $c$ put
+$B_c=\bigcup\{C_j:j\text{ has colour }c\}$. Fix $v\in X_I$.
+The operation
+\[
+                   x\longmapsto x+v\one_{U(x)\cap B_c}
+\]
+is a fixed translation on $B_c$ for each fixed outside
+board. It therefore preserves the law. It leaves the whole
+record unchanged, since only uninspected bits change.
+Composing the finitely many operations gives exactly $L_v$.
+Apply Lemma~\ref{lem:flip}.
+\end{proof}
+
+For singleton blocks a given family of sets of at most $d$
+other positions suffices, since each finite set can be sorted
+in the order of $T$. The proof only uses preservation of the
+record under changes to the uninspected bits, so this result
+also applies to rules of arbitrary ordinal length.
+
+
+\section{Simultaneous changes on countable blocks}
+
+There is a case in which autonomous completeness handles
+arbitrarily many countable games at once without a bound on
+the number of dates. We first give the requisite change of
+variables on the full power set.
+
+\begin{lemma}\label{lem:homeo}
+Let $(C_j)_{j\in J}$ be disjoint countable blocks with given
+enumerations, where $J$ embeds into $T$. Suppose autonomous
+completeness holds. On each block let $h_j$ be a homeomorphism
+of $2^{C_j}$ preserving the usual probabilities of clopen
+sets. Then applying all $h_j$ simultaneously preserves the
+full marginal law on the union of the blocks.
+\end{lemma}
+\begin{proof}
+The finite-block triangular argument of Lemma~\ref{lem:finite}
+applies to such a family of streams at once, with each block
+permutation using the previous finite words of its own stream.
+Indeed, all the tables of labels together have an index set
+embeddable in $T$. The event of a tie at any one finite table
+is null, and these events on the separate tables are autonomous.
+The right composition and inverse-law arguments are unchanged.
+
+Fix one infinite block for the description of its tables.
+Let $\mathcal P_k$ be the partition by the first $k$ input
+bits and $\mathcal Q_l$ the partition by the first $l$ output
+bits, pulled back by $h_j$. Every atom of either partition is
+clopen. By compactness of the binary tree and continuity in
+both directions, we can interlace the two sequences as
+\[
+ \mathcal P_{k_0}=\mathcal Q_{l_0}\preceq
+ \mathcal P_{k_1}\preceq\mathcal Q_{l_1}\preceq
+ \mathcal P_{k_2}\preceq\mathcal Q_{l_2}\preceq\cdots
+\]
+where $\preceq$ means coarser, $k_0=l_0=0$, and all subsequent
+lengths strictly increase. Always take the least possible
+length. The atoms at length $m$ have probabilities $2^{-m}$,
+so from one partition to the next every parent has the same
+power of two of children. Label the children in lexical order
+of their defining words by strings of the corresponding
+difference of lengths.
+
+The concatenation of these labels is a new stream. From the
+input stream to this stream the map is a finite-word triangular
+permutation with boundaries $k_i$. Indeed, through $k_i$
+the labels name precisely the same atom as the first $k_i$
+input bits. From the output stream to the new stream the same
+holds with boundaries $l_i$. Thus $h_j$ is the composition
+of one of these transformations and the inverse of the other.
+All prescriptions are uniform in $j$. Use the simultaneous
+version in the first paragraph twice, handling finite blocks
+by one finite permutation.
+\end{proof}
+
+\begin{corollary}\label{cor:autcontinuous}
+Run a separate rule on each $C_j$ as in Lemma~\ref{lem:homeo},
+with no dependence across blocks. Suppose that, within each
+block, for every position $t$ the event of never inspecting
+$t$ is clopen. Then full replacement holds for the combined
+rule, regardless of the sizes of its batches.
+\end{corollary}
+\begin{proof}
+On each block $L_v$ is a continuous involution by the clopen
+hypothesis. For every fixed finite set of bits, condition
+on the entire outside. The rule partitions that finite cube
+by its record, with each cell fixing just the inspected bits.
+The flip with $v$ restricted to the finite set permutes
+each cell. For a test on this set it gives the same test
+values as the full flip. Integrating over the outside proves
+clopen preservation. Now apply Lemmas~\ref{lem:homeo} and
+\ref{lem:flip}.
+\end{proof}
+
+For instance the clopen condition holds if each individual
+decision in the block is clopen and each position has a
+fixed finite deadline. The deadlines need not be bounded
+on any block, and the blocks can have entirely different rules.
+
+
+\section{Reduction to a single hidden branch}
+
+Let $S=2^{<\omega}$ be the binary tree, $[s]$ the cylinder of
+extensions of $s$, and
+\[
+              b(q)=\one_{\{q\restriction m:m<\omega\}}\in 2^S
+                       \qquad(q\in T).
+\]
+Consider the following restricted rules on $u\in 2^S$. At each
+round, using only earlier replies, specify values of some
+as yet unspecified bits of a stream $q$. Read all the newly
+incompatible nodes of the tree, where $s$ is incompatible if
+it disagrees with any specified value in its domain. Require
+that every bit be specified by the end of the finite rounds.
+The order of specification may be arbitrary, and a round can
+specify infinitely many bits. The set left unread is exactly
+the branch of $q$.
+
+\begin{theorem}\label{th:branch}
+Each of the following assertions implies the other.
+\begin{enumerate}
+\item Replacement holds for every $\omega$-round rule on a
+countable set of positions.
+\item For every rule of the restricted kind just described,
+the single involution $u\mapsto u+b(q(u))$ preserves $\mu_S$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first assertion implies the second by Lemma~\ref{lem:flip}.
+Assume the second. First suppose each position $t$ of the
+countable board $I$ has a fixed finite last allowed date
+$d(t)$. Fix $v\in X_I$ and an injection $t\mapsto j(t)$
+from $I$ into $\omega$. For independent $a\in X_I$ and
+$u\in X_S$, put
+\[
+     P_t(u)=\sum_{\substack{|s|=j(t)+1\\s(j(t))=1}}u(s),
+              \qquad y(t)=a(t)+v(t)P_t(u)
+\]
+with sums modulo two. For fixed $u$ the board $y$ is a
+translate of $a$.
+
+Fix $a$ instead. Simulate the original rule on $y$. At round
+$n$ specify $q(j(t))=0$ if $t$ is now requested. Specify
+$q(j(t))=1$ if $d(t)=n$ and $t$ has not been requested up to
+and including this round. Set the unused bits of the code to
+zero at the start. Prune the tree as prescribed. For every
+request in the current batch, all nodes contributing to
+$P_t$ are now incompatible, so the simulation has the required
+replies. This proves inductively that the simulation is a
+rule of the restricted kind. Furthermore
+\[
+             P_t(b(q))=q(j(t))=\one_{U(y)}(t).
+\]
+The branch involution therefore realizes $L_v$ on $y$.
+Apply the hypothesis for each $a$, then integrate in both
+orders to conclude that $L_v$ preserves $\mu_I$.
+
+For an arbitrary rule and $\eps>0$ choose $d(t)$ least with
+probability of a request for $t$ after $d(t)$ less than
+$\eps 2^{-j(t)-1}$. Stop before the first batch violating
+any deadline. The rules have identical records except on
+a set of measure at most $\eps$. With the same fresh board
+their replacements agree on that event of agreement.
+Let $\eps$ decrease to zero.
+\end{proof}
+
+The reduction has a version with no deadlines and no restriction
+on the size of $I$. Suppose the original rule also specifies
+a stream $q$ in stages, using only the earlier record and
+eventually specifying all bits. Suppose that for each $t$
+there is a given clopen $D_t\subseteq T$ with
+\[
+                t\in U(x)\quad\Longleftrightarrow\quad
+                         q(x)\in D_t .
+\]
+Require that whenever $t$ is requested, the values specified
+through that decision exclude $D_t$, in the sense that no
+extension belongs to it. For the next argument we use the
+following more precise condition. There is a fixed length
+$m_t$ deciding $D_t$ such that by the time of the request
+every string $s$ of length $m_t$ with $[s]\subseteq D_t$
+is incompatible. Under this condition assertion (2) of
+Theorem~\ref{th:branch} gives replacement on $I$. Use
+\[
+             P_t(u)=\sum_{\substack{|s|=m_t\\{}[s]\subseteq D_t}}u(s)
+\]
+in the same simulation. In fact the more precise condition is
+automatic if $D_t$ is decided by the first $m_t$ bits. Any
+compatible such $s$ can be extended by inserting the remaining
+specified values and filling the rest with zeros.
+
+\subsection*{Closed tests}
+
+The next extension uses an extra hypothesis. Write
+$\tau=\mu_\omega$. Suppose that some event $P\subseteq T$
+invariant under all finite changes satisfies
+$0<\tau(P)<1$. The observation following
+Theorem~\ref{th:largecode} gives one sufficient condition.
+We first construct a bit that is insensitive to finite errors
+and reverses on complementation, with auxiliary randomness.
+
+\begin{lemma}\label{lem:sign}
+There is a function $C(z,r)$ of a stream $z$ and an array
+$r=(r_j)_{j<\omega}$ of streams such that for every fixed
+$r$ the function is invariant under finite changes in $z$.
+For every fixed $z$, almost every $r$ satisfies
+\[
+                         C(z+\one,r)=1-C(z,r).
+\]
+\end{lemma}
+\begin{proof}
+Choose $h\in T$ with $B=P\mathbin{\triangle}(P+h)$ of
+positive probability. The average probability in $h$ is
+$2\tau(P)(1-\tau(P))$. The set $B$ is invariant under
+addition of $h$ and under finite changes.
+Take the first $j$ with $r_j+hz\in B$, using coordinatewise
+multiplication, and output $\one_P(r_j+hz)$. In the absence of
+such a $j$ output zero. The index is unchanged by finite
+changes or by complementation of $z$. For fixed $z$ an index
+exists almost surely by independence, and then the output
+reverses under complementation.
+\end{proof}
+
+\begin{proposition}\label{prop:closed}
+Assume autonomous completeness, the hypothesis on $P$, and
+assertion (2) of Theorem~\ref{th:branch}. The same conclusion
+for $I$ holds with closed sets $D_t$ in place of clopen sets,
+provided that each request excludes $D_t$ by the time it
+is made.
+\end{proposition}
+\begin{proof}
+Use the stream
+\[
+       z_t(u)(m)=\sum_{\substack{|s|=m\\{}[s]\cap D_t\ne\varnothing}}
+                            u(s).
+\]
+On requesting $t$, some finite subset of the specifications
+already excludes $D_t$. This follows from compactness of the
+binary tree, or by following the least extendible successor
+at each step if no length suffices. Thus at this stage every
+term of $z_t(u)$ from some point on can be read.
+Take disjoint auxiliary arrays $r^t$ as in Lemma~\ref{lem:sign}
+and simulate on
+\[
+                y(t)=a(t)+v(t)C(z_t(u),r^t).
+\]
+For fixed $a,r$ each requested answer can be computed exactly,
+since the missing initial segment can be filled arbitrarily.
+A branch flip adds to $z_t$ the stream of indicators of
+$[q\restriction m]\cap D_t\ne\varnothing$. This is identically
+one on an uninspected position and eventually zero elsewhere.
+For each fixed $u$ the conclusion of Lemma~\ref{lem:sign}
+holds simultaneously at all $t$ almost surely in $r$, by
+autonomous completeness. This assertion does not involve
+the choice of the branch. Thus the flip realizes $L_v(y)$
+almost surely. Apply Fubini as in Theorem~\ref{th:branch}.
+\end{proof}
+
+For example, suppose there are fixed subsets $B_{n,k}$ of
+$I$ for $n,k<\omega$, and at round $n$ the rule requests
+the union of those $B_{n,k}$ specified by a stream of
+selection bits at that round. Interleave the streams as
+$q$. For $D_t$ take the closed condition that every bit
+$(n,k)$ with $t\in B_{n,k}$ is zero. A single specified
+bit witnesses exclusion. Thus the proposition applies, in
+particular, to arbitrary open batches on $T$, using all
+basic cylinders contained in the batch. When the choices at
+each round come from a fixed enumerated list of batches,
+one can even use the restricted branch assertion for rules
+specifying one bit at a time in the usual order. Encode each
+choice $k$ by $k$ ones and a zero, obtaining the replies
+after the last bit of the word. In this case $D_t$ simply
+forbids every finite prefix encoding a request for $t$.
+
+
+\section{Borel tests of a parameter}
+
+Here is an application of the same construction which does
+not assume either assertion of Theorem~\ref{th:branch}.
+Continue to assume autonomous completeness and the existence
+of the event $P$ of Lemma~\ref{lem:sign}.
+
+\begin{theorem}\label{th:borel}
+Suppose that at round $n$ the rule selects a real $e_n$ as
+an arbitrary function of its earlier record. For each pair
+$(n,t)$ let a Borel code for $M_{n,t}\subseteq T$ be given,
+with
+\[
+                     t\in A_n\quad\Longleftrightarrow\quad
+                            e_n\in M_{n,t}.
+\]
+If each position has at most $k$ possible dates, for a fixed
+$k<\omega$, replacement holds on all sets. There is no
+regularity requirement on the choice of $e_n$.
+\end{theorem}
+
+The codes in this theorem are supplied as a family. One
+example is a choice of an arbitrary open set in a fixed
+part of the board at each round. The code can mark all
+basic cylinders contained in the open set. Each position
+then tests an open condition on that code. Complements and
+countable Boolean operations with given codes are also
+permitted.
+
+\begin{lemma}\label{lem:characters}
+Let codes for $M_t\subseteq T$, $t\in I$, be given.
+There is a map $D:2^S\times X_J\to X_I$ for an auxiliary
+set of positions $J$ embeddable in $T$ such that for every
+fixed $u\in 2^S$, almost every $r\in X_J$ satisfies
+\[
+             D(u+b(e),r)(t)=D(u,r)(t)+\one_{M_t}(e)
+                            \qquad(t\in I,\ e\in T).
+\]
+\end{lemma}
+\begin{proof}
+We use the branch character construction from
+\emph{Branch characters and tail events}, keeping its
+auxiliary random bits as variables. Write each coded
+indicator as a well-founded tree of pointwise limits,
+with clopen indicators at its leaves. For clarity, this
+translation of codes is uniform. Complement by complementing
+the leaves. To take the maximum of two trees, if the first
+has a limit at its root, take the limit of the maxima of
+its children with the second tree. Otherwise descend the
+second tree in the same way, with clopen maximum at two
+leaves. This recursion is well-founded since the pair of
+ranks decreases lexicographically. Take countable unions by
+the limit of finite maxima. All the trees have nodes coded
+by finite integer strings.
+
+At a leaf for a clopen $M$ take the parity of $u(s)$ over
+the length-$m$ strings with $[s]\subseteq M$, where $m$
+decides $M$. This has precisely the required increment for
+every $e$. At a limit node let $z$ be the stream of values
+computed by the children, and output $C(z,r')$ using
+Lemma~\ref{lem:sign} and a fresh array at this node.
+For fixed $u$ at each node this array works almost surely
+for the stream of values at $u$, by Fubini with the
+descendants. For each $t$ only countably many nodes are
+used, and the arrays for distinct $t$ are disjoint.
+Autonomous completeness makes all these assertions hold
+simultaneously. At such a sample, induction gives the
+increment formula for \emph{every} $e$. Indeed at a limit
+the sequence of increments is eventually the limiting bit.
+The stream at $u+b(e)$ therefore differs only finitely from
+the original stream or its complement. This argument never
+takes an intersection of conull sets indexed by $e$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:borel}]
+It suffices to prove the analogue of Lemma~\ref{lem:large}
+with a shift on row $n$ whose bits are the indicated Borel
+tests of a parameter read from earlier rows. Let $D_n$ be
+the map of Lemma~\ref{lem:characters} for the tests on
+row $n$. Take three independent arrays $a,u,r$ and put
+\[
+                      x_n=a_n+D_n(u_n,r_n).
+\]
+For fixed $u,r$ this has the original law as a translate
+of $a$. For fixed $a,r$ perform
+\[
+                    u_n\longmapsto u_n+b(e_n(x_{<n})).
+\]
+This is a triangular change on countably many bits, allowed
+by Lemma~\ref{lem:table}. By Lemma~\ref{lem:characters}
+it realizes the specified shift almost surely in the joint
+experiment. For swaps fix the difference of the boards and
+replace the tests by the empty set on bits where the
+difference vanishes. The proof of Theorem~\ref{th:bounded}
+now applies verbatim, since deleting the first allowed
+dates also just sets specified tests to the empty set.
+\end{proof}
+
+
+
+\subsection*{Removing the bound on dates by a reduction}
+
+We can reduce this whole class of rules to the countable
+question. The timing of the reduction requires some care.
+An increment formula alone does not ensure that the answer
+to a request is available when it is needed.
+
+\begin{theorem}\label{th:causalborel}
+Continue to assume autonomous completeness and the hypothesis
+on $P$. If replacement holds for countable boards, it holds for
+all the rules of Theorem~\ref{th:borel} \emph{without} the bound
+on dates. In fact the test at $(n,t)$ may be a given Borel
+test of the entire parameter prefix $(e_0,\ldots,e_n)$.
+\end{theorem}
+\begin{proof}
+Identify the parameter stream $(e_n)_{n<\omega}$ with a single
+$q\in T$ by pairing the integer indices. Write $G_{n,t}(q)$
+for the indicator of \emph{not} requesting $t$ at round $n$.
+It only uses the columns of $q$ through $n$. The desired
+increment at $t$ is
+\[
+                  G_t(q)=\lim_{m\to\infty}
+                              \prod_{n<m}G_{n,t}(q).
+\]
+This formula applies on all actual runs. We construct a
+particular limit tree for it in Lemma~\ref{lem:characters}.
+
+Write each $G_{n,t}$ as a well-founded tree of limits of
+clopen tests on the columns through $n$. For a finite
+product of such trees descend the first factor that is
+not a leaf, giving the node one child for each term in the
+limit at that factor, leaving the other factors alone.
+At a tuple of leaves take their product. This recursion is
+well-founded by the finite tuple of ordinal ranks. Each
+leaf is evaluated by the parity at a length deciding
+\emph{all} its factors. At the top take the limit in $m$.
+Use the auxiliary arrays and the operations of
+Lemma~\ref{lem:characters} on this tree. Denote the resulting
+output bit by $D_t(u,r)$, for $u\in 2^S$. Thus for every
+fixed $u$, almost every $r$ works for all $t,q$ at once in
+\begin{equation}\label{eq:causalborel}
+              D_t(u+b(q),r)=D_t(u,r)+G_t(q).
+\end{equation}
+
+Suppose the columns through $n$ are specified and
+$G_{n,t}=0$ there. We claim that for \emph{every} $r$ the
+value of $D_t$ is determined by the bits $u(s)$ at strings
+incompatible with those specifications. To prove this,
+compare two boards agreeing at all such strings. In a
+finite product with $m>n$, track the $n$th factor. At any
+tuple in the recursion at which this factor has value zero
+at the specified columns, the two computed bits coincide.
+Indeed, at a tuple of leaves every string contributing to
+the parity has to make this factor one, so is incompatible.
+If another factor is being expanded, the assertion holds
+at every child by induction. If it is the tracked factor
+that is expanded, it has value zero at all but finitely
+many children. The two streams of child values therefore
+agree up to a finite change. The function of
+Lemma~\ref{lem:sign} is invariant under finite changes for
+every auxiliary array. This proves the induction. Finally
+the finite-product outputs agree for all $m>n$, which
+gives agreement at the top limit. This proves the claim
+without knowing any future parameter.
+
+Use independent $a,u,r$, fix $v\in X_I$, and put
+\[
+                        y(t)=a(t)+v(t)D_t(u,r).
+\]
+For fixed $u,r$ this is a translation of $a$. For fixed
+$a,r$ simulate the given rule on $y$, specifying column
+$n$ of $q$ at round $n$ and reading all newly incompatible
+nodes of $u$. By the claim, all requested answers can now
+be computed by filling the unseen nodes arbitrarily, for
+instance with zeros. This is precisely the countable rule
+in Theorem~\ref{th:branch}. The branch flip there preserves
+the law at fixed $a,r$. By \eqref{eq:causalborel}, which
+holds simultaneously for all choices of $q$, this flip
+implements $L_v$ on $y$ almost surely. Fubini and
+Lemma~\ref{lem:flip} finish the proof.
+\end{proof}
+
+This includes arbitrary sequences of open or closed batches
+on $T$, as well as batches supplied by an enumeration of
+their members. In the latter example a parameter codes a
+sequence of reals with possible blanks, and membership of a
+fixed $t$ means equality to one of the nonblank entries.
+The parameters themselves can depend on previous replies by
+completely arbitrary functions. Theorem~\ref{th:causalborel}
+does not assert that a uniform enumeration or a uniform Borel
+code can always be chosen in $\mathsf{ZF}$.
+
+\begin{proposition}\label{prop:obstruction}
+The tail assumption cannot simply be dropped from the
+branch-character construction. Suppose that $B\subseteq T$
+and $e_i\to e_*$ witness a discontinuity, with
+$\one_B(e_i)\ne\one_B(e_*)$ for all $i$. Suppose a bit $D(u)$
+satisfies
+\[
+                    D(u+b(e))=D(u)+\one_B(e)
+                \quad\text{for almost every }u
+\]
+for $e_*$ and each $e_i$, even with separate null exceptions.
+Then there is a nontrivial tail event on the stream marginal.
+The same is true if there are auxiliary variables as in
+Lemma~\ref{lem:characters}.
+\end{proposition}
+\begin{proof}
+In the auxiliary version fix good auxiliary variables by
+Fubini and countable additivity. For $z\in 2^\omega$ put
+\[
+                  A z=\sum_{i<\omega}
+                             z(i)(b(e_i)+b(e_{i+1})).
+\]
+The sum is coordinatewise finite by convergence, and
+$A\one=b(e_0)+b(e_*)$. For independent $u,z$, the bit
+$D(u+Az)$ is unchanged almost surely by any specified finite
+change of $z$, and reversed almost surely by complementing
+$z$. Indeed at each fixed $z$ the argument of $D$ has its
+original law, and we can use the increment formula twice.
+Fix $u$ for which these assertions hold almost surely in
+$z$, simultaneously for the countably many changes. The
+set on which this bit is one has probability $1/2$.
+Its saturation under finite changes is exactly invariant
+and has the same measure.
+\end{proof}
+
+Even a singleton $B$ has such a witness. The proposition
+concerns the particular increment identity, and does not
+give a necessary condition for replacement.
+\section{Countable observations of large rows}
+
+Here the rows of a large array are fixed in advance. Observations
+may use \emph{all} the bits of earlier rows, even those not
+reported. A countable well-founded order of observations is
+allowed. Thus one may, for example, make countably many
+separate observations in each of countably many rounds.
+No tail hypothesis or autonomous completeness is needed.
+
+\begin{lemma}\label{lem:word}
+Let $\lhd$ be a well-founded strict partial order on a countable
+set $D$ with a given enumeration. Give each $i\in D$ a finite
+binary word of length $k_i$. Permuting the possible words at
+$i$ by a permutation depending on the input words at all
+$j\lhd i$ preserves the joint marginal on the whole array.
+\end{lemma}
+\begin{proof}
+Write $P_i=\{j:j\lhd i\}$. Give each triple $(i,u,a)$ a
+fresh stream of priorities, where $u$ is an assignment of
+words on $P_i$ and $a$ is a possible word at $i$. The triples
+can be coded by reals. By well-founded recursion, for the
+predecessor assignment $u$ already chosen, choose at $i$
+the word of least priority in lexicographic order, breaking
+ties by the word order.
+
+There is almost surely no tie at any \emph{visited} entry.
+Indeed the predecessor assignment at $i$ uses only tables
+at predecessors, so at each fixed choice of those tables
+the finitely many priorities compared at $i$ are independent
+and atomless. Apply Fubini and take a countable union over
+$i$. This does not exclude ties at all possible assignments.
+
+Any indicated transformation $g$ is bijective by recursion.
+It relabels the triples by
+\[
+                 (i,u,a)\longmapsto
+                 (i,g^{P_i}u,g_{i,u}(a)),
+\]
+where $g^{P_i}$ is the induced bijection of predecessor
+assignments and $g_{i,u}$ the permutation at that entry.
+Moving the priorities by this fixed permutation carries the
+chosen words to their image by $g$ on the no-tie event, by
+induction. Hence their law is invariant under every $g$.
+In particular it is translation invariant. Adding an
+independent array with the original marginal and integrating
+in the two orders identifies the two laws.
+\end{proof}
+
+\begin{theorem}\label{th:observe}
+Let $D,\lhd,P_i$ be as in Lemma~\ref{lem:word}, and let
+$x_i$ be the rows of the array on $\bigsqcup_{i\in D} I_i$
+with its full marginal law. Consider reports
+\[
+                    Y_i=f_i(x\restriction P_i,x_i)\in\omega .
+\]
+Suppose there are transition probabilities $p_i(s,k)$, for
+$s\in\omega^{P_i}$ and $k\in\omega$, such that for each $i$
+and almost every fixed earlier array
+\begin{equation}\label{eq:transition}
+        \PP_{x_i}\{Y_i=k\}=p_i(Y\restriction P_i,k)
+                                      \qquad(k\in\omega).
+\end{equation}
+Then the law of the reports on \emph{every} subset of
+$\omega^D$ is the law obtained by sampling recursively
+from $p_i$ by the usual interval construction with one fresh
+binary stream per step. In particular, two systems with
+the same transition probabilities give identical report laws.
+\end{theorem}
+
+\begin{proof}
+Use the full marginal on the array of reference streams.
+Convert stream $i$ to a uniform number $v_i\in[0,1)$,
+with the convention zero for the stream of all ones.
+Write $Q_i(s,v)$ for the label of the interval containing
+$v$, with successive half-open intervals of lengths $p_i(s,k)$
+in order of $k$. The reference reports are
+$Z_i=Q_i(Z\restriction P_i,v_i)$.
+
+Fix $\eps>0$. Choose positive $\delta_i$ summing to at most
+$\eps$ using the given enumeration. For each $i$ take an
+integer $K_i\ge1$ and a power of two $N_i$ so large that
+\[
+       \PP\{Y_i\ge K_i\}<\delta_i,\qquad
+       K_i/N_i+K_i/\sqrt{N_i}<\delta_i .
+\]
+Least choices suffice. Independently of the reference streams
+take an array of $N_i$ candidate copies of row $i$ for all $i$.
+
+Choose a candidate at each $i$ by recursion. For the already
+chosen predecessor rows let $s$ be their vector of reports.
+Each current candidate gives a label by $f_i$. Match the
+$N_i$ grid labels
+\[
+                  Q_i(s,l/N_i),\qquad 0\le l<N_i,
+\]
+to the candidate labels by a permutation maximizing the number
+of agreements, using the first such permutation. Use the
+candidate matched to $l_i=\lfloor N_i v_i\rfloor$.
+
+For \emph{every} fixed candidate array the resulting indices
+have the original joint law of $(l_i)_i$. Indeed the permutation
+at $i$ depends on the predecessor indices alone, and hence on
+the predecessor input words alone. Apply Lemma~\ref{lem:word}
+to the corresponding initial bits of the reference streams,
+ignoring a countable union of endpoint exceptions. The chosen
+indices are therefore independent of the entire candidate
+array. For fixed indices the selected rows are a coordinate
+projection with the original law. Consequently the selected
+array has exactly that law, and its reports, denoted by $Y'_i$,
+have the original report law.
+
+We bound the chance that $Y'_i\ne Q_i(s,v_i)$, still using
+$s=Y'\restriction P_i$. Fix the earlier candidates and
+earlier reference streams. The chosen predecessors have
+their original marginal, so outside a null set the
+current candidate labels are independent trials of law
+$p=p_i(s,\cdot)$ by \eqref{eq:transition}. Write $\widehat p$
+for their empirical law and $q$ for the grid law. With
+$K=K_i$ and $N=N_i$, rounding $v_i$ down to the grid
+changes the interval label with probability at most
+\[
+                         K/N+p([K,\infty)).
+\]
+This bounds $\|p-q\|_{\rm TV}$ as well. The expected total
+variation distance between $\widehat p$ and $p$ is at most
+$K/(2\sqrt N)+p([K,\infty))$, by summing the expected
+absolute frequency errors on the first $K$ labels and
+bounding the remaining mass. Each individual variance is
+at most $1/(4N)$. The optimal permutation has mismatch
+fraction $\|\widehat p-q\|_{\rm TV}$. Thus, including rounding,
+the conditional probability of the indicated discrepancy is at
+most
+\[
+                   2K/N+K/(2\sqrt N)+3p([K,\infty)).
+\]
+Its expectation is at most $5\delta_i$, since the expected
+tail mass is $\PP\{Y_i\ge K_i\}$.
+
+Except on a set of probability at most $5\eps$ we have
+$Y'_i=Q_i(Y'\restriction P_i,v_i)$ for every $i$. Recursion
+then gives $Y'=Z$ as whole vectors. Let $\eps$ decrease to
+zero. The estimate was averaged over the \emph{actual}
+predecessors and needed no union bound over possible histories.
+\end{proof}
+
+\begin{corollary}\label{cor:calendarobs}
+On disjoint rows $I_n$ let the only possible date of a
+position in $I_n$ be $n$. Allow completely arbitrary choices
+of the requested part of each row. Replacement preserves the
+probability of every test of reports satisfying
+\eqref{eq:transition}. For example, at each row one may select
+a bit by an address computed from all earlier rows, and test
+the resulting stream by an arbitrary event.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:observe} a second time with the input
+rows now consisting of pairs of an original and a fresh row.
+For fixed earlier pairs the output row is formed with a
+fixed mask and has its original marginal. Every finite
+prefix of output rows has the correct joint law by finite
+iteration. Therefore \eqref{eq:transition} holds with the
+same probabilities for the reports read on the output.
+\end{proof}
+
+The theorem uses that a countable distribution can be
+approximated in total variation by empirical frequencies.
+For an atomless report law every finite empirical measure
+has total variation distance one from it. Consequently this
+argument does not by itself treat the report of an entire
+infinite row.
+
+
+\section{Changing the replies}
+
+Let $B=(b_n)_{n<\omega}$ be the board on $\omega\times I$ with
+its full marginal law $\nu$. Run $\rt$ by taking the replies at
+$n$ from $b_n$. Write $\tau(t)=n$ if $t$ is requested at $n$
+and $\tau(t)=\infty$ otherwise. Denote the resulting record by $s$.
+The used slots are $(n,t)$ with $\tau(t)=n$. The set chosen in
+row $n$ is computed from earlier rows alone.
+
+\begin{proposition}\label{prop:slots}
+Suppose that this rule on the slots satisfies replacement on
+all its unused slots. Let $c,z$ be independent boards on $I$
+independent of $B$, and put
+\[
+                d_{n,t}=b_n(t)+c(t).
+\]
+For fixed $d$, let $\rt[d]$ be the inspection rule on a board $x$
+that passes the reply $x(t)+d_{n,t}$ to $\rt$ when $t$ is opened
+in round $n$. Write $U_d(x)$ for its uninspected set. Then
+\begin{equation}\label{eq:random}
+           \Law\big(d,c[U_d(c)\gets z]\big)
+              =\Law(d,c)=\nu\otimes\mu_I .
+\end{equation}
+In particular the conclusion holds for any rule with countable
+controls, including every rule on countably many boxes.
+It holds for countable menus as in Corollary~\ref{cor:menu}
+and under the local dependence assumption of
+Corollary~\ref{cor:local}, without a bound on the number of
+possible dates. Under the extra hypotheses of
+Theorem~\ref{th:borel} it holds as well for the Borel tests
+there, again with no bound on the number of dates.
+\end{proposition}
+
+\begin{proof}
+The slot rule has one possible date per slot. If $\rt$ has
+countable controls, so does the slot rule, by extending the
+output of $H_n$ by zero off row $n$. Theorem~\ref{th:bounded}
+therefore applies at $k=1$. For countable menus use
+Corollary~\ref{cor:menu} on the slots. For the local version use
+$\omega\times P(t)$ as the neighborhood of $(n,t)$ and apply
+Corollary~\ref{cor:local}. For the Borel tests apply
+Theorem~\ref{th:borel} to the slots with $k=1$.
+
+For the general implication, at fixed $c$ the array $d$ is a
+translate of $B$. Thus $d,c$ are independent with the indicated
+laws. The record of $\rt[d]$ on $c$ is exactly the one obtained
+from $B$, in the convention of recording the replies passed to
+$\rt$. Put $U=\{t:\tau(t)=\infty\}=U_d(c)$.
+
+First exchange $c,z$ on $U$. For fixed $B$ this preserves their
+pair law. Next, in \emph{every} row of $B$, add $c+z$ on $U$,
+which is the same vector before and after the exchange. This
+affects only unused slots. With the two auxiliary boards held
+fixed, the translation is specified by $s$ and is permitted by
+Lemma~\ref{lem:flip}. The three-board law is unchanged. The
+array $d$ has not changed at a single entry, and the new
+second board is exactly $c[U_d(c)\gets z]$.
+\end{proof}
+
+For every \emph{given} family $E_d\subseteq X_I$, it follows that
+\[
+       \PP_{c,z}\{c[U_d(c)\gets z]\in E_d\}=\mu_I(E_d)
+                        \quad\text{for $\nu$-almost every } d .
+\]
+Indeed, test \eqref{eq:random} also on an arbitrary set of
+parameters $d$ and apply both orders of integration. This leaves
+the exceptional set free to depend on the family. In particular
+it does not evaluate the two sides at $d=0$.
+
+\begin{proposition}\label{prop:factor}
+Under the slot hypothesis of Proposition~\ref{prop:slots}, form
+the board
+\[
+               y(t)=
+       \begin{cases}
+         b_{\tau(t)}(t) & \tau(t)<\omega,\\
+         c(t) & \tau(t)=\infty.
+       \end{cases}
+\]
+Write $\rho=\Law(y)$. Then $d$ is independent of $y$, in the
+sense of both orders of integration for all tests. For a fixed
+array $h$ define
+\[
+           F_h(w)(t)= w(t)+ h_{\tau_w(t),t},
+             \qquad h_{\infty,t}=0 ,
+\]
+where $\tau_w$ is the time of inspection on the ordinary board
+$w$. Each $F_h$ is bijective. In particular
+\begin{equation}\label{eq:generic}
+           \int 1_E(F_d(w))\,d\rho(w)=\mu_I(E)
+             \quad\text{for $\nu$-almost every }d
+\end{equation}
+for each fixed $E\subseteq X_I$.
+\end{proposition}
+\begin{proof}
+The record on $y$ is $s$, by induction. Set $k(t)=h_{\tau(t),t}$.
+Add $k$ to $c$ and add $h_{n,t}+k(t)$ to $b_n(t)$.
+The first change is an ordinary translation for fixed $B$.
+The second is zero on every used slot and specified by the
+record. It preserves the array law and the record. Thus the
+joint law is unchanged. This implements $(d,y)\mapsto(d+h,y)$.
+Average in a fresh $h$ to obtain the claimed product law.
+
+Given $F_h(w)$, recover the record on $w$ by running the rule
+and undoing the indicated shift as each reply is obtained.
+Use the unchanged entries elsewhere. This gives the inverse on
+every input. Now $F_d(y)=c$, and $(d,c)$ has the product law.
+Integrate against any restriction on $d$ to obtain
+\eqref{eq:generic}.
+\end{proof}
+
+The identity $\rho=\mu_I$ would suffice for the original
+replacement question. Indeed the uninspected bits of $y$
+come from $c$, which is independent of the entire simulation
+on $B$. Substituting another independent board there leaves
+$\rho$ unchanged. Since $F_0$ is the identity, the missing
+assertion in this approach is \eqref{eq:generic} at zero.
+An array constant in time at each position gives an equivalent
+version of the original problem by translating the input.
+For nonempty $I$ the set of all such arrays is $\nu$-null,
+as one sees on a single position through the successive rounds.
+
+\section{Randomizing the choice of batches}
+
+In the preceding parameter argument the answers are changed
+at the time of a request. There is a different identity in
+which the answers are left alone and the choices are changed.
+The next result permits arbitrary sizes and overlaps of the
+possible batches.
+
+Let $Q_n=2^{J_n}$ for specified countable sets $J_n$ with
+given enumerations, and let $Q=\prod_{n<\omega}Q_n$ carry
+its full marginal law. A sequence $p\in Q$ prescribes the
+successive batches. We suppose we are given bijections
+\[
+   \pi_p:D_\infty\sqcup\bigsqcup_{n<\omega}D_n\longrightarrow I
+\]
+such that $\pi_p\restriction D_n$ depends only on $p_{\le n}$.
+A deterministic controller chooses a command $r_n\in Q_n$
+from the earlier commands and replies, in the order of
+the sets $D_j$. For $a\in Q$ run the controller with
+$p_n=r_n+a_n$, requesting $\pi_p[D_n]$ and giving the
+controller the replies in the order of $\pi_p\restriction D_n$.
+The uninspected set is $\pi_p[D_\infty]$. Write $R^a$
+for terminal replacement in this experiment.
+
+\begin{proposition}\label{prop:command}
+For independent uniform $a,x,z$ one has
+\[
+                       \Law(a,R^a(x,z))=\Law(a,x).
+\]
+\end{proposition}
+\begin{proof}
+Let $y$ have the marginal law on the domain of $\pi_p$,
+independent of $a$. Compute $p$ from $a$ and the successive
+rows $y_n$ supplied as replies. For fixed $y$ the passage
+from $a$ to $p$ is triangular on countably many bits, so
+$p,y$ have their product law by Lemma~\ref{lem:table}.
+Put $x(\pi_p(t))=y(t)$. For fixed $p$ this is reindexing.
+Thus $p,x$ have their product law. Now hold $x$ fixed.
+One can read off $a_n=p_n+r_n$ from $p_{\le n}$,
+with $r_n$ determined by $p_{<n}$ and $x$. This second
+triangular change shows that $(a,x)$ has the required law.
+For fixed $a$ the construction from $y$ simulates precisely
+the controller on $x$. The row $y_\infty$ is unused in
+computing $p$. Replacing it by an independent row preserves
+the initial law and implements the stated replacement,
+since a fresh $z$ has the required marginal on the positions
+specified by $p$.
+\end{proof}
+
+Here is one way the identity at random commands gives an
+identity at zero. If for each $a$ a specified permutation
+$\theta_a$ of $I$ carries the uninspected set at $x$ for the
+zero parameter to that at $\theta_a x$ for parameter $a$,
+test Proposition~\ref{prop:command} after applying
+$\theta_a^{-1}$. Both original boards have their original
+joint law at every fixed $a$ after this reindexing. Thus the
+comparison is exactly \eqref{eq:replace} for $a=0$.
+
+For a concrete example, on the binary tree specify the branch
+in order, one bit per step. Each $D_n$ is a copy of the tree
+sent to the subtree discarded at step $n$ by identifying
+suffixes, and $D_\infty$ lists the branch. Suppose that the
+choice of the next bit is a function only of the earlier
+discarded subtrees in suffix coordinates. Suppose also that
+the function is unchanged when a common stream $a$ acts on
+subtree $j$ by adding the tail $(a_{j+1},a_{j+2},\ldots)$
+to the suffixes, truncated at their lengths. Then the
+permutation of the tree adding the truncated $a$ to each
+word carries the original play to the perturbed play.
+Indeed each earlier reply is changed by exactly the
+indicated tail action, so the proposed choice is unchanged
+and the actual choice changes by $a_n$. The preceding argument
+proves full replacement. No approximation of these functions
+by finite observations is required. For general controllers
+the actions on the discarded subtrees can affect the next
+choice, and the parameter identity alone does not eliminate
+that difficulty.
+
+
+\section{Changing the order of children}
+
+Consider the single-branch problem of Theorem~\ref{th:branch}
+when the bits are specified in order, one at a time.
+List the discarded subtrees in order of discard, using
+suffixes as addresses within each tree. Thus the next choice is
+\[
+                 q_n=f_n(y_0,\ldots,y_{n-1}),\qquad y_j\in 2^S .
+\]
+Earlier choices can be recovered from these data.
+For a path $p$ let
+\[
+             s_j(p)=(p\restriction j)^\frown(1-p_j).
+\]
+Write $P_p(y,a)$ for the board with data $y_j$ below $s_j(p)$,
+including that node, and $a_j$ at $p\restriction j$.
+
+A labelling $w\in 2^S$ specifies a tree automorphism by
+\[
+        g_w(\varnothing)=\varnothing,\qquad
+        g_w(s^\frown i)=g_w(s)^\frown(i+w(g_w(s))).
+\]
+The labels are in the \emph{range} tree. An automorphism
+acts on a board by moving the data along with the addresses.
+
+\begin{theorem}\label{th:rotate}
+Suppose that for every $n$ and almost every fixed list
+$(u_0,\ldots,u_{n-1})$ of independent tree boards the bit
+\begin{equation}\label{eq:rotate}
+        f_n(g_{w_0}^{-1}u_0,\ldots,g_{w_{n-1}}^{-1}u_{n-1})
+\end{equation}
+is approximable in the independent labels $w_j$, in the sense
+of Lemma~\ref{lem:canonical}. Then
+\[
+                        P_{q(y)}(y,a)\ \sim\ \mu_S
+\]
+for fresh independent array data $y,a$. Consequently full
+replacement holds. No autonomous completeness is required.
+\end{theorem}
+
+For instance, one may take Borel tests of both the actual
+data and any given sequence of arbitrary properties invariant
+under separate tree automorphisms of the earlier boards.
+Indeed for fixed $u$ the invariant bits are constants and the
+individual data bits are continuous in $w$.
+
+\begin{lemma}\label{lem:pointer}
+Take a fresh stream $p$ and independent tree boards $w_j$
+together with their full array law. Form a labelling $\ell$ by
+copying $w_j$ below $s_j(p)$ and putting
+\[
+       \ell(p\restriction n)=p_n+H_n(p\restriction n,w_{<n}).
+\]
+If $H_n(s,\cdot)$ is approximable for each $n$ and $s\in 2^n$,
+then $\ell$ has law $\mu_S$.
+\end{lemma}
+\begin{proof}
+First let all the functions be finite tables. The displayed
+construction is a homeomorphism. In the reverse direction
+one finds $p_n$ from the bit at the current node, the earlier
+choices and the earlier discarded subtrees, then reads $w_n$
+from the newly discarded subtree. Every one of these steps
+for a specified bit uses finitely many bits.
+
+To check the probabilities of a tree of depth $m$, replace
+$H_n$ by zero for $n\ge m$. This leaves the output through
+depth $m-1$ unchanged. Choose $N\ge m$ large enough that
+every remaining table uses only entries $w_j(t)$ with
+$j+1+|t|<N$. The truncated construction is now a bijection
+from the bits
+\[
+       (p_i)_{i<N},\qquad (w_j(t))_{j+1+|t|<N}
+\]
+to the labels on nodes of depths less than $N$. Indeed
+the reverse procedure stays inside these lists. The finite
+uniform probabilities are therefore preserved.
+The single-block proof of Lemma~\ref{lem:homeo} now gives
+preservation on all subsets. There are only countably many
+tables in that proof, so the tie exclusions use only countable
+additivity.
+
+For general $H$ replace the countably many functions by
+finite tables with total error at most $\eps$. On a set of
+probability at least $1-\eps$ all table values are correct on
+the same input $w$, and hence the \emph{entire} resulting
+labelling agrees with the original one. Let $\eps$ tend to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rotate}]
+Use independent $y,a,p,w$ and set
+\[
+                   x=P_{q(y)}(y,a),\qquad
+                   \ell=P_p(w,p+q(y)),\qquad u=g_\ell x.
+\]
+For fixed $y,a$ the labelling $\ell$ is uniform by
+Lemma~\ref{lem:pointer} with constant functions. Thus $\ell$
+is independent of $x$. The automorphism sends $q(y)$ to $p$
+and acts by $g_{w_j}$ from each discarded subtree to its
+corresponding subtree. It follows that
+\[
+                    u=P_p\big((g_{w_j}y_j)_j,a\big).
+\]
+For fixed $p,w$ this is simply a reindexing of $y,a$.
+In particular $u$ is uniform and independent of $p,w$.
+
+Now fix $u$ and recover $y_j$ by applying $g_{w_j}^{-1}$
+to the subtree of $u$ at $s_j(p)$. For any fixed finite
+prefix of $p$ the relevant subtrees of a random $u$ have
+the original joint law. By the hypothesis and countably many
+null exclusions, for almost every $u$ all the functions
+$q_n(y)$ in these variables satisfy Lemma~\ref{lem:pointer}.
+Thus for almost every fixed $u$ the labelling $\ell$ again
+has law $\mu_S$. The pair $u,\ell$ has the product law, so
+$x=g_\ell^{-1}u$ is uniform by fixed reindexing. In its
+assembly the data on the hidden branch are just $a$, independent
+of all the choices. This proves replacement.
+\end{proof}
+
+\subsection*{A nonapproximable example}
+
+The following distinction already follows from the Fubini
+axioms. On a tree board $u$ form a real $d(u)$ by coding the
+numbers of ones at the successive depths. It is invariant
+under all tree automorphisms and has atomless law. In fact the
+counts at separate levels are independent and the largest
+mass of each count is at most $1/2$.
+
+Draw a random colouring $c:T\to 2$ with law $\mu$. For any
+fixed finite cylinder $B$ of tree boards put
+\[
+             Z_B(c)=\mu_S\{u\in B:c(d(u))=1\}.
+\]
+Its mean is $\mu_S(B)/2$ and its second moment is
+$\mu_S(B)^2/4$. Indeed two independent boards have different
+codes almost surely, and the colours at two different codes
+are independent fair bits. Fubini justifies both calculations
+for these arbitrary tests. Hence we can fix one $c$ for which
+$Z_B(c)=\mu_S(B)/2$ simultaneously on every such cylinder.
+The bit $c(d(u))$ is fair and independent of every finite
+observation, so no finite table has error below $1/2$.
+It can nevertheless be used in Theorem~\ref{th:rotate}.
+For example one may use this bit of the latest discarded
+subtree, added to the label at its left child, to choose
+the next direction.
+
+The rotation hypothesis does not hold automatically.
+For almost every tree board $u$ the map $w\mapsto g_w^{-1}u$
+is injective. For each node the two child subtrees have
+distinct count codes almost surely, and hence no automorphism
+preserving $u$ can interchange them. Applying this successively
+from the root gives a trivial stabilizer. For such a fixed $u$
+the same second-moment argument, now colouring codes of the
+whole board $g_w^{-1}u$, gives a bit independent of every
+finite observation of $w$ for almost every colouring.
+Reverse the two integrations to obtain a single colouring
+with this property for almost every $u$. This shows a
+limitation of the criterion only.
+
+
+\section{What a failure would distinguish}
+
+The next necessary condition uses autonomous completeness.
+It compares whole records with their finite truncations.
+
+\begin{proposition}\label{prop:detect}
+Suppose \eqref{eq:replace} fails for an $\omega$-round rule
+on $T$ and autonomous completeness holds. There is then another
+$\omega$-round rule on $T$ and a set $W\subseteq X$ such that for
+an array of boards $(x_i)_{i\in T}$ on disjoint copies of $T$,
+almost surely
+\[
+ \begin{aligned}
+       x_i&\in W &&(i\in T),\\
+       R_n(x_i,x_j)&\in W &&(i,j\in T,\ n<\omega),\\
+       R_\omega(x_i,x_j)&\in W\quad\Longleftrightarrow\quad i=j
+                                 &&(i,j\in T).
+ \end{aligned}
+\]
+Here $R_n$ replaces all bits still uninspected after $n$ rounds
+and $R_\omega$ does so after all finite rounds.
+\end{proposition}
+\begin{proof}
+Write $R$ for the original terminal replacement and take
+$E$ witnessing failure. Put
+\[
+  a=\mu(E),\qquad q(x)=\PP_z\{R(x,z)\in E\},
+                \qquad b=\int q\,d\mu\ne a .
+\]
+Run countably many disjoint copies of the original rule in
+parallel, identifying $\omega\times T$ with $T$. Let $W$ require
+the averages of $\one_E$ on the copies to converge to $a$ and
+the averages of $q$ to converge to $b$. The strong law gives
+$\mu(W)=1$. For each fixed board, the values of $q$ are
+unchanged by replacement. On independent completion the
+indicators on the copies have those respective means. Their
+centered averages tend to zero almost surely. Thus
+$\PP_z\{R_\omega(x,z)\in W\}=0$ for every $x$. For both strong
+laws only boundedness and finite independence are needed.
+For instance Chebyshev's inequality on the square subsequence
+gives summable bounds, and the gaps are negligible.
+
+At each finite stage $R_n$ preserves the law. To see the induction,
+let $K_n f(x)=\int f(R_n(x,z))\,d\mu(z)$. For fixed $x$ the
+next batch is fixed after the recorded answers. Splitting the
+fresh board between this batch and the remaining positions
+gives $K_n K_{n+1} f=K_n f$. Starting at $0$, integration proves
+the assertion.
+
+Finally any fixed conull two-board relation holds simultaneously
+on all ordered pairs of distinct rows. Indeed, separate two
+indices by disjoint basic cylinders $P,Q$ in $T$. For almost
+every fixed single first board, autonomous completeness over
+the rows in $Q$ gives the relation with all those rows.
+Reverse the order of integration. For almost every fixed array
+on $Q$ the set of good first boards is conull. Apply autonomous
+completeness over $P$ and then integrate. Countably many such
+pairs $P,Q$ suffice. Use this argument for the terminal and
+finite tests, and apply autonomous completeness to $W$ on
+the individual rows. On the diagonal every replacement returns
+the original board.
+\end{proof}
+
+
+\begin{corollary}\label{cor:residual}
+Suppose a counterexample exists on a countable board, or
+more generally a board with countable controls. There is then
+a counterexample on the countable product of those boards
+for which, almost surely in the independent boards $a_i$,
+\emph{every} rule $\mathcal S_k$ of
+Theorem~\ref{th:recompute} still fails replacement.
+In fact each has a conull event of probability zero on
+independent completion of every record.
+\end{corollary}
+\begin{proof}
+Use the countable amplification in the proof of
+Proposition~\ref{prop:detect}. It preserves countable
+controls by interleaving the input streams. This part of
+the proof needs no autonomous completeness. Fix $k$.
+For fixed $a_0,\ldots,a_{k-1}$ let $J$ be the backward
+assembly sending $b_k$ to $b_0$. Since the unconditional
+$b_0$ has the original law, almost every such tuple gives
+$\mu(J^{-1}W)=1$, writing $\mu$ here for the product board
+law.
+
+For any fixed terminal record of $\mathcal S_k$, its
+independent completion followed by $J$ is an independent
+completion of the corresponding original record. Indeed
+the bits already supplied from the $a_i$ are in the original
+record. The remaining requested bits are the recorded bits
+of $\mathcal S_k$. The original uninspected positions are
+a subset of the uninspected positions of $\mathcal S_k$,
+and $J$ simply retains the fresh bits on that subset.
+It follows that every independent completion has probability
+zero of belonging to $J^{-1}W$. Take the countable intersection
+over $k$.
+\end{proof}
+
+
+\section{Guessing a common translation}
+
+A different consequence of failure is a dichotomy for a
+guessing game. Give each box an entire binary stream and require
+that a request reveal the whole stream. Thus on an index set
+$J$ the raw board is $Y\in 2^{J\times\omega}$ and the entry
+at $t$ is $Y_t\in T$. After all finite rounds, add the
+\emph{same} stream $h$ modulo two to each unopened entry.
+Show the player the resulting board, including the unaltered
+entries already opened. The player guesses $h$.
+
+Write $G_h^n$ for this translation on the boxes still unopened
+after the first $n$ rounds, and $G_h$ for the terminal translation.
+Each $G_h$ preserves the terminal record, so the $G_h$ form
+an action of $T$.
+
+\begin{theorem}\label{th:guess}
+Assume autonomous completeness. Consider either all countable
+boards with specified enumerations, or all boards embeddable in
+$T$. Exactly one of the following holds in the chosen class.
+\begin{enumerate}
+\item Replacement holds for all $\omega$-round rules.
+For every stream game a fresh independent uniform $h$ is guessed
+correctly with probability zero.
+\item For one stream game, on almost every board the player
+guesses correctly \emph{for every $h$ at once}. In fact there
+is an event $V$ of probability one such that, almost surely in $Y$,
+\begin{align*}
+ G_h^nY&\in V &&(h\in T,\ n<\omega),\\
+ G_hY&\in V\quad\Longleftrightarrow\quad h=0 &&(h\in T).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under replacement every fixed $G_h$ preserves the law by
+Lemma~\ref{lem:flip}, applied to the individual bits. Thus
+$(h,G_hY)$ has the same law as $(h,Y)$ for an independent
+uniform $h$. A guess made from the board and record has
+zero probability of equalling this independent stream.
+
+Conversely suppose replacement fails. Use the countable
+amplification in Proposition~\ref{prop:detect} to get a rule
+on a set $J$ in the same class and an event $W$ of probability one.
+Writing $R_n,R_\omega$ for its replacements, we have
+\begin{equation}\label{eq:zeroall}
+ \begin{aligned}
+ \PP_z\{R_\omega(x,z)\in W\}&=0 &&\text{for every }x,\\
+ \PP_z\{R_n(x,z)\in W\}&=1 &&\text{for almost every }x
+ \text{ and all }n<\omega .
+ \end{aligned}
+\end{equation}
+Use a random table $C$ of bits indexed by $J\times T$,
+independent of $Y$. For each fixed table, play the rule on
+\[
+                  x_C(Y)(t)=C(t,Y_t)
+\]
+by opening the corresponding stream boxes. The event $V_C$
+on stream boards is $x_C(Y)\in W$.
+
+Fix $Y$ instead. The boards
+\[
+                    x^h(t)=C(t,Y_t+h),\qquad h\in T,
+\]
+are a reindexing of the table into disjoint copies. In
+particular $x^0=x_C(Y)$ has the original bit law. Fix $x^0$
+satisfying \eqref{eq:zeroall} and belonging to $W$.
+For each $h\ne0$, the remaining column $x^h$ makes
+$R_n(x^0,x^h)\in W$ for every finite $n$ and
+$R_\omega(x^0,x^h)\notin W$ almost surely. These exceptions
+are on disjoint columns, so autonomous completeness gives
+the assertions for all $h\ne0$ at once. But these are precisely
+the tests of $V_C$ on $G_h^nY$ and $G_hY$, respectively.
+Integrate first in the table and then in the other order.
+A single fixed $C$ now works for almost every $Y$. Even for a
+countable game this table can be used as a fixed parameter.
+It does not enlarge the set of boxes.
+
+On receipt of a board $Z$ guess the unique $k$ such that
+$G_kZ\in V_C$, with default zero if uniqueness fails.
+Since $G_kG_hY=G_{k+h}Y$, this recovers every $h$ on
+the same conull set of original boards.
+\end{proof}
+
+In the second case $V$ can be thinned to a conull set
+meeting each orbit in at most one point. Restrict to boards
+in $V$ for which $G_hY\notin V$ whenever $h\ne0$.
+The proof also works if the translation on box $t$ is
+$\phi_t(h)$ for a specified additive injection $\phi_t:T\to T$.
+Injectivity gives disjoint table entries for different $h$,
+and additivity gives the group law used in decoding.
+
+\subsection*{Sparse changes}
+
+There is a version needing no group action. A random mask
+$d\in 2^{J\times\omega}$ will be sampled independently of
+the board by a given function of a fresh field. Add $d_t$ to
+$Y_t$ at each unopened stream box $t$, making no other
+changes. Call this map $G_d$.
+
+\begin{theorem}\label{th:sparse}
+In either class of Theorem~\ref{th:guess}, specify for each
+index set $J$ any one mask law as above satisfying
+\[
+                     \PP\{\forall t\in J\quad d_t\ne0\}=1 .
+\]
+Then unrestricted replacement is equivalent to preservation
+of the board law by this randomized operation for every stream
+game in the class. If replacement fails, one such game and a
+single event $V$ satisfy
+\[
+                \PP_Y\{Y\in V\}=1,\qquad
+                \PP_{Y,d}\{G_dY\in V\}=0 .
+\]
+Autonomous completeness is unnecessary once the simultaneous
+nonzero condition is given.
+\end{theorem}
+\begin{proof}
+The forward implication follows by fixing $d$ and applying
+Lemma~\ref{lem:flip}. For the converse use the same table as in
+Theorem~\ref{th:guess}. For each fixed $Y,d$ with every row
+of $d$ nonzero, the two arrays
+\[
+                 (C(t,Y_t))_{t\in J},\qquad
+                 (C(t,Y_t+d_t))_{t\in J}
+\]
+use disjoint entries and have the original two-board law.
+The old test succeeds and the changed test fails almost
+surely by \eqref{eq:zeroall}. Fubini furnishes a fixed
+table with both properties.
+\end{proof}
+
+For instance choose any positive sequence $p_k$ decreasing to
+zero with $\sum_k p_k=\infty$. At each unopened box flip
+bit $k$ with probability $p_k$, using one fresh uniform real
+per bit. In a fixed row the probability of no flip through
+position $m$ is $\prod_{k\le m}(1-p_k)$, which tends to zero.
+Autonomous completeness gives the required simultaneous
+condition. One may take $p_k=\delta/(k+1)$ for any
+$0<\delta<1$. Another choice is to flip exactly one bit
+per unopened stream, at an independent uniform position
+among the first $N$, for any fixed $N\ge1$.
+Neither reduction asserts that the sparse operation
+itself preserves the law.
+
+\section{Substitution of events with the same probability}
+
+We distinguish the preceding question from
+\emph{generalized autonomous substitution}. Two families
+$(A_j)_{j\in J}$ and $(B_j)_{j\in J}$ are given, with
+pairwise disjoint specified supports within each family.
+Supports in different families may overlap. The assertion is
+that $\mu(A_j)=\mu(B_j)$ for all $j$ implies
+\[
+        \Law((\one_{A_j})_{j\in J})=\Law((\one_{B_j})_{j\in J})
+                           \quad\text{on }\Pow(2^J).
+\]
+There is no order of inspection in this assertion.
+
+The connection with rounds comes from one proposed proof.
+Run successive independent pairs of trials in each block
+until the two counts of successes first agree at a positive
+time. A round runs the next pair in all blocks still waiting
+for a tie. For each block the nonzero differences of outcomes
+form a symmetric random walk, unless the counts agree at
+the first step almost surely. Thus a first return occurs
+almost surely, simultaneously by autonomous completeness.
+Reversing the trials \emph{through} that return exchanges
+the initial two outcomes, since the first and last nonzero
+increments of an excursion are opposite. At a return after
+one trial the two outcomes are already equal. The Pasting
+Axiom in \emph{Pasting modulo finite changes} justifies
+performing these reversals simultaneously. Replacement
+as in \eqref{eq:replace} would refresh the trials \emph{after}
+the return, leaving both initial outcomes untouched.
+
+For a countable family substitution already follows from
+Theorem~\ref{th:observe}, applied to the successive binary
+reports with transition probabilities independent of the past.
+For arbitrary families we give a reduction using the same
+type of table as in Theorem~\ref{th:guess}. Here it serves a
+different purpose.
+
+\begin{theorem}\label{th:sub}
+Assume autonomous completeness. Generalized autonomous
+substitution for arbitrary supports is equivalent to the
+following assertion. Draw a single array
+$X\sim\mu_{T\times\omega}$. Its $j$th \emph{stream} is the
+sequence $U_j=(X(j,n))_{n<\omega}\in T$ of coin flips.
+Write $\tau=\mu_\omega$ for its law on $\Pow(T)$.
+For any two families
+$D_j,F_j\subseteq T$ with $\tau(D_j)=\tau(F_j)$,
+\[
+ \Law\big((\one_{D_j}(U_j))_{j\in T}\big)
+      =\Law\big((\one_{F_j}(U_j))_{j\in T}\big)
+                           \quad\text{on }\Pow(2^T).
+\]
+The same reduction holds if all the given probabilities
+are one half.
+\end{theorem}
+\begin{proof}
+Necessity is immediate. A version on a subset of $T$ follows
+by using identical tests elsewhere and projecting. We recall
+first why it is enough to consider indices embeddable in $T$,
+as in \emph{Autonomous experiments on partitions}.
+
+Write $p_j=\mu(A_j)$. By autonomous completeness the positions
+where $p_j\in\{0,1\}$ have their prescribed constant values
+simultaneously in both families almost surely. Delete them.
+Replicate the $A_j$-experiments to obtain, for each $j$, an
+infinite stream $Z_j$ of independent fair bits. For each bit
+take the first unequal pair in a sequence of fresh pairs and
+use its first outcome, with default zero. Failure to find an
+unequal pair has probability zero, since $2p_j(1-p_j)>0$.
+The replications fit by copying the whole field countably
+many times. No choice of a position in each support is used.
+
+To see that the streams are pairwise distinct simultaneously,
+let $\lambda$ be the common law of a row. It is $\tau$ by
+Theorem~\ref{th:observe} and is atomless. For any fixed
+$C\subseteq J$ the range $\{Z_j:j\in C\}$ omits each fixed
+real almost surely by autonomous completeness. Fubini with
+an independent stream shows that this range has $\lambda$-measure
+zero almost surely. For fixed rows on $C$ with null range,
+the rows on $J\setminus C$ all avoid the range almost surely
+by autonomous completeness. Thus collisions across a fixed
+cut have probability zero. Now take the cut from the first
+bits of an independent copy of the array. On every array with
+a collision the probability of separating some colliding
+pair is at least $1/2$, by considering just one such pair.
+Reversing the integrals proves that the probability of any
+collision is zero. Fix a collision-free array to embed $J$
+into $T$.
+
+For each $u\in T$ take a disjoint copy of the whole field
+and let $C_j(u)$ be the indicator of $A_j$ on this copy.
+These coordinates fit since $T\times T$ is equipotent to $T$.
+Define
+\[
+                     M_j=\int C_j(u)\,d\tau(u).
+\]
+We have $\E M_j=p_j$ and $\E M_j^2=p_j^2$. Indeed two
+independent $\tau$-addresses are distinct almost surely, and
+at distinct fixed addresses the copies of the experiment are
+independent. Fubini applies to the random tables and both
+addresses. Hence $M_j=p_j$ almost surely. The exceptional
+events for different $j$ have disjoint supports, so all
+these equalities hold simultaneously by autonomous
+completeness. Construct tables $C'_j$ in the same way for
+the second family on another field.
+
+Now take the stream array $U$ independently of both tables.
+For any fixed addresses $(u_j)_{j\in J}$, the vector
+$(C_j(u_j))_j$ has exactly the original $A$-pattern law.
+Indeed the old support of $A_j$ is copied to column $u_j$.
+These maps together are a single injection of the union
+of the old supports, even if some addresses coincide.
+The same argument works for the second family.
+
+In the other order of integration fix good tables and set
+\[
+               D_j=\{u:C_j(u)=1\},\qquad
+               F_j=\{u:C'_j(u)=1\}.
+\]
+The two sets have the same $\tau$-measure $p_j$. The asserted
+stream comparison therefore gives equal probabilities for
+every test of the two patterns at $U$. Integrate over the
+tables and use the fixed-address calculation. Reinserting the
+constant positions proves the theorem.
+\end{proof}
+
+
+\begin{corollary}\label{cor:blind}
+In Theorem~\ref{th:sub} it suffices to compare sets which
+are independent of every fixed finite observation of their
+own stream. If a nontrivial tail event on the stream exists,
+it also suffices to compare tail events.
+\end{corollary}
+\begin{proof}
+For a finite cylinder $B\subseteq T$, repeat the second
+moment calculation with $\int_B C_j\,d\tau$. Its mean is
+$p_j\tau(B)$ and its variance is zero. Take the countable
+intersection over cylinders and use autonomous completeness
+over $j$. Do the same for the other tables.
+For the second assertion take a tail event of probability
+strictly between zero and one on each of countably many
+disjoint infinite substreams of a single stream. The resulting
+bit sequence $r(u)$ is invariant under finite changes of $u$
+and has diffuse law, by finite independence. Use $C_j(r(u))$
+in place of $C_j(u)$, and likewise for the other family.
+The second moment calculation needs only that two independent
+addresses are distinct almost surely. The fixed-address
+calculation is unchanged.
+\end{proof}
+
+In fact, for a \emph{fixed} test $H\subseteq 2^J$ the probability
+of $H$ in the stream representation of the first family already
+equals its original probability for almost every fixed table.
+For two independent address arrays $U,V$ we have $U_j\ne V_j$
+simultaneously for all $j$ almost surely by autonomous
+completeness. At any such pair of addresses the two whole
+patterns use disjoint sets of table coordinates, and each has
+the original law. Applying the second moment calculation to
+the probability of $H$ proves the assertion. This argument
+does not interchange the quantifiers over tables and tests.
+
+\subsection*{Allowing the choice of an event to depend on earlier outcomes}
+
+There is a precise way to introduce rounds into substitution
+itself. It leaves the strength of the assertion unchanged.
+
+\begin{theorem}\label{th:adaptivegas}
+Assume autonomous completeness. Generalized autonomous
+substitution is equivalent to the following assertion.
+Let $J$ embed into $T$, with a well-founded strict partial
+order $\lhd$. Each $P_j=\{i:i\lhd j\}$ has a given injection
+into $\omega$. There are two systems of experiments, each
+using one fixed block per index, disjoint within that system.
+For each $j$ and each $s\in 2^{P_j}$ the systems specify
+events $A_{j,s}$ and $B_{j,s}$ on their respective blocks
+of index $j$, with
+\[
+                       \mu(A_{j,s})=\mu(B_{j,s}).
+\]
+At $j$ perform the experiment for the actual pattern $s$
+of earlier outcomes, separately in each system. The two
+resulting patterns have the same law on $\Pow(2^J)$.
+\end{theorem}
+\begin{proof}
+Taking the empty order gives the static assertion, since
+the index reduction in Theorem~\ref{th:sub} applies to it.
+Conversely, for each $j$ encode the histories $s$ by
+distinct streams $e_j(s)$ using the given injection.
+Use disjoint copies $X_{j,u}$ of the block for $j$,
+one per $u\in T$. Reading the test $A_{j,s}$ on
+$X_{j,e_j(s)}$ yields an autonomous table of outcomes indexed
+by $(j,s)$. Construct the other table similarly. By the static
+assertion the two tables have identical laws. Following the
+prescription by recursion is the same function of a table
+in both cases.
+
+It remains to check that following such a table gives the
+original law in each system. For independent streams
+$a=(a_j)_{j\in J}$ with the full array law, read the candidate
+at $u_j=a_j+e_j(s)$ instead, still testing $A_{j,s}$.
+For fixed $a$ this is a fixed relabelling of the candidate
+array, so the outcome law is unchanged.
+
+Now fix the whole candidate array. At each $j$ the history
+$s$ is determined by the $a_i$ for $i\lhd j$. The change
+$a\mapsto u$ is triangular on the bits, ordered by their
+indices in $J$. The predecessor sets have specified
+enumerations, so Lemma~\ref{lem:table} applies. Thus $u$
+has the original stream array law and is independent of
+the candidate array. For each fixed $u$ the blocks
+$(X_{j,u_j})_j$ have precisely the original joint law by
+coordinate injection. The outcomes computed from them are
+the prescribed successive experiments, as is seen by
+well-founded recursion. This proves the required check.
+\end{proof}
+
+For countable $J$ this follows from Theorem~\ref{th:observe}
+even with access to all earlier raw replies under
+\eqref{eq:transition}.
+
+\section{One fixed test and a change of one bit}
+
+The sets $D_j,F_j$ in Theorem~\ref{th:sub} need not range
+over arbitrary pairs of equal measure. A single function
+suffices for every family. In the fair case even the
+threshold is fixed.
+
+\begin{theorem}\label{th:universal}
+Assume autonomous completeness. There is a function
+$g:T\to[0,1]$ with uniform distribution under $\tau$ such
+that generalized autonomous substitution is equivalent to
+the following assertion. For every $p_j\in[0,1]$, $j\in T$,
+and every family of involutions $h_j:T\to T$ changing exactly
+one bit at each input, the streams of Theorem~\ref{th:sub}
+satisfy
+\begin{equation}\label{eq:universal}
+  \Law\{j:g(U_j)<p_j\}
+           =\Law\{j:g(h_j(U_j))<p_j\}
+                 \quad\text{on }\Pow(\Pow(T)).
+\end{equation}
+The left hand side is the ordinary threshold experiment
+using the binary values of the rows of the given array.
+With $p_j=1/2$ throughout, \eqref{eq:universal} is equivalent
+to the fair version of substitution.
+\end{theorem}
+
+There are two separate assertions concerning a change of one
+bit. The map in this theorem changes one bit \emph{per row}.
+A theorem about changing just one bit in the whole field
+would not apply directly.
+
+\begin{lemma}\label{lem:orbitcolours}
+Let $V_n$ be the finite group of streams supported on
+$\{0,\ldots,n-1\}$. There is a function $\gamma:T\to T$ such
+that, for $u\sim\tau$, the initial words of any length $k$
+of the streams $\gamma(u+v)$, $v\in V_n$, are independent
+uniform words, for all $n,k$.
+\end{lemma}
+\begin{proof}
+Draw $\gamma$ from the full array on $T\times\omega$.
+For fixed $n,k$ and a prescribed list of words, let $Z$ be
+the $\tau$-measure of the $u$ giving that list. For fixed
+$u$ all the addresses $u+v$ are distinct, so
+$\E Z=2^{-k|V_n|}$. Two independent $u,u'$ almost surely
+have disjoint translates of $V_n$, since the second must
+avoid only a finite set at fixed first stream. Fubini thus
+gives $\E Z^2=(\E Z)^2$. Fix a table for which all these
+countably many identities for the realized frequencies hold.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:universal}]
+Write a stream as $(r,b,u)\in 2\times T\times T$ using
+one spare bit and two disjoint infinite subsequences. With
+$\beta(w)=\sum_{i\ge0}w(i)2^{-i-1}$, put
+\[
+                         g(r,b,u)=\beta(b+\gamma(u)).
+\]
+Conditional on the whole array of $u$'s, adding the specified
+streams $\gamma(u)$ to the $b$'s is one fixed translation.
+This proves the assertion about the left hand side of
+\eqref{eq:universal}, including for arbitrary pattern tests.
+Every one-bit involution preserves $\tau$, by partitioning
+the stream space according to the bit changed. Each piece
+is invariant under that bit flip and there are countably many
+pieces. Substitution therefore implies \eqref{eq:universal}.
+
+For the converse it suffices to represent one given autonomous
+family $(A_j)$ with probabilities $p_j$ by the right hand side
+of \eqref{eq:universal}, allowing an independent random
+parameter in the involutions. Use the index reduction in
+Theorem~\ref{th:sub}. Fill extra indices with individual fair
+coin tests on a separate field and project them away at the end.
+On a separate field take the lookup tables $C_j(u)$ of copies
+of $A_j$ from that theorem. For fixed tables and fixed $b$
+mark each $u$ in row $j$ with
+\[
+              d(u)=\one_{\{g(0,b,u)<p_j\}}-C_j(u)
+                          \in\{-1,0,1\}.
+\]
+At stage $n$ match every pair $u,u+e_n$ still carrying
+opposite nonzero marks, where $e_n$ changes coordinate $n$.
+Erase both marks in each matched pair. Edges at the same
+stage are disjoint, and matched vertices never participate
+again. If $u$ was matched at stage $n$, define
+\[
+                   h_j(r,b,u)=(r,b,u+e_n).
+\]
+At all other inputs flip the spare bit $r$. These are
+involutions on all inputs for \emph{every} choice of tables.
+At each matched vertex the threshold test after the change
+equals $C_j(u)$, since the original marks were opposite.
+The same holds wherever the original mark was zero.
+
+Fix $j,b$. Under the joint law of $u$ and the tables,
+the two lists of bits
+\[
+     \big(\one_{\{g(0,b,u+v)<p_j\}}\big)_{v\in V_m},
+              \qquad \big(C_j(u+v)\big)_{v\in V_m}
+\]
+are independent lists of independent Bernoulli variables of
+parameter $p_j$. For the first use Lemma~\ref{lem:orbitcolours}
+and approximation of the thresholds by dyadic thresholds.
+For the second, at every fixed $u$ the addresses are distinct
+and the law of the list does not depend on $u$.
+Consequently a given vertex carries each of the two nonzero
+marks initially with probability $q_0=p_j(1-p_j)$.
+If these probabilities just before stage $n$ are $q_n$, the
+two marks compared then are independent: each is computed
+from its own translate of $V_n$ inside a translate of $V_{n+1}$.
+Thus
+\[
+                q_{n+1}=q_n(1-q_n),\qquad q_n\longrightarrow 0 .
+\]
+The probability of an unmatched nonzero mark at the sampled
+vertex is zero. This holds for every fixed $b$ and hence
+after integration in $b$.
+
+The failure events in different rows use disjoint stream and
+table coordinates. Autonomous completeness therefore gives
+\[
+        \one_{\{g(h_j(U_j))<p_j\}}=C_j(u_j)
+                    \qquad\text{for all }j\text{ almost surely},
+\]
+where $u_j$ denotes the last substream of $U_j$.
+At fixed last substreams the right hand pattern has the
+original law of the $A_j$ by the fixed-address argument of
+Theorem~\ref{th:sub}. At fixed tables the left hand pattern
+has the threshold law by \eqref{eq:universal}. Fubini proves
+that these two laws agree. Apply this to each of the two
+families. The proof uses only the given thresholds, so it
+also proves the assertion for fair events alone.
+\end{proof}
+
+The construction factors an arbitrary comparison through
+involutions of a particularly restricted kind. Each fixes
+$b$, and its choice of which bit to flip is independent of
+the spare bit. For $p_j=1/2$ the reference test agrees almost
+surely with testing the first bit of $b+\gamma(u)$ for zero.
+The freedom to choose a different involution in every row
+is retained.
+
+\begin{corollary}\label{cor:direction}
+One may prescribe even the distribution of the coordinate
+changed in Theorem~\ref{th:universal}. In row $j$ put
+$q_0=p_j(1-p_j)$ and $q_{n+1}=q_n(1-q_n)$. It suffices to
+exclude mutual singularity in \eqref{eq:universal} for
+involutions of the indicated form with
+\[
+  \PP\{h_j\text{ flips } r\}=1-2q_0,\qquad
+  \PP\{h_j\text{ flips } u(n)\}=2q_n^2 \quad(n<\omega).
+\]
+In particular the probability of flipping some $u(k)$
+with $k\ge n$ is at most $2/(n+4)$, uniformly in $j$.
+\end{corollary}
+\begin{proof}
+For the constructed involution the joint probability over
+the table and stream of matching at step $n$ is $2q_n^2$.
+The stream probability at a fixed table has variance zero
+in the table. Indeed for independent input streams $u,u'$
+the two lists of addresses used through step $n$ are
+disjoint almost surely. Conditional on the two input triples,
+the two matching tests then use independent parts of the
+table. Their separate success probabilities are functions
+of the respective triples, which are themselves independent.
+This gives the square of the mean as the second moment.
+Take the countable intersection over $n$ and apply autonomous
+completeness across the rows. Hence almost every table gives
+the stated probabilities in every row. The remaining mass
+is the spare-bit probability by telescoping. The bound follows
+from $q_0\le1/4$ and $1/q_{n+1}\ge1/q_n+1$ when $q_n>0$.
+Consequently the proof of Theorem~\ref{th:universal} goes
+through if equality is assumed just for these profiles.
+
+If equality fails for such a family and a test, repeat the
+family on countably many disjoint copies of the array. Each
+row keeps its profile. Under each of the two laws the test
+indicators on the copies are independent with their respective
+common means. Their averages converge almost surely to
+different numbers. This separates the two repeated laws by
+a single event, and $\omega\times T$ reindexes to $T$.
+\end{proof}
+
+Whether \eqref{eq:universal} itself holds under the Fubini
+axioms and autonomous completeness remains open here, as
+does unrestricted replacement after $\omega$ rounds.
+\end{document}

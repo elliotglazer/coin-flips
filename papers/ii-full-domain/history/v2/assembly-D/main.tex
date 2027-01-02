@@ -1,0 +1,150 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Prognostics, Fubini measures and coin-flipping theory},
+ pdfsubject={Qualitative probability, countable additivity and choice}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Om}{\Omega}
+\newcommand{\pre}{\preccurlyeq}
+\newcommand{\eqv}{\equiv}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Symfin}{\operatorname{Sym}_{\mathrm{fin}}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\Null}{\mathcal N}
+\newcommand{\KK}{\mathbb F_8}
+\newcommand{\restr}{\mathord{\upharpoonright}}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\title[Prognostics and coin-flipping theory]{Prognostics, Fubini measures and coin-flipping theory}
+\author{}
+\date{}
+\begin{document}
+\begin{abstract}
+A prognostic compares the likelihoods of events. On a nonempty set
+of sites that absorbs countably many copies of itself, the total,
+spreadable, translation-invariant prognostics correspond exactly to
+fair Fubini measures on the full power set of the board space.
+We prove the correspondence in $\ZF$ and give two examples.
+Universal Lebesgue measurability suffices on countably many sites.
+For any infinite cardinal $\kappa$ of $L$, adding $\kappa^+$ random
+reals gives an inner model $L(\Pow(\kappa))$ in which an infinite
+set admits a Fubini measure exactly when it injects into $\kappa$.
+In that case the measure is unique.
+
+Closure of the null ideal under unions of chains excludes Choice.
+On sites carrying a Fubini measure, let each of $n$ players
+predict one unopened bit after finitely many rounds. The largest
+guaranteed number of correct predictions is $\lfloor n/2\rfloor$.
+Three players can guarantee two on the Hartogs number of the
+reals or on the set of all sets of reals. Neither admits a Fubini
+measure. We prove a strict bound below $\beth_2$ for families of
+sites closed under finite products and quotients and containing
+the natural numbers, with laws on the sites that absorb countably
+many copies. This bound motivates a theory of coin flipping without
+Power Set. It
+allows probability comparisons inside the formulas defining
+events. We give equivalent presentations using probabilities
+and almost sure truth, describe models arising from coherent
+families of laws, and prove a quasi-categoricity theorem for
+set-like interpretations with prescribed simulations when every
+nonempty set is a surjective image of the reals.
+
+Applications include invariant volume on all subsets of Euclidean
+space, sharp estimates for noisy observations, simultaneous
+bisection on sections of the square, stationary splitting, and
+definability of the standard cut of a model of arithmetic from a
+random predicate.
+\end{abstract}
+\maketitle
+\begingroup
+\small
+\setlength{\baselineskip}{10.9pt}
+\tableofcontents
+\endgroup
+\clearpage
+\input{statements}
+\input{trials}
+\input{matching}
+\input{reflection}
+\input{streams}
+\input{lebesgue}
+\input{random-extension}
+\input{choice}
+\input{games}
+\input{size}
+\input{cfp}
+\input{coherence}
+\input{rigidity}
+\input{threshold}
+\input{observations}
+\input{noise}
+\input{applications}
+\input{volume}
+\input{subsets}
+\input{patterns}
+\appendix
+\input{columns}
+\input{totality}
+\begin{thebibliography}{9}
+\bibitem{I}
+\emph{Borel prognostics and Bernoulli probability}, v1.0.0 (2026),
+\url{https://github.com/elliotglazer/coin-flips/tree/v1.0.0}.
+\bibitem{re:Jech}
+T.~Jech, \emph{Set Theory}, Third Millennium Edition, revised and
+expanded, Springer, 2003, Chapters~13--14.
+\url{https://doi.org/10.1007/3-540-44761-X}.
+\bibitem{re:Fremlin}
+D.~H.~Fremlin, \emph{Measure Theory}, Torres Fremlin,
+Vol.~2 (2016 printing), \S\S232F, 252D, 254F, 254J, and
+Vol.~5 (2015 edition), \S\S551Q, 552P.
+\url{https://www1.essex.ac.uk/maths/people/fremlin/mt.htm}.
+\bibitem{law:Glazer}
+E.~Glazer, \emph{A choiceless box game paradox},
+arXiv:2211.10474v1 (2022), \S4, Lemma~1 and \S5, Proposition~2,
+\url{https://arxiv.org/abs/2211.10474v1}.
+\bibitem{Hig}
+M.~Higasikawa, \emph{Partition principles and infinite sums of
+cardinal numbers}, Notre Dame J. Formal Logic \textbf{36} (1995),
+425--434, \href{https://doi.org/10.1305/ndjfl/1040149358}{doi:10.1305/ndjfl/1040149358}.
+\bibitem{Paw}
+J.~Pawlikowski, \emph{The Hahn--Banach theorem implies the
+Banach--Tarski paradox}, Fund. Math. \textbf{138} (1991), 21--22,
+\href{https://doi.org/10.4064/fm-138-1-21-22}{doi:10.4064/fm-138-1-21-22}.
+\bibitem{BT}
+\emph{A five-piece Banach--Tarski decomposition from one free
+ultrafilter}, v1.0.0 (2026), \S\S 1--3,
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/bt-v1.0.0/banach-tarski}{TeX and proof record}.
+\bibitem{LMcharge}
+\emph{Lebesgue measurability and a charge on the integers},
+v1.1.0 (2026), Theorem~1.1,
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/b0dc58b231bc26f999c77cbdc60d479d4d6ea8c4/lm-charge}{manuscript and proof record}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,92 @@
+\subsection{Adding marks without a choice of presentations}
+\label{cs:marks}
+
+The criterion in Theorem~\ref{cs:extendible} has a consequence
+entirely in \(M\). It also gives a simultaneous approximation on
+fibres of an old map.
+
+\begin{corollary}\label{cs:marked}
+In \(M\), let \(a:Y\to X\) be a map such that for each \(x\)
+some partial map from \(\xi\times T^\eta\) is onto
+\(Y_x=a^{-1}\{x\}\), where \(\xi\) is an ordinal and
+\(\eta<\delta\). No simultaneous choice of maps is assumed.
+Let \(\nu\) be a total probability on \(Y\) closed under
+well-ordered null unions. Then \(\nu\) commutes with \(\chi\)
+if and only if \(a_*\nu\) does.
+
+In particular \(\chi\) commutes with every such probability
+on any partial image of \(\xi\times T^\eta\).
+If \(a_*\nu\) commutes with \(\chi\), for every
+\(E\subseteq Y\) in \(M^+\) there is a \(B\subseteq Y\)
+in \(M\) such that
+\[
+           E\cap Y_x=B\cap Y_x
+           \quad\text{for }(a_*\nu)^+\text{-almost every }x.
+\]
+\end{corollary}
+\begin{proof}
+One direction follows by pullback. Suppose
+\(\beta=a_*\nu\) commutes with \(\chi\); its null ideal
+inherits the closure property, so it has the extension
+\(\beta^+\). Use the notation in the proof of
+Theorem~\ref{cs:extendible}. Include ordinary supports of
+all given old data in \(d\) and take \(H(D,P,L)\)
+supporting \(E\). Put \(B=B_\varnothing(E)\).
+
+Let \(u\) be any old name for an element of \(X\) with
+ordinary support missing \(L\). Take an old name for a
+partial surjection onto \(Y_u\) available with Boolean
+value one. For this single \(u\) one may mix witnesses on
+a maximal antichain, use \(\kappa\) real slots by padding
+the shorter tuples, and bound the countably many possible
+ordinal lengths in the ground. Thus we may take a fixed
+domain of possible inputs \(\zeta\times T^\kappa\).
+Move the support of this name off \(L\) keeping the old data
+and the support of \(u\) fixed, by the small diagram matching
+in the proof of Theorem~\ref{cs:extendible}. Write \(s\)
+for the resulting partial surjection. Its existence assertion
+only involves old data.
+
+On the domain of \(s\) compare the tests
+\[
+           s(i,t)\in E,\qquad s(i,t)\in B.
+\]
+Both tables are invariant under the ordinary stabilizer of
+\(d,u,s\), meaning here the stabilizer of their combined
+ordinary support. For the first table this follows from
+Lemma~\ref{cs:match} applied as in
+Theorem~\ref{cs:main}, at each fixed ground \(i\)
+and with the entire \(\kappa\)-tuple of reals.
+Off the domain set both tests false.
+For a tuple whose support misses \(L\), equality follows
+from \eqref{cs:oldagree}, with a fixed default element for
+an undefined value. The default may be included in \(d\)
+at the start. Any witnessing tuple for a disagreement can
+itself be moved off \(L\) over the combined support,
+preserving both tests. Thus there is no disagreement,
+including at tuples whose names use tags in \(L\).
+Surjectivity proves
+\[
+                  \val{E\cap Y_u=B\cap Y_u}=1.
+\]
+
+The event of a fibre discrepancy on \(X\) has the same
+enlarged support. Its old test at \(J=\varnothing\) is
+empty by \eqref{cs:oldagree} and uniqueness, so this event
+is \(\beta^+\)-null. This proves the simultaneous
+approximation.
+
+In \(M^+\) define the value of \(E\) to be \(\nu(B)\) for
+any old \(B\) agreeing on \(\beta^+\)-almost every whole
+fibre. If \(B'\) is another such set, the old event
+\(a[B\mathbin{\triangle}B']\) is \(\beta^+\)-null and
+hence \(\beta\)-null. This proves well-definedness.
+The prescription extends \(\nu\). With a common support
+for a list of tests, the old representatives
+\(B_\varnothing\) preserve unions and disjointness, giving
+countable additivity and closure under well-ordered null
+unions just as in Theorem~\ref{cs:extendible}.
+The necessary direction of that theorem now gives
+commutation of \(\nu\) with \(\chi\).
+Taking \(X\) a singleton proves the particular assertion.
+\end{proof}

@@ -1,0 +1,392 @@
+\section{Uniqueness after enlarging the support filter}\label{cs:model}
+
+A list of sample boards need not be available in a symmetric
+model, even when every individual sample is present. We shall
+admit longer lists of \emph{cosets} of samples. The extra data
+will suffice to distinguish the frequency law from any proposed
+alternative. We check separately that they add no boards.
+
+Use the notation of Theorem~\ref{thm:consistency}, in particular
+\(T=2^\omega\), \(K=2^T\), \(\kappa=(2^{\aleph_0})^V\),
+\(\delta=(\kappa^+)^V\), and \(M\subseteq W=V[G]\).
+A fair Fubini probability here is a countably additive probability
+on all subsets of \(K\), invariant under translations and site
+permutations, for which splitting into two boards gives both
+iterated integrals with the original law on all joint tests. An injection of \(T\) into \(T\) is
+balanced if its complement is in bijection with \(T\).
+Write \(x\sim y\) if the set of sites where they differ is
+well-orderable. These equivalence classes are cosets for
+pointwise addition modulo two.
+
+\begin{theorem}\label{cs:main}
+Over every choice ground, for every real-classifier system of
+Definition~\ref{def:m-system}, there is a symmetric model
+\(M\subseteq M^+\subseteq W\) using the same algebra and group
+with a larger normal filter, such that
+\begin{enumerate}
+\item \(M^+\) has exactly the same subsets of \(T^\eta\) as \(M\)
+for every \(\eta<\delta\). In particular the two models have the
+same boards.
+\item \(M^+\) is closed under sequences in \(W\) of its members
+of length less than \(\delta\), and satisfies
+\[
+ \ZF+\mathsf{CPP}+\mathsf{DC}_{<\delta}+\neg\mathsf{DC}_\delta,
+ \qquad h(T)=\Theta=\delta .
+\]
+\item In \(M^+\) there is exactly one fair Fubini probability on
+\(K\). It extends the frequency probability of \(M\) and has autonomous completeness.
+\end{enumerate}
+\end{theorem}
+
+The uniqueness assertion concerns all events of \(M^+\).
+It does not imply uniqueness on the smaller event domain of \(M\).
+
+\subsection{Preserving the cosets in a local extension}
+
+Let \(I\) be the ground index set of the distinguished ordinary
+samples, written \(g_i\), \(i\in I\).
+
+\begin{lemma}\label{cs:match}
+In Lemma~\ref{lem:a6} one may additionally require that the
+extension \(\sigma\) satisfy
+\[
+       \val{\sigma g_i=g_i\text{ off }T_H}=1
+                 \qquad(i\in I\cap(J\setminus D)).
+\]
+In particular it preserves every distinguished sample modulo
+\(\sim\), with Boolean value one in the original symmetric model.
+\end{lemma}
+\begin{proof}
+Use the delayed cut \(h\) and the new raw array of
+Section~\ref{sec:a6}. The physical bits of \(H\) are now raw
+and \(T_0=T_H\) is the range of the list of all real names on
+these bits. The list has length at most \(\kappa\). Its
+interpretation belongs to \(M\) by short closure. Its range is
+well-orderable there by taking first occurrences.
+
+Use the isomorphism \(\beta\) on the remaining \(D\)-functions
+from that proof. Before forming the two abstract branches, put
+the remaining functions of the tags in \(I\cap(J\setminus D)\)
+into the common base, pairing each with itself. To verify this
+step, each such tag was an ordinary binary sample with empty
+memory. Its remaining type has exactly the deletion set \(T_0\)
+and no label requests. Enlarge its memory to the common base
+of remaining \(D\)-functions, as permitted by
+Lemma~\ref{lem:a4}. The raw action of \(\beta\) on \(H\) is the
+given automorphism of \(H\). It permutes the full list of names
+there, hence preserves the deletion set. We can reindex the
+target list accordingly. This same assertion holds for every
+extension \(\beta_Z\) over extra positions in the proof of
+Lemma~\ref{lem:a5}.
+
+Thus the small matching step of Lemma~\ref{lem:a5} applies.
+Concretely, use matching periods above the two base schedules.
+At every new service the histories correspond by \(\beta_Z\)
+with the earlier outside response tapes as extra raw positions.
+The new requests correspond because the deletion sets and the
+earlier request domains correspond. Transport the enumeration
+of requests with the same ordinal slots. This gives the required
+map on the enlarged base, with the same raw action and with
+supported graph images in both directions.
+
+Now perform the two-branch construction of Lemma~\ref{lem:a6}
+over this enlarged common base. It is small and closed and lies
+within \(J\) on each side. For all other remaining types use
+their actual reconstructed predecessors when transporting each
+branch. This matters for a later type depending on one of the
+newly protected samples. Its old values on \(T_0\) are read from
+\(H\) and need not be preserved. Such a type is transported to
+the opposite abstract branch. The realization of that branch
+still uses exact supply over memories containing all of \(J\).
+The tags added in the realization are auxiliary, so the final
+matching can still pair every distinguished sample outside \(J\)
+identically.
+
+Restoration of the \(D\)-functions uses their own predecessors,
+since \(D\) is closed. The additional protected samples agree
+off \(T_0\) by their remaining functions. This gives the claimed
+identity without requiring agreement on \(T_0\). All support
+bounds in the restoration are unchanged.
+\end{proof}
+
+\subsection{The filter and the unchanged sets}
+
+For each ground set \(L\subseteq I\) of size at most \(\delta\)
+put
+\[
+ \Gamma_L=\{\gamma\in\Gamma:
+             \val{\gamma g_i\sim g_i}=1\text{ for all }i\in L\}.
+\]
+The Boolean test uses the old symmetric semantics. This defines
+a subgroup by equivariance and transitivity of \(\sim\).
+Take the filter on \(\Gamma\) generated by
+\[
+               H(D,P,L)=A(D,P)\cap\Gamma_L ,
+\]
+with the original small closed diagrams \(D\) and raw sets \(P\).
+Only the bound on the number of cosets admitted as parameters
+is new. Intersections of at most \(\kappa\) such groups contain
+another by taking unions and closing the small data.
+
+For normality, take \(\sigma\in\Gamma\). Protect the images of
+the small data by their small supports as in
+Section~\ref{sec:a7}. Retain \(L\), and for the at most
+\(\kappa\) indices \(i\in L\) at which \(\sigma\) moves the
+distinguished graph, add small supports for \(\sigma g_i\).
+These exist by definition of \(\Gamma\). The new subgroup fixes
+every \(\sigma g_i\) for \(i\in L\) modulo \(\sim\), and thus
+lies in \(\sigma H(D,P,L)\sigma^{-1}\).
+
+Let \(M^+\) interpret all hereditarily symmetric names for this
+filter. It contains \(M\) by taking \(L=\varnothing\).
+The proof of \(\ZF\) and short closure in Section~\ref{sec:a7}
+applies verbatim. In particular all the individual \(W\)-tuples
+of reals of length \(\eta<\delta\) are in both models.
+
+Take a name for a subset of \(T^\eta\) supported by \(H(D,P,L)\).
+As usual include a localizing condition in the support and
+default off it. Fix \(\alpha\in A(D,P)\), a tuple of canonical
+real names and the Boolean membership coefficient at the tuple.
+Perform the approximation of Lemma~\ref{lem:a7}, including all
+entries of the tuple when forming the small invariant algebra
+\(H\). Their total cost is at most \(\kappa\).
+By Lemma~\ref{cs:match} the resulting member of
+\(\Gamma\cap A(D,P)\) agreeing with \(\alpha\) on the tuple and
+coefficient can be taken in \(\Gamma_L\). Thus the membership
+table is invariant under all of \(A(D,P)\). Its coefficients on
+all such tuples give an old symmetric name for the same set,
+using the old names for the tuples and the orbit union of
+Section~\ref{sec:a7} if needed. This proves the power set claim.
+
+Binary real relations are therefore unchanged, so CPP persists
+and \(\sim\) has the same meaning in both models. Indeed any
+witnessing well-order is an old relation, and its well-order
+type is absolute. Likewise \(h(T)\) is unchanged, using the
+order types of well-orderings of subsets of \(T\). CPP then
+gives the asserted \(\Theta\) as in \eqref{eq:theta}.
+Short closure yields \(\mathsf{DC}_{<\delta}\), and the rule
+choosing a real outside the previous range witnesses failure
+at \(\delta\), as in Section~\ref{sec:a7}.
+
+In particular, for every fixed ground list of distinguished
+indices of length \(\delta\),
+\begin{equation}\label{cs:cosets}
+          ([g_{i_\alpha}]_\sim:\alpha<\delta)\in M^+ .
+\end{equation}
+Each individual coset has an old name. With \(L\) the range
+of the index list, \(\Gamma_L\) fixes those names up to Boolean
+equality one. Taking orbit unions over \(\Gamma_L\) makes them
+literally fixed, giving the name for the sequence. No choice
+of representatives of that sequence in \(M^+\) is needed.
+
+\subsection{The enlarged frequency law}
+
+Call a distinguished sample fresh over \(H(D,P,L)\) if its index
+is outside \(D\cup L\). There are \(\lambda\) such indices since
+\(\lambda=(2^\rho)^+>\delta\). All changes in
+Lemma~\ref{lem:a8} on fresh samples are available in
+\(H(D,P,L)\). Indeed the mask, permutation or block label map
+has the original strong support on its real table by the argument
+above. The construction of those changes pairs all other
+distinguished samples identically. In particular it fixes the
+samples in \(L\) exactly.
+
+For a supported event \(U\) use the frequency of \(U\) along
+a ground list of distinct fresh samples. The calculation of
+Section~\ref{sec:a9} applies with this definition of freshness.
+In detail, exchangeability gives the common mean-square limit
+with squared error at most \(1/n\) at length \(n\), hence almost
+sure convergence by square lengths and interpolation. For two
+supports take a list fresh for both. For equivariance under one
+group element also avoid the at most \(\kappa\) distinguished
+samples it moves. The list then computes the two corresponding
+values on the two sides. The same locality argument on equality
+of events gives the function \(\mu^+\) in \(M^+\), using the
+set of supported membership tables on board names. For
+countable additivity take one common support of the sequence
+and its union and compare expectations with single-sample
+probabilities as in \eqref{eq:localfrequency}. In particular
+\begin{equation}\label{cs:fresh}
+     \val{\mu^+(U)=0}=1 \quad\Longrightarrow\quad
+                   \val{g_i\in U}=0
+                  \qquad(i\text{ fresh over the support of }U).
+\end{equation}
+Conversely avoidance by one fresh sample proves nullity.
+An old event admits an old small support with \(L=\varnothing\),
+so its frequency has not changed.
+
+Simultaneous changes of a fresh list give the two invariances.
+For a joint test take two disjoint fresh lists, and compare its
+diagonal average with the averages on rectangles of the two
+lists. Separate exchangeability gives the same mean-square
+limit by the exceptional-pair count in Section~\ref{sec:a9}.
+Splitting a fresh list gives the diagonal law, while passing to
+row frequencies first gives the iterated integral. Reversing
+the lists gives the other order. This proves the fair Fubini
+assertion.
+
+The law \(\mu^+\) also has autonomous completeness. To verify
+the use of Section~\ref{sec:a10}, take \(H(D,P,L)\) supporting
+the label map \(q\) and the family \((U_v:v\in T)\) there.
+For a fresh \(f\), the table \(v\mapsto\val{f\in U_v}\)
+has the original strong support \(D\cup\{f\},P\) by
+Lemma~\ref{cs:match} and the real-table argument. Hence a
+positive success can still be moved into
+\(C_{D\cup\{f\}}\), yielding a first request cut, a real \(w\)
+and the freshness Boolean \(b\) of that section. Choose the
+second sample \(g\) outside \(D\cup L\cup\{f\}\).
+It is fresh for \(U_w\), since \(w\) uses only \(D,f\) and
+raw positions. The block switch of Lemma~\ref{lem:a8} belongs
+to \(H(D,P,L)\), fixes \(w,b\), and on \(b\) replaces \(f\)
+by \(g\) on the block of \(w\). Thus positive success would
+give \(b\wedge\val{g\in U_w}>0\), contradicting
+\eqref{cs:fresh}. This proves the assertion.
+
+\subsection{Null sets and cosets}
+
+We use a simple ordinal observation. A probability on a full
+power set which commutes with itself on all tests has null ideal
+closed under well-ordered unions. Otherwise restrict to a positive
+union of null events and take the distribution of the first
+witnessing index, normalizing by the mass of the union. This is
+a point-null probability on an ordinal and still commutes with
+itself by pullback and restriction. Restrict once more to the
+least initial segment of positive mass. Each bounded segment
+through a point is null, by minimality and point nullity. Thus
+the two orders of integration for strict inequality give zero
+and one. This argument requires no choice of witnesses beyond
+taking the first ordinal.
+
+\begin{lemma}\label{cs:avoid}
+In \(M^+\), let \(\nu\) be a translation-invariant total
+probability on \(K\) whose null ideal is closed under
+well-ordered unions. If \(N\) is a union of \(\sim\)-classes
+and \(\mu^+(N)=0\), then \(\nu(N)=0\).
+\end{lemma}
+\begin{proof}
+Take a name for \(N\) supported by \(H(D,P,L)\), including
+a condition forcing the hypotheses about \(N\) and using
+the empty set elsewhere. Choose in the ground distinct
+\(i_\alpha\in I\setminus(D\cup L)\) for \(\alpha<\delta\).
+In \(M^+\) use \eqref{cs:cosets} to form
+\[
+ C_\alpha=\{x\in K:\exists y\in[g_{i_\alpha}]_\sim\
+                                  x\oplus y\in N\}.
+\]
+For each index any one representative gives precisely the
+same event by saturation of \(N\). Hence
+\(\nu(C_\alpha)=\nu(N)\).
+
+For each \(x\in K\) the indices with \(x\in C_\alpha\) are
+bounded in \(\delta\). Indeed, take any old name for \(x\)
+with small diagram \(D_x\), defaulting to a board everywhere.
+Such a name exists by the equality of the board sets. The
+translate \(N\oplus x\) is \(\mu^+\)-null by invariance, and
+its support adds only the small data for \(x\), with no
+additional cosets. For each \(i_\alpha\notin D_x\),
+\eqref{cs:fresh} gives \(\val{g_{i_\alpha}\in N\oplus x}=0\).
+There are at most \(\kappa\) exceptions in the ground, so they
+are bounded in the ground successor cardinal \(\delta\).
+This proves the assertion for each board separately. There is
+no simultaneous choice of names in \(M^+\).
+
+Back in \(M^+\), set
+\[
+      b(x)=\sup\{\alpha+1:\alpha<\delta,\ x\in C_\alpha\}
+                     <\delta .
+\]
+Its distribution under \(\nu\) is concentrated on countably
+many values. Indeed all zero-mass fibers have null union and
+there are only finitely many fibers of mass at least \(1/n\)
+for each positive integer \(n\), listable in ordinal order.
+This countable set is bounded in \(\delta\), which is regular
+even in \(W\). Choose \(\alpha<\delta\) with \(b(x)\le\alpha\)
+almost surely. Then \(\nu(C_\alpha)=0\).
+\end{proof}
+
+In particular the argument with the countable set applies
+without any chain condition on the ground continuum. If
+\(\nu(N)=1\) is the proposed counterexample, the complements
+of the \(C_\alpha\) already form a well-ordered null cover.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{cs:main}]
+Work in \(M^+\). Suppose \(\nu\) is another fair Fubini
+probability. It commutes with itself by the splitting identity,
+so the ordinal observation applies. Suppose the laws differ
+on an event \(E\). Identify \(T\) with \(\omega\times T\)
+by a fixed bijection. On the resulting disjoint copies of the
+board, consider the empirical frequency of \(E\). For either
+law the indicators have the given marginal and are pairwise
+independent. Indeed a balanced injection of sites preserves
+the marginal by permutations and splitting. For two copies
+first split the sites into two halves containing the respective
+copies, leaving a full copy spare in each half, and apply the
+same observation inside each half. The frequency converges
+almost surely to the respective probability by the variance
+bound \(1/n\), summability on square lengths and interpolation.
+Thus the event \(A\) that this frequency converges to \(\nu(E)\)
+satisfies
+\[
+                   \mu^+(A)=0,\qquad \nu(A)=1 .
+\]
+
+Let \(q\) be the marginal of \(\nu\) on a fixed countably
+infinite list of distinct sites, identified with a probability
+on \(T\). It commutes with \(\nu\) and with itself by taking
+this marginal on one or both copies in the two orders of the
+splitting identity. Each singleton is \(q\)-null by
+finite translation invariance, so every well-orderable set is
+\(q\)-null by the ordinal observation.
+
+Now identify \(T\) with \(T\times T\) by interleaving and
+write \(y_s\) for the row with first coordinate \(s\).
+Define
+\[
+            Y(y)=\{s\in T:y_s\in A\},\qquad
+            N=\{y\in K:q(Y(y))=1\}.
+\]
+Changing \(y\) at well-orderably many sites affects only a
+well-orderable set of rows, since the image of a well-ordered
+set can be ordered by first occurrences. Thus \(N\) is a
+union of \(\sim\)-classes. Each fixed row has the original
+marginal under either law. By the commutation of \(\nu\)
+with \(q\),
+\[
+           \int_K q(Y(y))\,d\nu(y)
+              =\int_T \nu\{y:y_s\in A\}\,dq(s)=1 .
+\]
+Hence \(\nu(N)=1\). Under \(\mu^+\) the row tests are null
+with disjoint supports, so autonomous completeness gives
+\(Y(y)=\varnothing\) almost surely. Thus \(\mu^+(N)=0\),
+contrary to Lemma~\ref{cs:avoid}.
+\end{proof}
+
+\begin{remark}\label{cs:stream}
+One can avoid autonomous completeness in this proof. Write
+\(\tau\) for the countable marginal of \(\mu^+\), the same
+as the old one since every subset of \(T\) is old.
+For \(B\subseteq T\) take the old array
+\((x_{\alpha n})_{\alpha<\omega_1,n<\omega}\)
+of Corollary~\ref{c:cor:countable}. Its assertion holds in
+\(M^+\), since every sequence of streams is old. Draw a
+sequence \(y_n\) of streams on disjoint copies under \(\nu\).
+For each \(\alpha\) the frequency of
+\(x_{\alpha n}\oplus y_n\in B\) tends almost surely to
+\(q(B)\) by pairwise independence and translation invariance.
+The ordinal observation makes this simultaneous for every
+\(\alpha\). The array property gives \(q(B)=\tau(B)\).
+The two row integrals now give \(\nu(N)=1\) and
+\(\mu^+(N)=0\) directly.
+
+More generally a translation-invariant total probability
+\(\xi\) with well-ordered null closure, balanced injection
+invariance and commutation with \(\tau\) must be \(\mu^+\).
+For a \(\mu^+\)-null event \(A\) use the same rows with the
+test \(\tau(Y(y))>0\). Its \(\mu^+\)-mass is zero by
+integration, so its \(\xi\)-mass is zero by
+Lemma~\ref{cs:avoid}. Integrating the row masses under \(\xi\)
+gives \(\xi(A)=0\). The empirical frequencies for \(\mu^+\)
+therefore converge to the same constants \(\xi\)-almost surely.
+Taking expectations under \(\xi\) and using only the identical
+marginals of the copies gives equality on every event.
+\end{remark}

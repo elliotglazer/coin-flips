@@ -1,0 +1,127 @@
+\subsection*{Densities and intermediate probability algebras}
+
+We give the measure calculations used both for comparing distributions
+and for changing the ground. Here we work with choice. We use simple
+real functions on finite Boolean partitions. A bounded random real is
+specified by its rational cuts in the algebra, or equivalently by
+uniform dyadic approximations. Its integral is the limit of the
+simple integrals. Countable Boolean operations interpret limits and
+inequalities. In particular a sequence of functions bounded by one
+and converging almost surely converges in mean. Indeed, for each
+$\epsilon>0$ the sets on which some error after the $n$th exceeds
+$\epsilon$ decrease to zero modulo null sets, so the integral of
+the absolute error is at most $\epsilon$ times the total mass plus
+twice the mass of that set.
+
+\begin{lemma}[Bounded densities]\label{lem:bounded-density}
+Let $m$ be a strictly positive finite measure on a complete Boolean
+algebra $C$. If $\nu$ is a nonnegative measure and $\nu\le m$, then
+there is a unique random real $0\le f\le 1$ modulo null sets with
+\[
+                         \nu(c)=\int_c f\,dm\qquad(c\in C).
+\]
+In particular two finite measures whose sum is strictly positive
+have a common nonzero submeasure wherever their densities with
+respect to their sum are simultaneously positive on a set of
+positive measure.
+\end{lemma}
+\begin{proof}
+For a finite partition $P$ let $f_P$ be $\nu(a)/m(a)$ on each
+nonzero cell $a\in P$. If $Q$ refines $P$, the integral of $f_Q$
+on each old cell is unchanged, whence
+\[
+           \|f_Q-f_P\|_2^2=\|f_Q\|_2^2-\|f_P\|_2^2 .
+\]
+Choose successively refining partitions $P_n$ for which the squared
+norm is within $4^{-n}$ of its supremum, using common refinements.
+Write $f_n=f_{P_n}$. The measures of the events
+$|f_{n+1}-f_n|>2^{-n/2}$ are at most $2^{-n}$.
+Outside their null limsup the sequence converges to some
+$f\in[0,1]$. For $c\in C$ refine $P_n$ by $c$ and its complement.
+By the same identity and the finite Cauchy--Schwarz inequality,
+\[
+                 \left|\nu(c)-\int_c f_n\,dm\right|
+                           \le 2^{-n}\sqrt{m(c)} .
+\]
+This proves the formula. Testing on the sets where one proposed
+density exceeds the other by a positive rational gives uniqueness.
+For the last assertion integrate the minimum of the two densities.
+\end{proof}
+
+For $C$ a complete subalgebra of a probability algebra $(B,m)$
+write $E_C u$ for the density of $c\mapsto\int_c u\,dm$ on $C$,
+where $0\le u\le1$. The defining identities give positivity,
+additivity for sums bounded by one and the tower identity for
+nested complete subalgebras. They also give continuity for
+increasing sequences bounded by one, by taking the pointwise limit
+and testing on $c\in C$. Each $C$-random real is a $C$-name for
+a real by its rational cuts.
+
+\begin{lemma}[Factoring the algebra]\label{lem:factor-algebra}
+Let $H$ be $C$-generic over the choice ground. In the intermediate
+extension identify $b,d\in B$ if $c\wedge b=c\wedge d$ for some
+$c\in H$. Write $[b]$ for a class and $B/H$ for the quotient.
+It is a complete probability algebra with
+\[
+                        m_H([b])=(E_C\ind_b)^H .
+\]
+Forcing with $B$ is equivalent to first forcing with $C$ and then
+with $B/H$. For every ground complete subalgebra $P$ between $C$
+and $B$, the quotient $P/H$ is a complete subalgebra of $B/H$.
+A ground bank of bits independent of $P$ remains a bank with the
+same product law independent of $P/H$.
+\end{lemma}
+\begin{proof}
+Put $\pi(b)=\bigwedge\{c\in C:b\le c\}$. The support
+$\val{E_C\ind_b>0}$ is $\pi(b)$, since for $c\in C$ the density
+vanishes on $c$ exactly when $c\wedge b=0$. Thus $[b]$ is nonzero
+exactly when $\pi(b)\in H$, and then its indicated mass is positive.
+Equality on $c\in C$ gives equality of the densities on $c$.
+This proves well-definedness and, by finite additivity of the
+densities, finite additivity of the quotient mass. For instance,
+if $[b]\wedge[d]=0$ one can replace $d$ by $d\setminus b$.
+
+The quotient map preserves joins of ground families.
+Indeed if $b=\bigvee_i b_i$ and $[d]$ bounds all the $[b_i]$,
+then no $\pi(b_i\setminus d)$ belongs to $H$. Their ground
+join is $\pi(b\setminus d)$ by the least-upper-bound property
+of $\pi$. Genericity keeps this join out of $H$, giving $[b]\le[d]$.
+
+Every $C$-name for a quotient element can be represented by one
+ground $b$. Decide representatives $b_i\in B$ on the pieces $c_i$
+of a maximal antichain in $C$ and use
+$\bigvee_i(c_i\wedge b_i)$, defaulting to zero outside a condition
+if necessary. For a sequence do this in the ground at each integer.
+Hence every sequence in the extension lifts to a ground sequence
+of representatives. For disjoint classes subtract the preceding
+finite union from each representative. The resulting ground sequence
+is disjoint and still represents the same classes. Its join represents
+their join, and increasing continuity of the densities applied to
+the partial unions gives countable additivity at $H$.
+The quotient is now countably complete with a strictly positive
+probability. Any family has a countable subfamily attaining its
+join, by approaching the supremum of finite-union masses and taking
+their countable union. This proves completeness. The same argument
+inside $P$ gives the same masses and countable joins, and hence
+the same arbitrary joins by strict positivity.
+
+In the Boolean description of the two-step forcing, elements are
+$C$-names for quotient elements modulo forced equality, with
+Boolean operations interpreted in $C$. The map $b\mapsto[b]$
+viewed as a name is onto by the antichain argument, and injective
+by the support calculation applied to symmetric differences.
+It is a Boolean isomorphism, sending $c\in C$ to the name equal
+to one on $c$ and zero off $c$. This gives the factorization,
+also for $P$, with the same identifications on its elements.
+In particular a real name over $P/H$ lifts digit by digit to
+a $P$-name.
+
+Finally if $e$ is a finite cylinder in the independent bank and
+$a\in P$, testing on each $c\in C$ gives
+\[
+             E_C\ind_{a\wedge e}=m(e)\,E_C\ind_a .
+\]
+This is the required independence after evaluation, since each
+element of $P/H$ has a ground representative and every finite
+specification of ground bit indices is in the ground.
+\end{proof}

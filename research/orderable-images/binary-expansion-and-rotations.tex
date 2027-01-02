@@ -1,0 +1,460 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.34in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\theoremstyle{plain}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Law}{\operatorname{law}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\omega}
+\newcommand{\res}{\restriction}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Auc}{\mathrm{AuC}}
+\newcommand{\Gas}{\mathrm{GAS}}
+\newcommand{\Un}{\mathsf U}
+\newcommand{\Fin}{\operatorname{Fin}}
+\newcommand{\RR}{\mathrm{RR}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\smal}{\mathcal S}
+\newcommand{\sat}[1]{[#1]}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\pr}{\operatorname{pr}}
+\title[Binary expansion and flat tori]{Binary expansion and isometries of flat tori\\ under a total Fubini measure}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We work in $\ZF$ with a Fubini measure on the countable set of
+coin positions. Binary expansion carries its law to a total
+rotation-invariant probability on the circle. A direct proof
+handles carries by two successive changes on alternate blocks.
+The induced volume on each finite-dimensional flat torus gives
+equal measure to any two isometric subsets. More generally,
+two measurable functions of a binary stream
+with the same distribution on cylinders have the same
+distribution on all sets. These arguments require no axiom
+about uncountable unions of null events.
+\end{abstract}
+\maketitle
+
+\section{The circle}
+
+Let $T=2^\omega$ with coordinatewise addition modulo two, written
+$\oplus$. Let $\mu$ be a countably additive probability on
+$\Pow(T)$ invariant under all translations and all permutations
+of the positions. We assume that splitting a stream into its even
+and odd bits gives two streams with law $\mu$ satisfying the two
+Fubini identities on \emph{all} subsets of $T^2$. These are the
+Fubini measure assumptions on $\omega$. We call a stream of law
+$\mu$ raw. All countable arrays used below have explicit
+enumerations. We can take them from one stream and integrate
+over disjoint parts in either order by the split and reindexing.
+Indeed, to see that an arbitrary subsequence along an injection
+has the raw law, first take the even subsequence and then apply
+that injection. The composite has infinite complement, so it is
+a reindexing of the even subsequence. All words of a fixed length
+have equal probability by translation invariance.
+
+\begin{theorem}\label{th:circle}
+Let $\TT=\mathbb R/\mathbb Z$ and put
+\[
+      \pi(x)=\sum_{i=0}^\infty x(i)2^{-i-1}\pmod 1,\qquad
+      \lambda(A)=\mu(\pi^{-1}A)\qquad(A\subseteq\TT).
+\]
+Then $\lambda$ is a total countably additive probability extending
+normalized Lebesgue measure, and
+\[
+                   \lambda(A+a)=\lambda(A)
+               \qquad(A\subseteq\TT,\ a\in\TT).
+\]
+\end{theorem}
+
+\begin{lemma}\label{lem:blocks}
+Partition the positions into consecutive finite nonempty blocks.
+Apply any prescribed permutation of the possible words in each
+block, simultaneously in all blocks. The resulting map preserves
+$\mu$ on all sets.
+\end{lemma}
+\begin{proof}
+For each block and each of its words take a separate raw stream.
+In each block select the word with lexicographically least stream.
+There are only countably many comparisons and ties are null.
+The law $\nu$ of the resulting concatenation is invariant under
+the stated permutations, since they only reindex the streams.
+In particular $\nu$ is invariant under every fixed XOR translation.
+For independent samples $X\sim\mu$ and $Y\sim\nu$, the law of
+$X\oplus Y$ is $\mu$ by fixing $Y$, and $\nu$ by fixing $X$.
+The two integrations are allowed since $Y$ is sampled from a
+separate raw stream. Thus $\nu=\mu$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{th:circle}]
+Each singleton of $T$ is null. The eventually constant streams
+form an explicitly countable set, so the dyadic ambiguity has
+measure zero. The dyadic intervals have their usual lengths.
+This proves agreement on the ordinary Borel sets by uniqueness,
+and hence on the Lebesgue completion by monotonicity. Equivalently,
+any countable cover by intervals bounds the mass from above by
+the sum of their lengths. Apply this to a set and its complement
+to get equality whenever the classical inner and outer lengths
+agree.
+
+Fix $a\in\TT$ and $\eps>0$. Choose consecutive blocks numbered
+from zero, of lengths $\ell_n$ with $M_n=2^{\ell_n}$ and
+\[
+                       \sum_{n\ge1}\frac{1}{M_n}<\eps .
+\]
+For example take $\ell_n=n+k$ for $k$ sufficiently large.
+Use the expansion of $a$ ending in zeros when there is a choice.
+Write $x_n,a_n$ for the integers represented by the respective
+blocks, most significant bit first.
+
+First update the even blocks, leaving the odd blocks fixed, by
+\begin{equation}\label{eq:even}
+       y_n=\big(x_n+a_n+
+          \one_{\{x_{n+1}+a_{n+1}\ge M_{n+1}\}}\big)\bmod M_n
+                  \qquad(n\text{ even}).
+\end{equation}
+Then leave those outputs fixed and update the odd blocks by
+\begin{equation}\label{eq:odd}
+       y_n=\big(x_n+a_n+\one_{\{y_{n+1}<a_{n+1}\}}\big)\bmod M_n
+                  \qquad(n\text{ odd}).
+\end{equation}
+At either pass fix the blocks of the opposite parity. The operation
+is a prescribed permutation in every moving block. The lemma and
+Fubini show that the resulting $y$ has law $\mu$ on all sets.
+
+The carry \emph{out} of a block goes one block to the left.
+Given a carry $c\in\{0,1\}$ into block $j$, the exact
+output digit $z_j$ and carry out $b_j$ satisfy
+\[
+              x_j+a_j+c=z_j+M_jb_j,\qquad 0\le z_j<M_j .
+\]
+These identities follow by taking integer parts of the successive
+scaled tails of the sum. We may omit the null set of exceptional
+binary expansions. The carry out of block zero is discarded.
+There is just one exceptional input word to exclude per block $j\ge1$.
+\begin{itemize}
+\item In an odd block, $b_j=\one_{\{x_j+a_j\ge M_j\}}$ regardless
+of $c$, unless $x_j=M_j-1-a_j$. Excluding these words makes all
+even outputs in \eqref{eq:even} exact.
+\item In an even block $j\ge2$, $b_j=\one_{\{z_j<a_j\}}$ regardless
+of $c$, unless $x_j=M_j-1$. Indeed, without overflow $z_j\ge a_j$,
+and with overflow $z_j<a_j$ unless $x_j+c=M_j$. Since all even
+outputs are now exact, excluding these additional words makes
+\eqref{eq:odd} exact as well.
+\end{itemize}
+The total exceptional probability is at most $\sum_{j\ge1}1/M_j$.
+Thus $\pi(y)=\pi(x)+a$ except on a set of probability less than
+$\eps$. For every $A\subseteq\TT$ this gives
+\[
+     |\lambda(A)-\lambda(A-a)|
+       \le\PP\{\pi(y)\ne\pi(x)+a\}<\eps .
+\]
+Let $\eps$ decrease to zero.
+\end{proof}
+
+The circle can equally be coded by a bijection with $T$ obtained
+by changing the binary expansion map on an explicit countable
+set. The conclusion is insensitive to these changes. Bitwise
+complementation induces negation modulo one, so $\lambda$ is
+also invariant under reflections.
+\section{Flat tori and Euclidean volume}
+
+Use the standard flat metric
+\[
+           d(\bar x,\bar y)=\min_{k\in\mathbb Z^n}
+                                  \|x-y+k\|_2
+\]
+on $\TT^n$. Split one raw stream into $n$ streams by taking the
+positions modulo $n$. Apply $\pi$ in each coordinate and write
+$\lambda_n$ for the resulting probability on $\Pow(\TT^n)$.
+
+\begin{theorem}\label{th:torus}
+For every positive integer $n$ the measure $\lambda_n$ extends
+normalized Lebesgue measure. If $A,B\subseteq\TT^n$ and there
+is a distance-preserving bijection $A\to B$, then
+$\lambda_n(A)=\lambda_n(B)$. In particular $\lambda_n$ is invariant
+under every isometry of the flat torus.
+\end{theorem}
+
+Full Fubini holds between any two groups of coordinates by pulling
+the test back to the corresponding bits. The law is therefore
+translation invariant by Theorem~\ref{th:circle}, one coordinate
+at a time. Dyadic boxes have the usual volumes, giving agreement
+on the Lebesgue completion. We prove the stronger assertion about
+subsets by passing to Euclidean space.
+
+Identify $\TT^n$ with $D=[0,1)^n$ by the standard representatives.
+For $E\subseteq\mathbb R^n$ put
+\[
+           m_n(E)=\sum_{k\in\mathbb Z^n}
+                       \lambda_n\big((E-k)\cap D\big).
+\]
+This is a countably additive measure on the full power set,
+extending Lebesgue volume. It is translation invariant. Indeed,
+for a set in one unit cell a translation may cut the set across
+several cells, and reduction modulo $\mathbb Z^n$ is injective on
+its translate. Summing those pieces gives precisely the translated
+torus mass. Now sum over the original cells. The full two-order
+integration rule for nonnegative functions on any two Euclidean
+factors follows by summing the corresponding rule on unit cells,
+using monotone convergence. This includes arbitrary indicator
+functions.
+
+\begin{proposition}\label{prop:volume}
+For every invertible real $n\times n$ matrix $L$, every
+$t\in\mathbb R^n$ and every $E\subseteq\mathbb R^n$,
+\[
+                 m_n(LE+t)=|\det L|\,m_n(E).
+\]
+\end{proposition}
+\begin{proof}
+Write $m=m_n$ and $\nu(E)=m(LE)$. The measures $m,\nu$ are
+translation invariant. They satisfy both orders of integration
+against one another for arbitrary nonnegative functions, since
+the $\nu$ variable can be sampled by applying $L^{-1}$ to the
+corresponding $m$ variable. Consider
+\[
+          I=\int\!\!\int
+                   \one_D(x)\one_E(x+y)\,dm(y)\,d\nu(x).
+\]
+The inner integral gives $I=\nu(D)m(E)$. Interchange the
+integrals and, at fixed $y$, put $z=x+y$, using invariance of
+$\nu$. Another interchange gives
+\[
+          I=\int\one_E(z)\left(\int\one_D(z-y)\,dm(y)\right)
+                      d\nu(z)=m(D)\nu(E).
+\]
+Here $m(-D)=m(D)=1$ by the ordinary volume of a box.
+Finally $\nu(D)=m(LD)=|\det L|$ by the ordinary volume of a
+parallelepiped. This proves the formula, including infinite
+values.
+\end{proof}
+
+The special case of rigid motions can also be obtained directly.
+A shear $x_i\mapsto x_i+c x_j$ with $i\ne j$ preserves every
+section length in the $i$th coordinate, so preserves volume by
+Fubini. Coordinate reflections preserve length as well. Any
+plane rotation other than a half-turn is a product of three
+shears, with successive coefficients $-\tan(\theta/2)$,
+$\sin\theta$, $-\tan(\theta/2)$, alternating the two axes.
+Half-turns are products of reflections. Successively rotating
+columns onto coordinate axes gives the orthogonal group.
+
+\begin{proof}[Proof of Theorem~\ref{th:torus}]
+Let $f:A\to B$ be the specified isometry. Partition $D$ into
+the half-open cubes of side $1/3$. For each pair of cubes
+$P,Q$, take the part of $A$ lying in $P$ and mapped into $Q$.
+Within either cube the flat and Euclidean distances coincide.
+Thus on this part, using the representatives in $D$, the map
+is a distance-preserving map between subsets of $\mathbb R^n$.
+
+Every such nonempty piece admits an extension to a rigid motion
+of $\mathbb R^n$. Fix a point of the piece and translate that
+point and its image to zero. Choose a maximal linearly independent
+list of the translated points, of length at most $n$. The distance
+identities give equality of the two Gram matrices by polarization.
+The linear isometry of spans taking the list to its image takes
+every remaining point to its specified image, by its inner
+products with the list and its norm. Extend on the orthogonal
+complements by orthonormal bases and undo the translations.
+All choices here are finite.
+
+Proposition~\ref{prop:volume} gives equal measures for the
+piece and its image. Summing over all pairs of cubes proves the
+assertion.
+\end{proof}
+\section{Equality of laws from ordinary tests}
+
+Write $\mathcal B$ for the $\sigma$-algebra generated by the binary
+cylinders. In this section measurable maps between streams refer
+to $\mathcal B$. Countable binary arrays with specified enumerations
+are identified with single streams. The results above have short
+proofs using the group laws. Here is a general extension.
+
+\begin{theorem}\label{th:same}
+Let $f,g:T\to T$ be maps whose individual output bits can
+be approximated in $\mu$-probability to arbitrary accuracy by
+functions of finite input words. If $f$ and $g$ have the same
+output probabilities on cylinders, then
+\[
+            \mu(f^{-1}A)=\mu(g^{-1}A)\qquad(A\subseteq T).
+\]
+In particular this holds for any two measurable maps with
+the same ordinary distribution.
+\end{theorem}
+
+For instance, any measurable map of the ordinary flat torus
+preserving normalized volume on Borel sets preserves $\lambda_n$
+on the full power set. Use the usual binary section in each
+coordinate, choosing the terminating expansion at dyadic points,
+and compare the two reports in Theorem~\ref{th:same}.
+
+We give the argument to keep track of the countable hypothesis.
+No choice of a sequence of approximations is needed. Use the first
+table in an explicit list at each specified precision. With
+summable errors this yields a measurable version by taking the
+eventual value, using zero on failure. Conversely the approximable
+sets form a $\sigma$-algebra by truncating countable unions
+and approximating the finite unions. Thus measurable bits are
+approximable. The version changes are simultaneous almost surely
+by countable additivity.
+
+\begin{lemma}\label{lem:tri}
+Partition the positions into successive finite nonempty blocks.
+A permutation of each block's words, chosen as an arbitrary
+function of the strictly earlier input words, preserves $\mu$.
+\end{lemma}
+\begin{proof}
+These maps form a group $G$ under composition by successive
+inversion. At each finite history sort independent raw streams
+indexed by possible current words to give a uniform permutation.
+Use separate streams at all histories. There are countably many
+such streams, and ties are simultaneously absent almost surely.
+This defines a law $\rho$ on $\Pow(G)$. Right composition with
+a fixed group element permutes the finite histories at each level
+and relabels the current words at each history. Thus $\rho$ is right
+invariant by reindexing the raw positions.
+
+For independent $u,v$ of law $\rho$, integrating $uv^{-1}$
+in opposite orders gives it both the law of $u$ and that of
+$v^{-1}$. Hence $\rho$ is also left invariant. In particular
+the law of $u(0)$ is invariant under $G$. As $G$ contains all
+fixed XOR translations, this law equals $\mu$ by the averaging
+argument of Lemma~\ref{lem:blocks}. This proves the result.
+\end{proof}
+
+\begin{lemma}\label{lem:iso}
+Suppose $h,k:T\to T$ are measurable, preserve the fair
+probabilities of cylinders, and are inverse to one another almost
+surely in both directions. Then $h$ preserves $\mu$ on all sets.
+\end{lemma}
+\begin{proof}
+Use the ordinary joint law of $x$ and $y=h(x)$ with $x$ raw.
+Both streams have the fair cylinder probabilities and $x=k(y)$
+almost surely. Fix $\eps>0$ and strictly positive rational
+$\delta_j$ with $3\sum_{j\ge0}\delta_j<\eps$.
+
+Let $b_0=0$. For successively chosen lengths $b_j$ let $P_j$ be
+the first $b_j$ bits of $x$ for even $j$ and of $y$ for odd
+$j$. Choose $b_{j+1}>b_j$ and a table
+$t_j:2^{b_{j+1}}\to2^{b_j}$ whose fibers all have cardinality
+$2^{b_{j+1}-b_j}$ and for which
+\[
+                       \PP(t_j(P_{j+1})\ne P_j)<\delta_j .
+\]
+Indeed, the earlier word is a measurable function of the opposite
+stream almost surely. Predict it with error less than $\delta_j/2$.
+The distribution of the prediction differs from uniform in total
+variation by at most that error. Reassigning excess input words
+to deficient fibers costs at most that same fraction. All lengths
+and tables may again be chosen by least codes.
+
+Write $a_j(w)$ for the label of $w$ within its fiber under $t_j$,
+in lexicographic order, as a word of length $b_{j+1}-b_j$.
+The map
+\[
+          w\longmapsto\big(t_jt_{j+1}(w),
+                 a_j(t_{j+1}(w)),a_{j+1}(w)\big)
+\]
+is a bijection of words of length $b_{j+2}$ onto triples of the
+indicated lengths. The first component agrees with the true
+prefix of length $b_j$ except on a fraction less than
+$\delta_j+\delta_{j+1}$, since $P_j$ and $P_{j+2}$ come from
+the same stream. Correct only the erroneous words to make this
+agreement exact. For each prefix there are precisely as many
+unused pairs of labels as unassigned words with that prefix.
+Match them in order.
+
+For even $j$ use the two corrected labels as the output on
+$[b_j,b_{j+2})$ on the $x$ side. For odd $j$ do so on the
+$y$ side, starting that side with $a_0(P_1)$. We have two
+triangular permutations $C,D$ as in Lemma~\ref{lem:tri}.
+If no prediction or correction exception occurs, both outputs
+are the same concatenation of the labels $a_j(P_{j+1})$.
+The sum of the probabilities of all exceptions is less than
+$\eps$. Consequently
+\[
+                 \PP\{h(x)\ne D^{-1}C(x)\}<\eps .
+\]
+Since $D^{-1}C$ preserves the full law, the estimate holds
+uniformly as an error bound on the probabilities of arbitrary
+events. Let $\eps$ decrease to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:same}]
+Pass to the measurable versions. Write $\eta$ for the common
+law on $\mathcal B$, which is determined by the cylinder masses
+by the elementary $\pi$--$\lambda$ argument. We construct, for
+each $f$, an ordinary measurable isomorphism modulo null sets
+from a raw stream to a pair $(z,v)$ of ordinary law $\eta$ times
+uniform measure on $[0,1)$, with $z$ the report $f$ on its
+even bits. The construction uses only countable operations.
+
+Write the raw stream $w$ as the interleaving of $x$ and a fresh
+stream, starting with $x$. Put $z=f(x)$. For each finite word
+$s$ let $p_{s,n}$ be the function of $z$ given on each cylinder
+$B$ of length $n$ and positive $\eta$-mass by
+\[
+             p_{s,n}(z)=
+       \frac{\PP\{w\in[s],\,z\in B\}}{\eta(B)}.
+\]
+Use $2^{-|s|}$ on the other cylinders. For $m\ge n$ the
+average of $p_{s,m}$ on the length-$n$ cells is $p_{s,n}$
+almost surely. Thus in $L^2(\eta)$,
+\[
+       \|p_{s,m}-p_{s,n}\|_2^2
+          =\|p_{s,m}\|_2^2-\|p_{s,n}\|_2^2 .
+\]
+The squared norms increase to a finite limit. Taking the first
+successive indices at which the remaining gaps are less than
+$2^{-4j}$ gives summable successive mean differences. The
+subsequence converges almost surely to a measurable function
+$p_s$, with a default on nonconvergence, and the full sequence
+converges in mean square. For each cylinder $B$,
+\[
+                \int_B p_s\,d\eta=\PP\{w\in[s],\,z\in B\}.
+\]
+Almost surely, simultaneously for all words,
+$p_{\varnothing}=1$, $p_s=p_{s0}+p_{s1}$, and
+$0\le p_s\le 2^{-\lfloor|s|/2\rfloor}$. The bound follows
+from the independent fresh bits in $w$. Use the fair weights
+on the exceptional set.
+
+For each $z$ split the unit interval recursively into successive
+half-open intervals $I_s(z)$ of lengths $p_s(z)$, splitting each
+parent in the order of its two children. Given $z$ and a uniform
+$v\in[0,1)$, the intervals containing $v$ specify a stream
+$J_f(z,v)$. Conversely let $R_f(z,w)$ be the limit of the left
+endpoints along $w$, using zero as default if that limit is one.
+These maps are measurable and $R_f(z,J_f(z,v))=v$, since the
+interval lengths tend uniformly to zero. The integral identity
+shows that $(z,J_f(z,v))$ under the ordinary product law has
+the same ordinary law as $(z,w)$ above. In particular
+$J_f(z,R_f(z,w))=w$ almost surely, and the even bits of
+$J_f(z,v)$ give report $z$ almost surely.
+
+Use these isomorphisms for $f$ and $g$. Composing the first
+with the inverse of the second gives a measurable map from
+one enlarged stream to another, with a measurable almost sure
+inverse and with fair cylinder probabilities in both directions.
+By Lemma~\ref{lem:iso} it preserves the full law. The two
+reports agree almost surely across the map. Testing on arbitrary
+sets of reports and projecting to the even bits proves the theorem.
+\end{proof}
+\end{document}

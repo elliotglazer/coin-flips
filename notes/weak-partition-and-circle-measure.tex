@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,vmargin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\WPP}{\mathsf{WPP}}
+\title{Weak partition and total invariant measures on the circle}
+\author{}\date{10 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Assume the weak partition principle. A countably additive probability on
+all subsets of the circle, invariant under every rotation, would yield an
+atomlessly real-valued measurable cardinal that injects into the circle.
+The first-membership ranks in a well-ordered family of null sets exhibit
+a failure of Fubini for this very probability. There must also be an
+inner model with a measurable cardinal. In particular no symmetric
+set-forcing extension of $L$ satisfies weak partition together with
+such a measure. The same assertions hold for the Cantor group.
+\end{abstract}
+
+Work in $\mathsf{ZF}$. Put $T=2^\omega$ and $\T=\mathbb R/\mathbb Z$.
+An invariant total extension of normalized Haar measure on $\T$ is
+a countably additive probability $\mu$ on $\Pow(\T)$ extending the Borel
+Haar law, with $\mu(A+t)=\mu(A)$ for every $A\subseteq\T$ and $t\in\T$.
+Write $h(X)$ for the least ordinal admitting no injection into $X$.
+The weak partition principle says that if $X$ both injects into and
+surjects onto $Y$, there is a bijection between them.
+
+\begin{theorem}\label{main}
+Assume $\WPP$. Let $G$ be $\T$ or the Cantor group, and let $\mu$ be
+a translation-invariant countably additive probability on $\Pow(G)$.
+There exist an uncountable initial ordinal $\kappa<h(T)$ and an
+atomless probability on $\Pow(\kappa)$ additive over all disjoint
+families of length less than $\kappa$. Moreover there is $D\subseteq G^2$
+for which the two iterated $\mu$-integrals of $\mathbf1_D$ differ.
+\end{theorem}
+
+\section*{The two consequences of weak partition}
+If $X\cong X\sqcup X$ and $X$ surjects onto $Q$, the two copies of
+$X$ give a surjection $X\to X\sqcup Q$. There is also the summand
+injection. Thus $\WPP$ gives $Q\hookrightarrow X$. In particular every
+quotient of $T$ injects into $T$. Conversely this last principle, CPP,
+implies weak partition restricted to source $T$ by Cantor--Bernstein.
+
+We also use Higasikawa's implication from $\WPP$ to choice for
+well-ordered families \cite{higa}. Here are the details. If such
+choice fails, let $\eta$ be the least initial ordinal at which it
+fails and take a witnessing family $(A_\alpha)_{\alpha<\eta}$. Each
+$B_\beta=\prod_{\alpha<\beta}A_\alpha$ is nonempty for $\beta<\eta$.
+Recursively form
+\[
+ \gamma_\beta=h\Bigl(\omega\sqcup\bigcup_{\xi<\beta} Z_\xi\Bigr),
+ \qquad
+ Z_\beta=\{\beta\}\times B_\beta\times\gamma_\beta\times\omega .
+\]
+The $\gamma_\beta$ increase strictly since $\gamma_\beta$ injects into
+$Z_\beta$. Put $Z=\bigcup_{\beta<\eta}Z_\beta$ and
+$\sigma=\sup_{\beta<\eta}\gamma_\beta$. The ordinal coordinate maps
+$Z$ onto $\sigma$, and the last coordinate gives $Z\cong Z\sqcup Z$.
+The preceding argument gives an injection $i:\sigma\to Z$. Its range
+meets unboundedly many levels, since no initial union through level
+$\beta$ admits an injection from $\gamma_{\beta+1}$. For each $\alpha$,
+take the least argument of $i$ whose value is at a level $\beta>\alpha$.
+The $\alpha$-entry of its $B_\beta$-coordinate chooses from $A_\alpha$,
+a contradiction. The infinite initial ordinal $\eta$ is a limit ordinal,
+so all the indicated successors are available.
+
+\section*{A well-ordered null cover}
+Both groups $G$ are in bijection with $T$ in $\mathsf{ZF}$, by binary
+expansions in one direction and a Cantor-set embedding in the other.
+We need subgroups $H_R$ for $R\subseteq T$ such that, for $R\ne S$,
+their intersection has infinite index in at least one of them.
+In $\T$ take a family $(b_t)_{t\in T}$ freely generating a free
+abelian subgroup. Here is one construction. Enumerate the finite binary
+words by $\omega$ and let $I_t$ consist of the indices of the prefixes
+of $t$. In $\T$ take
+\[
+                       b_t=\sum_{j\in I_t}2^{-2^j}\pmod 1.
+\]
+For a nonzero integer combination of distinct branches, the coefficients
+$c_j$ in this series are bounded, and infinitely many are nonzero
+because the branches eventually separate. After truncation at $J$
+the tail has absolute value less than $2^{-2^J}$ for large $J$. It is
+nonzero, since its first nonzero term dominates the rest. An integer
+differs from the partial sum by a multiple of $2^{-2^J}$, proving
+independence. Set $H_R=\langle b_t:t\in R\rangle$. A generator in the
+symmetric difference gives infinitely many distinct cosets by its
+integer multiples. In the Cantor group use instead independent vectors
+$b_{t,n}$ indexed by $T\times\omega$, the prefix indicators of distinct
+branches coded by $(t,n)$. Put $H_R=\langle b_{t,n}:t\in R,\ n<\omega\rangle$.
+Distinct branch indicators are independent by looking past their first
+disagreements. Here the infinitely many vectors for a single $t$
+give the required infinite index.
+
+Write $\theta=h(T)$. For each $\alpha<\theta$, some
+$R\subseteq T$ codes a well-order on a subset of $T$ of type $\alpha$:
+encode its domain and binary relation using fixed tuple and tag codes.
+CPP supplies an injection $G/H_R\hookrightarrow T$. Composing with the
+quotient gives a function $f:G\to T$ classifying the cosets. Use
+well-ordered choice to choose one such pair $(R_\alpha,f_\alpha)$
+for each $\alpha<\theta$. Distinct order types give distinct codes.
+Consider
+\[
+                 N_{\alpha\beta}=\{x:f_\alpha(x)=f_\beta(x)\}
+                         \qquad(\alpha<\beta<\theta).
+\]
+If the intersection of the two subgroups has infinite index in
+$H_{R_\alpha}$, choose any finite number $k$ of elements of $H_{R_\alpha}$
+distinct modulo $H_{R_\beta}$. Their translates of $N_{\alpha\beta}$
+are disjoint: two points of this set whose difference belongs to
+$H_{R_\alpha}$ have equal $f_\alpha$-values, hence equal $f_\beta$-values,
+so their difference belongs to $H_{R_\beta}$. Invariance gives
+$\mu(N_{\alpha\beta})\le 1/k$. Interchange the indices in the other
+case. Thus each coincidence set is null. They cover $G$, since an
+uncovered $x$ would give the injection
+$\alpha\mapsto f_\alpha(x)$ from $\theta$ into $T$ \cite{hartogs}.
+
+\section*{What follows without a Fubini hypothesis}
+Let $\kappa$ be the least well-ordered cardinality of a family of
+$\mu$-null sets with positive union. The cover proves existence, and
+countable additivity gives $\kappa>\omega$. Take a witnessing family
+$(N_i)_{i<\kappa}$, write $U=\bigcup_i N_i$, and set
+$r(x)=\min\{i:x\in N_i\}$ on $U$. The range of $r$ has cardinality
+$\kappa$ by minimality. Well-ordered choice selects a point from each
+nonempty fiber, hence $\kappa\hookrightarrow G$ and $\kappa<h(T)$.
+Define for all $A\subseteq\kappa$
+\[
+                 \nu(A)=\frac{\mu(\{x\in U:r(x)\in A\})}{\mu(U)} .
+\]
+All singletons are null. The $\nu$-null sets are closed under unions of
+length less than $\kappa$ by taking preimages and using the minimality of
+$\kappa$. In any well-ordered disjoint family the positive terms form
+a countable subfamily (only finitely many have mass at least $1/n$).
+This proves the asserted additivity. To see atomlessness fix an
+injection $j:\kappa\to T$. On a positive atom, for each bit of $j$
+one of its values would have full relative measure. The countable
+intersection of these full-measure sets would still have full relative
+measure, yet contain at most one point.
+
+Finally take $D=\{(x,y)\in U^2:r(x)<r(y)\}$. For fixed $y$ the
+$x$-section is null, since every proper initial union is null.
+For fixed $x\in U$ the $y$-section has measure $\mu(U)$ for the
+same reason. The iterated integrals are $0$ and $\mu(U)^2$.
+This proves Theorem~\ref{main}. In particular WPP rules out a Fubini
+measure on $\omega$ under the convention that its sample space is
+$2^\omega$. It also rules out an invariant circle extension if there
+is no atomlessly real-valued measurable cardinal injecting into $T$.
+The proof supplies a necessary condition in the remaining case.
+
+\section*{Symmetric extensions of the constructible universe}
+\begin{corollary}
+If $\WPP$ and a measure as in Theorem~\ref{main} both hold, there is
+an inner model of $\mathsf{ZFC}$ with a measurable cardinal. In
+particular they cannot both hold in any symmetric set-forcing
+extension of $L$, regardless of cardinal preservation.
+\end{corollary}
+\begin{proof}
+Form $W=\mathrm{HOD}_{\nu}$, allowing the single parameter $\nu$ in
+ordinal definitions and requiring hereditary definability. This is an
+inner model of $\mathsf{ZFC}$. The restriction $m=\nu|_{\Pow(\kappa)^W}$
+belongs to $W$. Its graph is definable from $\nu$ and $\kappa$. For
+each $A\in\Pow(\kappa)^W$, the real $\nu(A)$ is ordinal-definable
+from $\nu$, by substituting a definition of $A$, and its members in
+a real coding are hereditarily ordinal-definable. Thus the graph is
+hereditarily definable as required. In $W$ the null ideal $J$ of $m$
+contains all singletons and is $\kappa$-complete, by applying the
+completeness of the original null ideal to sequences in $W$.
+The cardinal $\kappa$ is regular: otherwise
+a cofinal sequence of length below $\kappa$ would cover $\kappa$ by
+fewer than $\kappa$ null initial segments.
+
+The quotient by $J$ has the countable chain condition in $W$.
+Indeed in a family of pairwise almost disjoint positive representatives
+only finitely many can have $m$-mass at least $1/n$ for each $n$.
+The measure $m$ belongs to $W$, so this countability calculation takes
+place entirely in $W$.
+
+In $W$, a $\kappa$-complete $\kappa^+$-saturated ideal on regular
+uncountable $\kappa$ is precipitous. A cardinal carrying a precipitous
+ideal is measurable in an inner model \cite[Lemma 22.22 and
+Theorem 22.33(i)]{jech}. This inner model has all the ordinals and
+computes the same $L$. A measurable cardinal there gives $0^\#$
+for that $L$. The existence of $0^\#$ is upward absolute to an
+outer model with the same ordinals, and set forcing over $L$ cannot
+add $0^\#$ \cite[Chapter 18, Exercise 18.2]{sharp}. Every symmetric
+set-forcing extension of $L$ lies in the corresponding full extension,
+which proves the last assertion.
+\end{proof}
+
+The proof of the corollary uses only a total probability with a
+well-ordered family of null sets of positive union: the rank
+pushforward and its null ideal still exist without weak partition.
+Thus in a symmetric set-forcing extension of $L$ the null ideal of
+every total countably additive probability is closed under well-ordered
+unions. Weak partition entered earlier, in producing the circle cover.
+For the unrestricted question, existence of an inner model with a
+measurable cardinal is a necessary condition; the proof gives no
+construction from that hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{higa} M. Higasikawa, \href{https://doi.org/10.1305/ndjfl/1040149358}
+{Partition principles and infinite sums of cardinal numbers},
+\emph{Notre Dame J. Formal Logic} 36 (1995), 425--434.
+\bibitem{hartogs}\href{../outputs/prognostics-countable-classifier-2026-12-05/hartogs-bound.pdf}
+{\emph{Ordinal-indexed choice, real partitions, and Fubini measures}},
+the coset separation lemma and Hartogs argument.
+\bibitem{jech} T. Jech, \href{https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/22-saturated_ideals.pdf}
+{Saturated ideals}, in \emph{Set Theory}, third millennium edition.
+\bibitem{sharp} T. Jech, \emph{Set Theory}, third millennium edition,
+Chapter 18, Large cardinals and $L$.
+\end{thebibliography}
+\end{document}

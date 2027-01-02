@@ -1,0 +1,40 @@
+# Paper III D2 and its use in Paper IV
+
+D2 consists of the following TeX sources, identified by SHA-256. I checked the delta from [D1](REVIEW-D1.md), the actual placement of the applications component and the use of the column obstruction from Paper II. The applications and bias components are unchanged. The earlier component reviews and qualifications carry over.
+
+|File|Digest|
+|---|---|
+|main.tex|54ab00396062c4dd7cd69fbfa8743491eb99de284a695c34c715f94bfaa8c102|
+|bias.tex|11ca4a9e7138c51ea3f5eed470cd3d9cf1c3bc6efd370db4a5f3df0b7a5b7b58|
+|applications.tex|876eab3ae26dc5b3e61a0dc83f49e0a13797dedeb13fa2d83d9305646481905b|
+
+## A24. Column test and prognostics
+
+The abstract at D2 68–71 now gives the autonomous completeness assumption, finite reports, the enumeration of pasts and the simultaneous transition hypothesis. D2 3105–3144 uses Paper II Theorem 1.5, not a full characterization of all prognostics on the larger board. In the terminology of II an arbitrary trial law is permutation invariant with both section identities. It need not be invariant under translations. The biased-board result is applicable as stated. At either endpoint a single deviating bit is a null event, and the specified supports of all such events are disjoint. In the interior the fair auxiliary law has autonomous completeness, so changing the binary value of the all-ones stream at every column causes only a simultaneous null exception. Hence the law is exactly the threshold law in II.
+
+The finite list of Borel codes used in the induction carries an ordinal measure obtained by listing its ranks in decreasing order and summing $\omega^\xi$ in that order. At a complement node the single child has lower rank. At a union node each finite initial segment of children also has strictly smaller ranks. In either replacement the multiplicities above the replaced rank are unchanged and the multiplicity at that rank drops by one. The ordinal decreases even at a limit rank. Continuity of the pointwise truth values of the resulting finite Boolean expression along the increasing approximations follows from eventual stabilization of its finitely many input bits. Thus the equality of fair probabilities on coded events follows from finite words and bounded convergence. Only the specified codes and their children are used. No choices of additional codes for a countable family are needed.
+
+Consequently equal ordinary output laws of two coded maps give equal cylinder probabilities for the marginal of the auxiliary law. Uniqueness from the cylinders on the generated $\sigma$-algebra and the column corollary, D2 3061–3103 with $J=S$, give equality on arbitrary sets of the output array. The coordinate bits are the required separating list. This eliminates the interior obstruction in II. The five conditions there become equivalent when the trial law has autonomous completeness, with no claim that they always hold. D2 3275–3290 correctly keeps unrestricted integer substitution and unrestricted replacement open. The finite censoring comparison uses the active labels, which can be embedded into the real indices by applying the index lemma to the first positive mass strictly less than one in each nondeterministic row.
+
+## A25. Cross-check of the countable result in Paper IV
+
+The additional check below concerns the two specified arguments and their cited inputs. It is not a review of the model construction or the rest of Paper IV. The cross-references were checked against the following sources.
+
+|Paper and component|SHA-256|
+|---|---|
+|II D1 statements.tex|b0bf9b0188644819672857115a795c8e69e5e41c4aae13ad7134a383d35d720d|
+|II D2 statements.tex|96c0f255aa259638668fffd18a5440125356bc654e3426f608a83acdaa1ce70a|
+|II D2 trials.tex|898ca8f6311bc4f4310d454deacd0516e9a8d893e97f7a45d8beb62a7e805f43|
+|II D2 streams.tex|fc62f678086420b6b7c33efb75d60e76a847840fdce38b8cbec3bc4f874e0fdd|
+|II D2 columns.tex|4a2f65b5d7bf41722592e3c51a839f67c26a8145b7b13d8ed70ebe244f47aaea|
+|IV consequences C1|4d3f3223da337db23a6e95142afa62daece438d0957bbb0de489597554dab443|
+|IV consequences.tex assembled|b3bb53a097d2b438d6ad66c60e84507d2c8a142ed69ac585747dce7339ecc426|
+|IV intro.tex|deb60adce8c1994e02f5ffa005d35582137634144608b29c9604c78d317b6382|
+|IV counterexample.tex|44b69208887bd1858a1761560c8c9e4c8c9e01ef30b8e9bb211e7a8b581352b5|
+
+* **Null-test argument.** IV C1 644–711, assembled consequences 638–705. Paper II Definition 1.1 is exactly the original six axioms, including comparison of all sections, and Theorem 1.3 describes comparisons on the balanced even and odd copies. For $0<p<1$, the binary letters have positive probabilities and $\delta=1$ is allowed in II Lemma 6.1. The lemma gives a single conull set of inputs for its absolute continuity assertion. For fixed such input the sampler into the space of binary streams is Borel, and II Lemma 5.3 transfers absolute continuity to *all* tests. Its reference full law is the threshold law by II streams 220–226. The exceptional input set is independent of the test. It is therefore legitimate to apply the assertion simultaneously in the sense of having a null probability for each of the specified tests at this fixed input, before using autonomy on the separate source streams.
+* The split section formula gives a null set $B_0$ of exceptional second arguments. After deleting $T\times B_0$, every section is null. Draw the trial law and the permutation table from disjoint halves of the board. Autonomy and the two orders of integration give a fixed table for which the projection of the transformed remaining set is trial-null. This includes arbitrary projections since the domain is full. For that table the action on each section is a coordinate permutation and its own inverse. Axioms P4 and P6, applied in both directions, transfer equivalence to the image of the whole event. The two cylinders covering the image are prognostically null by balanced comparison. Positivity and cancellation make their union and its subsets null, as in II trials 18–24. Thus every trial-null event is prognostically null. The countable case of II Theorem 1.5 now gives numerical comparison. Both endpoints are covered separately by II Theorem 1.4.
+* **Uniqueness for each fixed bias.** IV C1 713–737, assembled 707–731. By II Theorems 1.3 and 1.4 the interior trial law comes from a fair countable Fubini law $\sigma$. Its two section identities give self-commutation. Paper III Theorem 21.3, A2 applications 924–1014, applies to $\sigma$ on $S=T$ using $S_t=\{t\}$. Its conclusion passes to the countable marginal $\tau$ by inverse images. Translation invariance applied to the indicator of a sum gives $\sigma=\tau$. Here $\oplus$ denotes bitwise addition in IV consequences 3–4. In II the same mathematical operation is written $+$, and $\oplus$ there denotes interleaving. With this convention the two orders yield exactly the desired identity. The preceding null-test argument applies. Existence of the numerical orders and separation of the distinct biases follow from II Theorems 1.3 and 1.4.
+* **Conflicting scope check.** The changes from C1 644–738 to the assembled 638–732 are only the precise theorem citations. I verified the labels against the source statements and compiled labels of II and III. The statement on a surjective image of the reals in the III abstract is an immediate special case of the stronger small-cover result. I found no conflicting previous commutation or uniqueness formulation in these parts of the assemblies. The special model assertion of uniqueness among *all* invariant probabilities in IV is stronger than the self-commuting case and has its own argument. The contrasting model is explicitly distinguished at the beginning of the IV appendix and again at lines 1511–1514. It is not a counterexample under the assumed autonomously complete law on the real positions.
+
+I found no remaining mathematical issue in these changes or in the two cross-checked applications. This judgment relies on the stated conclusions of the companion manuscripts at the indicated revisions. It does not replace the verification of their underlying results.

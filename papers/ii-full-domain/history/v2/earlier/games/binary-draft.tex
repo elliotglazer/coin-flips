@@ -1,0 +1,168 @@
+\section{Guessing an unopened bit}\label{game:section}
+
+Consider the box game of Glazer \cite{law:Glazer} with bits as
+values. A single arrangement of bits in the boxes is used for
+all players. The players agree on their rules beforehand and receive
+no information about one another's play. In each round a player may
+open an arbitrary set of still closed boxes, possibly infinite, and
+see the bits there. The next request may depend on the entire record
+of requests and replies. After finitely many rounds the player names
+an unopened box and predicts its bit. A missing or illegal guess
+counts as a failure. We allow the number of rounds to depend on the
+record.
+
+\subsection*{The score under a Fubini measure}
+
+Let $\nu$ be a Fubini measure on $S$, with the conventions of
+Definition~\ref{def:fubini}. For $B\subseteq S$ write $\nu_B$ for
+the marginal on $2^B$. For a partition $B=C\sqcup D$ and
+$E\subseteq 2^B$ we have
+\begin{equation}\label{game:split}
+ \nu_B(E)=\int_{2^C}\nu_D\{d:c\cup d\in E\}\dd\nu_C(c).
+\end{equation}
+Indeed, take $C$ from the first copy of $S$ in the interleaving
+and $D$ from the second. This placement extends to an injection
+of $S$ by using the first copy for $S\setminus B$. Apply
+spreadability and the section identity~\eqref{eq:fub}.
+In particular the formula holds when a part is empty or finite.
+
+\begin{lemma}\label{game:fair}
+Allow a player to name an ordered list of $k$ distinct unopened
+boxes in $B$ and predict all their bits. For any specified set of
+terminal records with a legal list and prediction, the probability
+of obtaining such a record and a prescribed pattern of correct
+and incorrect answers is $2^{-k}$ times the probability of
+obtaining such a record.
+\end{lemma}
+\begin{proof}
+First impose a bound $d$ on the number of rounds, counting a play
+that exceeds it as a failure to produce a list. Induct on $d$
+simultaneously for all $B\subseteq S$. With no requests the list
+and prediction are fixed, and all $2^k$ patterns have the same
+probability by translation invariance. The conclusion is immediate
+if there is no legal list or the record is excluded.
+
+If a first request is made, its set $C$ is fixed. For every
+$c\in 2^C$ the continuation is a rule on $D=B\setminus C$ with
+one fewer available round. Use the corresponding section of the
+specified set of records. By induction the two section probabilities
+for this continuation have the stated relation. Integrating both
+by~\eqref{game:split} proves the step. Taking the increasing union
+over the bounds $d$ gives the result by countable additivity.
+\end{proof}
+
+\begin{theorem}\label{game:team}
+If the set of boxes embeds in $S$, no team of $n$ players can
+guarantee more than $\lfloor n/2\rfloor$ correct single-bit
+predictions. For a nonempty set of boxes this bound is attained.
+In particular three players cannot guarantee two correct predictions.
+\end{theorem}
+\begin{proof}
+Use the marginal on the given boxes. Each player is correct with
+probability at most $1/2$ by Lemma~\ref{game:fair}. Consequently
+the expected score is at most $n/2$, regardless of dependence
+between the players. Pair off the players, letting the two in each
+pair give opposite predictions for the same fixed box.
+\end{proof}
+
+\subsection*{A collision that survives a missing column}
+
+Write $u\,E_0\,v$ for eventual equality in $T=2^{\N}$ and
+$Q=T/E_0$. Write $\mathcal W(Z)$ for the set of well-orderable
+subsets of $Z$. Put
+\[
+ \mathcal U=\{A\in\mathcal W(T): A\text{ is a union of }
+                                      E_0\text{-classes}\}.
+\]
+For a table $z\in 2^{I\times\N}$ write $z_a$ for row $a$.
+A \emph{collision rule} on $I$ assigns to each such table an
+ordered pair of distinct rows $a,b\in I$ with $z_a\,E_0\,z_b$.
+We require that the selected pair remain unchanged on altering
+finitely many entire columns. This requirement lets a player
+find the pair without seeing one of the columns.
+
+\begin{lemma}\label{game:collision}
+Every ordinal that does not inject into $T$ has a collision rule.
+So does $\mathcal U$.
+\end{lemma}
+\begin{proof}
+On such an ordinal some two rows are identical. Use the
+lexicographically first pair $a<b$ with eventually equal rows.
+The relation of eventual equality is unchanged by the allowed
+alterations, even though equality itself can change.
+
+For $\mathcal U$ we adapt the recursion of Glazer
+\cite[\S4, Lemma~1 and \S5, Proposition~2]{law:Glazer}.
+Given $z$, set
+\[
+               A_\alpha=\bigcup_{\beta<\alpha}[z_{A_\beta}]_{E_0}
+\]
+until the row at $A_\alpha$ repeats an earlier class. This starts
+with $A_0=\varnothing$. If $(d_j)_{j\in\N}$ enumerates the
+finitely supported binary streams, then
+$(\beta,j)\mapsto z_{A_\beta}+d_j$ maps $\alpha\times\N$
+onto $A_\alpha$. First preimages well-order $A_\alpha$, so the
+next row is available. The table itself provides the stream
+representatives needed for this argument.
+
+Let $\aleph(T)$ be the Hartogs number of $T$, the least ordinal
+not injecting into $T$. We must stop before $\aleph(T)$, since
+otherwise the rows $z_{A_\beta}$ themselves give such an injection.
+At the first repetition take the earlier and the current argument,
+in that order. They are distinct since the class of the earlier
+row was added just after its argument was formed. Altering finitely
+many columns preserves every row class, hence every argument of
+the recursion and the selected pair.
+\end{proof}
+
+\begin{theorem}\label{game:paradox}
+Suppose $I$ has a collision rule. On $n\times I\times\N$ boxes,
+any finite team of $n\ge2$ players has a strategy guaranteeing
+at least $n-1$ correct predictions in three rounds of opening.
+In particular this holds with either $\aleph(T)$ or $\Pow(T)$
+as the set of boxes.
+\end{theorem}
+\begin{proof}
+View the arrangement as $n$ tables, one per player. For table $i$
+let $a_i,b_i$ be the selected pair and let $r_i$ be the least
+integer from which the two rows agree.
+
+In the first round player $i$ opens all tables except table $i$ and computes
+\[
+                        k_i=\max_{j\ne i}r_j .
+\]
+Next the player opens all of table $i$ except column $k_i$.
+Filling this column provisionally with zeros gives the correct
+pair $a_i,b_i$ by invariance. Finally the player opens the box
+$(i,a_i,k_i)$ and predicts that same bit at $(i,b_i,k_i)$.
+Failure implies $r_i>k_i$, so only a strict maximum of the $r_j$
+can cause failure.
+
+For $\aleph(T)$ use the ordinal case of Lemma~\ref{game:collision}
+and the fact that an infinite well-ordered cardinal absorbs
+countably many copies. For $\Pow(T)$ use $I=\mathcal U$ and
+embed the boxes in $\Pow(T)$ by coding a subset on streams
+beginning in zero and the two integer labels by a singleton on
+streams beginning in one. Extra boxes may be ignored.
+\end{proof}
+
+\begin{corollary}\label{law:obstruction}
+If $S$ supports a Fubini measure, none of
+\[
+ \aleph(T),\quad \mathcal U,\quad \mathcal W(T),\quad
+ \mathcal W(Q),\quad \Pow(T)
+\]
+injects into $S$. Nor does the null ideal of any point-null
+total probability on $T$ commuting with itself.
+\end{corollary}
+\begin{proof}
+An injection from either $\aleph(T)$ or $\mathcal U$ would give
+room in $S$ for three tables since $S\cong\N\times S$.
+Theorems~\ref{game:team} and~\ref{game:paradox} then contradict
+one another. For the remaining claims, $\mathcal U$ injects
+into $\mathcal W(Q)$ by taking quotient images. First occurrence
+in a well-order of the set well-orders its image, and saturation
+recovers the set. Also each member of $\mathcal U$ is null under
+the laws indicated, by Lemma~\ref{law:ordinal} applied to the
+singletons. The other inclusions are immediate.
+\end{proof}

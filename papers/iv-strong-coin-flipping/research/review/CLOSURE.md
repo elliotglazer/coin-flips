@@ -1,0 +1,9 @@
+# Paper IV. Conditional transfer clarification
+
+## IV-R53. Choice in the canonical-model application
+
+I compared extensions.tex at 4858605287b8dcae25c6f395b418bb5646c988f82f3973e170ea628ebc5372f5 and a3d678a262d482e3a0764a5ac19f5c59ee7165c9c122dbb9271b3733d90b56b2. The only change is the last remark at 1398–1403. The new text explicitly retains a cardinal \(\zeta>\delta\) of \(U\) when the covering hypothesis (ii) is omitted. This is necessary for the definition of \(\gamma\) in the retained hypothesis (iii).
+
+For a countable sequence in \(E\) as in 1293–1308, choose the presentations in \(U\). The sequence of old codes belongs to \(N^*\) by (i). The sequence of finite tuples from \(B\) belongs to \(M\) by countable closure, and its rank is below \(\gamma\) by regularity in \(U\). It therefore belongs to \(B\). Decoding in \(E\) gives the original sequence. In particular countable runs constructed in \(U\) for serial rules in \(E\) are available in \(E\). This suffices for ordinary dependent choice in the weakened assertion. No claim of closure for all lengths below \(\delta\) follows from this argument alone. The original application to a particular canonical model remains conditional on the displayed inputs.
+
+With this extension file, the other seventeen inputs match the reviewed states in [ASSEMBLY.md](ASSEMBLY.md), [DELTA.md](DELTA.md) and [GROUND.md](GROUND.md). In recursive input order starting with main.tex, hashing each line consisting of file name with extension, one space, lowercase SHA-256 of the file, and LF, all as one concatenation, gives SHA-256 312ddca3b9f91a5f7a2acd975d4b87393b1ff2d78b6b4d48cdfb23a625f14877. A source scan found 353 labels, 870 local references, no duplicate label, no unresolved local reference and no missing bibliography key. These are editorial checks only.

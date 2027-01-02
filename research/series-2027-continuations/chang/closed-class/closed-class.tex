@@ -1,0 +1,1910 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.09in,headheight=14pt]{geometry}
+\usepackage{mathtools,amssymb,amsthm,enumitem,xcolor}
+\definecolor{links}{HTML}{155275}
+\usepackage[bookmarksnumbered,hypertexnames=false,colorlinks,allcolors=links]{hyperref}
+\hypersetup{pdftitle={Strong coin flipping and dependent choice in a countably closed inner model}}
+\setlist{leftmargin=*,itemsep=3pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\AC}{\mathsf{AC}}
+\newcommand{\tr}{\operatorname{tc}}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\SCFA}{\mathsf{SCFA}}
+\newcommand{\TW}{T_{\mathrm W}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\res}{\mathord{\upharpoonright}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\SSref}[1]{\S\ref{#1}}
+\newcommand{\IV}{\textup{IV}}
+
+\title[Strong coin flipping in a countably closed inner model]{Strong coin flipping and dependent choice\\ in a countably closed inner model}
+\date{Research draft, 1 January 2027}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Suppose CH holds and a Ramsey cardinal is a limit of Woodin
+cardinals. We construct a proper class inner model closed under
+ambient countable sequences. It satisfies dependent choice of
+length $\omega_1$ and strong coin flipping with countable
+transitive presenting grounds satisfying ZFC and the existence
+of a proper class of Woodin cardinals. In the inner model
+$\omega_2$ is both the Hartogs number of the reals and the least
+nonzero ordinal which is not a surjective image of the reals.
+Even ordinary choice fails at $\omega_2$, witnessed by a
+family of nonempty events.
+
+We compare ordered extender products over a fixed ordinal
+predicate. Our hierarchies admit ordinal lists of length
+$\omega_1$ whose entries together use just countably many
+positions. For a given choice problem we construct a
+countably closed elementary substructure whose ordinals
+are all represented on one countable set of positions.
+This allows a branch chosen externally to be recovered in
+the inner model.
+\end{abstract}
+\maketitle
+
+\section{The statement}\label{intro}
+
+Write $T=2^\omega$, identifying a real with the set of indices
+at which it has digit one. A \emph{board} is a subset of $T$, identified
+with its characteristic function. An \emph{event} is a set of
+boards. Put
+\[
+             \TW=\ZFC+\forall\alpha\in\Ord\ \exists\delta>\alpha\
+                (\delta\text{ is Woodin}).
+\]
+We use strong coin flipping in the sense of \cite[Definition~25.1]{IV}.
+We refer to that paper as \IV.
+
+\begin{theorem}\label{main}
+Suppose $\ZFC+\CH$ and let $\Lambda$ be a Ramsey cardinal
+which is a limit of Woodin cardinals. There is a transitive
+proper class $D$, definable with set parameters, such that
+\[
+       \Ord\subset D,\qquad ({}^\omega D)^V\subseteq D,
+\]
+and within $D$ we have
+\begin{gather*}
+       \ZF+\SCFA(\TW)+\DC_{<\omega_2}+\neg\AC_{\omega_2},\\
+                  h(T)=\Theta_T=\omega_2 .
+\end{gather*}
+Here $h(T)$ is the least ordinal not injecting into $T$, and
+$\Theta_T$ is the least nonzero ordinal onto which $T$ does
+not surject. A family of nonempty events witnesses the failure
+of choice.
+\end{theorem}
+
+We use the full history formulation of $\DC_\lambda$.
+For a set $A$ and a relation on $({}^{<\lambda} A)\times A$
+which allows a next entry after every history, we require an
+$f:\lambda\to A$ with $(f\res\xi,f(\xi))$ in the relation at
+each $\xi<\lambda$. We write $\AC_\lambda$ for choice from
+every $\lambda$-indexed family of nonempty sets.
+
+Here the model contains every real of $V$. The Woodin cardinals
+are required internally in the presenting grounds. To recall the
+quantifiers, for every event $Z$ and every prescribed countable
+list of numbers, reals and boards, there must exist
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item a countable transitive $P\models\TW$ with a real-classifier
+system as in \IV, Definition~3.1, and the four name domains of
+\IV, \S25, all computed in $P$,
+\item a $P$-generic filter on its full probability algebra with
+evaluated domains $D_0,D_1,D_2,D_3$ and an event $Z_0\in D_3$,
+\item an elementary embedding of the number, real and board
+structure $(D_0,D_1,D_2;Z_0)$ into
+$(\omega,T,\Pow(T);Z)$ whose range contains the list entries.
+\end{enumerate}
+The structures use arithmetic and incidence. The domains start
+with check names for the natural numbers and take three successive
+sets of hereditarily symmetric Boolean names with one coefficient
+per member of the preceding domain. As in \IV, the theory in the
+first clause is checked on the collapsed ground by its entire
+satisfaction table.
+
+Write $\Psi=\SCFA(\TW)$. It has the form used in \IV,
+Proposition~28.2. Indeed \IV, Lemma~25.2 applies to the recursive
+theory $\TW$. The event and a putative truth relation for the
+target structure are universally quantified and may be tagged
+as one event. The compositional test, list and presentation tests
+then use just the lower three sorts. In particular the collapse
+and generic are coded by a real and the images of the embedding
+by a board, using disjoint real columns. Uniqueness and existence
+of the truth relation hold in ZF. Thus $\Psi$ passes down between
+transitive ZF models with identical lower three sorts when the
+smaller model's events belong to the larger one.
+
+The countably closed set model of \IV, Theorem~27.1 can already be obtained
+with the stronger presenting grounds. The issue for a proper
+class is that a union of ordinary iterates can miss the first
+countable critical sequence. We use the reduction to a small
+diagram from the proof of \IV, Proposition~28.2. The new input is a diagram with arrows
+for \emph{every} increasing injection between countable ordinals.
+
+We construct that whole diagram in a choice extension where
+the set of symmetric boards has a wellordering. There we fix
+an ordinal code for this set and work above its size. A Chang
+hierarchy over this code admits coherent elementary maps. Inside
+it a second hierarchy uses only the board set and ordinal
+sequences. The latter lies in the symmetric model, which controls
+the events being tested.
+
+The comparison in \S\S\ref{thin}--\ref{frames} follows the
+strategy of Mitchell's two comparisons for the Chang model
+\cite[\S\S3--4, especially pp.~42--48]{Mitchell}. We use a
+stronger extender hypothesis and give the comparison argument
+here. This avoids assuming a theorem on relativizing a sharp
+or on its absoluteness through the probability forcing. At
+one position of an ordered product we can read the entire
+order and its permitted words in a single ultrapower.
+Finite types then allow us to reduce the label sets at countably
+many positions. To change the positions themselves, we insert
+products of smaller systems and compute exactly which ordinals
+their labels can represent.
+
+\section{A diagram in a choice extension}\label{setup}
+
+We specify the inputs from \IV, including the additional
+reflection needed for the stronger ground theory. Put
+$\Omega=\omega_1$. As usual $\Lambda$ is Ramsey if
+$\Lambda\to(\Lambda)^{<\omega}_2$, separately homogeneous in
+each arity. Woodinness is used in the predicate-strength
+formulation of \IV, \S27. For each $A\subseteq V_\delta$ we can
+find an arbitrarily high $\kappa<\delta$ such that for arbitrarily
+large $\xi<\delta$ there is an elementary $j:V\to M$ with
+\[
+ \operatorname{crit}(j)=\kappa,\quad j(\kappa)>\xi,\quad
+ V_\xi\subseteq M,\quad j(A)\cap V_\xi=A\cap V_\xi.
+\]
+Embeddings have set codes. A lower bound on $\kappa$ can be
+imposed by tagging a singleton for the bound together with the
+predicate and taking the strength above the marker.
+
+\begin{lemma}\label{ranks}
+Under the hypotheses of Theorem~\ref{main} there is a transitive
+set model $L_0$ of $\ZFC+\CH$ with actual $\Omega$ and
+unboundedly many inaccessible limits of Woodin cardinals. There
+is an $L_0$-generic $H$ for the probability algebra of $\Omega$
+independent fair bits such that $L_0[H]$ has all the reals of $V$.
+\end{lemma}
+\begin{proof}
+Use \IV, \S27, equation~(32), including its construction of
+$L_0=P[A]$. We check the assertion about ranks.
+
+First, Woodinness of a cardinal below an inaccessible passes
+to that inaccessible rank. For any requested strength through
+$\xi$, increasing $\xi$ to exceed $\kappa$ if necessary,
+take a witness beyond $\xi+2$ and use generators from
+$V_{\xi+1}$ with functions on finite powers of $V_\kappa$.
+A test $X$ belongs to the component at $\vec a$ if
+$\vec a\in j(X)$. This code is below the Woodin cardinal.
+The factor to the witnessing target has every member of
+$V_{\xi+1}$ in its range by the projection functions, and the
+collapse fixes them by rank induction. Restrict the functions
+to the inaccessible rank. The same comparison map proves
+well-foundedness and the same projections give the required
+rank and predicate agreement. For a fixed rank bound on term
+values this computation takes place on a set below the
+inaccessible, by altering representatives off measure-one
+sets. This is the set-coded formulation internally.
+
+In the construction of \IV, \S27.1, the structure of height
+$\Lambda$ marks the actual Woodin cardinals. Its elementary
+rank cuts that arise from the indiscernibles are inaccessible.
+Such cuts can be found above any bound by intersecting the
+initial club with a tail before applying \IV, Lemma~27.2.
+By elementarity in this expansion they are limits of actual
+Woodin cardinals. By the preceding locality, $V_\Lambda$
+therefore satisfies the first-order assertion of unboundedly
+many inaccessible limits of Woodin cardinals. It transfers
+to the Skolem hull and to its elementary extension by the
+eventual type, hence to the transitive collapse $P$ of that
+extension.
+
+We recall the preservation argument because we shall use it
+again. A forcing $\mathbb P\in V_\delta$ preserves Woodinness of
+$\delta$. Inaccessibility is preserved by the bounds on maximal
+antichains and on the numbers of nice names. For a name $\dot A$
+for a predicate on $V_\delta$ of the extension, code as a ground
+predicate on $V_\delta$ the table
+\[
+ \{(p,\tau):p\in\mathbb P,\ \tau\text{ a name in }V_\delta,\
+                         p\Vdash\tau\in\dot A\}.
+\]
+Take a strength witness for this table with critical point
+above the rank of the forcing. It lifts through the same
+generic, since every dense subset of the fixed forcing in the
+target belongs to the ground.
+
+For any desired rank below $\delta$, names for its members
+can be taken from a bounded rank below $\delta$. Obtain the
+bounds recursively using subsets of the product of the preceding
+name family with the order, and unions at limits. Take strength
+past this bound and the ranks of the relevant table entries.
+The target extension has every required object and agrees
+on the predicate by valuation of the common part of the table.
+This proves preservation. The same size bounds preserve
+higher inaccessible limits of Woodin cardinals. Apply this
+to the collapse of size $\Omega$ in $P$ giving $L_0$.
+\end{proof}
+
+\begin{definition}\label{diagram}
+A \emph{diagram} for $\Psi$ consists of transitive sets
+$Y_\alpha\models\ZF+\Psi$, $\alpha<\Omega$, each with an
+externally specified increasing list of $\alpha$ ordinals in it.
+For every increasing injection $u:\alpha\to\gamma$ it has an
+elementary $i_u:Y_\alpha\to Y_\gamma$ taking the $j$th mark
+to the $u(j)$th mark. The arrows respect composition and
+identities. The models have all the reals and the same set $B$
+of boards. Each $Y_\alpha$ is closed under external countable
+sequences of its elements. For the initial inclusion
+$\alpha\subseteq\gamma$ the arrow is literal inclusion. Moreover
+each $Y_\alpha$ satisfies
+\begin{equation}\label{extra}
+                 \DC_{\omega_1}\quad\text{and}\quad
+                       h(T)=\Theta_T=\omega_2.
+\end{equation}
+The quantifiers over maps and lists in the definition are
+external to the $Y_\alpha$. The cardinals in \eqref{extra}
+are internal.
+\end{definition}
+
+We shall use the forcing reduction in the proof of \IV,
+Proposition~28.2, and give the final class construction separately.
+In $L_0$ it suffices that a complete probability algebra
+with $\Omega$ independent fair bits force a diagram for $\Psi$.
+The initial countably closed order in that proposition is here
+trivial. There is no bound on the size of the forced diagram or its
+set of boards. We recall the descent in \SSref{descent} below.
+
+\begin{lemma}\label{aux}
+In $L_0$ there is such a probability algebra forcing the
+following. In the notation of the proof there are a Woodin
+cardinal $\delta$ and a transitive set $S$ of height greater
+than $\delta$, satisfying $\ZF+\Psi$, with all the reals and
+closed under sequences of length at most $\Omega$ in the full
+extension. If $\mu$ denotes its height, $V_\mu^{L_0}\subseteq S$,
+and $S$ satisfies $h(T)=\Theta_T=\omega_2$.
+\end{lemma}
+\begin{proof}
+Work in $L_0$. Use the full probability algebra of a
+real-classifier system, by \IV, Theorem~2.1. Its raw array
+contains $\Omega$ independent fair bits. Choose
+$\chi<\delta<\mu$ such that $\chi$ is an inaccessible limit
+of Woodins above all the system data, their verifying witnesses
+and the four name domains, $\delta$ is Woodin and $\mu$ is
+inaccessible. The rank $V_\chi$ satisfies $\TW$ by the locality
+in Lemma~\ref{ranks}. All four domains and the classifier data
+are computed correctly there and in $V_\mu$, since the set
+operations, tables, subsets, actions, histories and witnesses
+used to verify them are present. See the argument for
+\IV, Theorem~25.3(c).
+
+Write $G$ for the full generic and $W=L_0[G]$. Both $\mu$
+and $\delta$ retain the indicated properties by the small
+forcing argument. In $W$ take $S$ to consist of the values of
+the hereditarily symmetric names of the ground $V_\mu$. This
+is a set. The full extension of that rank is $V_\mu^W$, by
+the same bounded names argument as in Lemma~\ref{ranks}.
+By \IV, Theorem~2.1 it follows that $S$ is a symmetric ZF
+model with all the reals, $h(T)=\Theta_T=\omega_2$, and closure
+under lists of its members of length at most $\Omega$.
+Indeed the bound in that theorem is strictly below the successor
+of the ground continuum. Here the ground continuum is $\Omega$,
+and the forcing is ccc. Each such external list belongs to
+$V_\mu^W$ by regularity. Check names give $V_\mu^{L_0}\subset S$.
+
+For the additional sentence, apply the countable collapse
+argument of \IV, Theorem~25.3(c) with the ground $V_\chi$.
+The common domains evaluate to the actual three sorts and
+events of $S$. In $W$ take a countable elementary substructure
+of a sufficiently high rank containing the ground rank, the
+system and generic, the domains, evaluations and relevant set
+satisfaction relations, a given event and every entry of the
+given list. Its transitive collapse gives the required countable
+ground, with the same theory as $V_\chi$, and the generic over
+it. The inverse collapse on the evaluated sorts is the desired
+elementary map. The real codes belong to $S$, as does the
+countable list of images by closure. Evaluation and satisfaction
+for the displayed sets agree there. This proves $\Psi$ in $S$.
+\end{proof}
+
+\begin{proposition}\label{model}
+In the full forcing extension $W$ of Lemma~\ref{aux} there is
+a diagram in the sense of Definition~\ref{diagram} with board
+set $B=\Pow(T)^S$.
+\end{proposition}
+
+We prove Proposition~\ref{model} in \SSref{blocks}.
+The large cardinal above the classifier system is used to make
+the elementary comparisons. The strength of the grounds in
+$\Psi$ is already available in $S$.
+
+\section{A predicate and an extender}\label{setup2}
+
+Work in the situation of Lemma~\ref{aux}. We use the
+forcing extension $W$ as our choice universe until
+\SSref{descent}, but choose the strength witness in $L_0$.
+In $W$ take an ordinal $\nu<\chi$ and a bijection from it
+onto the transitive closure of $\{B,T,\omega\}$ taking $0$
+to $B$. This is possible by inaccessibility. Encode membership
+on the vertices by $b\subseteq\beta=\nu\cdot\nu$, using
+$\nu\cdot x+y$ for $(x,y)$. We need not have $b\in S$.
+
+In $L_0$ choose a strength point $\kappa>\max(\chi,\omega_3)$ for the
+empty predicate at $\delta$. Write $L$ for the least strongly
+inaccessible above $\kappa$ and take a strongly inaccessible
+$\Theta$ with $L<\Theta<\delta$. Throughout the comparison
+$\Theta$ is a height and is distinct from $\Theta_T$.
+Unboundedly many measurable critical points below $\delta$
+supply the two bounds. These cardinals remain inaccessible in
+$W$ by smallness, and $L$ remains the first inaccessible above
+$\kappa$. Old cofinal maps and injections witnessing failure of
+regularity or strong limitness persist.
+
+Choose a witnessing embedding in $L_0$ high enough that
+its lift $j$ through the same generic has strength beyond
+$L+\omega$. This is possible by the name bounds of
+Lemma~\ref{ranks}. The short extender $E$ derived from the
+lift on $[\kappa,L)$ extends the old one on every old test.
+Thus for a tuple $a$ of $n$
+labels and $X\subseteq\kappa^n$,
+\[
+                  X\in E_a\quad\Longleftrightarrow\quad a\in j(X).
+\]
+Repetitions, permutations and projections are understood in
+the indicated order. The ultrapower uses terms $[f;a]$, with
+$f$ a function on $\kappa^n$, comparing after passing to common
+tuples. The projection at a label gives its \emph{seed}. The
+components are $\kappa$-complete. Countably many tests on
+finite tuples, each of measure one in its component, can be
+realized simultaneously by assigning ordinals below $\kappa$
+to their labels. Indeed in the witnessing target the original
+labels assigned to the corresponding image labels realize
+the image tests. The assignment is there by strength and all
+the tests occur since $j$ fixes $\omega$. Apply elementarity.
+
+In the ultrapower notation through \SSref{frames}, $V$ denotes
+the current choice universe $W$. Write $i:V\to U$ for the
+ultrapower by $E$. Its elementary
+factor to the witnessing target takes $[f;a]$ to $j(f)(a)$.
+Its range contains every ordinal below $L$ and hence it fixes
+them, with each ordinal label equal to its seed. To see that
+$H_L\subset U$, take in $V$ an array enumerating each
+$\Pow(\alpha)$, $\alpha<\kappa$, on its initial cardinal domain.
+The $j$-image at each $\alpha<L$ enumerates the entire actual
+power set by strength. The indices are below $L$ by strong
+limitness and strength. Evaluation at them puts each subset in
+the range of the factor. Each is its own preimage by agreement
+on ordinals. Coding well-founded extensional relations and
+collapsing gives $H_L\subset U$. Since $L$ is inaccessible,
+$H_L=V_L$.
+
+In particular both $U$ and the witnessing target compute $L$
+as the first inaccessible above $\kappa$, by agreement on
+$V_L$ and downward absoluteness of regularity. The factor thus
+fixes $L$ too. As $j(\kappa)>L$ this shows $i(\kappa)>L$.
+
+Hereafter every system is coded with its support and components.
+Recursively define
+\[
+ b_0^*=\kappa,\qquad b_{\alpha+1}^*=2^{b_\alpha^*},\qquad
+ b_\lambda^*=\sup_{\alpha<\lambda}b_\alpha^*
+   \quad(\lambda\text{ a nonzero limit}).
+\]
+For $\eta<\omega_2$ put
+\[
+                 \mu_\eta=b^*_{\kappa^+\cdot(2\cdot\eta+2)}.
+\]
+
+These are strong limits below $L$ of cofinality $\kappa^+$.
+Each $\mu_\eta^\kappa=\mu_\eta$ by bounding the ranges and
+using strong limit at every smaller bound. Also
+\[
+ \tau_\eta=\bigl(\max(\kappa,\sup_{\xi<\eta}\mu_\xi)\bigr)^+
+           <\mu_\eta.
+\]
+Take increasing $N_\eta\prec V_\Theta$ of size $\mu_\eta$,
+containing $\kappa,L,E$, the displayed sequences, $\eta$ and
+$\mu_\eta$, with $\mu_\eta\subseteq N_\eta$.
+Require closure under all lists of length at most $\kappa$.
+Start with the prescribed objects and all members of the earlier
+hulls. Alternate Skolem closure with adding the lists of members,
+for $\kappa^+$ stages. The size bound gives the asserted hulls.
+
+\section{Thinning at countably many positions}\label{thin}
+
+Our first comparison changes the label sets, leaving the ordered
+set of positions and its permitted supports fixed. We shall need
+this result for the final hierarchy and for every intermediate
+stage. Throughout, the ground for an ultrapower is the ambient
+choice universe unless otherwise indicated.
+\subsection{Single systems}\label{thin1}
+
+Let $S_\nu=N_\nu\cap[\kappa,L)$ and $D_\nu$ be $E$ on these labels relabelled by their order
+type. Set $D_\infty=E$, $S_\infty=[\kappa,L)$. Distinguish a label in $S_\nu$ from its index
+in the relabelled support. The hereditary size of $D_\nu$ is at most $\mu_\nu$ since its
+components are ultrafilters on finite powers of $\kappa$,
+each of hereditary size at most $2^\kappa$, and there are at
+most $\mu_\nu$ components. This estimate need not hold for the
+uncollapsed $S_\nu$.
+
+Write $j_D:V\to U_D$ for a single ultrapower and $\sigma_D(a)<j_D(\kappa)$ for the seed of
+an index $a$ in the support convention of $D$.
+
+\begin{enumerate}
+\item The factor $k:U_{D_\nu}\to U$ sends each such seed to the original label. It fixes
+$H_{\mu_\nu}$ pointwise, which is contained in both targets. Indeed all ordinals less than
+$\mu_\nu$ are in the range and hence fixed. Choose an array enumerating the power sets of
+ordinals below $\kappa$ on their initial cardinal domains. Its $i$-image enumerates each
+$\mathcal P(\alpha)$, $\alpha<\mu_\nu$, using indices below $\mu_\nu$. Evaluate the
+$j_{D_\nu}$-image at the same indices. Membership of each ordinal is preserved. Relation
+codes and collapse give the assertion for sets of hereditary size below $\mu_\nu$.
+\item Every list of at most $\kappa$ seeds of a given $D$ belongs to $U_D$. For a
+restriction the list of original labels is in $N_\nu$ by closure and in $H_L$ by regularity.
+The list has rank less than $i(\kappa)$, so we can represent it using a
+function with range in $V_\kappa$. Such representations are
+verified using the set of terms of this form, in $V_\Theta$.
+By elementarity we may use finitely many labels in $N_\nu$. The factor
+fixes the length and the indices. Hence the representation below the factor gives exactly
+the list of restricted seeds. Indexing by a finite power of $\kappa$ works too. In
+particular $U_D$ is closed under ambient lists of length
+at most $\Omega$. Choose representations,
+collect the images of their functions by applying $j_D$ to a sequence, and evaluate on the
+list of seeds.
+\end{enumerate}
+
+\subsection{Products and their words}\label{thin2}
+
+Fix a countable ordinal $\zeta$ and a list $D_{\eta_r}$ for $r<\zeta$, with
+$\eta_r\in[r,\omega_2)$ or $\eta_r=\infty$. Form the wellorder $P$ of ordinal terms
+\[
+                [f;\vec a],\qquad f:\kappa^n\longrightarrow\kappa ,
+\]
+modulo the ordered product. Use finitely many labels at finitely many positions and
+integrate the last position first. Constants below $\kappa$ are allowed. To see
+well-foundedness, simultaneously realize countably many positive tests by visiting
+participating positions in increasing order. At a position realize the remaining tests with
+later arguments integrated out and all preceding arguments substituted. Every test has
+finite support so this works at limits. A descending sequence would give an actual
+descending sequence of ordinals. The same argument and the usual ultrafilter proof of \L{}o\'s's theorem with finite supports apply to all terms. For an existential formula choose
+witnesses on the large set for a common finite tuple of indices. The resulting function is
+itself a term. Thus the full product is elementary on constants and well founded, and
+inclusions of sublists yield elementary maps. Well-founded collapse uses only set-sized
+predecessor sets, since representatives below a given term can be taken with ranges in a
+fixed transitive rank. The order displayed above is the initial segment below the product
+image of $\kappa$.
+
+Use a fixed family $\mathcal I\subseteq\mathcal P(\zeta)$ containing the finite sets and
+closed under subsets and finite unions. The whole power set is allowed. A \emph{word} is a
+list of ordinals of $P$ with domain some $\rho\le\Omega$ admitting representatives whose joint
+position set belongs to $\mathcal I$. In applications $\mathcal I$ requires boundedness on
+each of certain marked final tails.
+
+Recall the fixed $b\subseteq\beta<\kappa$. Collapse the order and build levels $C_d$ for
+$d\le\operatorname{otp}(P)$, starting with $\varnothing$, taking unions at limits and at a
+successor retaining $C_d$ and adding
+
+\begin{itemize}
+\item every definable subset of $(C_d,\in,b\cap C_d)$ with parameters and
+\item the ranges of all words with entries below $d$.
+\end{itemize}
+
+The levels are transitive with ordinal height $d$ at $d$. The set of preceding ordinals is
+definable. A term for an element of $C_d$ is a finite definition tree with birth stages
+below $d$, including words at the leaves. The tree is finite since it branches finitely on
+definitions, with strictly decreasing stages, and stops at words. A node born over $C_e$
+uses parameters with birth stages strictly below $e$. Write $\operatorname{ord}(e)$ for the
+definition of the ordinal $e$ over $C_e$. We also allow finitely many unary predicates for
+the traces of named word ranges on the current level. The levels themselves are built just
+with $b$. Use this successor convention throughout.
+
+Mark a stage, possibly the terminal one, finitely many such terms, test predicates and
+representatives of their ordinal arguments. Allow also unused ordinal arguments and label
+lists. We keep the functions, positions and all syntax the same across a comparison and vary
+just the labels. At every position collect all its label occurrences into a tuple of size at most $\aleph_1$,
+retaining the indexing. We allow finite lists of blocks of occurrences so new markings can
+use new blocks. The indices in each block form an ordinal at most
+$\Omega$, using a fixed reindexing when needed. The shapes
+and all position data thus have hereditary size below $\kappa$.
+
+\subsection{Finite types}\label{thin3}
+
+At position $r$ use original labels, with the full support $[\kappa,L)$, to define types.
+For a tuple $a$ of the specified block shape let $t^r_0(a)$ record the shape and all answers
+\[
+                   (c,a)\in i(X),\qquad
+        c\in H_{\tau_r},\quad X\subseteq V_\kappa .
+\]
+The tuple $a$ here consists of actual ordinal labels in the full target, taken together as a
+single object. This makes sense since $a\in H_L$. Define $t^r_{n+1}(a)$ to consist of
+$t^r_n(a)$ and, separately for each allowed new block length, the set of $t^r_n(a^\frown u)$
+for extensions by one block $u$ of that length.
+
+Every individual type belongs to $H_{\mu_r}$. Indeed $|H_{\tau_r}|\le 2^{\tau_r}<\mu_r$,
+$|V_\kappa|=\kappa$, and the entire potential space of codes at each finite level, including
+its transitive closure, is still smaller than $\mu_r$ by strong limit and induction. The
+type tests are set definitions. A test at the ultrapower can be read in a bounded
+ultrapower, using representatives with values in $V_\kappa$ for objects of rank below
+$i(\kappa)$, and the well-founded term relation on those representatives. This also
+justifies use of the tests in the hulls.
+
+Each $N_\eta$ with $r\le\eta<\omega_2$ contains $H_{\mu_r}$ pointwise. For instance each of the
+smaller power sets needed for relation codes has size less than $\mu_r$, and one can take
+enumerations in the hull and use all their indices. Every marked tuple from $S_\eta$
+belongs to $N_\eta$. Thus the following hold.
+
+\begin{enumerate}
+\item Any type realized on the full support has a realization in $S_r$, by elementarity with
+the type as parameter. In particular two tuples having the same type have one common such
+substitute.
+\item If two tuples in their respective allowed supports have the same type at depth $n+1$,
+any extension of one by one block of length at most $\Omega$ can be matched by an extension of the other at
+depth $n$ \emph{within its assigned support}. First use the definition in the full space and
+then elementarity with the given tuple and the desired type as parameters. The statement
+holds in both directions.
+\end{enumerate}
+
+\subsection{Reading the whole order at one position}\label{thin4}
+
+Suppose two marked products agree off position $r$, and at all $s<r$ they use the minimal
+$D_s$ and identical labels. At $r$ assume just equality of zero types. We show that the
+marks give identical order comparisons, validity of terms, and first-order truth at every
+marked level.
+
+First work with one of the products. Write $D$ for its system at $r$, $j=j_D$ and
+$q=j(\kappa)$. Work in $U_D$ with the following mixed product.
+
+\begin{itemize}
+\item Use the actual relabelled $D_s$, $s<r$, on $\kappa$.
+\item Omit position $r$.
+\item Use $j(D_{\eta_s})$, $r<s<\zeta$, on $q$.
+\end{itemize}
+
+Use functions into $q$ on the corresponding finite mixed powers. Keep the original position
+indices when testing membership in $\mathcal I$. The family $\mathcal I$ and all syntax on
+the countable position set are fixed, having rank below $\kappa$.
+
+Send the term for $f(x,y,z)$ to $j(f)(x,\bar s,z)$, where $\bar s$ is its tuple of $D$-seeds
+at $r$. Keep earlier relabelled indices and use pointwise $j$-images of the later indices.
+For fixed earlier inputs $x$, the test on $y$ after integrating out $z$ equals the mixed
+tail test by \L{}o\'s. Each entry of $x$ is fixed. Integrate over the unchanged earlier
+components, whose membership tests agree by transitivity. This preserves and reflects order
+and equality.
+
+\emph{Surjectivity.} Take a later label $d\in j(A)$ where $A$ is the relabelled support of
+$F=D_{\eta_s}$, $s>r$. Write $d=j(h)(u)$ for $D$-seeds $u$ of length $m$ and $h:\kappa^m\to
+A$. In $U_F$ the list
+\[
+              \big(\sigma_F(h(v)):v\in\kappa^m\big)
+\]
+exists by \SSref{thin1}. Pad to domain $j_F(\kappa)^m$ with zeros. Represent it on a finite
+tuple $a$ of $F$-indices by $g$. For every $v\in\kappa^m$ the $F$-test $z_{h(v)}=g(z_a)(v)$
+has measure one. The $j$-image of this universal assertion at $u\in q^m$ expresses the
+variable at $d$ via variables at $j(a)$ with coefficient $j(g)(\,\cdot\,)(u)$. Finitely many
+substitutions hold together by projection and intersection.
+
+All remaining later indices are pointwise images. Extend the resulting coefficient in $U_D$
+by zero to a function on a finite power of $q$ into $q$. Write it as $j(h')(u')$, adjusting
+representatives so that $h'(y)$ always maps the corresponding power of $\kappa$ into
+$\kappa$. This gives the desired original term with coefficient $h'(y)(x,z)$, and adds at
+most position $r$ to the support.
+
+Consequently the two orders compute exactly the same words. The forward translation takes an
+ambient list to a list in $U_D$ by the closure of \SSref{thin1}. For a list in $U_D$ choose preimages
+in the universe. The joint support increases by at most $\{r\}$. Since the word spaces
+agree, both recursions give identical levels after collapse, and the truth of all marked
+formulas agrees by absoluteness of set satisfaction.
+
+\emph{The comparison.} The reading just obtained in $U_D$ uses the following parameters.
+
+\begin{itemize}
+\item The entire earlier relabelled sequence and its marked indices, together with $\kappa$,
+can be collected into one $c\in H_{\tau_r}$. This includes all indices in the
+markings. Here it is essential that these earlier systems are minimal.
+\item The position and syntax data, $\mathcal I$, $b$, all coefficients, later systems,
+later marked indices and $q$ are available from $j(h_0)$ for one ground object $h_0$. In
+particular the list of images of at most $\aleph_1$ coefficients is the image of their list.
+\item The tuple of seeds for the marks at $r$ is available by \SSref{thin1} and maps under
+the factor to the tuple $a$ of original labels.
+\end{itemize}
+
+Both $h_0,c$ are the same on the two sides. Apply the elementary factor into $U$. The reading becomes $\varphi(c,a,i(h_0))$. Take
+\[
+                X=\{(v,w)\in V_\kappa:\varphi(v,w,h_0)\}.
+\]
+Since the pair has rank below $i(\kappa)$, this is precisely the test $(c,a)\in i(X)$. The
+factor was used on the entire assertion. No agreement on higher power sets is assumed.
+
+\subsection{Prefix induction}\label{thin5}
+
+For $\xi\le\zeta$ compare marked products identical in systems and labels at and above
+$\xi$. Below $\xi$ require the tuples of original labels to have identical types at depths
+$n_r$ with
+\[
+                    \forall m<\omega\quad
+                   |\{r<\xi:n_r<m\}|<\aleph_0.
+\]
+We prove by induction on $\xi$ that all comparisons of named ordinals, legitimacy of terms
+and first-order truth at the marked stages agree, including the specified predicates. The
+assertion at zero is immediate.
+
+For $\xi=r+1$, at every $s<r$ choose one common tuple in $S_s$ realizing the common
+$n_s$-type. Use the assertion for $r$ twice to change the earlier systems to $D_s$ and
+earlier markings to the common tuples, independently on the two sides. The data at $r$ and
+later have stayed unchanged on each side. \SSref{thin4} applies.
+
+Let $\xi$ be limit. Any two ordinal terms use only finitely many positions. Choose
+$\delta<\xi$ above all their positions below $\xi$. By induction on the prefix replace the
+right side below $\delta$ by the exact left systems and markings. The indicated two
+comparisons now have identical product tests because unused positions do not affect a finite
+test. Thus order comparisons agree. This suffices for legitimacy of terms, since order
+constraints can be checked separately, word support is syntactic, and every term tree uses
+the same formulas.
+
+Induct now on the \emph{left} stage $d$, allowing all marked comparisons at once, and then
+on the formula at that stage. Atoms are reduced as follows. Given two terms take the larger
+of their birth stages $e<d$. Each term is a subset of $C_e$. A term born earlier has
+characteristic formula $z\in t$ over $C_e$ with the old term as parameter. A term born at
+$e$ uses its defining formula or the predicate of its word. For characteristic formulas
+$A,B$, equality and membership are respectively
+\[
+ \forall z\,(A(z)\leftrightarrow B(z)),\qquad
+ \exists u\,(B(u)\land \forall z\,(z\in u\leftrightarrow A(z))).
+\]
+These are comparisons at the smaller left stage $e$. A word predicate on a term reduces to
+equality with one of the listed ordinals. Check each individually. If the ordinal is outside
+the stage this equality fails, by the height calculation. The same argument for $b$ uses
+nullary constants for ordinals in $b$. In these reductions unused labels can always be kept.
+Boolean connectives pose no problem.
+
+For the existential step choose $\delta<\xi$ beyond the finitely many indices of depth zero.
+\emph{Before choosing a witness}, replace the right side below $\delta$ by the exact left
+systems and tuples. Leave all later data on that side unchanged. This preserves the entire
+right-hand existential assertion by induction on the prefix. The left stage has not moved.
+
+If either of the resulting assertions holds, take a term witnessing it. The new ordinal
+arguments require at most one additional block of size at most $\aleph_1$ of labels per position. Below
+$\delta$ and at or above $\xi$ use identical labels on the two sides. On $[\delta,\xi)$ use
+\SSref{thin3} to extend at depth $n_r-1$. Below $\delta$ the identical tuples can be
+assigned any depths tending to infinity modulo finite sets, since $\delta$ is countable.
+Thus all the required depths for the new comparison still tend to infinity modulo finite
+sets. The witness term on the other side is legitimate by order agreement. The induction for
+the smaller matrix at the unchanged left stage now proves the assertion there. Undo the
+right-hand normalization by the prefix result. This gives both directions and completes the
+induction.
+
+\subsection{The thinning lemma}\label{thin6}
+
+\begin{lemma}\label{lemthin}
+Unthinning by sending each restricted index to its original label induces elementary maps on
+the hierarchies at all corresponding stages, including the terminal one. These maps also
+respect the indicated predicates for words.
+\end{lemma}
+\begin{proof}
+Take the right side to use $E$ throughout and match every marked label literally, using its
+original ordinal. There is no restriction on finite depths since the types agree
+identically. The map on terms from the thinned order to the full order therefore induces
+elementary maps at every marked stage and at the terminal level, with the same word tests
+and fixed predicate. In particular an existential statement about marked terms transfers
+from the full level to the restriction without any assumption that a prescribed full witness
+survives there.
+\end{proof}
+
+\section{Inserting blocks and recovering ordinal ranks}\label{ins}
+
+The next comparison changes the order of positions. We prove
+two facts. Inserting small systems immediately before a full
+step preserves the set of actual ordinal values on any given
+groups of positions. Then, by putting certain auxiliary blocks
+in these groups, we can recover up to $\aleph_1$ terms while
+avoiding all auxiliary labels. Both claims are needed because
+an order embedding by itself need not preserve actual ranks.
+\subsection{Basic calculations}\label{ins1}
+
+All individual steps have carrier $\kappa$ and actual ordinal seeds less than the image of
+$\kappa$. Each is $E$ or a $D_\eta$. Use products of length less than $\omega_3$. Give each
+position its index within the product. The finite powers for each term have coordinates
+indexed by its finite tuple of positions and labels. When an entire product is regarded as a
+single system, take these pairs as indices via a wellordering. The order comparisons are
+exactly the same as before. Denote the full ultrapower by a product $P$ by $M_P$ and write
+$j_P$ for its embedding. The empty product gives the identity. All systems have simultaneous
+realization for countable tests. Calculations of an ordinal term rank are set calculations
+by bounding the ranges of its predecessors by modifying functions off a measure-one set.
+
+\emph{Full images.} For concatenation $P*C$ of two such products, compute $P$ first and then
+the full $j_P$-image of $C$ inside $M_P$. The product test gives a factor into this
+iteration, using the old indices of $P$ and the pointwise $j_P$-images of the indices of
+$C$.
+ More explicitly, for fixed $P$-inputs $x$, evaluate the $C$-term of $z\mapsto f(x,z)$ at
+the specified $C$-indices. The $P$-term of this function of $x$ has precisely the image
+value of the combined term. This follows by applying $j_P$ to the defining calculation and
+evaluating at the earlier seeds. For the full-image assertion we only need the following
+observation. All positions of $C$ are fixed, since its length is below $\kappa$. At a
+position of $j_P(C)$ any label is $j_P(h)(u)$ with earlier seeds $u$ below $j_P(\kappa)$.
+Use the seed-list test of \SSref{thin4} to express its variable in terms of finitely many
+pointwise image labels and a function in $M_P$. To represent an arbitrary coefficient of the
+remaining term, use a $P$-representative in the same manner. Thus the factor is onto. For
+arbitrary set values these operations are performed on representatives after taking a common
+rank bound. In particular, on ordinals,
+\[
+ j_{P*C}(\alpha)=j_P(j_C(\alpha)),\qquad
+ [f;a,c]_{P*C}=[x\mapsto [z\mapsto f(x,z);c]_C\,;a]_P.     \tag{1}
+\]
+Here the notation on the right uses the \emph{actual ordinal rank} of the inner term. A term
+omitting the $C$-labels therefore uses $j_C(f(x))$ as its inner value.
+
+\emph{Small rank tests.} For a product $P$ as above, suppose $T$ is a well-founded system in $M_P$ on a
+cardinal $t$ with $\omega_3<t\le\kappa$ and $t$-complete components in the ground. Suppose
+it is the same system in both models, with components measuring all subsets in question in
+the ground. Then the internal and external $T$-ultrapowers give identical ranks to common
+ordinal terms.
+
+Indeed any list of ordinals on a finite power of $t$ agrees modulo the chosen component with
+one in $M_P$. Pick a representative for each entry. By completeness one finite pattern of
+positions and arities suffices almost everywhere since $P$ has length less than $\omega_3$.
+Use defaults elsewhere. At each position the varying labels use a list of length at most
+$\kappa$. The list of actual seeds in the product belongs to $M_P$. The representative of
+that list at a single step gives, entry by entry, a measure-one equality which remains
+measure one in the product. Restrict the represented list to the original index space, whose
+individual arguments are fixed. The list of coefficient images is present by taking the
+image of the coefficient list. Evaluation suffices. Thus inclusion preserves the order of
+ordinal terms and is onto up to equivalence.
+
+\subsection{Absorption}\label{ins2}
+
+Consider all well-founded, coherent systems of ultrafilters on finite powers of a cardinal
+$p$, with ordinal labels, critical point $p$ and code of rank less than every larger
+measurable. The carrier, labels and all component tests
+are included. This is first-order expressible. In particular
+well-foundedness may be tested on the sets of terms with
+functions into each ordinal, since a descending sequence would
+admit a common bound. A critical point $p$ of such an embedding
+is measurable, by the measure derived at $p$.
+
+We use the following variant of the finiteness argument of
+Kunen discussed in \cite[p.~39]{Mitchell}. For every
+ordinal $\alpha$ the set of $p$ where some such system moves $\alpha$ is finite.
+
+Suppose $\alpha$ is least with infinitely many such points. It must be a limit. Choose
+a strictly increasing $\omega$-sequence of such points
+with witnessing systems, taking witnesses of least possible
+rank before using choice. Choose one early system $D$ with
+$p\ne\operatorname{cf}(\alpha)$. Its embedding is continuous at $\alpha$, by a short cofinal
+sequence or by boundedness of functions on a finite power of $p$. Hence $\alpha=[f;a]_D$
+with range bounded by some $\beta<\alpha$. Each later embedding $k$ fixes $D,a$. The rank of
+$[k(f);a]_D$ computed internally in the target of $k$ is $k(\alpha)>\alpha$. Inclusion of
+terms preserves order, so its rank in the ground is at least as large. Thus $k(f(u))>f(u)$
+on a set in $D_a$, since $k$ fixes each argument $u$.
+The components are countably complete by well-foundedness.
+Indeed failure of countable completeness gives a descending
+sequence of natural number terms using that component. Intersecting
+over the later embeddings contradicts minimality.
+
+Recall that $L$ is the first strongly inaccessible above $\kappa$. Let $A$ be a block of
+short steps on $\kappa$ in $H_L$, relabelled and combined as one system at $\kappa$ by
+tagging the indices by their positions. Its code belongs to $H_L$. Every nonempty
+such product has critical point $\kappa$. Completeness fixes
+the smaller ordinals, and the seed for $\kappa$ at the first
+step witnesses movement of $\kappa$. It is short in the
+preceding sense. In the empty case use the identity. Then
+\[
+                         j_A(i(\beta))=i(\beta)                  \tag{2}
+\]
+for every ordinal $\beta$. Indeed $U$ has the same code and sees no intervening measurable,
+and the countable realizability and component tests hold there by agreement on $H_L$. The
+finite set of moving points for $i(\beta)$ in $U$ is the image of the finite set for
+$\beta$. It cannot contain $\kappa$. The internal computation of the ordinal rank agrees
+with the ground calculation by \SSref{ins1}.
+
+The same conclusion applies with $E$ replaced by $D_\eta$ whenever $A\in H_{\mu_\eta}$. Its
+target agrees on $H_{\mu_\eta}$ and sees no measurable strictly between $\kappa$ and
+$\mu_\eta$. In both arguments the codes use the local order types of the positions, never
+large ordinals at which those positions will later be placed.
+
+In any list of individual steps, insert $A$ immediately before a position using $E$. By (1)
+and (2) any ordinal term omitting the label at that position retains its actual rank. For
+each earlier input evaluate all later variables, then use (2) at this position. In
+particular the image of $\kappa$ does not change. Inclusion on the original indices is
+elementary on product models by the product tests, but may move an ordinal represented using
+the indicated position.
+
+\subsection{Reading one insertion inside the original product}\label{ins3}
+
+Fix a sublist containing the indicated $E$-step. In the expanded list include all inserted
+positions in the sublist. We claim that the sets of \emph{actual ordinal ranks} represented
+on the respective sublists are equal.
+
+First take the $E$-step at the beginning, followed by a list $S$, with product model
+$M_*=M_{E*S}$. Its initial step contains $A$ and all remaining steps have critical point at
+least $i(\kappa)$. Thus $A$ is the same in $M_*$, available there as a single combined system.
+
+We have an isomorphism
+\[
+                 M_{A*E*S}\simeq \operatorname{Ult}(M_*,A)^{M_*}.       \tag{3}
+\]
+Given a term for $f(u,y,z)$ at indices $a,c,e$, use the indices $a$ in the internal ultrapower with the function
+\[
+                 u\longmapsto [f(u,\,\cdot\,,\,\cdot\,);c,e]_{E*S}.
+\]
+It belongs to $M_*$, being the restriction to this finite power of $\kappa$ of the term at
+$c,e$ for $(y,z)\mapsto (u\mapsto f(u,y,z))$. Each input $u$ is fixed by $j_{E*S}$. All
+comparison tests agree by the order of integration. Conversely pad an arbitrary coefficient
+in $M_*$ to a function on a power of $j_{E*S}(\kappa)$, represent and uncurry.
+
+For a prefix $P$ carry out (3) in $M_P$ with the images of $A,E,S$. By (1) this identifies
+the new product with the internal ultrapower of the old by $A_p=j_P(A)$, with
+$p=j_P(\kappa)$. Each object $d\in H_L$ has $j_P(d)$ represented on the pivot alone. Choose
+$d=i(h)(v)$, apply $j_P$ to that calculation and use that the subsequent tail fixes the
+result. This covers $\kappa$, the relabelled support codes and the individual indices of
+$A$.
+
+Let $k$ be inclusion from the old sublist into the old full list, after collapse. The
+single-position representations show that $k$ carries $A_p$ and the images of its original
+indices to their full-list counterparts. The induced map of internal ultrapowers is exactly
+the expanded sublist inclusion under (3). Indeed for a term $f(x,u,y,z)$ the internal
+coefficient is the old product term for
+\[
+               (x,y,z)\mapsto (u\mapsto f(x,u,y,z))
+\]
+at the old indices restricted to the indicated finite power of $p$. The inserted indices are
+the $j_P$-images of the original indices in the term. This follows from (3) in $M_P$ since
+the earlier seeds are below $p$. Both operations commute with $k$.
+
+The induced map on the ordinals of these internal ultrapowers is literally $k$ on the old
+ordinals. Both internal ultrapowers have all the ordinals of their grounds, and the rank of
+each ordinal term is an internal first-order computation. Thus their ranges on ordinals
+agree as claimed. Cutting below the image of $\kappa$ uses (2) in the sublist and full list.
+
+\subsection{Groups of positions}\label{ins4}
+
+The original product has countably many positions with all steps $E$. Choose simultaneously
+one block $A_p\in H_L$ as above before each old position $p$, possibly empty, with total
+length less than $\omega_3$. Call that block together with $p$ its group. Then
+
+\begin{enumerate}
+\item the image of $\kappa$ is unchanged, and a term using only positions whose blocks are empty retains its rank,
+\item for each set $b$ of old positions, the ordinal ranks represented using $b$ agree
+precisely with the ranks represented using their groups.
+\end{enumerate}
+
+First do finitely many insertions. For the first assertion use \SSref{ins2}. For the second
+use \SSref{ins3} when the position is included in $b$, and \SSref{ins2} pointwise on the
+terms otherwise, updating the sublist after each step.
+
+The full product is the direct limit of the products with finitely many insertions, by the
+finite tests. The rank of any term at a finite stage becomes constant once blocks have been
+added at the finitely many old positions where it uses labels, by \SSref{ins2}. Eventual
+rank gives a strictly increasing map from the limit order into the ordinals by comparing in
+common finite extensions. Thus the actual limit rank is at most the eventual rank. The other
+inequality follows by including a finite stage at which the rank has stabilized. This proves
+the first assertion. For the second, first take a finite $b$.
+Insert just its blocks. Further blocks fix the ranks
+represented on those groups, which already give precisely the ranks on $b$. Take unions for
+general $b$. In both directions one may restrict to coefficients with values in $\kappa$ for
+ordinals below the common image of $\kappa$, by truncating off a large set.
+
+\subsection{Recovering terms that use auxiliary labels}\label{ins5}
+
+In the new groups allow distinguished auxiliary subblocks
+\[
+                  Q=(D_{2\cdot\xi+1}:\xi<\omega_2).
+\]
+Fix at most $\aleph_1$ ordinal terms. Pick $0<\nu<\omega_2$ above
+all positions used within any auxiliary block by these terms,
+using regularity of $\omega_2$. We may impose an arbitrary
+countable lower bound on $\nu$. Put $\eta=2\cdot\nu$.
+Insert $R$, consisting of $\omega$ repetitions of $D_\eta$,
+immediately before each auxiliary block.
+
+Then each of the prescribed ordinals has a term \emph{avoiding every $Q$}, using at most the first step of $R$
+where it used a $Q$ and keeping all other label slots unchanged. Terms avoiding all
+auxiliary labels retain their original ranks with their coefficients unchanged.
+
+Consider one block $Q=A*C$ cut just before $D_{\eta+1}$ at position $\nu$. Its prefix $A$
+belongs to $H_{\mu_\eta}$ and $A,R$ both belong to $H_{\mu_{\eta+1}}$ by the hereditary size
+bounds. Thus the argument for (2), with $D_{\eta+1}$ as the absorbing step and using
+agreement on $H_{\mu_{\eta+1}}$, gives for every ordinal $\alpha$
+\[
+                 j_C(\alpha)=j_Q(\alpha)=j_R(j_Q(\alpha)).        \tag{4}
+\]
+Indeed these short systems act in that target at the missing critical point $\kappa$, and
+(1) expresses $j_C(\alpha)$ as the image under its first step of an ordinal. The case of a
+term omitting all labels in this block follows by (4) pointwise.
+
+Write the whole product as $P*A*C*S$ and the term as $f(x,v,z)$, with indices $a,b,c$ in
+$P,A,S$. For fixed $x$ put $g_x(v)=[z\mapsto f(x,v,z);c]_S$. By (1) and (4) the old rank is
+the $P$-rank at $a$ of
+\[
+               x\mapsto[v\mapsto j_Q(g_x(v));b]_A.                \tag{5}
+\]
+
+Use a single finite tuple $d$ of labels from the first step of $R$ to represent
+$(A,b,\kappa)$ by $(A_u,b_u,t_u)$, $u\in\kappa^{|d|}$. The triple is fixed after that step
+in $R*Q$. Almost everywhere the triple of values belongs to $V_\kappa$, $t_u>\omega_3$ and
+$A_u$ is a well-founded system with $t_u$-complete components on $t_u$, with $b_u$ an index
+tuple of length $|b|$. Indeed the represented system satisfies the corresponding tests in
+the first target by capture. Use as new coefficient, with default zero,
+\[
+ f'(x,u,z)=[v\mapsto f(x,v,z)\text{ on }t_u^{|b|}\,; b_u]_{A_u}.
+\]
+For $f$ with range in $\kappa$ this is below $\kappa$ since each function so used has
+bounded range there and all relevant terms for the smaller system fit in $V_\kappa$.
+
+For each good $u$, evaluate first in $S$ at $c$. The triple is fixed and each $v$ on the
+smaller domain is fixed. The result is the $A_u$-rank of the restriction of $g_x$ to that
+domain, computed first in $M_S$ and then in the ground by \SSref{ins1}. Next evaluate in
+$R*Q$ at $d$. The triple becomes $(A,b,\kappa)$, and each $v$ in the resulting domain is
+fixed. This gives the $A$-rank at $b$ of the list with entries $j_R(j_Q(g_x(v)))$. That
+internal rank agrees again with the ground one by \SSref{ins1}. By (4) this is precisely the
+value at $x$ in (5). Integration at $a$ finishes the single-block claim.
+
+Finally make the insertions for all auxiliary blocks. The eventual-rank argument of
+\SSref{ins4} applies verbatim since a subsequent insertion fixes a term avoiding the
+auxiliary block in question. For each selected term start with its finitely many relevant
+blocks and make their replacements successively. Every other label slot is retained. All
+further insertions fix the resulting rank. The chosen $\nu$ works for the entire prescribed
+list. This finishes recovery.
+
+\section{The simultaneous comparison}\label{frames}
+
+We now compare a countable fragment with the full hierarchy
+and at the same time compare a restriction of a larger fragment
+with the original one. The second comparison supplies witnesses
+for the first. The first, in turn, identifies the parameters
+needed to move a recovered witness back into the restriction.
+\subsection{The full order}\label{frames1}
+
+Retain the inaccessible $\Theta$ fixed in \SSref{setup2},
+so $L<\Theta<\delta<\mu$.
+Write $p_d$ for the order type of terms below the image of $\kappa$ in the product with $d$
+copies of $E$ for $d\le\Theta$. Form this order directly by the finite tests, so no
+factorization on an index of length $\ge\kappa$ is used.
+
+Initial products are initial segments. Suppose a term using later positions lies below an
+earlier term. Fix earlier inputs. Almost everywhere in them, the later term is bounded
+almost everywhere in its remaining variables by an ordinal below $\kappa$. The finite
+remaining component is $\kappa$-complete. Hence the term takes one value almost everywhere
+for those inputs. Take this value, with defaults, as a function of the earlier inputs.
+
+Moreover, the variable with label $\kappa$ at position $d$ represents $p_d$ in every longer
+product. It dominates the earlier terms. A term below it reduces first to one without
+positions later than $d$, and then, at fixed earlier inputs, to a constant at position $d$
+because the single-step seed is exactly $\kappa$. Thus $p_d$ increases strictly, is
+continuous at limits by finite support, and $p_\Theta=\Theta$ by counting terms at each
+$d<\Theta$.
+
+Use the support table
+\[
+ \mathcal R=\{(\alpha,z):\alpha<\Theta,\ z\in[\Theta]^{<\omega},
+     \ \alpha\text{ has a term on positions in }z\}.
+\]
+Call $w:\rho\to\Theta$ for $\rho\le\Omega$ \emph{admissible} if
+\begin{equation}\label{jointword}
+   \exists J\in[\Theta]^{\le\omega}\ \forall i<\rho\
+      \exists z\in[J]^{<\omega}\quad (w(i),z)\in\mathcal R .
+\end{equation}
+In $W$ this says exactly that representatives for the entries
+can be chosen with countably many positions in total.
+
+\begin{lemma}\label{finitetable}
+The support table belongs to $S$. The family of admissible words
+is computed identically there and in $W$.
+\end{lemma}
+\begin{proof}
+The table is unchanged from the ground $L_0$. Fix a finite pattern
+of positions and labels. Its lifted product ultrafilter on
+$\kappa^n$ agrees with the ground product $U_0$ on old sets,
+by finite induction starting with the last test. The latter
+ultrafilter is $\kappa$-complete.
+
+For any coefficient $f:\kappa^n\to\kappa$ in $W$, take a name
+and a condition in $G$ forcing this type. In $L_0$ choose below
+the condition one maximal antichain deciding the value at $v$,
+for each input $v$. Ignoring the decisions there are fewer
+than $\kappa$ possible antichains, by smallness of the forcing.
+Thus on a member of $U_0$ the antichain is fixed. For its
+member in $G$ the corresponding ground decisions, with default
+zero elsewhere, give an old coefficient for the very same term
+value, on the very same labels.
+
+Hence the ground order includes isomorphically onto the whole
+order, preserving the representatives available on each finite
+support. Its table is in the old rank of height $\mu$, hence
+in $S$. All words of the indicated lengths and all countable
+sets of positions belong to $S$ by Lemma~\ref{aux}.
+Consequently \eqref{jointword} is absolute. We require no
+choice of representatives in $S$.
+\end{proof}
+
+Over the full order build the hierarchy of \SSref{thin2} with
+the admissible words, up to and including stage $\Theta$, for
+fixed $b\subseteq\beta<\kappa$. Denote it by $C_a$,
+suppressing $b$. A name is a finite definition tree with finite-product representatives for
+all ordinal arguments, including the entries of each word. The positions of a finite list of
+names form a countable set. We prove that first-order truth on a finite tuple of names in
+$C_\Theta$ depends only on the type of their joint support described next.
+
+\subsection{Supports}\label{frames2}
+
+Call $s\subset\Theta$ suitable when countable, closed, containing 0, closed under immediate
+predecessors and cofinal below each of its members of cofinality $\omega$. Enlarge any
+countable set to such an $s$ by adding 0, closing in $\omega$ steps under predecessors and
+chosen cofinal sequences, then adding limit points. The last step adds at most countably
+many points since each is the supremum of an initial segment. It creates no successor or
+unapproached point. Below a bound of uncountable cofinality the construction stays below it.
+Finite unions of suitable sets are suitable.
+
+Use the \emph{frame}
+\[
+                   J=\bigcup_{\nu\in s}[\nu,\nu+\omega).
+\]
+Every maximal omitted interval has right endpoint $\delta$ of uncountable cofinality.
+Include the final interval with $\delta=\Theta$. Call these endpoints heads. Indeed every
+successor in $J$ has its predecessor there. Every limit member belongs to $s$, and a member
+of countable cofinality is approached from below. Conversely every member of uncountable
+cofinality is a head by countability. As $s$ is closed there is a largest member of $s$
+below each head. Write it $\lambda+n$ for zero or limit $\lambda$ and $n<\omega$. Thus the
+last tail of $J$ below $\delta$ is $[\lambda,\lambda+\omega)$, and the gap is
+$[\lambda+\omega,\delta)$.
+
+Allow subsets of $J$ meeting each last tail only finitely. Equivalently they lie in suitable
+subsets of $J$. A suitable subset cannot be cofinal in the last tail by closedness at its
+missing endpoint. Conversely cut each last tail at a successor beyond the required finite
+set, removing the rest of it. The remainder is suitable. Only successor points are removed.
+The only potential omitted limit points outside $J$ were gap starts. A retained limit of
+countable cofinality remains approached, since any cut point below it has a retained head
+strictly below that limit and above the cut. In particular admissibility passes to larger
+frames. It is preserved by taking subsets, finite unions and adding finitely many positions.
+
+For $J$ build the term order $P_J$ over its positions with $E$ throughout, and the fragment
+hierarchy $C^J$ on this order with precisely this support ideal for words. Identify its
+labels with their images in $\Theta$ by term inclusion. Always send the terminal label to
+the terminal label. Write $C^J_a$ with the \emph{external} label $a$, even though the ordinal
+height of that level is the order type below the label in $P_J$. Use the same convention for
+any thinning of the product, with labels identified through unthinning and inclusion.
+
+\subsection{The maps for a pair of frames}\label{frames3}
+
+Let $J\subseteq J'$ be frames. Choose a successor cut $t_\delta$ on each last tail of $J$.
+Place $t'_\delta\ge t_\delta$ on the last tail of $J'$ below that same head, again a
+successor. This is possible since old heads remain heads. The order of $J'$ is obtained from
+$J$ as follows.
+
+\begin{itemize}
+\item Keep positions outside the cut-off tails fixed. Identify the $\omega$ positions from
+$t_\delta$ on the old tail with those from $t'_\delta$ on the new one in order.
+\item Immediately before the position for $t_\delta$, insert the positions
+$J'\cap[t_\delta,t'_\delta)$ in order. Call these designated. All other positions are old.
+Every head new to $J'$ is designated.
+\end{itemize}
+
+This accounts for all added positions, since each was in an old gap. Project each designated
+position to its attachment $t_\delta$, and each old position to its original index.
+Permitted supports project to permitted supports. On each old last tail only the initial
+finite part, the attachment and the finite image from a new last tail can occur.
+
+Use $E$ at old positions and $D_{\eta_i}$ at designated positions indexed in the whole order
+by $i$. Require for each such $i$ a countable limit $c_i$ with
+\[
+              i<c_i\le\eta_i,\qquad (\omega+1)c_i=c_i.
+\]
+One can take $c_i=\omega^\omega(\operatorname{otp}(J')+1)$ initially. Let $R$ denote this
+restriction of the $J'$ product. By Lemma~\ref{lemthin}, for every source label $a$ there is
+an elementary comparison
+\[
+                       C^R_a\longrightarrow C^{J'}_a              \tag{F1}
+\]
+including marked word predicates.
+
+Build another order by inserting, just before each new head, the auxiliary block $Q$ of
+\SSref{ins5}. Its order still has length below $\omega_3$. All blocks added before old
+positions, including the auxiliary steps, are in $H_L$. Read terms from $R$ at the indicated
+positions in this enlarged product, ignoring the auxiliary labels. This gives an order
+embedding by finite tests. The enlarged product has the same ordinal height as $P_J$ by
+\SSref{ins4}. Therefore, using that exact rank identification, we have
+\[
+                          \sigma:P_R\to P_J .                       \tag{F2}
+\]
+The two sides use their external label convention, with the collapse to internal ordinal ranks only in forming the map.
+
+By \SSref{ins4}, terms using positions before the cuts or outside the old last tails keep
+their old ordinal values. In particular we can protect any finite list of marked terms,
+predicates and a stage from $J$ by taking the cuts sufficiently late on their respective
+tails. More generally each permitted word maps to a permitted word on $J$, since its ordinal
+representatives can be replaced by representatives on their projected supports.
+
+\subsection{The enlargement}\label{frames4}
+
+In (F2) prescribe up to $\aleph_1$ ordinal terms from $P_J$, retaining the representatives for
+the individual words. We can enlarge $J'$ to $J''$ with a new map of type (F2) agreeing on
+all old source labels and covering these target terms, \emph{with their word supports}.
+
+For each new head $\gamma$ with gap $[s_\gamma,\gamma)$ in $J'$, add
+$[s_\gamma,s_\gamma+\omega)$ to $J'$. There is room since
+$\operatorname{cf}(\gamma)>\omega$. This gives a frame. Add the old last tail at each such
+head and its endpoint to a suitable set generating $J'$. The endpoint is now approached, and
+limits from infinitely many added tails already occur as limits of intervening heads. No
+additional head appears. The last tails below the original heads and the cuts are unchanged.
+All new positions lie in the designated intervals. They occur just before $\gamma$ in $J''$.
+
+Leave all old thinning indices unchanged. Their new positions $i'$ satisfy
+\[
+                  i'+1\le(\omega+1)(i+1)<c_i.
+\]
+Each replacement has type at most $\omega+1$ including its old member, and $i+1<c_i$. Use a
+new common bound $\omega^\omega(\operatorname{otp}(J'')+1)$ for the added positions.
+
+Represent the prescribed old ordinals in the product with auxiliary blocks by \SSref{ins4},
+using only groups over their respective supports. Choose the cut of \SSref{ins5} above all
+auxiliary indices used in this list and with its thinning index at least the new common
+bound. Put the $\omega$ repetitions from that calculation in the new positions before each
+$Q$, thinning each added position accordingly. Call the restriction associated with $J''$ by
+omitting the auxiliary blocks $R'$. The resulting $\sigma'$ has the required agreement on
+$R$. Indeed its previously represented terms avoided all $Q$, so their actual ranks in the
+enlarged products are unchanged by \SSref{ins5}. Their old ambient labels are also
+unchanged, by inclusion of visible positions in $J''$ with their own labels.
+
+For the prescribed ordinals use the recovery part of \SSref{ins5}. No auxiliary labels are
+needed, and the only positions used on each new final tail are at most its first position.
+On a final tail at an original head the portion from the cut on projects injectively back
+onto the old portion, and only finitely many points precede the cut on that tail. Thus each
+requested permitted word has a permitted preimage. All of these choices work with countably
+many heads and with any finite number of successive applications of this argument.
+
+\subsection{Simultaneous induction}\label{frames5}
+
+Prove elementary comparisons
+\[
+ \mathsf A_J(a): C^J_a\to C_a,\qquad
+ \mathsf V_{R,J}(a): C^R_a\to C^J_{\sigma a}.
+\]
+The maps take names to names, transporting ordinal labels by inclusion or (F2), entry by
+entry on permitted words. Also compare truth with a finite list of auxiliary word predicates
+as in \SSref{thin2}. Use lexicographic induction on the external \emph{source} label $a$
+(terminal last), then formula complexity, doing all instances of $\mathsf A$ before all of
+$\mathsf V$ at each pair. We never invoke $\mathsf A_J(\sigma a)$ for the current instance
+of $\mathsf V$.
+
+Order and word transport give legality. For equality and membership take the larger birth
+stage of the two names and use the characteristic formulas of \SSref{thin5}, including
+auxiliary predicates for names born there as word ranges. This appeals only to strictly
+earlier source labels. A predicate on a name is tested by equality to one of the indicated
+ordinals in the cut. Equality at the current stage has just been verified. The fixed $b$ is
+handled by constants below $\kappa$. Boolean connectives and upward existential preservation
+follow by smaller formulas. Equality of transport for multiple presentations follows from
+the equality test.
+
+\emph{Downward for $\mathsf A$.} Given a witness over the full $C_a$, take a larger frame
+$J'$ containing the positions of $J$ and the witness on a suitable subset. Apply $\mathsf
+A_{J'}(a)$ to the smaller matrix. The existential formula holds over $C^{J'}_a$. Choose the
+cuts protecting the original names, predicates and stage with permitted representatives on
+$J$. Apply (F1) downward to that existential formula. A witness in $C^R_a$ now transfers by
+$\mathsf V_{R,J}(a)$ for the smaller matrix. The old parameters and stage have their
+original readings by protection. Thus a witness exists in $C^J_a$.
+
+\emph{Downward for $\mathsf V$.} Given a witness in $C^J_{\sigma a}$, use \SSref{frames4} to
+obtain $J''$, $R'$, $\sigma'$ covering its name data with permitted words. The witness has a
+legitimate preimage name in $C^{R'}_a$ by strict order and $\sigma' a=\sigma a$. All
+original source names remain legitimate, with their original images. Apply $\mathsf
+V_{R',J}(a)$ to the smaller matrix and transfer upward by (F1) for $R'$. Take the
+existential formula in $C^{J''}_a$. By the just established $\mathsf A_{J''}(a)$ and
+$\mathsf A_{J'}(a)$ the existential formula holds in $C^{J'}_a$ as well, since both see the
+identical parameter names through $C_a$. Apply (F1) for $R$ downward. This finishes the
+induction.
+
+\subsection{Joint comparison}\label{frames6}
+
+Two suitable sets are \emph{equivalent} if their order isomorphism preserves actual
+successor steps and jumps of uncountable cofinality. At nonzero limit indices they are
+continuous by closedness. The isomorphism extends to an isomorphism of their frames by
+adjoining finite successor strings, taking each last tail onto its counterpart. This
+preserves the permitted supports. At the full $E$ positions the same functions and label
+indices yield identical finite tests. Hence the labelled orders with their word spaces
+correspond, and the two collapsed fragment constructions are identical, with $b$ fixed via
+constants. Applying $\mathsf A$ at the terminal stage on both sides proves joint comparison
+in $C_\Theta$, on all finite tuples of names supported by the two equivalent suitable sets.
+
+In summary we have proved the following comparison.
+\begin{theorem}[Joint comparison]\label{joint}
+For the full product up to $\Theta$, truth in $(C_\Theta,\in,b)$ on any finite tuple of
+names is invariant under transport of their common suitable support to an equivalent
+suitable support, keeping the functions, label indices and name syntax. This includes
+equality between names with different original supports, by first taking their union.
+\end{theorem} The proof concerns one ambient choice universe. It makes no claim of
+absoluteness of a sharp between different universes.
+
+\section{The two hierarchies and their words}\label{internal}
+
+The auxiliary predicate $b$ makes the entire board set
+wellorderable in the first hierarchy. We shall omit $b$ in
+the second. To compare the two we must recover the restriction
+on long words internally.
+Let $C=C_\Theta$ be the hierarchy with predicate $b$ just
+compared. Write $D(B)$ for the hierarchy starting at
+$\operatorname{tc}(\{B,T,\omega\})$ with the same operations,
+except that the predicate $b$ is omitted. Thus at the successor
+of a stage $e$ retain the preceding elements, add all subsets
+definable over that stage with parameters and add all ranges
+of words satisfying \eqref{jointword} with entries below $e$.
+At a limit take the union. Use $D_\Theta(B)$ for the union
+up to $\Theta$.
+
+Both are transitive ZF models. Indeed every level contains
+the ordinals below its index and has size below $\Theta$, by
+induction and inaccessibility. Both unions have height exactly
+$\Theta$, by bounding the ranks of the levels. For a fixed
+finite collection of formulas closed under subformulas, close
+a stage above the parameters under bounds on the stages of
+existential witnesses for assignments from the previous stage.
+Iterate $\omega$ times. Regularity gives a limit below
+$\Theta$, and the finite formulas agree there with the union
+by induction. This gives Separation and Replacement by
+definability at the next step, including all required outputs
+in the functional case. For Power Set bound the first
+occurrences of the model's subsets of a given element, using
+strong limit and regularity, and separate. Pairing and Union
+are definable over a sufficiently high level. The remaining
+axioms follow directly. This verification uses satisfaction
+for sets and works uniformly in the codes of the axioms.
+
+Write $H_J$ for the ordinals of the full order having finite
+representatives on positions in $J$, with all $E$-labels
+available. For a frame $J$ this is precisely the ordinal part
+of the elementary image of $\mathsf A_J$ at the terminal
+level. Indeed one can name each ordinal by its definition
+at its own stage, and the frame construction has exactly its
+specified ordinal height. Every ordinal below $\kappa$ is
+in $H_J$ by constants.
+
+\begin{lemma}\label{wordtest}
+For an ordinal list of length at most $\Omega$ below $\Theta$,
+the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The list satisfies \eqref{jointword}.
+\item The list belongs to $C$.
+\item The list belongs to $D_\Theta(B)$.
+\end{enumerate}
+Both hierarchies compute their own stages by using all their
+internal ordinal lists of length at most $\Omega$. The second
+hierarchy is defined in $C$ by the very same recursion from $B$.
+\end{lemma}
+\begin{proof}
+Every countable word satisfies \eqref{jointword}, by choice of
+representatives. Both hierarchies have the true reals and
+$\Omega$. For instance the integers of any real may be given
+by such a word. Suppose $w$ satisfies \eqref{jointword}.
+Enlarge the positions to a countable frame $J$. For $i$ in
+the domain of $w$ we have
+\[
+                      \Omega\cdot w(i)+i\in H_J
+\]
+by elementarity, since $i,\Omega<\kappa$ and ordinal
+arithmetic is absolute. The list of these codes thus also
+satisfies \eqref{jointword}. It is bounded below $\Theta$ by
+regularity. Its range is added in both hierarchies. Each can
+decode $w$ using ordinal division.
+
+Conversely if $w\in C$, choose a name and put all its positions
+on a suitable subset of some countable frame $J$. Its value
+lies in the image of $\mathsf A_J$. All its arguments are in
+the image too, and hence all its values lie in $H_J$. This
+proves \eqref{jointword}.
+
+In $C$ the predicate gives $b$ as a set over the level of
+height $\beta$. The relation coded by $b,\nu$ collapses
+correctly there, so $B\in C$. With the correct ordinal lists
+available, induction and absoluteness of satisfaction for sets
+show that $C$ computes both constructions correctly through
+every bounded stage. In particular $D_\Theta(B)\subseteq C$,
+giving the remaining implication. The same induction inside
+$D_\Theta(B)$ applies to its own construction.
+\end{proof}
+
+By Lemma~\ref{finitetable} the model $S$ computes the second
+construction through $\Theta$ by \eqref{jointword}, using
+$\mathcal R$. This yields
+\[
+ D_\Theta(B)\in S,\qquad
+ \Pow(T)^{D_\Theta(B)}=B,\qquad D_\Theta(B)\models\Psi .
+\]
+For the equality use the starting set. For the last assertion
+the lower three sorts are identical, and each event of the
+smaller model belongs to $S$.
+
+In fact $D_\Theta(B)$ and $S$ also agree on $h(T)$,
+$\Theta_T$ and $\omega_2$. Wellorders of subsets of $T$ and
+prewellorders of $T$ can be coded by boards, and their order
+types are absolute. For $\omega_2$ use the common surjection
+$T\to\Omega$ by codes of countable wellorders, with a default
+at invalid codes. Pullbacks of relations on subsets of
+$\Omega$ to real pairs can again be coded by boards. Thus the
+models have the same wellorders on subsets of $\Omega$.
+This proves the cardinal assertion of \eqref{extra} in
+$D_\Theta(B)$ by Lemma~\ref{aux}.
+
+\section{An elementary substructure for a choice problem}
+\label{packing}
+
+We first work with the auxiliary hierarchy. It would not suffice
+to find an elementary substructure whose ordinals have countable
+support separately for each element. The same countable set of
+positions must work for all of them.
+
+\begin{lemma}\label{packing-lemma}
+Given any finite tuple $a$ in $C$, there are a countable frame
+$J$ and an elementary substructure $X^*\prec (C,\in,b)$
+containing the tuple such that
+\[
+      \kappa\subseteq X^*,\qquad {}^\omega X^*\subseteq X^*,
+                 \qquad X^*\cap\Theta\subseteq H_J .
+\]
+Closure is taken in the ambient choice universe $W$.
+\end{lemma}
+\begin{proof}
+Fix a suitable set $s$ supporting names for $a$ and let
+$J$ be its frame. At each head $\delta$, including the
+terminal head, put $t_\delta=\max(s\cap\delta)+1$. All the
+names are protected by these cuts.
+
+\smallskip
+\noindent\emph{Extending the tails.}
+For $\xi<\Omega$ put
+\[
+                  r_\delta^\xi=t_\delta+\omega\cdot(1+\xi).
+\]
+Keep the positions of $J$ outside its suffixes from $t_\delta$
+onward, and in place of these suffixes put the intervals
+\[
+                 [t_\delta,r_\delta^\xi+\omega).
+\]
+Call the resulting frame $F_\xi$. Indeed adjoin to $s$ the
+closed intervals $[t_\delta,r_\delta^\xi]$ as generators.
+These are countable contiguous intervals bounded below their
+respective heads. Accumulation from infinitely many intervals
+is already accumulation from $s$. This gives a suitable set
+with the same heads, and the indicated frame.
+
+On each of the new intervals, including its last tail,
+assign the thinned system $D_\Omega$. On all remaining
+positions use $E$. Every position index is countable, so
+this meets the thinning bounds. By Lemma~\ref{lemthin}
+and $\mathsf A_{F_\xi}$ the terminal hierarchy with those
+assignments has an elementary image $X_\xi$ in $(C,\in,b)$.
+Its ordinal part consists exactly of the ordinals represented
+on $F_\xi$ by the assigned labels. Its elements are the values
+in $C$ of names on that frame with the assigned labels and
+permitted word supports. For this description use inclusion on
+ordinal terms, which reflects their order and hence the
+legality of the names. The $X_\xi$ form an increasing chain,
+since the labels at common positions stay the same and the
+permitted supports remain permitted. Put
+\[
+                      X=\bigcup_{\xi<\Omega}X_\xi\prec(C,\in,b).
+\]
+
+\smallskip
+\noindent\emph{Countable closure.}
+Take a countable sequence of elements of $X$. Some one
+$X_\xi$ contains them all. By Lemma~\ref{wordtest}, $C$ can
+describe each element by a finite definition tree with ordinal
+stages and actual words at the leaves. Such descriptions are
+sets in $C$. This follows by induction on the generating stages,
+choosing just finitely many parameter descriptions at a
+definability step. The tree and its evaluation are checked by
+set recursions. By elementarity choose a description in $X_\xi$
+for each entry. Every ordinal in these descriptions, including
+each individual word entry, belongs to $X_\xi$ by evaluation,
+since $\kappa\subseteq X_\xi$.
+
+Flatten the ordinal data of this sequence of trees into a
+single list of length $\Omega$, keeping lengths, tree syntax,
+formula numbers, stage labels and all word entries. Use
+the ordering by maximum and then lexicographic order on
+$\Omega\times\Omega$ to pair indices below $\Omega$, with tags
+and zeros at unused places. This works equally for $\Omega$
+trees. Flattening is performed in $W$. Each resulting entry
+$\alpha_i$ belongs to $X_\xi$, as does each
+$\Omega\cdot\alpha_i+i$ by elementarity.
+
+Represent all the latter ordinals on $F_\xi$ with the
+assigned labels. In $F_{\xi+1}$ these positions collectively
+miss every last tail. Moreover all the ordinals are below
+the label given by the seed with original label $\kappa$ at
+the first position of the new terminal tail. This follows by
+the same domination calculation as for $p_d$ in
+\SSref{frames1}. Hence the range of the codes has a permitted
+word name on the larger frame, and its image is exactly that
+set of codes. It belongs to $X_{\xi+1}$. Decoding and
+evaluation in $C$, with $b$ available from its predicate and
+$\beta$, recover the original sequence. Thus the sequence
+belongs to $X_{\xi+1}$ by elementarity.
+
+\smallskip
+\noindent\emph{Returning to one frame.}
+For $J\subseteq F_\xi$ use the old cuts $t_\delta$ and the
+moving cuts $t'_\delta=r_\delta^\xi+1$ of \SSref{frames3}.
+In this comparison use $D_\Omega$ on the designated intervals
+$[t_\delta,t'_\delta)$ and $E$ everywhere else. The bound
+$c_i$ of \SSref{frames3} can always be taken countable.
+No auxiliary blocks occur because there are no new heads.
+
+For a finite tuple from $X$ take presentations by names
+using the assignments in the construction of the $X_\eta$.
+Choose $\xi$ sufficiently large that their positions in the
+extended intervals are all strictly before the respective
+moving cuts. They are legitimate names in the source
+restriction just described. The composition of (F1) with
+$\mathsf A_{F_\xi}$ reads them as the given tuple in $C$.
+Use instead $\mathsf V$ followed by $\mathsf A_J$ to give
+another reading in $C$.
+
+At every later cut the second reading stays unchanged.
+Indeed identify each moving suffix of $E$ positions with the
+original suffix from $t_\delta$ onward. The longer comparison
+product is obtained from the shorter by inserting additional
+blocks of $D_\Omega$ immediately before the corresponding
+$E$ positions $t_\delta$. All the added blocks belong to
+$H_L$. All the marked terms avoid the full positions where
+the insertions are made. Thus their actual ranks in (F2)
+stay fixed. For clarity, \SSref{ins2} allows arbitrary
+surrounding products in the single insertion calculation.
+For simultaneous insertions the eventual-rank argument of
+\SSref{ins4} applies also to this mixed starting product.
+Each term stabilizes once the insertions at its finitely many
+used full positions have been made. Apply this separately to
+every entry of every marked word.
+
+Two presentations can be compared at one later cut, where
+preservation of equality gives the same image. Thus the
+second readings define a single $j:X\to C$. This map is
+elementary, since any formula with parameters can be tested
+at a common cut by the two elementary comparisons and
+$X\prec C$. It fixes the tuple $a$ by protection of its
+positions, and every ordinal below $\kappa$ by constants.
+Its range $X^*$ lies inside the image of $\mathsf A_J$,
+so its ordinal part is contained in $H_J$. Pull back any
+countable sequence from the range coordinatewise. The
+sequence of preimages belongs to $X$, and its image is the
+required sequence since $j$ fixes the integers. This proves
+the lemma.
+\end{proof}
+
+\begin{lemma}\label{boardwords}
+In $W$ consider a list of elements of $D_\Theta(B)$ indexed
+by an ordinal $\rho\le\Omega$, each with a finite description in the
+construction of that model. If the ordinal data of all these
+descriptions together have representatives on countably many
+positions, the list belongs to $D_\Theta(B)$. In particular
+$D_\Theta(B)$ is externally countably closed.
+\end{lemma}
+\begin{proof}
+Use the flattening in Lemma~\ref{packing-lemma}. Base leaves are
+handled by tags and a separate board list with domain at most $\Omega$.
+The possibilities are $B,T,\omega$, natural numbers, reals
+and boards. A real can be stored as a singleton board.
+The flattened ordinal list is admissible, so it belongs to the
+model by Lemma~\ref{wordtest}.
+
+The board list belongs to $S$ by Lemma~\ref{aux}. In $S$
+encode it by the single board consisting of all pairs
+$(r,x)$ for which $r$ codes a wellorder on a subset of
+$\omega$ of type an index $i$ and $x$ belongs to board $i$.
+Pair reals by interleaving. Use all codes for each ordinal.
+The board belongs to $B$, so the rows can be decoded inside
+$D_\Theta(B)$, using the length in the ordinal data. By
+Lemma~\ref{wordtest} this model computes the required stages
+correctly. It evaluates all the descriptions by set
+satisfaction and Replacement. For a countable list the
+support hypothesis follows by taking a countable union in $W$.
+\end{proof}
+
+\begin{proposition}\label{branches}
+$D_\Theta(B)\models\DC_{\omega_1}$.
+\end{proposition}
+\begin{proof}
+Take any history problem in that model with set of possible
+entries $A$ and serial relation $R$. Include $A,R,B$ in
+the tuple for Lemma~\ref{packing-lemma}. Since the model is
+defined in $C$ from $B$ by Lemma~\ref{wordtest},
+\[
+                 Y=X^*\cap D_\Theta(B)\prec D_\Theta(B).
+\]
+By the two preceding lemmas $Y$ is closed under external
+countable sequences. It is closed also for lists indexed by
+any countable ordinal, since that ordinal and a bijection
+from $\omega$ in the infinite case are available in $Y$.
+
+In $W$ recursively choose a branch of length $\Omega$ in
+$Y$, using a wellordering in $W$ to make the choices.
+At every proper stage the previous history belongs to $Y$,
+so an allowed next entry exists in $Y$ by elementarity.
+
+The completed branch belongs to $D_\Theta(B)$. For each
+entry choose in $X^*$ a description for the second
+construction, by elementarity in $C$. Every ordinal argument
+of these descriptions, including each word entry, belongs to
+$X^*$ since $\Omega\subset X^*$. Hence they are all in $H_J$
+for the single countable frame in Lemma~\ref{packing-lemma}.
+This suffices for Lemma~\ref{boardwords}. The range codes
+need only be admissible in the full hierarchy. We impose no
+last-tail restriction on their union in $J$. The branch
+follows $R$ in the transitive model, which proves the claim.
+\end{proof}
+
+\section{The elementary maps}\label{blocks}
+
+\begin{proof}[Proof of Proposition~\ref{model}]
+By Lemma~\ref{wordtest} and Proposition~\ref{branches} the
+top model $D_\Theta(B)$ has the required internal assertions.
+We construct the diagram below it.
+
+\smallskip
+\noindent\emph{Elementary levels.}
+Use the continuous sequence $p_d$ of \SSref{frames1}, and put
+\[
+       l=\Omega\cdot\Omega,\qquad
+       d_\alpha=l\cdot(\alpha+1),\qquad
+       m_\alpha=p_{d_\alpha}\qquad(\alpha<\Omega).
+\]
+The names on positions below $d_\alpha$ give exactly the
+elements of $C_{m_\alpha}$. Here only the ordinal arguments
+of the name are counted, including its birth stage. They all
+have values below $m_\alpha$ by the initial segment computation.
+Conversely all ordinal arguments of a name in the level can be
+represented below $d_\alpha$ without adding positions.
+Indeed a term below the seed at $d_\alpha$ drops all later
+positions by completeness and then that position by reduction
+below the single seed $\kappa$, as in \SSref{frames1}.
+Apply this separately to each word entry. The positions for the whole name
+are countable and hence bounded below $d_\alpha$.
+
+We claim $C_{m_\alpha}\prec C$. To apply the witness criterion
+take jointly supported parameter names in the level and a
+witness name in $C$. Enlarge their combined support to a
+suitable set, keeping the parameter positions below $d_\alpha$.
+Fix the part below $d_\alpha$. If the remaining tail is nonempty,
+its first element is a jump of uncountable cofinality, since
+the fixed part is bounded below $d_\alpha$. Place a new copy
+of that tail above the fixed part but still below $d_\alpha$.
+Use actual successors, additions of $\Omega$ for jumps and
+suprema at limit indices. This fits in the final interval of
+length $\Omega\cdot\Omega$, since there are only countably many
+steps after a bounded initial portion. Theorem~\ref{joint}
+transfers truth with the parameters and the witness, proving
+the claim.
+
+\smallskip
+\noindent\emph{Coherence.}
+For an increasing injection $u:\alpha\to\gamma$ put
+\[
+ h_u(c)=\sup_{i<c}(u(i)+1)\quad(c\le\alpha),\qquad
+      l\cdot c+r\longmapsto l\cdot h_u(c)+r\quad(r<l).
+\]
+These maps of positions are strictly increasing, preserve
+immediate successors and jumps of uncountable cofinality, and
+are continuous at limits of countable cofinality. At limit block
+indices use continuity of $h_u$, and at successor block
+indices use $h_u(i+1)=u(i)+1$. In particular they take
+suitable supports to equivalent ones and respect composition.
+For the latter assertion the maps compose at successors by the
+displayed rule and at limits by continuity.
+
+Act on names by these maps of positions. Joint equality in
+Theorem~\ref{joint} gives well-defined maps, and the theorem
+and the elementary level assertion give elementary embeddings
+\[
+                        C_{m_\alpha}\longrightarrow C_{m_\gamma}.
+\]
+They act as indicated on ordinal names. In particular
+$m_i$ for $i<\alpha$ goes to $m_{u(i)}$, by its seed
+representation at $d_i$. The arrows fix all ordinals below
+$\kappa$ by constants. They preserve $b$, definable from
+its predicate and $\beta$, so fix $B$ by the collapse at
+vertex $0$, and likewise every object at a vertex. The
+existence of the collapse in each level follows by elementarity.
+
+\smallskip
+\noindent\emph{Restriction.}
+Let $\Delta(x,B)$ say that $x$ occurs at some ordinal stage
+of the second construction, by a set recursion with parameter
+$B$. This is a single formula. For $N=C$ or $C_{m_\alpha}$ set
+\[
+            D_N=\{x\in N:N\models\Delta(x,B)\},\qquad
+            Y_\alpha=D_{C_{m_\alpha}}.
+\]
+Thus $D_C=D_\Theta(B)$. The arrows restrict to elementary
+embeddings of the $Y_\alpha$, and $Y_\alpha\prec D_C$.
+Indeed for every formula code $n$ let $\tau(n)$ relativize
+its quantifiers to $\Delta$, reserving a parameter place for
+$B$. Induction on syntax for the set structures gives
+\[
+          \operatorname{Sat}(D_N,n,s)\ \longleftrightarrow\
+          \operatorname{Sat}(N,\tau(n),(B,s))
+\]
+for all $n$ and appropriate assignments $s$. In particular
+$Y_\alpha\models\ZF+\Psi$, simultaneously for all axiom
+codes, and $Y_\alpha$ satisfies \eqref{extra}.
+
+Every admissible word with entries below $m_\alpha$ is
+bounded there. Indeed drop all positions at or above
+$d_\alpha$ as in the elementary level argument. The common
+remaining countable set is bounded below $d_\alpha$, which
+has cofinality $\Omega$. The same applies to the ordinal
+graph codes of Lemma~\ref{wordtest}. They are admissible by
+that proof and are below $m_\alpha$ by ordinal arithmetic in
+$C_{m_\alpha}\models\ZF$. Thus their range is added in
+$C_{m_\alpha}$, which decodes the word. Conversely any
+internal word lies in $C$, hence is admissible. It follows
+that $Y_\alpha=D_{m_\alpha}(B)$ with precisely these words,
+by induction on stages. The same codes therefore give the
+words themselves in $Y_\alpha$.
+
+Each $Y_\alpha$ has height $m_\alpha$ and contains the base.
+Use the marks $(m_i:i<\alpha)$. The argument of
+Lemma~\ref{boardwords} gives external countable closure
+for arbitrary elements of $Y_\alpha$. Their descriptions
+together use countably many positions and the flattened
+ordinal word belongs to the level by the preceding paragraph.
+Their board data use the same coding in $B$.
+
+Finally, for an initial inclusion the position map is the
+identity throughout the old interval. It fixes all names
+there, so its restriction to $Y_\alpha$ is literal inclusion.
+These are all the requirements of
+Definition~\ref{diagram}. The diagram itself is a set of the
+ambient choice universe, by the set constructions of the maps
+on names.
+\end{proof}
+
+\section{Descent to the original universe}\label{descent}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $L_0,H$ from Lemma~\ref{ranks}. In $L_0$, Lemma~\ref{aux}
+gives a complete probability algebra with $\Omega$ independent
+fair bits which, by Proposition~\ref{model}, forces a diagram
+for $\Psi$ with the extra requirements of
+Definition~\ref{diagram}. We use only the forcing reduction
+in the proof of \IV, Proposition~28.2. We retain the additional
+assertions by satisfaction in set structures. We need no
+claim that dependent choice itself has a universal-event
+formulation.
+
+Take in $L_0$ a countably closed elementary hull of size
+$\Omega$ in a high inaccessible rank. Include the algebra,
+the bits, names for a witnessing diagram, $\Omega$ and all
+its members. This uses CH in $L_0$. Take the rank above the
+data and their set satisfaction tests. Write $N$ for the
+transitive collapse of the hull. The collapsed algebra is complete in
+$L_0$, since countable calculations agree and arbitrary joins
+are countable subjoins by finite mass. The bits survive.
+The algebra is isomorphic in $L_0$ to the probability algebra
+of $\Omega$ independent fair bits by the back-and-forth
+argument of that proposition. At each countable stage extend
+a matched isometry of closed separable subalgebras by realizing
+one conditional probability with fresh bits independent of
+the matched algebra.
+
+Transport $H$ by that isomorphism in $L_0$ to a generic
+$h$ on the collapsed algebra. It is generic over $N$ as well
+since the order is the same. We have $L_0[h]=L_0[H]$.
+The smaller extension $N[h]$ has size $\Omega$ and is
+countably closed in $V$. To see the latter, index its
+elements by using an enumeration in $L_0$ of the names in
+$N$, of length $\Omega$.
+Every ambient countable list of indices is coded by one real,
+so occurs in $L_0[h]$. In $L_0$ a name on the collapsed
+algebra for such a list can
+be given by countably many countable antichains, with a
+collapsed name at each possible answer, using defaults if
+necessary. All these data are in the collapsed hull by its
+countable closure. Evaluating the resulting name gives the
+required list in $N[h]$. Thus its
+diagram is an actual diagram with every required increasing map
+and external countable list. The first-order assertions in its
+transitive factors, including \eqref{extra}, are absolute by set
+satisfaction. The initial inclusions remain literal.
+
+For every ordinal $\theta$ take the set direct limit over
+all at most countable $u\subseteq\theta$, including the empty
+set. Use $Y_{\otp(u)}$ at $u$, and increasing enumerations to
+induce the arrows from the inclusions. Write $A_\theta$ for
+the transitive collapse of the limit. To justify this, use
+representatives $(u,x)$ and test equality and membership at
+a common upper bound. Coherence and elementarity give
+independence of the bound. Induction on formulas gives
+elementarity of each factor. For the existential step pass to
+a common upper bound for the parameters and the witness and
+reflect back to the parameter factor. Hence the limit is
+extensional. A countable descent would have representatives
+in one common factor, taking the union of their supports,
+which contradicts well-foundedness there. Similarly every
+external countable sequence in $A_\theta$ can be represented
+pointwise in one common factor. It belongs to that factor in
+these representatives, and the factor map acts on the list
+entrywise since it fixes the integers. Thus $A_\theta$ is
+externally countably closed.
+
+For $\alpha<\theta$ there is a canonical elementary map
+$A_\alpha\to A_\theta$ by using the same representatives.
+Its range is transitive. Indeed let $y\in x$ in $A_\theta$
+with $x$ represented on $u\subseteq\alpha$ and $y$ on
+$v\subseteq\theta$. Pass to $w=u\cup v$ and put
+$w_0=w\cap\alpha$. The representative of $x$ factors through
+$w_0$. The arrow from $w_0$ to $w$ is an initial arrow, hence
+literal inclusion. By transitivity the smaller factor already
+contains the representative of $y$ in the factor for $w$.
+This puts $y$ in the range. A membership isomorphism between
+transitive sets is the identity by rank induction, so
+$A_\alpha\prec A_\theta$ by inclusion.
+
+Put
+\[
+                         D=\bigcup_{\theta\in\Ord}A_\theta .
+\]
+This is a class definable from the set diagram. In each
+$A_\theta$ the marks at singleton supports yield an increasing
+copy of $\theta$, by comparison on two-point supports.
+Thus $D$ contains all ordinals. It is transitive and closed
+under external countable sequences, since the least stages
+of occurrence of countably many entries have a common bound
+by Replacement in $V$. For each fixed formula, every
+$A_\theta\prec D$ by the union argument, using a common later
+stage in the existential step. In particular $D$ satisfies
+$\ZF+\Psi$ and \eqref{extra}. Apply
+Proposition~\ref{choice-level} below inside $D$.
+\end{proof}
+
+\begin{remark}
+The cardinal $\omega_1$ of $D$ is the ambient one. However
+$\omega_2^D$ belongs to $A_0$ by elementarity, and $A_0$
+has size at most $\aleph_1$ in $V$ by the hull collapse.
+Hence $\omega_2^D<\omega_2^V$. The first failure of choice
+in the theorem refers to the smaller of these ordinals.
+\end{remark}
+
+\begin{corollary}\label{cuts}
+The model in Theorem~\ref{main} can be chosen so that, at every
+ambient strong limit cardinal $\theta>\omega_1$ of uncountable
+cofinality, $V_\theta^D$ is externally countably closed and
+$V_\theta^D\prec D$ in the sense of the elementary scheme.
+\end{corollary}
+\begin{proof}
+Each $A_\alpha$ is an initial rank segment of $D$, by
+elementarity for the hierarchy and transitivity. The
+diagram after descent has size at most $\aleph_1$. Thus for
+$\alpha<\theta$ there are at most
+$(\aleph_1+|\alpha|)^{\aleph_0}<\theta$ representatives in
+the direct limit for $A_\alpha$. Their heights are below
+$\theta$. Every countable support in $\theta$ is bounded,
+so $A_\theta$ is the union of those earlier factors. Its
+height is at least $\theta$ by the marks and therefore equals
+$\theta$.
+\end{proof}
+
+\section{The exact threshold for choice}\label{choice}
+
+Here we give a general reason for the failure of choice in
+Theorem~\ref{main}. It does not require a particular presentation
+of the model. A classifier for an equivalence relation on $T$
+is a map $q:T\to T$ whose kernel is that relation. The
+continuum partition principle (CPP) says every equivalence
+relation on $T$ has a classifier.
+
+\begin{lemma}\label{noac}
+In ZF assume CPP and a translation-invariant probability $m$
+on all subsets of the group $T$ under bitwise addition modulo
+two. Suppose the two iterated integrals with respect to $m$
+agree on every subset of $T^2$. There is a family of nonempty
+events $(A_\alpha:\alpha<h(T))$ with no choice function.
+Every subfamily on which choices are supplied has its set of
+indices embeddable in $T$.
+\end{lemma}
+\begin{proof}
+Every wellordered union of null sets is null. Otherwise take
+the least initial segment with positive union $U$. Order
+points of $U$ by the index of the first set containing them.
+Every initial segment including a given tie class is null
+by minimality and the nullity of the individual sets. Thus
+the strict comparison on $U^2$ has iterated integrals zero
+and $m(U)^2$, a contradiction.
+
+Fix vectors $g_{t,n}\in T$ for $t\in T$, $n<\omega$,
+linearly independent over $\mathbb F_2$. Identify the nodes of
+the binary tree with $\omega$ and use characteristic functions
+of branches $0^n{}^\frown\langle 1\rangle^\frown t$. A long enough initial segment
+of one branch separates it from any finite list of others.
+For a board $w$ put
+\[
+ H_w=\operatorname{span}\{g_{t,n}:t\in w,\ n<\omega\},
+ \qquad xE_w y\ \longleftrightarrow\ x+y\in H_w .
+\]
+
+Take $w\ne w'$ with classifiers $q,q'$ of $E_w,E_{w'}$.
+The collision set $C=\{x:q(x)=q'(x)\}$ is null. Interchange
+the two if necessary and take $t\in w\setminus w'$. The
+translates $C+g_{t,n}$ are pairwise disjoint. Indeed two
+points of $C$ differing by $g_{t,n}+g_{t,k}$, $n\ne k$,
+would have equal $q$-values and different $q'$-values.
+Translation invariance proves the assertion.
+
+Let $A_\alpha$ consist of all pairs $(w,q)$ where $w$ codes
+a reflexive wellorder on a subset of $T$ of order type
+$\alpha$, and $q$ classifies $E_w$. A relation on $T$ or
+the graph of $q$ is a board code by interleaving reals,
+and two such codes form one board by tagging. The diagonal
+records the domain of the order. Each $A_\alpha$ is nonempty
+by the definition of $h(T)$ and CPP. For any supplied list
+of choices on a set of indices the boards $w$ are pairwise
+distinct. The pairs of indices are wellorderable. Choose
+a single $x$ outside the union of all collision sets. Then
+evaluation of the chosen classifiers at $x$ embeds the index
+set in $T$, which is impossible for the full family.
+\end{proof}
+
+\begin{proposition}\label{choice-level}
+In $\ZF+\SCFA(\TW)$ choice fails at $h(T)$ even for nonempty
+events. Under \eqref{extra} both ordinary choice for indexed
+families and dependent choice hold for every ordinal length
+below $\omega_2$ and fail at $\omega_2$.
+\end{proposition}
+\begin{proof}
+By \IV, Corollary~25.4 and Theorems 10.1 and 23.1, CPP holds
+and there is a total translation-invariant Fubini probability
+on the boards. Take its marginal on a fixed countably infinite
+list of distinct real sites. Translations lift by extending
+by zero, and the two orders of integration agree by taking
+inverse images on both coordinates. Apply Lemma~\ref{noac}.
+
+Dependent choice at a given length implies ordinary choice
+there by requesting an entry in the appropriate set at each
+stage. For completeness, in the presence of $\DC_{\omega_1}$
+induct on $\xi<\omega_2$ to get $\DC_\xi$. Lengths through
+$\omega_1$ follow by padding. A successor costs one further
+choice. At a longer limit take a continuous increasing
+cofinal sequence starting at zero of length at most
+$\omega_1$. Use dependent choice of that length on the set
+of possible blocks. At each step request a legal continuation
+through the next interval, available by induction applied
+with the preceding history fixed. Allow a default after
+an invalid history. Concatenation gives the desired branch.
+\end{proof}
+
+\begin{remark}
+External closure through $\omega_1$ is impossible here under
+ambient CH. It would put a wellordering of $T$ in $D$ via
+an ambient enumeration, whereas the marginal above has null
+singletons and every wellordered union of null sets is null.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{IV}
+\emph{Strong coin flipping and its consistency},
+fourth paper in the series on prognostics, version 1.0.0,
+1 January 2027, especially Theorems 2.1, 25.3 and 27.1,
+equation (32) and Proposition 28.2.
+\bibitem{Mitchell}
+William J. Mitchell,
+\emph{The sharp for the Chang model is small},
+\href{https://arxiv.org/abs/1705.00208v1}{arXiv:1705.00208v1}
+(2017). Page and section references are to this version.
+\end{thebibliography}
+\end{document}

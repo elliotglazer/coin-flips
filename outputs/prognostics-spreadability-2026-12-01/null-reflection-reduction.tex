@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Om}{\Omega}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Nul}{\mathcal N}
+\newcommand{\pre}{\prec}
+\newcommand{\eqv}{\equiv}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Ad}{Ad}
+\title{Prognostic analysis\\\large A research note on null reflection and spreadability}
+\author{}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We continue the full-power-set problem in ZF, taking the previously obtained
+trial-measure construction as input. We show that equality of the prognostic
+and measure null ideals implies the entire probability comparison order.
+The proof uses invariance under controlled translations, a randomly
+translated action of $\SL_3(\F_2[t])$, and finite matching on a standard Borel
+factor. A sampling argument then identifies spreadability with comparability
+of measure-null events. These are reductions of the original problem;
+comparability of measure-null events is not established here from the six
+prognostic axioms.
+\end{abstract}
+
+\section{Setting and statement}
+Work in ZF. Let $X\ne\varnothing$ have a fixed bijection
+$\omega\times X\cong X$, and put $\Om=2^X$. Addition is coordinatewise
+modulo two. Let $\pre$ be a translation-invariant prognostic on
+$\mathcal P(\Om)$, in the sense of the six axioms in the main manuscript.
+Thus it is a positive, cancellative preorder, invariant eventwise under
+coordinate permutations and translations, with nontriviality, weak
+independence and conglomerability. Write $A\eqv B$ when both comparisons
+hold and set $\I=\{A:A\eqv\varnothing\}$.
+
+We use the following conclusions of the trial-measure construction as
+\emph{inputs}, rather than reproving that construction in this note.
+There is a normalized countably additive measure $\mu$ on
+$\mathcal P(\Om)$ such that:
+\begin{enumerate}
+\item $\mu$ is translation invariant and invariant under coordinate
+injections. Finite and countable coordinate-row identifications give
+independent rows with law $\mu$.
+\item For every balanced coordinate splitting, the transported measure on
+$\Om\times\Om$ satisfies both iterated-integral identities for
+\emph{every} subset of $\Om\times\Om$. We call this the full Fubini property.
+It also applies after measurable pushforwards, including the coordinate
+identification of $\Om^\omega$ with $\Om$.
+\item $A\pre B$ implies $\mu(A)\le\mu(B)$.
+\item If $\mu(A)=0$ and $j:X\hookrightarrow X$ has complement equipotent
+to $X$, then $j^*A\in\I$, where
+$j^*A=\{x:x\circ j\in A\}$.
+\end{enumerate}
+In particular $\I\subseteq\Nul_\mu$, where
+$\Nul_\mu=\{A:\mu(A)=0\}$. Positivity and cancellation give monotonicity,
+finite disjoint pasting, and absorption of null sets.
+
+\newpage
+\begin{theorem}\label{thm:main}
+Under these inputs, the following statements are equivalent:
+\begin{enumerate}
+\item $A\eqv j^*A$ for every event $A$ and every coordinate injection $j$.
+\item $A\pre B$ if and only if $\mu(A)\le\mu(B)$.
+\item $\I=\Nul_\mu$.
+\item The preorder $\pre$ is total.
+\item Its restriction to $\Nul_\mu$ is total.
+\item There is no sequence of pairwise incomparable events in $\Nul_\mu$.
+\end{enumerate}
+\end{theorem}
+The new reconstruction implication is (3)$\Rightarrow$(2). The null-event
+sampling argument supplies (5)$\Rightarrow$(3) and (6)$\Rightarrow$(3).
+Thus no separate obstruction involving equal positive probabilities remains
+once null reflection is known.
+
+\section{Controlled translations and a mixing action}
+All finite products below are identified with the original coordinate
+space by fixed coordinate bijections. This does not assume spreadability
+of the preorder.
+
+\begin{lemma}[Controlled translations]\label{lem:shear}
+For any function $f:\Om\to\Om$, the bijection
+$T(x,y)=(x+f(y),y)$ preserves every prognostic equivalence class.
+The same conclusion holds when one block is translated by a function of
+all the remaining blocks in a finite coordinate splitting.
+\end{lemma}
+\begin{proof}
+For fixed $y$, the sections of $T^{-1}A$ and $A$ differ by a fixed
+translation. They are equivalent by translation invariance. Apply
+conglomerability in both directions. In a finite splitting, one block and
+the union of the others form a balanced splitting.
+\end{proof}
+
+\begin{lemma}[Surjective homomorphisms]\label{lem:haar}
+Let $m$ be a translation-invariant probability on the full power set of an
+abelian group, with the full self-Fubini property. Every surjective group
+endomorphism $L$ preserves $m$.
+\end{lemma}
+\begin{proof}
+The measure $\nu=L_*m$ is translation invariant. For any set $B$, full
+Fubini, applied before the pushforward, gives
+\[
+ \nu(B)=\iint\ind_B(x+Ly)\,dm(y)\,dm(x)
+        =\iint\ind_B(x+Ly)\,dm(x)\,dm(y)=m(B).
+\]
+This proof also applies to any finite product of $\mu$.
+\end{proof}
+
+Choose $X\cong\Z\times X$ and let $S$ be the bilateral shift on
+$V=2^X$ in the first coordinate. Put $R=\F_2[t]$, acting on $V$ by
+$t\mapsto S$. Every nonzero $p\in R$ induces a surjection $p(S):V\to V$.
+Indeed, after removing a power of $t$, the constant and leading
+coefficients are both one. Assign zero to a finite initial interval on
+each $\Z$-orbit and solve the finite recurrence forwards and backwards.
+This is one uniform recursion, so no selection of solutions is required.
+
+If a matrix $D\in\Mat_3(R)$ has nonzero determinant, then $D(S)$ is also
+surjective: solve the scalar equation $\det(D)(S)v=w$ componentwise and
+apply the adjugate matrix. Lemma~\ref{lem:haar} shows that all these
+surjections preserve the relevant full-power-set measures.
+
+Identify the sample space with $V^3$ and use the same symbol $\mu$ for
+its transported measure. The group
+\[
+ \Gamma=\SL_3(R)
+\]
+acts by polynomial matrices. Since $R$ is Euclidean, $\Gamma$ is generated
+by elementary matrices. Each elementary operation is a controlled
+translation between two of the three blocks. Thus every element of
+$\Gamma$ preserves the preorder by Lemma~\ref{lem:shear}.
+The group $\Gamma$ has Kazhdan's property (T), by the property (T) theorem
+for elementary groups over finitely generated rings \cite{EJZ}.
+
+Consider the particular element
+\[
+ A=\begin{pmatrix}0&0&1\\1&0&t\\0&1&0\end{pmatrix}\in\Gamma.
+\]
+Its characteristic polynomial is $z^3+tz+1$. No root is a root of unity:
+a root of unity is algebraic over $\F_2$, whereas the equation would give
+$t=(z^3+1)/z$. Consequently $\det(A^k-A^\ell)\ne0$ for distinct
+nonnegative integers $k,\ell$. This can also be checked over a finite
+field splitting $z^{|k-\ell|}-1$, without choosing an algebraic closure.
+
+For $a\in V^3$ let $\tau_a(x)=x+a$, put
+$\Gamma_a=\tau_a\Gamma\tau_a^{-1}$, and write
+$T_a=\tau_a A\tau_a^{-1}$. Every transformation in $\Gamma_a$ preserves
+the preorder.
+
+\begin{lemma}[Random conjugation]\label{lem:random}
+If $f\in L^2(\mu)$ has integral zero, then
+\begin{equation}\label{eq:mixing}
+ \int\left\|\frac1n\sum_{k<n}f\circ T_a^k\right\|_2^2\,d\mu(a)
+ =\frac{\|f\|_2^2}{n}.
+\end{equation}
+In particular, for any specified finite collection of events, one can
+choose a single $a$ such that the dyadic averages of every centered
+indicator in that collection converge to zero in $L^2(\mu)$.
+\end{lemma}
+\begin{proof}
+Expand the square and integrate over $(x,a)$. Make the invertible change
+of variables $u=x+a$, which preserves the full product measure by Fubini
+and translation invariance. The $k$th argument becomes $a+A^ku$.
+For $k\ne\ell$, the map
+\[
+ (u,a)\longmapsto(a+A^ku,\ a+A^\ell u)
+\]
+is a surjective homomorphism, since $A^k-A^\ell$ is surjective.
+By Lemma~\ref{lem:haar}, its two outputs have full product law
+$\mu\boxtimes\mu$. The corresponding cross term is therefore zero.
+The $n$ diagonal terms each have integral $\|f\|_2^2$, proving
+\eqref{eq:mixing}. Summing over $n=2^r$ gives the final assertion.
+For the application below the functions are bounded; the general $L^2$
+statement follows by truncation.
+\end{proof}
+
+\section{Reconstruction from the null ideal}
+Assume throughout this section that $\I=\Nul_\mu$.
+
+\begin{proposition}\label{prop:equal}
+If $\mu(E)=\mu(F)$, then $E\eqv F$.
+\end{proposition}
+\begin{proof}
+Choose $a$ by Lemma~\ref{lem:random} for the two centered indicators of
+$E,F$. We first pass to a standard Borel factor; we do not assert that
+the original measure space is standard or Borel regular.
+
+Fix one $\Z$-orbit $J$ of the shift coordinates. Record the indicators
+of $E,F$ and the bits on $J$ in all three blocks, together with their
+transforms by every element of the countable group $\Gamma_a$. This gives
+an equivariant map
+\[
+ \Phi:V^3\longrightarrow K=2^{\Gamma\times\omega}.
+\]
+The pushforward restricted to the Borel sets of $K$ is an invariant
+probability $\lambda$. The events $E,F$ are inverse images of Borel
+coordinate events $\widehat E,\widehat F$ in $K$.
+
+Apply the Borel ergodic decomposition theorem to $\lambda$:
+$\lambda=\int\lambda_s\,d\eta(s)$, with invariant component map
+$\pi:K\to T$ and $\lambda_s(\pi^{-1}\{s\})=1$ for almost every $s$;
+see \cite[Theorem 5.12]{Kechris}. The dyadic averages used above descend
+to this factor. Invariance of $\lambda_s$ and Jensen's inequality give
+\[
+ \int\bigl|\lambda_s(\widehat E)-\mu(E)\bigr|^2d\eta(s)
+ \le\left\|\frac1n\sum_{k<n}
+     (\ind_{\widehat E}-\mu(E))\circ A^k\right\|_{L^2(\lambda)}^2.
+\]
+The right side tends to zero along dyadic $n$, and similarly for $F$.
+Hence almost every component assigns $\widehat E$ and $\widehat F$
+the same, constant probability $p=\mu(E)$.
+
+These components are atomless. Indeed, the marker coordinates on $J$
+show that almost every point of $K$ has an infinite orbit under $A$.
+For each $m\ge1$, equality of the markers of $x$ and $T_a^m x$ implies
+\[
+ (A^m-I)(S)(x+a)|_{J}=0.
+\]
+The marker law is ordinary fair product measure, and this is a null event
+because the displayed polynomial matrix is surjective. A countable
+union excludes all finite cyclic orbits. An invariant probability
+supported on infinite orbits cannot have point atoms. This argument
+also supplies a Borel invariant conull part of the factor on which to
+work.
+
+Choose the elementary involution $\sigma=I+e_{12}\in\Gamma$, interpreted
+through the conjugated action. Its fixed marker set is also null: a fixed
+point would have the second block of $x+a$ identically zero on $J$.
+Remove the invariant saturation of this null set. On the resulting
+invariant conull Borel set $D$, $\sigma$ is free.
+
+We now use the symmetric bisection and finite-matching argument in a
+form uniform over these ergodic components. There are Borel sets $R_0,R_1$
+partitioning $D$, exchanged by $\sigma$, such that, for almost every $s$,
+\begin{equation}\label{eq:bisection}
+ \lambda_s(R_i)=\tfrac12,\qquad
+ \lambda_s(R_i\cap\widehat E)=\lambda_s(R_i\cap\widehat F)=\tfrac p2.
+\end{equation}
+Here is a simultaneous construction. Choose the lexicographically first
+point from each $\sigma$-pair. Partition this selector into the sixteen
+cells determined by membership of both points in $\widehat E,\widehat F$.
+Using a fixed Borel injection of $K$ into $[0,1]$, bisect each cell by a
+quantile of the atomless kernel $\lambda_s$, evaluated at $s=\pi(x)$.
+Assign the lower halves to $R_0$ and the upper halves to $R_1$, and
+reverse this assignment at the partner points. Kernel integration and
+rational infima make the construction Borel and give \eqref{eq:bisection}.
+
+Property (T) supplies a fixed finite symmetric averaging operator with
+norm at most $\rho<1$ on $L^2_0(\lambda_s)$ for every ergodic component.
+After taking a fixed power, its support is a finite symmetric set
+$Q\subseteq\Gamma$ containing the identity and satisfying
+\begin{equation}\label{eq:expansion}
+ \lambda_s(QY)\ge\min\{8\lambda_s(Y),15/16\}
+\end{equation}
+for every Borel $Y$. To check this, choose the power with squared norm
+at most $1/256$ and apply Cauchy--Schwarz to the averaged indicator.
+For $u=\lambda_s(Y)$ the lower bound obtained is
+$u/(u+(1-u)/256)$, which implies \eqref{eq:expansion}.
+
+For $i=0,1$, put
+\[
+ B_i=R_{1-i}\cup(R_i\cap\widehat E),\qquad
+ C_i=R_{1-i}\cup(R_i\cap\widehat F).
+\]
+Both sets have component mass $(1+p)/2\ge1/2$, and each together with
+its $\sigma$-image covers $D$. Let $T_0=\{1,\sigma\}$ and
+$W=T_0Q\cup QT_0$. The finite graph of $W$ between labelled copies of
+$B_i,C_i$ satisfies, in every eligible component, the bipartite
+expansion condition
+\[
+ \lambda_s(N(Y))>\tfrac12\lambda_s(B_i)
+ \quad\hbox{or}\quad
+ \lambda_s(N(Y))\ge2\lambda_s(Y).
+\]
+Indeed $\lambda_s(N(Y))\ge\frac12\lambda_s(QY)$. In the large-image
+case one also has
+$\lambda_s(N(Y))\ge\lambda_s(B_i)-1/16>\lambda_s(B_i)/2$.
+
+The measure-independent augmenting-path construction of
+\cite[Lemma 3.1 and Theorem 3.3]{GMP} gives one Borel matching which is
+almost perfect for each eligible component. Its unmatched set is
+therefore $\lambda$-null. Partition the matched sources according to
+the first element of the finite set $W$ realizing the match.
+
+Pull these finitely many pieces back by $\Phi$. Equivariance lifts each
+matched piece by the corresponding bijection of $V^3$; it maps the entire
+source fiber onto the entire target fiber. Thus the pulled-back pieces
+are disjoint on both sides. Transformation invariance and finite pasting
+identify the matched parts. The unmatched inverse images are $\mu$-null,
+so are prognostically null by the hypothesis of this section. Hence
+$\Phi^{-1}B_i\eqv\Phi^{-1}C_i$.
+
+Cancel the common disjoint part $\Phi^{-1}R_{1-i}$ and paste the two
+remaining comparisons. The omitted complement of $\Phi^{-1}D$ is null.
+This proves $E\eqv F$.
+\end{proof}
+
+\begin{proposition}\label{prop:order}
+If $\I=\Nul_\mu$, then $E\pre F$ if and only if $\mu(E)\le\mu(F)$.
+\end{proposition}
+\begin{proof}
+Only the reverse implication needs proof. There is a random variable
+$U:\Om\to[0,1]$ with the uniform distribution, obtained from countably
+many fair coordinates. The function
+$r\mapsto\mu(F\cap\{U\le r\})$ is continuous and ranges from zero to
+$\mu(F)$. Choose $r$ giving mass $\mu(E)$ and put
+$C=F\cap\{U\le r\}$. Proposition~\ref{prop:equal} gives
+$E\eqv C\pre F$.
+\end{proof}
+
+\section{Null comparability and the remaining problem}
+Conglomerability may be used with comparisons holding only $\mu$-almost
+everywhere in the parameter: remove the exceptional parameter cylinder,
+which belongs to $\I$ by input (4), and then absorb it. This does not
+require $\I=\Nul_\mu$.
+
+\begin{proposition}\label{prop:sampling}
+If $\I\ne\Nul_\mu$, there is a sequence of pairwise incomparable
+events in $\Nul_\mu\setminus\I$.
+\end{proposition}
+\begin{proof}
+Choose $N\in\Nul_\mu\setminus\I$. Take sections in a balanced splitting.
+Replace the $\mu$-exceptional sections whose measure is nonzero by the
+empty set. Denote the resulting sections by $A_y$. The modification is
+inside a prognostically null parameter cylinder. Put
+\[
+ q(y)=\mu\{z:A_y\pre A_z\},\qquad Z=\{y:q(y)=0\}.
+\]
+We claim $\mu(Z)>0$. Otherwise take independent samples $Y_n$ with law
+$\mu$. For fixed $y$ with $q(y)>0$, the probability that no $A_{Y_n}$
+dominates $A_y$ is $\lim_m(1-q(y))^m=0$. Full Fubini gives a single
+sequence $(y_n)$ dominating almost every section. Its union
+$U=\bigcup_n A_{y_n}$ has measure zero, so the cylinder over $U$ belongs
+to $\I$. Almost-everywhere conglomerability would give
+$N\pre\{x\oplus y:x\in U\}\eqv\varnothing$, a contradiction.
+
+On $Z\times Z$, the relation $A_y\pre A_z$ has product measure zero,
+as does its transpose. Under $\mu(\,\cdot\cap Z)/\mu(Z)$, two
+independent sections are therefore incomparable almost surely. A
+countable independent sample gives pairwise incomparability for all
+distinct pairs simultaneously. This conditional sample exists without
+countable choice: use disjoint rows for successive rejection samples,
+selecting the first row in $Z$ in each batch. All batches succeed on a
+conull set. Finally $A_y\notin\I$ for $y\in Z$, since otherwise
+positivity would give $A_y\pre A_z$ for all $z$, and hence $q(y)=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Spreadability and input (4) imply $\Nul_\mu\subseteq\I$, proving
+(1)$\Rightarrow$(3). Proposition~\ref{prop:order} proves
+(3)$\Rightarrow$(2). Input (1) gives (2)$\Rightarrow$(1), while
+(2)$\Rightarrow$(4)$\Rightarrow$(5)$\Rightarrow$(6) is immediate.
+Proposition~\ref{prop:sampling} proves (6)$\Rightarrow$(3).
+\end{proof}
+
+\begin{remark}[ZF scope]
+The sampling and random-conjugation arguments select one point from a
+specified conull set and make no countable family of arbitrary choices.
+The shift recurrence is explicit. The standard Borel constructions occur
+only on the countable factor $K$. Its action, probability and named
+events have real codes. They may be carried out in $L[r]$ for a code
+containing these data and then transferred by their Borel codes.
+Kernel identities are checked on a countable generating algebra and
+extended by coded monotone-class arguments; ergodicity and the spectral
+estimates are checked on countable dense families of simple functions.
+In particular, for a fixed finite averaging operator and rational norm
+bound, the set of ergodic Borel probabilities violating that bound is
+Borel in the space of probability measures. Its coded emptiness is
+absolute; there is no need to assume regularity of the original measure
+to transfer the spectral estimate.
+The matching construction uses a coded sequence of Borel augmentations.
+Thus the argument does not assert separability or regularity of the
+original full-power-set measure, and does not move the arbitrary
+prognostic relation into $L[r]$. All uses of its null ideal occur after
+pulling the coded sets back to the original space.
+\end{remark}
+
+\begin{remark}[What remains open in this investigation]
+The theorem is a reduction, not a proof that the six prognostic axioms
+imply spreadability. We still have no derivation of comparability on
+$\Nul_\mu$ and no example of a prognostic where it fails. The new
+conclusion is that null reflection alone settles the full comparison
+order; an additional problem about equal positive probabilities need
+not be solved separately.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{EJZ} M. Ershov and A. Jaikin-Zapirain,
+\emph{Property (T) for noncommutative universal lattices},
+author manuscript, Theorem 1.1.
+\url{https://m-ershov.github.io/Research/EL_n_accepted.pdf}.
+\bibitem{GMP} \L. Grabowski, A. M\'ath\'e and O. Pikhurko,
+\emph{Measurable equidecompositions for group actions with an expansion
+property}, author manuscript, Lemma 3.1 and Theorem 3.3.
+\url{https://eprints.lancs.ac.uk/id/eprint/149903/1/current.pdf}.
+\bibitem{Kechris} A. S. Kechris,
+\emph{The theory of countable Borel equivalence relations},
+author manuscript, Theorem 5.12.
+\url{https://pma.caltech.edu/documents/5708/lectures_on_CBER08book.pdf}.
+\end{thebibliography}
+\end{document}

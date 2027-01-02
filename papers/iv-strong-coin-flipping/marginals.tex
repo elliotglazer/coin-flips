@@ -1,0 +1,52 @@
+
+\subsection{Uniqueness of well-orderable marginals}
+
+In Corollary~\ref{c:cor:uniqueWO} the competing probability only
+had to be translation invariant. We can dispense with the ground
+cardinal arithmetic hypotheses for laws that commute with the
+stream marginal.
+
+\begin{theorem}\label{cal:marginal}
+Let \(S\) be a well-orderable set injecting into \(T\).
+The marginal \(m_S\) of \(v\) on \(2^S\) is the unique
+translation-invariant total probability there commuting with
+the countable marginal \(\tau\). In particular every
+self-commuting translation-invariant total probability on
+\(2^S\) equals \(m_S\).
+\end{theorem}
+\begin{proof}
+There is nothing to prove for finite \(S\), since all points
+have equal mass. For infinite \(S\), fix an injection of
+\(T\times S\) into \(T\), and write \(z_t\) for the \(t\)-row
+of the resulting array. The marginal \(m_S\) commutes with
+\(\tau\) by splitting. For a fixed event \(E\subseteq 2^S\)
+and \(y\in 2^S\), put
+\[
+          g_y(z)=\int_T\ind_E(z_t\oplus y)\,d\tau(t).
+\]
+Its expectation is \(m_S(E)\), by commutation at the level of
+\(v\) and translation invariance of the marginal. Changing
+well-orderably many bits alters only a well-orderable set of
+rows, of \(\tau\)-measure zero. Hence the expectation after
+each such overwrite is still \(m_S(E)\).
+
+Using a well-order of \(S\), give \(2^S\) its lexicographic
+order. It embeds into \(K\). Proposition~\ref{cal:average}
+therefore gives a single \(z\) with \(g_y(z)=m_S(E)\) for
+all \(y\). For any competing probability \(\nu\) commuting
+with \(\tau\), integrate this equality to obtain
+\[
+ m_S(E)=\int_{2^S}g_y(z)\,d\nu(y)
+       =\int_T\nu(E\oplus z_t)\,d\tau(t)=\nu(E).
+\]
+If \(\nu\) commutes with itself, restrict it to a fixed
+countably infinite list of sites. The resulting marginal is
+\(\tau\) by Theorem~\ref{c:classifier}(d), since it is
+translation invariant. Pulling back tests then proves the
+required commutation.
+\end{proof}
+
+Thus in this setting the uniqueness question for infinite
+sets of sites embedding in \(T\) reduces to \(T\) itself.
+Indeed each such set is well-orderable or equipotent to
+\(T\), by Theorem~\ref{c:classifier}(b) applied to its image.

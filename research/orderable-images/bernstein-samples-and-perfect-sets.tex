@@ -1,0 +1,510 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.12in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\theoremstyle{plain}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Law}{\operatorname{law}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\omega}
+\numberwithin{theorem}{section}
+
+\newcommand{\bv}[1]{\left\lVert #1\right\rVert}
+\newcommand{\res}{\restriction}
+\allowdisplaybreaks[1]
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\sm}{\setminus}
+\newcommand{\WO}{\mathcal W}
+\newcommand{\sat}{^{\rm wo}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\AuC}{\mathsf{AuC}}
+\newcommand{\MT}{\mathsf{MT}}
+\newcommand{\FS}{\operatorname{Fin}}
+\newcommand{\suc}{\mathop{\rm Succ}}
+\newcommand{\CPP}{\mathsf{CPP}}
+\newcommand{\Null}{\mathcal N}
+\newcommand{\Balg}{\mathfrak B}
+\title[Bernstein samples]{Bernstein samples from a Fubini measure}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Let a total Fubini probability govern the bits of a random
+subset of the real line. We show in $\ZF$ that the sample
+is almost surely Bernstein under either of two additional
+hypotheses. The first is the single instance of autonomous
+completeness which says that almost surely no row of a real
+by countable array is identically zero. In this case we also
+prove simultaneous bisection for a prescribed real-indexed
+family of injections. The second is that the measure algebra
+of a single stream is not a surjective image of the reals.
+The continuum partition principle implies this second
+hypothesis. In particular this argument covers measures
+for which a zero row occurs almost surely.
+\end{abstract}
+\maketitle
+
+\section{Two sufficient conditions}
+
+Put $T=2^\omega$ and $X=2^T$. Addition is coordinatewise
+modulo two. A \emph{Fubini measure on $T$} is a countably
+additive probability $\mu$ on $\Pow(X)$ invariant under
+translations and coordinate permutations and satisfying
+both Fubini identities for every $D\subseteq X^2$.
+Explicitly, on splitting the coordinates into two copies
+of $T$, we have
+\[
+  \mu\{x:(x_0,x_1)\in D\}=
+     \int\mu(D_u)\,d\mu(u)=\int\mu(D^v)\,d\mu(v).
+\]
+The marginal on a countable stream is denoted by $\tau$.
+It is a probability on \emph{all} subsets of $T$. Its
+finite coordinates are independent fair bits.
+
+We record the conventions on reindexing. Any injection
+$T\to T$ preserves the law of the sampled board. Compose
+first with the inclusion into one half. The resulting map
+from a copy of $T$ on one half extends to a permutation,
+as both complements have size $|T|$. Thus any array of
+positions supplied with an injection into $T$ has an
+unambiguous law. To compare two enumerations first move
+both into a half. To integrate functions of two disjoint
+subarrays, place them in separate halves, reserving room
+for unused coordinates. We will use this for full
+power-set events throughout.
+
+Let $z=(z_i)_{i\in T}$ be the array of streams obtained by
+indexing the bits by $T\times\omega$. Put
+\[
+       p=\PP\{\exists i\in T\quad z_i=0^\omega\},
+       \qquad
+       \Balg=\Pow(T)/\Null_\tau ,
+\]
+where $\Null_\tau$ denotes the ideal of $\tau$-null sets.
+Splitting the row indices in two gives $1-p=(1-p)^2$,
+so $p$ is zero or one. Autonomous completeness, which
+declares a union of null events on specified pairwise
+disjoint supports null, implies $p=0$.
+
+\begin{theorem}\label{th:main}
+Assume $\ZF$ and a Fubini measure on $T$. Suppose at least one of the
+following conditions holds.
+\begin{enumerate}
+\item $p=0$,
+\item there is no surjection from $T$ onto $\Balg$.
+\end{enumerate}
+Let $I$ embed into $T$ and let $j_i:T\to T$ be an injection
+for each $i\in I$, supplied as a family. For $\mu$-almost
+every $x$,
+\[
+                 x[j_i[T]]=\{0,1\}
+                              \qquad\text{for every }i\in I .
+\]
+The second hypothesis follows from $\CPP$, the assertion
+that every equivalence on $T$ is the kernel of a map
+from $T$ to $T$.
+\end{theorem}
+
+\begin{corollary}\label{cor:bern}
+Under either hypothesis a random subset of the real line
+is almost surely Bernstein. In particular this holds
+under autonomous completeness alone in addition to the
+Fubini axioms, and also under $\CPP$ alone in addition
+to the Fubini axioms.
+\end{corollary}
+\begin{proof}
+Use a fixed bijection of the line with $T$. Every nonempty
+perfect subset $P$ of the line has a real code, for example
+the list of rational basic intervals meeting $P$. There
+is a uniform injection of $T$ into $P$. Start with the
+first bounded rational interval meeting $P$. At each
+successor step take the first pair of rational intervals
+meeting $P$ whose closures are disjoint, lie inside the
+parent interval and have lengths at most $2^{-n}$ at
+level $n$. Such pairs exist since $P$ has no isolated
+points. Nested closures give the desired injection. Apply
+the theorem to this family. Both colours meet every
+nonempty perfect set, which is the Bernstein property.
+\end{proof}
+
+The two alternatives arise in the symmetric models of
+\cite{F,N}. In the first the measure satisfies autonomous
+completeness. In the second $p=1$ and $\CPP$ holds.
+No properties of either construction are needed in the
+proofs below.
+
+\section{Keeping disjoint samples when $p=0$}
+
+If $p=0$, then for any array of disjoint streams indexed
+by a set embeddable into $T$, none equals its prescribed
+word almost surely. This follows by a single translation
+of the whole array and restriction. A prescription may
+also have a smaller domain. In particular this statement
+requires no simultaneous choices of words from nonempty sets.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} when $p=0$]
+Independently of $x$, sample disjoint streams $z_{i,n}$
+for $i\in I$ and $n<\omega$. Write
+\[
+                         t_{i,n}=j_i(z_{i,n}).
+\]
+Retain row $i$ if all its points are distinct and none
+occurs in any other row. Denote the set of retained
+indices by $R(z)$.
+
+For \emph{each fixed} $i$,
+\begin{equation}\label{eq:keep}
+                       \PP_z(i\in R(z))=1.
+\end{equation}
+Repetitions within the row have probability zero by the
+ordinary two-stream calculation and a countable union.
+Freeze the whole row. For a fixed $n$ and every $l\ne i$,
+$m<\omega$, a collision $j_l(z_{l,m})=t_{i,n}$ requires
+$z_{l,m}$ to equal the unique inverse of $t_{i,n}$ under
+$j_l$, if it exists. The preceding translation observation
+excludes all these collisions at once. Take the countable
+union over $n$ and integrate back over the frozen row.
+
+Now fix $z$. The sequences $(x(t_{i,n}))_{n<\omega}$ for
+$i\in R(z)$ use disjoint coordinates of $x$. The probability
+that any is all zero or all one is zero. Thus
+\[
+ \PP_{z,x}\{\exists i\in R(z)\quad
+             x\text{ is constant on }j_i[T]\}=0.
+\]
+On the other hand, for any fixed $x$ constant on at least
+one $j_i[T]$, the inner probability in $z$ is one, by
+\eqref{eq:keep} for any one witness. Interchanging the two
+integrals proves the assertion.
+\end{proof}
+
+One must discard rows \emph{before} applying the zero-row
+hypothesis to the board. We never assert that almost surely
+all rows are retained. Neither do we choose a witnessing
+index as a function of a bad board.
+
+\section{Disjoint pieces when $p=1$}
+
+We first isolate the use of the second hypothesis. Think
+of an element of $X$ as an indicator function on $T$. Its
+class in $\Balg$ is its equivalence class for equality
+$\tau$-almost everywhere.
+
+\begin{lemma}\label{lem:pack}
+If $T$ does not map onto $\Balg$, then for every family
+$(v_i)_{i\in I}$ in $X$ indexed by a set embeddable
+into $T$,
+\[
+        \mu\{u:\exists i\in I\quad
+                   u=v_i\ \ \tau\text{-almost everywhere}\}=0 .
+\]
+\end{lemma}
+\begin{proof}
+Call the displayed event $D$. Given finitely many translates
+$D+w_k$, a further translate $D+w$ is disjoint from
+them if the class of $w$ avoids all the classes
+$[v_i+v_j+w_k]$. These classes cannot exhaust $\Balg$,
+since the triples embed into $T$. Thus $D$ has arbitrarily
+many pairwise disjoint translates, which suffices by
+translation invariance. Only finite induction is used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} when $p=1$]
+Assume that $T$ does not map onto $\Balg$. Identify $I$
+with a subset of $T$. Write $j_i(s,t)$ using a fixed
+interleaving of two streams. Independently of $x$, assign
+a random stream $g(a)$ to each address $a\in T$. Put
+\[
+       D_i=\{j_i(s,t):g(j_i(s,t))=i\},
+       \qquad
+       A_i=\{s:\exists t\quad j_i(s,t)\in D_i\}.
+\]
+The $D_i$ are pairwise disjoint. For each fixed $i,s$ the
+probability that $s\in A_i$ is one by $p=1$, translation
+and reindexing. Fubini in $s$ and $g$ gives
+\begin{equation}\label{eq:proj}
+                \PP_g\{\tau(A_i)=1\}=1
+                            \qquad\text{for each fixed }i.
+\end{equation}
+
+Fix $g$, retaining just the indices $i$ with $\tau(A_i)=1$.
+Let $L_g:X\to X$ be given by
+\[
+ (L_g u)(a)=
+     \begin{cases}
+       u(s) & a=j_i(s,t)\in D_i\text{ for some retained }i,\\
+       0 & \text{otherwise}.
+     \end{cases}
+\]
+The index $i$ is determined by $g(a)$, and $s,t$ by
+injectivity. For fixed $x$ define $v_{i,b}\in X$, $b\in2$,
+by
+\[
+ v_{i,b}(s)=1 \quad\Longleftrightarrow\quad
+    \exists t\quad j_i(s,t)\in D_i\ \text{ and }\ x(j_i(s,t))+b=1.
+\]
+If $x+L_g u$ has constant value $b$ on $D_i$, then
+$u(s)=v_{i,b}(s)$ on $A_i$. No representative has been
+chosen from a fibre of $D_i$. Lemma~\ref{lem:pack} now
+shows that for fixed $x$ the probability in $u$ of any such
+constant restriction on a retained piece is zero. For
+fixed $u$ the translated board has law $\mu$. Fubini gives
+\[
+        \mu\{x:\exists i\text{ retained}\quad
+                       x\text{ is constant on }D_i\}=0.
+\]
+Finally interchange $g$ and $x$. If $x$ is constant on
+some $j_i[T]$, that particular $i$ is retained with
+probability one by \eqref{eq:proj}, and $D_i\subseteq j_i[T]$.
+This proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:cpp}
+In $\ZF$, $\CPP$ implies that there is no surjection
+$T\to\Balg$.
+\end{proposition}
+\begin{proof}
+Index the coordinates of $T$ by finite binary strings.
+For $t\in T$ let $e_t$ be the indicator of the initial
+segments of $t$. The family $(e_t)_{t\in T}$ is linearly
+independent over $\mathbb F_2$, as sufficiently long
+initial segments separate any fixed finite set.
+
+For $A\subseteq T$ let $H_A$ be the span of the $e_t$
+with $t\in A$. By $\CPP$ there exists a map $c:T\to T$
+such that
+\[
+                   c(u)=c(v)\ \Longleftrightarrow\
+                                  u+v\in H_A.
+\]
+We need no choice of such a map simultaneously in $A$.
+Encode $c$ by the set
+\[
+       B_c=\{(0^n1){}^\frown u:\ c(u)(n)=1\}\subseteq T ,
+\]
+where the prefix consists of $n$ zeros followed by one.
+Conditionally on this prefix the remaining stream has
+law $\tau$. This follows directly from the splitting
+identities on disjoint coordinates. Consequently if
+$[B_c]=[B_d]$, then $c=d$ almost everywhere, by taking
+the countable union of the exceptional sets for each bit.
+
+For every $t$ we recover membership in $A$ by the test
+\[
+       t\in A\quad\Longleftrightarrow\quad
+                \tau\{u:c(u+e_t)=c(u)\}=1.
+\]
+Indeed $e_t\in H_A$ exactly when $t\in A$. This test
+depends only on the almost-everywhere class of $c$ by
+translation invariance, even though there is one test
+for every $t$. Thus a subset of $\Balg$ maps onto
+$\Pow(T)$. A surjection $T\to\Balg$ would contradict
+Cantor's theorem, using a default value off the domain.
+\end{proof}
+
+Only the coset equivalences in the proof need classifiers.
+The proof does not assert that all of these classifiers
+can be assembled into a single family.
+
+\section{Simultaneous bisection and finite patterns}
+
+The first proof also controls frequencies. We give the
+details because autonomous completeness for all null events
+is unnecessary even for this strengthening.
+
+\begin{lemma}\label{lem:finite}
+Suppose $p=0$. Split a subset of the bit positions into
+specified disjoint finite nonempty blocks with given
+enumerations and an indexing set embeddable into $T$.
+Simultaneously applying a prescribed permutation of the
+words in each block preserves their joint law on the
+entire power set.
+\end{lemma}
+\begin{proof}
+Let $G$ be the product of the finite permutation groups.
+For each block and possible input word give a separate
+random priority stream. The ranks within a block in
+lexicographic order give a permutation of its words.
+Ties occur with probability zero simultaneously. Indeed,
+for any fixed pair of distinct word indices, the
+corresponding pairs of streams in all applicable blocks
+are disjoint. Their sums have the original stream-array
+law by fixing one array and translating the other.
+Apply $p=0$ and take the countable union over index pairs.
+Use the identity in case of a tie.
+
+The resulting law $\lambda$ on $G$ is invariant under right
+composition, since it permutes the priorities within each
+table. For independent $g,h$ of this law, integrate
+$\one_{\{gh^{-1}\in E\}}$ in both orders. The answers
+are $\lambda(E)$ and $\lambda(E^{-1})$, so $\lambda$
+is invariant under inversion and hence under left
+composition. The law of $g(0)$ on the board of blocks is
+therefore invariant under $G$, in particular under all
+translations. Adding an independent board of the original
+law and integrating in both orders shows that these laws
+agree. All group variables are functions of disjoint
+arrays of the original bits, so the required integrations
+follow from the stated Fubini axioms.
+\end{proof}
+
+\begin{theorem}\label{th:patterns}
+Suppose $p=0$, let $I$ embed into $T$ and fix $k\ge1$.
+For $i\in I$ and $j<k$ let $f_{ij}:T\to T$ be injections.
+Assume that for each $i$ the $k$ values $f_{ij}(u)$ are
+distinct for $\tau$-almost every $u$. For $\mu$-almost
+every $x$, simultaneously for all $i$ and all $b\in 2^k$,
+\[
+       \tau\{u:(x(f_{ij}(u)))_{j<k}=b\}=2^{-k}.
+\]
+In particular a random subset bisects the image of every
+continuous injection simultaneously, for the probabilities
+transported along the injections.
+\end{theorem}
+\begin{proof}
+First consider disjoint rows of independent $k$-bit words
+indexed by a subset of $T$. In each row take consecutive
+batches of $2^n$ words, $n=0,1,\ldots$. Almost surely, in
+every row, for every fixed $b$ and rational $\epsilon>0$
+there are arbitrarily late batches where the frequency
+of $b$ is within $\epsilon$ of $2^{-k}$. Indeed, by the
+variance bound $1/(4\cdot2^n)$, at most half the possible
+batch words fail this test for all sufficiently large $n$.
+Permute the batch words to send every failure to a word
+beginning with zero, taking the first such permutation.
+By Lemma~\ref{lem:finite} the joint law is unchanged.
+Failure in all batches beyond a given late stage would
+produce an all-zero row at their first bits. Apply $p=0$,
+then take the countable union over stages, patterns and
+rational tolerances.
+
+Draw $z_{i,m}$ as in Section~2 and now retain a row if its
+addresses $f_{ij}(z_{i,m})$ for all $j,m$ are distinct and
+do not occur in another row. A fixed row survives almost
+surely. Within a tuple use the hypothesis. For different
+tuples in the row use independence and the nullity of
+singletons. For other rows use the same freezing argument
+as in \eqref{eq:keep}, treating each of the finitely many
+functions on the other row separately.
+
+Fix $z$. The preceding batch conclusion applies to all
+retained rows of the board $x$. Conversely fix $x$. If
+the displayed formula fails for $i,b$ with left side $q$,
+the samples of that pattern along row $i$ are independent
+Bernoulli trials of probability $q$ in the variable $z$.
+Their batch frequencies converge to $q$ almost surely,
+by summing the variance bounds and using rational
+tolerances. Thus this row almost surely survives and
+violates the batch conclusion for a rational tolerance
+smaller than $|q-2^{-k}|$. Fubini proves the theorem.
+Continuous maps on $T$ are coded by their values on the
+fixed countable dense set of eventually zero sequences.
+\end{proof}
+
+\begin{remark}
+If autonomous completeness is assumed, injections in
+Theorem~\ref{th:patterns} may be replaced by arbitrary
+maps with null point fibres. After freezing the chosen
+row each possible collision is a null condition on one
+other stream. For each fixed function position and each
+fixed frozen point, apply autonomous completeness. On
+the retained rows apply it again to the ordinary frequency
+exceptional sets. This argument also allows the common
+input $u$ to be a full random board, with all point fibres
+null for $\mu$. With $p=0$ alone the proof above uses
+singleton fibres at the collision step.
+\end{remark}
+
+\section{Relation to ordered unions of winning events}
+
+There is a short proof in $M$ which gives an additional
+conclusion. We use the two theorems of \cite{O,A} here.
+For a well-orderable $W\subseteq T$ and $p\in 2^W$, let
+$x[p]$ denote the board obtained by writing $p$ on $W$.
+For $E\subseteq X$ put
+\[
+ E[p]=\{x:x[p]\in E\},\qquad
+ E\sat=\{x:\exists y\in E\quad\{t:x(t)\ne y(t)\}
+                                      \text{ is well-orderable}\}.
+\]
+A set is oriented if one can choose an element of each
+of its two-element subsets. By \cite[Theorem~3]{O}, for
+an oriented family $(E_i)$, if $\mu(E_i[p])=0$ for every
+$i$ and every such prescription, then
+$\mu((\bigcup_i E_i)\sat)=0$.
+
+Let $\mathcal I_{\rm win}$ be generated by the success
+sets of actual strategies that inspect boxes, possibly in
+transfinite batches, partition the remaining boxes into
+$|T|$ nonempty blocks and make a prediction of probability
+strictly less than one on each. Every prediction must
+succeed. For this game \cite[Theorem~1]{A} gives
+$\mu(X_\sigma\sat)=0$ separately for each strategy $\sigma$.
+
+\begin{proposition}
+In $M$ the least ideal containing $\mathcal I_{\rm win}$
+and closed under linearly indexed unions is contained in
+\[
+             \mathcal J=\{E:\mu(E\sat)=0\}
+                    \subsetneq\mathcal I_{\rm null}.
+\]
+The same holds for unions indexed by arbitrary oriented sets.
+Moreover $\mathcal J$ is the largest translation-invariant
+subideal of the null ideal closed under linearly indexed unions.
+\end{proposition}
+\begin{proof}
+If $E_i\in\mathcal J$, then $\mu(E_i[p])=0$ since
+$E_i[p]\subseteq E_i\sat$. Apply the ordered-union
+theorem to these events themselves. Thus $\mathcal J$
+is closed under the required unions and contains the
+generators. No simultaneous choice of witnessing strategies
+is required, including at any iteration of the closure.
+
+For maximality let $h(T)$ be the least ordinal not injecting
+into $T$. The set $\bigcup_{\alpha<h(T)}T^\alpha$ is
+linearly ordered by length and then lexicographically.
+Its ranges exhaust the well-orderable subsets of $T$.
+Thus $E\sat$ is a linearly indexed union of translates
+of $E$. This proves maximality since $\mathcal J$ itself
+is translation invariant. The event of all zeros on a fixed
+countably infinite stream is null and its saturation is
+$X$, proving strictness.
+\end{proof}
+
+For each perfect set and each colour, inspect the complement
+of the set and guess the colour on all its singletons.
+These strategies are linearly indexed by codes. Almost surely
+even well-orderable changes cannot produce a monochromatic
+perfect set. In $M$ every subset of $T$ which is not
+well-orderable has size $|T|$ by \cite[Lemma~15]{F}. Hence
+both colours occur continuum many times in every nonempty
+perfect set, even after such changes.
+
+\begin{thebibliography}{9}
+\bibitem{A} \emph{Adaptive block predictions on a random
+binary board}, December 2026 manuscript.
+\bibitem{F} \emph{Fubini measures with autonomous completeness,
+mass transport, and the continuum partition principle},
+22 December 2026 manuscript.
+\bibitem{N} \emph{Fubini measures and two box games},
+14 December 2026 manuscript, Corollary~17.3 and
+Proposition~17.4.
+\bibitem{O} \emph{Random boards and ordered families of
+strategies}, December 2026 manuscript.
+\end{thebibliography}
+\end{document}

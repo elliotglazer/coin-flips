@@ -1,0 +1,302 @@
+\section{Autonomous completeness of the marked law}
+\label{sec:rr-mark-auc}
+
+Write \(T=2^\omega\), \(K=2^T\), and
+\(B=\mathcal P(T)/\operatorname{Null}(\tau)\). We work in the original
+symmetric model \(M\). Probabilities over raw fields below use its law
+\(\mu\). The assertions about names at native fresh columns are tested
+in the original forcing algebra, whose full choice extension is \(W\).
+The marked forcing is \(Q\), and the law to be verified in its
+extension is \(\mu'\). A forcing support \(S\) refers to the original
+column action. A coordinate support of an event is a set of board
+positions on which agreement of inputs implies agreement of membership.
+
+Fix a closed pair \((S,p)\), so that \(p\in Q\) has domain \(L_S\).
+The sampling chart has raw input
+\[
+                  J=(X_J,(Z^J_\alpha)_{\alpha<\kappa}),
+                  \qquad \kappa=\omega_1 .
+\]
+Write \(A\) for the tagged disjoint union of the physical \(X\)-board
+and all the seed boards. Use the fixed packing \(A\cong T\) from the
+schedule construction. Write \(\mu_A\) for the old raw law on
+\(2^A\) and \(\mu_A^n\) for the joint law of \(n\) independent raw
+inputs. All integrals below are old full Fubini integrals. For
+\(P\subseteq A\) define
+\[
+   V_P(J,L)(a)=
+   \begin{cases}
+      J(a),&a\in P,\\
+      L(a),&a\notin P .
+   \end{cases}
+\]
+For fixed \(P\), interchanging two donor boards on \(P\) preserves
+their full joint law. Indeed it is a fixed permutation of positions
+on the packed board. The same argument applies to finitely many
+donors, with a different fixed permutation of the donors on each
+piece of a partition of \(A\). In particular these substitutions can
+be used with arbitrary old events.
+
+Use the normalized chart evaluations from the preceding construction.
+For a legal birth code \(c\) at \(\alpha\), let \(f_{\alpha,c}(J)\in B\)
+be its class and \(D_{\alpha,c}(J)\subseteq T\) its chosen
+representative. Both use only \(J_{<\alpha}=(X_J,(Z^J_\xi)_{\xi<\alpha})\).
+The static birth codes enumerate exactly the classes newly assigned
+at \(\alpha\). Their disjoint seed rows are denoted by
+\(\rho_{\alpha,c}\subseteq A\), with the fixed identification of each
+row with \(T\). The field \(R_{\alpha,c}(J)\) read there supplies a
+designated stream \(r_{\alpha,c}(J)\) of law \(\tau\). The bit stored
+by \(p_J\) at this class is
+\(\mathbf 1_{D_{\alpha,c}(J)}(r_{\alpha,c}(J))\).
+Here \(p_J\) is the completed chart condition extending \(p\).
+Write \(f_{*,e}(J)\) for the evaluation of normalized code \(e\) on
+the full inventory \(L(S,X_J,Z^J_{<\kappa})\). In probability tests
+one may give evaluations on invalid charts a fixed default. We use
+the legality predicate whenever a conclusion requires a chart
+condition.
+
+We recall how the static-signature and fresh-sampling results will be
+used. A scalar parameter may encode finitely many reals and a stage
+ordinal, using the fixed ground tags. An \(S\)-supported test of raw
+tuples with such a parameter, invariant under well-orderable edits of
+the tagged fields, agrees at native fresh tuples, simultaneously for
+all parameter values, with the test that its old probability is one.
+This applies to legality, actual equality of decoded \(\tau\)-classes,
+and equality of a full evaluation with a prefix evaluation. The
+representative as a literal subset of \(T\) need only agree modulo
+\(\tau\)-null sets under these edits.
+
+We also use these tests with \(J\) and \(V_{P(t)}(J,L)\), where the
+mask is given by an \(S\)-supported scalar-indexed family. Editing
+\(J,L\) on a well-orderable set edits the splice on a subset of the
+same set of tagged positions. For the fresh-column test, freeze a
+purported parameter and the testing Boolean condition in a small
+node, then move both raw tuples to fresh twins outside the node,
+up to the well-orderable caches. At the twins the mask is fixed from
+outside the raw columns and the interchange on it lifts by raw
+reindexing. Thus the spliced chart there is a transported native
+chart. Returning across the caches preserves its code validity, its
+inventory and the decoded class comparisons. The literal splice's
+valid birth rows assign one pair in \(K\times2\) to each new class,
+its domain is the full real-image inventory, and it copies \(p\) on
+\(L_S\). Thus it defines a \(Q\)-condition extending \(p\). The individual assigned pairs can change under
+edits. This legality argument uses no invariance of their bits.
+
+Once such an assertion has been proved at a native tuple
+simultaneously for all scalar parameters, the universally quantified
+assertion is a single \(S\)-supported old event. Fresh sampling gives
+it probability one. This order of quantification will be used even
+when a block or a class code can be found only after the tuple is seen.
+
+\begin{lemma}\label{lem:rr-mark-three-donors}
+Fix an old mask \(P\) and two valid full codes \(e,d\) for the same
+chart. If
+\[
+       f_{*,e}(J)=f_{*,d}(V_P(J,L))
+                   \quad\text{for }\mu_A^2\text{-almost all }(J,L),
+\]
+then \(e=d\).
+\end{lemma}
+
+\begin{proof}
+Take three independent donors \(J,L,N\) and put \(U=V_P(J,L)\),
+\(V=V_P(J,N)\). The pairs \((J,V)\) and \((U,V)\) both have the law
+of \((J,U)\). On \(P\) each pair reads a common donor, and off \(P\)
+it reads two distinct donors. The donor permutations just described
+give the identities of full laws. Hence, on one conull event,
+\[
+              f_{*,e}(J)=f_{*,d}(V)=f_{*,e}(U),
+              \qquad f_{*,e}(J)=f_{*,d}(U).
+\]
+Since \(U\) has the raw law and the full decoder is injective on a
+conull set of legal charts, \(e=d\).
+\end{proof}
+
+Suppose \(p\) forces that the null events under consideration are
+assigned pairwise disjoint coordinate supports. An event with empty
+support is either empty or the whole board, so any such null event
+is empty. Index the remaining events by their distinct supports and
+complete these to a partition by adding singleton blocks with empty
+events. The partition relation on \(T\) is coded by a subset of
+\(T\), and \(Q\) preserves \(\mathcal P(T)\). Working densely, take
+the partition relation to be a fixed old relation and take a closed
+pair as above supporting it and the name of the assignment.
+It suffices to work below each such pair. Denote the partition by
+\(\mathcal P\), the block containing \(t\) by \(C(t)\), and the event
+name assigned to \(C\) by \(\dot E_C\). Thus \(p\) forces that each
+\(\dot E_C\) is \(\mu'\)-null and is supported on \(C\).
+
+We enlarge the physical blocks to disjoint supports on the raw
+board. At stage \(\alpha\), let \(P_C^\alpha\) consist of the
+physical positions in \(C\) and the seed rows already allocated to
+\(C\) at stages \(\xi<\alpha\). For each static birth code \(c\)
+at \(\alpha\), allocate its row \(\rho_{\alpha,c}\) to \(C\) if
+\[
+   \mu_A^2\bigl\{(J,L):
+         f_{\alpha,c}(J)=f_{\alpha,c}(V_{P_C^\alpha}(J,L))
+                  \bigr\}=1.                                      \tag{*}
+\]
+The equality concerns the actual class in \(B\). These definitions
+are recursions in \(M\) using old probabilities and the fixed-base
+chart. The relation \((t,a)\mapsto\mathbf 1_{P_{C(t)}^\alpha}(a)\)
+is \(S\)-supported at each step. Its dependence on \(t\) is through
+the block. The same statements hold at limits by taking the unions
+of the earlier allocations.
+
+\begin{lemma}\label{lem:rr-mark-disjoint-owners}
+At each stage a row is allocated to at most one block. Consequently
+the final sets \(I_C\), consisting of the physical part \(C\) and all
+rows allocated to \(C\), are pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+Assume disjointness through the stages preceding \(\alpha\).
+Suppose \(c\) satisfies \((*)\) for distinct \(C,D\). Take
+independent \(J,L,N\), put \(U=V_{P_C^\alpha}(J,L)\) and
+\(V=V_{P_D^\alpha}(U,N)\). Applying \((*)\) twice, the second time
+to the independent pair \((U,N)\), gives
+\(f_{\alpha,c}(J)=f_{\alpha,c}(V)\) almost surely. On
+\(P_D^\alpha\) the field \(V\) reads \(L\), by the inductive
+disjointness, and elsewhere it reads \(N\). Thus \(V\) has the full
+raw law independently of \(J\). Fubini now gives a unique
+\(b\in B\) with \(\mu_A\{J:f_{\alpha,c}(J)=b\}=1\). Indeed, one
+may fix a donor whose equality section has measure one, and two
+different values have disjoint sections.
+
+For this stage form the function on scalar codes giving that unique
+value when it exists, with value \(0_B\), the null class, otherwise.
+This is an \(S\)-supported old function from \(T\) to \(B\).
+Full inventory coverage places its range in \(L_S\). But a valid
+birth code represents a class outside \(L_S\) on a conull set of
+charts. This contradiction proves the successor assertion. Unions
+at limits preserve disjointness.
+\end{proof}
+
+Write \(V_C=V_{I_C}(J,L)\). For a code allocated to a block at its
+birth, denote that unique block by \(C_{\alpha,c}\). This is a
+partial function of the static data. It requires no choice of a
+point of the block.
+
+\begin{lemma}\label{lem:rr-mark-compatible-splices}
+For \(\mu_A^2\)-almost all \((J,L)\), simultaneously for every
+\(C\in\mathcal P\), the conditions \(p_J\) and \(p_{V_C}\) have a
+common extension in \(Q\).
+\end{lemma}
+
+\begin{proof}
+First consider the class comparisons at a native pair \(J,L\).
+Full code \(e\) has a static birth record whenever it decodes outside
+\(L_S\). To see this, compare its evaluation to each prefix birth
+code, using the single scalar test of equality indexed by
+\((e,\alpha,c)\). Completeness of the schedule gives one such pair
+\((\alpha,c)\) for each nonbase full code, and injectivity at birth
+gives uniqueness. Base membership may likewise be tested by equality
+with a normalized base code. Static signature gives precisely the
+same records on all the splices, even for a block indexed by a real
+depending on \(J,L\).
+
+If a nonbase class occurs in the domains of both \(p_J\) and
+\(p_{V_C}\), take its full codes \(e,d\) there. The static test of
+cross-chart equality gives probability one in the hypothesis of
+Lemma~\ref{lem:rr-mark-three-donors} for the fixed values of the
+parameters \(t,e,d\), where \(C=C(t)\). Hence \(e=d\), and the birth
+record is the same \((\alpha,c)\) in the two charts. Their equal
+birth evaluations use only the prefix through \(J_{<\alpha}\).
+On this prefix the final mask \(I_C\) has exactly the restriction of
+\(P_C^\alpha\). Applying static signature to the equality of the
+birth evaluations gives \((*)\), so \(C=C_{\alpha,c}\). The whole
+raw row for this class is retained literally in \(V_C\). Base
+classes have the same pair assigned by \(p\).
+
+It remains to compare the bits on the retained rows. Conversely, for
+every allocated \(c\), condition \((*)\) and static signature imply
+at the native pair that
+\[
+   [D_{\alpha,c}(J)]_\tau
+      =[D_{\alpha,c}(V_{C_{\alpha,c}})]_\tau .
+\]
+This holds simultaneously for every allocated code. By fresh
+sampling, the simultaneous comparisons and the preceding
+identification of all shared classes hold on a conull set of pairs.
+For a fixed stage \(\alpha\), the displayed comparisons involve
+only the two preceding raw prefixes. Thus for almost every pair
+of these prefixes all the sets
+\[
+    D_{\alpha,c}(J)\mathbin{\triangle}
+    D_{\alpha,c}(V_{C_{\alpha,c}})
+\]
+are \(\tau\)-null at once, for every allocated \(c\) of this stage.
+Fix such past data. A discrepancy at \(c\) requires
+\(r_{\alpha,c}(J)\) to lie in the displayed set. This is an old
+null event in \(Z^J_\alpha\), supported on the designated stream
+positions in \(\rho_{\alpha,c}\). These supports are disjoint.
+Old autonomous completeness shows that the union of these events is
+null with the past fixed. Integrate over the past by old Fubini.
+The old well-ordered null-union property applied over
+\(\alpha<\kappa\) excludes discrepancies at all stages at once.
+
+On this conull event both components of a pair assigned to a shared
+key agree. Legality holds simultaneously for the splices by the
+scalar-indexed fresh-column test above. For each \(C\) the union
+\(p_J\cup p_{V_C}\) is therefore an old function. Its domain is a
+union of two real images and hence a real image, so it is the required
+extension for this block.
+\end{proof}
+
+\begin{proposition}\label{prop:rr-mark-auc}
+The marked law \(\mu'\) satisfies autonomous completeness.
+\end{proposition}
+
+\begin{proof}
+For each block \(C\) define an old test \(H_C\) on raw inputs \(V\).
+It holds if \(p_V\) is a legal chart condition extending \(p\) and
+there is some \(q\leq p_V\) in \(Q\) such that
+\(q\Vdash\check{X_V}\in\dot E_C\). This is an old family by the
+forcing theorem in \(M\).
+
+For each fixed \(C=C(t)\) we have \(\mu_A(H_C)=0\). Indeed a
+native completed chart decides the membership predicate with the
+scalar parameter \(t\). Its existential test then has the same value
+as that decision. To identify the probability, enlarge the frozen
+support to include a support of \(t\) and extend \(p\) to a closed
+condition there. The local marked law at this extension gives zero
+by the forced nullity of \(\dot E_C\). The support-enlargement part
+of schedule transfer couples the original chart to the enlarged one
+at the same physical input, with compatible assignments almost
+surely. Their scalar decisions therefore agree. This argument is
+for a fixed \(t\) and requires no family of chosen extensions.
+
+Define an old event on raw inputs by
+\[
+   G_C=\bigl\{J:\mu_A\{L: H_C(V_{I_C}(J,L))\}>0\bigr\}.
+\]
+It has coordinate support \(I_C\), since keeping the reading on
+\(I_C\) fixes the whole integrand as a function of \(L\).
+For each fixed \(C\) the splice has law \(\mu_A\). Fubini and
+\(\mu_A(H_C)=0\) give \(\mu_A(G_C)=0\). The \(G_C\) form an
+old family indexed by the blocks themselves. Old autonomous
+completeness, applied on the packed raw board to the disjoint
+\(I_C\), gives \(\mu_A(\bigcup_{C\in\mathcal P}G_C)=0\).
+
+By Lemma~\ref{lem:rr-mark-compatible-splices} and old Fubini, for
+almost every \(J\) there is a conull section of fillers \(L\) on
+which compatibility holds for every block. We can also require of
+\(J\) the native-chart decision property for the union predicate
+and for every scalar membership predicate with parameter \(t\).
+This simultaneous property has full old probability by fresh
+sampling. Suppose \(p_J\) forces membership of \(\check{X_J}\) in
+the union. Since \(Q\) preserves \(T\), some stronger condition
+forces membership in \(\dot E_{C(t)}\) for an old \(t\). Indeed
+extensions deciding an old value of a witness are dense below a
+condition forcing its existence. As \(p_J\) already decides this
+scalar predicate, \(p_J\) itself forces that membership.
+
+For every filler in the conull section, the common extension with
+\(p_{V_{C(t)}}\) now forces \(\check{X_{V_{C(t)}}}\in\dot E_{C(t)}\).
+Both physical inputs agree literally on \(C(t)\), and \(p\) forces
+autonomy on that block. Thus \(H_{C(t)}(V_{C(t)})\) holds on the
+whole section, giving \(J\in G_{C(t)}\). The marked chart's positive
+readings of the union consequently have old probability zero.
+The local formula for \(\mu'\) gives the asserted nullity below
+\(p\). Density of the closed pairs proves the proposition.
+\end{proof}

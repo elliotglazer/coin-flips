@@ -1,0 +1,554 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\B}{\mathbb B}
+\newcommand{\BA}{\mathfrak B}
+\newcommand{\CA}{\mathfrak C}
+\newcommand{\Rand}{\operatorname{Rand}}
+\newcommand{\tc}{\operatorname{tc}}
+\newcommand{\DC}{\mathsf{DC}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\one}{\mathbf 1}
+\title{Prognostic analysis\\\large Fubini measures in a symmetric random model}
+\author{}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix $n<\omega$, let $\kappa=\omega_n$, and add $\kappa^+$ random
+reals to a model $V$ of $\ZFC+\GCH$. We prove that the inner model
+$M=V(\Pow(\kappa)^{V[G]})$ satisfies $\ZF+\DC_\kappa$ and carries
+a probability measure on all its subsets of $2^\kappa$ which is
+translation invariant, coordinate-permutation invariant, and satisfies
+full Fubini under coordinate block identifications. The construction
+assigns to each event the ordinary product measure of a Baire set
+which agrees with it on the points random over a suitable intermediate
+extension. We prove both the existence of these representatives and
+the membership of the resulting measure in $M$.
+\end{abstract}
+
+\section{Statement and conventions}
+
+For an infinite cardinal $\theta$ in a model of $\ZFC$, let
+$\beta_\theta$ be fair product probability on the Baire algebra of
+$2^\theta$, let $\BA_\theta$ be its probability algebra, and let
+$\B_\theta=\BA_\theta\setminus\{0\}$ be the associated forcing.
+Thus $\B_\theta$ adds a random point of $2^\theta$, or equivalently
+$\theta$ random reals after a fixed bijection $\theta\times\omega\cong\theta$.
+A Baire set is given by a countable Boolean construction from finite
+coordinate cylinders. Its code can be encoded by a subset of $\theta$.
+When a code is interpreted in a larger universe, its interpretation
+includes the new points as well. Product measure of a fixed code is
+absolute between the transitive models used below.
+
+\begin{definition}
+A \emph{Fubini measure on $\kappa$} is a normalized countably additive
+measure $\mu$ on $(2^\kappa,\Pow(2^\kappa))$ with the following properties.
+It is invariant under $x\mapsto x+a$ for every $a\in2^\kappa$, where
+addition is coordinatewise modulo two, and under
+$x\mapsto x\circ\pi$ for every permutation $\pi$ of $\kappa$.
+For a bijection $b:\kappa\times2\to\kappa$, put
+\[
+ T_b(z)=(z\circ b_0,z\circ b_1),\qquad b_i(\xi)=b(\xi,i),
+ \qquad \mu_2=(T_b)_*\mu.
+\]
+For every $E\subseteq(2^\kappa)^2$, require
+\begin{equation}\label{eq:fubini}
+ \mu_2(E)=\int\mu(E_x)\,d\mu(x)
+         =\int\mu(E^y)\,d\mu(y),
+\end{equation}
+where $E_x=\{y:(x,y)\in E\}$ and $E^y=\{x:(x,y)\in E\}$.
+Permutation invariance makes the definition independent of $b$.
+All the power sets and quantifiers in this definition are interpreted
+in the universe in which the measure is asserted to exist.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Let $V\models\ZFC+\GCH$, fix $n<\omega$, and set
+$\kappa=\omega_n^V$ and $\lambda=\kappa^+=\omega_{n+1}^V$.
+If $G$ is $\B_\lambda$-generic over $V$, put
+\[
+ N=V[G],\qquad A=\Pow(\kappa)^N,\qquad M=V(A)^N.
+\]
+Then $\omega_n^M=\kappa$ and
+\[
+ M\models\ZF+\DC_\kappa+\text{``there is a Fubini measure on $\kappa$''.}
+\]
+The measure extends fair product probability on all Baire codes in
+$M$. It is also invariant under pullback by every coordinate injection
+$j:\kappa\to\kappa$ in $M$. Finite and countable coordinate block
+identifications give the corresponding joint laws, with full Fubini
+for every split into two infinite blocks of cardinality $\kappa$.
+\end{theorem}
+
+Here $V(A)$ means the least transitive inner model of $\ZF$ containing
+$V\cup\{A\}$. Concretely it is obtained from the relative constructible
+hierarchy
+\begin{equation}\label{eq:VA}
+ V(A)=\bigcup_{\alpha\in\mathrm{Ord}}
+ L_\alpha\bigl(V_\alpha^V\cup\tc(\{A\})\bigr).
+\end{equation}
+See \cite[Definition 2.5 and Fact 2.6]{HS} for this convention.
+The argument below works directly with this model.
+
+Write $K=(2^\kappa)^N$. Since $A\in M$ and $M$ is transitive,
+\begin{equation}\label{eq:same-points}
+ (2^\kappa)^M=K,\qquad \Pow(\kappa)^M=A.
+\end{equation}
+The measure to be constructed is an element of $M$ with domain
+$\Pow^M(K)$.
+
+\section{Small parameters and dependent choice}
+
+Every element of $\BA_\lambda$ has countable coordinate support.
+Consequently every $\B_\lambda$-name for a subset of $\kappa$ can
+be supported on a ground-model set of at most $\kappa$ coordinates.
+Indeed, its $\kappa$ membership Boolean values have countable supports.
+For $S\in V$, $S\subseteq\lambda$ and $|S|^V\le\kappa$, we have
+\begin{equation}\label{eq:local-in-M}
+ V[G\mathbin{\upharpoonright}S]\subseteq M,
+\end{equation}
+because the restricted generic point is coded by a member of $A$.
+Every at most $\kappa$-long array of members of $A$ is itself coded
+by a subset of $\kappa$ in $N$. In particular, such an entire array
+belongs to one extension of the form \eqref{eq:local-in-M}.
+
+We use two elementary consequences of the construction of $V(A)$.
+
+\begin{lemma}[Constructibility presentations]\label{lem:presentation}
+The following hold.
+\begin{enumerate}
+\item If $E\in M$, there are a formula $\theta$, a finite tuple
+$\bar a\in A^{<\omega}$, and a ground-model parameter $v\in V$ such that,
+in $N$, membership in $E$ is defined by
+\[
+ x\in E\quad\Longleftrightarrow\quad\theta(x,A,\bar a,v).
+\]
+The formula can use satisfaction for a set-sized stage of the
+hierarchy \eqref{eq:VA}.
+\item If $X\in M$ is nonempty, there are a set $D\in V$ and a
+surjection $F:D\times A^{<\omega}\to X$ belonging to $M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At each successor stage of the relative constructible hierarchy,
+an element is specified by a formula and finitely many parameters
+from earlier stages. Substitute presentations for those parameters.
+Transfinite induction gives a finite presentation using parameters
+from the initial transitive set, together with ordinal stage indices
+and formulas. The nonground members of that initial set are $A$
+itself and members of $A$; its remaining members can be included in
+the ground parameter. Satisfaction is evaluated in a fixed set-sized
+stage containing the construction. This proves the first assertion
+as a definition in $N$, without a truth predicate for $M$.
+
+For the second assertion, choose a stage containing $X$ and its
+elements. Bound the stage indices and ground parameters appearing in
+the preceding presentations by the corresponding ground ordinal and
+ground rank segment. The finite syntactic records and these ground
+parameters range over a ground set $D$. Evaluation, with the finite
+$A$-parameters left as arguments, is a function in $M$ whose range
+contains $X$. Restrict its outputs to $X$, replacing undefined or
+irrelevant outputs by a fixed element of $X$.
+\end{proof}
+
+\begin{proposition}\label{prop:closure}
+Every $\kappa$-sequence of elements of $M$ which belongs to $N$
+belongs to $M$. Hence $M\models\DC_\kappa$.
+\end{proposition}
+
+\begin{proof}
+Let $f:\kappa\to M$ belong to $N$. Its range is contained in a
+nonempty rank segment $X=V_\alpha^M$. Choose $D$ and $F$ as in
+Lemma~\ref{lem:presentation}. Using choice in $N$, choose
+\[
+ (d_i,\bar a_i)\in D\times A^{<\omega},\qquad
+ F(d_i,\bar a_i)=f(i)\quad(i<\kappa).
+\]
+The ccc covering argument gives a ground set $D_0\subseteq D$ of
+ground cardinality at most $\kappa$ containing every $d_i$. To see
+this, take, for each $i$, a maximal antichain deciding the value of
+a name for $d_i$, and collect its countably many possible values.
+
+A ground enumeration of $D_0$ codes the sequence $(d_i)_{i<\kappa}$
+by a subset of $\kappa$. The array $(\bar a_i)_{i<\kappa}$, including
+the finite tuple lengths, is also coded by a subset of $\kappa$.
+Both codes are in $A$, hence in $M$. Decoding them and applying $F$
+inside $M$ recovers $f$.
+
+For dependent choice, let a serial choice rule on histories of length
+less than $\kappa$ be given in $M$. Construct a sequence of length
+$\kappa$ in $N$ using choice there. At each stage its history belongs
+to $M$ by the closure just proved, so the seriality assertion in $M$
+supplies a next value. The completed sequence is again in $M$.
+This also proves the usual tree formulation of $\DC_\kappa$.
+\end{proof}
+
+\section{The remaining random forcing}
+
+We record the forcing fact responsible for the construction. Quotients
+here are forcing quotients by a generic filter on a complete subalgebra.
+
+\begin{lemma}[Random tail]\label{lem:tail}
+Work in a model of $\ZFC$. Let $\theta<\lambda$ be infinite cardinals,
+let $S\subseteq\lambda$ have size at most $\theta$, and let
+$\CA\subseteq\BA_S$ be a complete subalgebra of $\BA_\lambda$.
+Forcing with $\CA$ makes the quotient of $\BA_\lambda$ a homogeneous
+probability algebra of Maharam type $\lambda$. Thus its forcing is
+equivalent to $\B_\lambda$ as computed in the intermediate extension.
+\end{lemma}
+
+\begin{proof}
+The quotient is a probability algebra. Its measure is obtained by
+evaluating conditional expectations onto $\CA$ at the generic filter.
+Its Maharam type is at most $\lambda$. These are the probability-algebra
+quotient facts in \cite[556E, 556F, 556G, 556K]{F5}.
+
+Here is the lower bound on every nonzero component. A quotient element
+has a representative $a\in\BA_\lambda$ with countable support $T$.
+The coordinates outside $S\cup T$ form a family of $\lambda$ independent
+fair bits, independent of both $a$ and $\CA$. For a cylinder $c$
+specifying $m$ distinct such coordinates, conditional expectation gives
+\[
+ \mathbb E(\one_{a\cap c}\mid\CA)
+       =2^{-m}\mathbb E(\one_a\mid\CA).
+\]
+Whenever the image of $a$ is nonzero, the normalized quotient measure
+below it therefore still contains $\lambda$ independent fair bits.
+Its measure metric has a $\lambda$-sized uniformly separated set, so
+its Maharam type is at least $\lambda$. Every nonzero component has
+type exactly $\lambda$. Maharam's classification of homogeneous
+probability algebras identifies the quotient with $\BA_\lambda$;
+see \cite[331I--331L]{F3}.
+\end{proof}
+
+Call $W=V[h]$ a \emph{local model} when $h\in K$ is
+$\B_\kappa$-generic over $V$. Such a model is contained in $M$.
+For a local model $W$, let $\Rand(W)$ be the set of points in $K$
+which avoid every $W$-coded Baire null set. This is exactly the set of
+$\B_\kappa^W$-generic points in $N$.
+
+\begin{corollary}\label{cor:local}
+Local models have the following properties.
+\begin{enumerate}
+\item Every at most $\kappa$-long array of members of $A$ is contained,
+as an array, in a local model. At most $\kappa$ local generators can
+be put into one larger local model.
+\item If $W$ is local and $x\in K$, then $N$ is a
+$\B_\lambda^{W[x]}$-generic extension of $W[x]$.
+\item If $W$ is local and $x\in\Rand(W)$, then $W[x]$ is local.
+For $x,y\in K$, the pair $(x,y)$ is product-random over $W$ if and
+only if $x\in\Rand(W)$ and $y\in\Rand(W[x])$.
+\item Every positive-measure $W$-coded Baire set contains a point of
+$\Rand(W)$ lying in $N$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (1), put the array into a coordinate extension with support of
+size at most $\kappa$, and pad that support to size $\kappa$.
+Its generic point, reindexed by $\kappa$, is a suitable $h$.
+
+For (2), the pair of $\kappa$-bit parameters coding $W$ and $x$ has
+support at most $\kappa$. The complete subalgebra generating $W[x]$
+is contained in the corresponding coordinate algebra. Apply
+Lemma~\ref{lem:tail} and the intermediate-model theorem for complete
+Boolean algebras.
+
+The usual identification of iterated random forcing with product
+random forcing proves the pair assertion in (3); see
+\cite[551Q and 552P]{F5}. If $W=V[h]$ and $x$ is random over $W$,
+the pair $(h,x)$ is product-random over $V$. Reindexing it by
+$\kappa\times2\cong\kappa$ proves that $W[x]$ is local.
+
+For (4), take countably many disjoint fresh $\kappa$-blocks in a
+representation of $N$ as a $\lambda$-random extension of $W$.
+Their points $(z_m)_{m<\omega}$ are jointly random over $W$.
+If $B$ has measure $q>0$, the event that every $z_m$ misses $B$
+has product measure $\lim_m(1-q)^m=0$. Thus some $z_m$ belongs
+to $B$, and each $z_m$ is random over $W$.
+\end{proof}
+
+\section{Baire representatives on random points}
+
+\begin{lemma}[Local representation]\label{lem:representation}
+For every $E\in\Pow^M(K)$ there are a local model $W$ and a
+$W$-coded Baire set $B\subseteq K$ such that
+\begin{equation}\label{eq:representation}
+ E\cap\Rand(W)=B\cap\Rand(W).
+\end{equation}
+The same statement holds for subsets of $K^2$ with product-random
+points and product Baire codes.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:presentation} to write, in $N$,
+\[
+ x\in E\quad\Longleftrightarrow\quad
+ \theta(x,\Pow(\kappa),\bar a,v),
+\]
+where $v\in V$ and $\bar a\in A^{<\omega}$. Choose a local model
+$W$ containing $\bar a$.
+
+For $x\in\Rand(W)$, Corollary~\ref{cor:local}(2) expresses $N$ as
+a $\lambda$-random extension of $W[x]$. Homogeneity implies that
+the displayed sentence is decided by the top condition in
+$\B_\lambda^{W[x]}$. All its parameters other than the definable
+power set are ground parameters for this last forcing. Hence, in
+$W[x]$, define the assertion
+\[
+ \psi(x,\bar a,v)\quad\Longleftrightarrow\quad
+ \one_{\B_\lambda}\Vdash
+       \theta(\check x,\Pow(\check\kappa),\check{\bar a},\check v).
+\]
+In $W$ take the $\B_\kappa$ Boolean value
+\[
+ b=\bigl\|\psi(\dot x,\check{\bar a},\check v)\bigr\|_{\BA_\kappa^W}.
+\]
+Choose a Baire code representing $b$ and call its interpretation $B$.
+For every $x\in\Rand(W)$, the forcing theorem and the preceding
+homogeneity argument give
+$x\in B\Longleftrightarrow\psi(x,\bar a,v)\Longleftrightarrow x\in E$.
+Reindexing $\kappa\times2$ by $\kappa$ gives the product version.
+\end{proof}
+
+\begin{lemma}\label{lem:unique}
+If $(W,B)$ and $(W',B')$ both represent $E$ as in
+\eqref{eq:representation}, then $\beta_\kappa(B\mathbin\triangle B')=0$.
+In particular $\beta_\kappa(B)=\beta_\kappa(B')$.
+\end{lemma}
+
+\begin{proof}
+Choose a local model $U$ containing both local generators and both
+codes. Every point random over $U$ is random over $W$ and $W'$.
+Such points cannot belong to $B\mathbin\triangle B'$. If that
+$U$-coded Baire set had positive measure,
+Corollary~\ref{cor:local}(4) would give a random point in it.
+\end{proof}
+
+We can therefore set
+\begin{equation}\label{eq:mu}
+ \mu(E)=\beta_\kappa(B)
+ \quad\text{whenever $(W,B)$ satisfies \eqref{eq:representation}.}
+\end{equation}
+We next verify that this is a measure in $M$, including that its
+graph is a set of $M$.
+
+\section{The internal measure}
+
+\begin{lemma}\label{lem:internal}
+The function $\mu$ defined by \eqref{eq:mu} belongs to $M$.
+\end{lemma}
+
+\begin{proof}
+Fix the following ground-model sets as parameters: the algebra
+$\BA=\BA_\kappa^V$, one Baire representative $C_b$ for each $b\in\BA$,
+the set of all ground Baire null codes, and
+\[
+ \mathcal T=({}^{\kappa}\BA)^V.
+\]
+All are elements of $M$. The assertion that $h\in K$ avoids all
+ground Baire null codes is consequently expressible inside $M$.
+For such an $h$ the set
+\[
+ H_h=\{b\in\BA:h\in C_b\}
+\]
+is the corresponding $V$-generic filter. Randomness guarantees that
+the chosen representatives respect the Boolean operations at $h$
+and that every ground maximal antichain is met.
+
+Inside $M$ form
+\[
+ D_h=\bigl\{\{\xi<\kappa:t(\xi)\in H_h\}:t\in\mathcal T\bigr\}.
+\]
+The Boolean values of membership in a name for a subset of $\kappa$
+show that $D_h=\Pow(\kappa)^{V[h]}$. It follows that $M$ can recover
+exactly the Baire codes in $V[h]$ and define
+\[
+ R_h=\{x\in K:x\notin B_c\text{ for every null Baire code }c\in D_h\}.
+\]
+Here $B_c$ denotes interpretation of the code in the common point
+space $K$. This set is exactly $\Rand(V[h])$.
+
+Thus the following is a formula of $M$ using only the fixed ground
+set parameters:
+\begin{equation}\label{eq:internal}
+ \begin{split}
+ \mu(E)=r\quad\Longleftrightarrow\quad
+ \exists h\,\exists c\;[&h\text{ avoids the ground null codes},\ c\in D_h,\\
+ &c\text{ is a Baire code},\ E\cap R_h=B_c\cap R_h,
+ \ \beta_\kappa(B_c)=r].
+ \end{split}
+\end{equation}
+Lemma~\ref{lem:representation} proves existence, and
+Lemma~\ref{lem:unique} proves uniqueness. Both the witnesses and all
+the points quantified over lie in $M$. Separation on
+$\Pow^M(K)\times[0,1]^M$ therefore gives the graph of $\mu$ in $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:measure}
+In $M$, $\mu$ is a normalized countably additive probability measure
+on $\Pow(K)$. It extends $\beta_\kappa$ on every Baire code in $M$,
+and $\mu(\Rand(W))=1$ for every local model $W$.
+\end{proposition}
+
+\begin{proof}
+A Baire code in $M$ belongs to some local model. The coded set
+represents itself, proving the extension assertion. The empty set
+and $K$ have measures zero and one. Also $K\setminus\Rand(W)$
+is represented by the empty set over $W$, so it has measure zero.
+
+Let $(E_m)_{m<\omega}\in M$ be pairwise disjoint. In $N$ choose
+representations $(W_m,B_m)$ for them. The sequence of local
+generators and codes can be encoded by one member of $A$.
+Choose a local model $U$ containing this entire sequence.
+Then $E_m$ and $B_m$ agree on $\Rand(U)$ for every $m$, and
+$\bigcup_m E_m$ agrees there with the $U$-coded Baire set
+$\bigcup_m B_m$. For $i\ne j$, the set $B_i\cap B_j$ contains no
+point random over $U$, so has product measure zero by
+Corollary~\ref{cor:local}(4). Ordinary countable additivity, after
+disjointifying the $B_m$, gives
+\[
+ \mu\Bigl(\bigcup_m E_m\Bigr)
+ =\beta_\kappa\Bigl(\bigcup_m B_m\Bigr)
+ =\sum_m\beta_\kappa(B_m)=\sum_m\mu(E_m).
+\]
+This verifies countable additivity for every sequence in $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:invariance}
+The measure $\mu$ has translation invariance and invariance under
+pullback by every coordinate injection $j:\kappa\to\kappa$ in $M$.
+\end{proposition}
+
+\begin{proof}
+Let $T(x)=x+a$ or $T(x)=x\circ j$. Put the parameter $a$ or the
+graph of $j$, together with a local representation of an event $E$,
+into one local model $W$. Both transformations preserve ordinary
+fair product probability. The preimage of a $W$-coded Baire null
+set is a $W$-coded Baire null set. Therefore
+\[
+ T[\Rand(W)]\subseteq\Rand(W).
+\]
+If $B$ represents $E$ over $W$, then $T^{-1}B$ represents $T^{-1}E$
+over $W$. Consequently
+\[
+ \mu(T^{-1}E)=\beta_\kappa(T^{-1}B)
+            =\beta_\kappa(B)=\mu(E).
+\]
+Coordinate permutations are a special case.
+\end{proof}
+
+\section{Full Fubini and conclusion}
+
+\begin{proposition}\label{prop:fubini}
+For every $E\in\Pow^M(K^2)$, both identities in
+\eqref{eq:fubini} hold.
+\end{proposition}
+
+\begin{proof}
+Fix a ground bijection $b:\kappa\times2\to\kappa$ and define
+$\mu_2=(T_b)_*\mu$. Choose a local model $W$ and a $W$-coded
+product Baire set $B\subseteq K^2$ which agree with $E$ on all
+product-random pairs over $W$. Then
+\begin{equation}\label{eq:joint-value}
+ \mu_2(E)=\beta_{\kappa\times2}(B).
+\end{equation}
+
+Fix $x\in\Rand(W)$. The model $W[x]$ is local. For every
+$y\in\Rand(W[x])$, the pair $(x,y)$ is product-random over $W$,
+and hence
+\[
+ y\in E_x\quad\Longleftrightarrow\quad y\in B_x.
+\]
+The section $B_x$ has a Baire code in $W[x]$. Thus it is a local
+representation of $E_x$, and
+\begin{equation}\label{eq:section-value}
+ \mu(E_x)=\beta_\kappa(B_x)\qquad(x\in\Rand(W)).
+\end{equation}
+The function $f(x)=\beta_\kappa(B_x)$ is Baire measurable with a
+code in $W$, by ordinary product Fubini. Code interpretation
+commutes with taking sections and their measures, as in
+\cite[551I and 551N]{F5}. Since $\mu$ extends product measure on
+Baire sets, integration of dyadic simple approximations gives
+\[
+ \int f\,d\mu=\int f\,d\beta_\kappa
+              =\beta_{\kappa\times2}(B).
+\]
+The complement of $\Rand(W)$ is $\mu$-null, so
+\eqref{eq:section-value} and \eqref{eq:joint-value} imply
+\[
+ \int\mu(E_x)\,d\mu(x)=\mu_2(E).
+\]
+The function $x\mapsto\mu(E_x)$ belongs to $M$ by Replacement;
+it is measurable because the domain algebra is the full power set.
+Interchange the two coordinate blocks to obtain the other identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The relative constructible model $M$ satisfies $\ZF$.
+Proposition~\ref{prop:closure} proves $\DC_\kappa$.
+The ccc forcing $\B_\lambda$ preserves cardinals in $N$. Because
+$V\subseteq M\subseteq N$, a ground cardinal cannot be collapsed
+in $M$, and a ground bijection witnessing that an ordinal is not
+a cardinal remains in $M$. Hence $\omega_n^M=\omega_n^V=\kappa$.
+
+Lemma~\ref{lem:internal} and Propositions~\ref{prop:measure},
+\ref{prop:invariance}, and \ref{prop:fubini} provide the required
+Fubini measure. For finite or countable blocks, use a ground
+bijection $\kappa\times I\cong\kappa$, where $1\le |I|\le\aleph_0$.
+The same local representation argument applies to the joint space.
+Every split into two blocks of cardinality $\kappa$ is the two-block
+argument above after reindexing. In particular finite cylinder events
+in the countable block space have the product of their marginal
+probabilities. Any other block identification in $M$ differs by a
+coordinate permutation, so gives the same identities.
+\end{proof}
+
+\begin{corollary}
+For each fixed $n<\omega$, consistency of $\ZFC$ implies consistency of
+\[
+ \ZF+\DC_{\omega_n}
+ +\text{``there is a Fubini measure on $\omega_n$''.}
+\]
+No large-cardinal assumption is needed.
+\end{corollary}
+
+\begin{proof}
+Pass first to a model of $\ZFC+\GCH$, for example its constructible
+inner model, and then apply Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{F3}
+D. H. Fremlin, \emph{Measure Theory}, vol.~3, Chapter~33,
+especially 331I--331L.
+\href{https://www1.essex.ac.uk/maths/people/fremlin/chap33.pdf}{Author's online text}.
+
+\bibitem{F5}
+D. H. Fremlin, \emph{Measure Theory}, vol.~5, Chapter~55,
+especially 551I, 551N, 551Q, 552P, and 556E--556K.
+\href{https://www1.essex.ac.uk/maths/people/fremlin/chap55.pdf}{Author's online text}.
+
+\bibitem{HS}
+Yair Hayut and Assaf Shani, \emph{Intermediate models with deep failure
+of choice}, manuscript dated 2 July 2024, Section~2.1.
+\href{https://mypage.concordia.ca/mathstat/ashani/Files/deep_failure_of_choice.pdf}{Authors' online manuscript}.
+\end{thebibliography}
+\end{document}

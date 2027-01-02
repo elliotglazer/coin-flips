@@ -1,0 +1,22 @@
+> Edited mathematical extract. Earlier conclusions and references to draft versions are historical.
+
+# Hereditary size and Zorn's lemma. Proof checks
+
+11 December 2026. Author review of the classifier argument in [Collection at the size of the continuum](hereditary-continuum-and-collection-v1.md).
+
+## Dependencies in the classifier proof
+
+- **Short sequences and height, lines 28–54.** Closure under sequences of length below the ground \(\kappa^+\) is an assertion about sequences even in the full choice extension. It uses ccc, all supports of size at most the ground continuum \(\kappa\), and the set of codes in the symmetric model. The ordinal bound follows separately by localizing every bit of a supported ordinal-indexed sequence into one small free algebra. No well-order of the full set of reals in the symmetric model is used.
+- **Size dichotomy, lines 56–80.** Conditional independence only applies to fixed disjoint ground positions. A complete stream given to an equality label is a single ground block of positions. Its countably many trial columns are fixed together in advance. The successful trials are distinct across those blocks by the common representative lemma, and the translations from the forcing argument to the internal injection use the label graph. This gives cardinal equality. It makes no assertion of an embedded topological perfect set.
+- **Power sets, lines 82–90.** A putative listing of subsets of \(\omega_1\) by reals uses a fixed support. For each input name, all the output decisions use a common additional countable set of positions. A single fresh \(\omega_1\)-sequence of raw bits misses every output because infinitely many of its positions are independent of that whole small experiment. The countable test positions can differ between names. The final Boolean join is a join of zero values.
+- **Support change, lines 92–154.** This is the main extra construction. A pointwise stabilizer suffices for varying a parameter of a table because a disagreement on an overlap could be tested by swapping two disjoint pieces inside the full group. To apply this to a witness one must also replace the supporting tags that refer to the original parameter. At every step the original row and the complementary label rows partition the classes of the new tag. The deleted binary positions in the specified row go to the auxiliary source function. The explicit bijection and its inverse preserve availability at complete memory histories. The matching is performed on the full prefix at a limit, using the earlier node maps at its memory cuts. A union of previously verified terms would miss new mixed real names.
+- **Coverage, lines 156–215.** All term templates together have a small list of witnesses at one distinguished stream. Only their membership tables and the unary success predicates require strong support. The relation on arbitrary sets need only be invariant under its symmetric stabilizer. When expanding beyond the fixed stream, the families can fail away from its orbit. To cover a counterexample, first move its real name into the diagram of the entire family by strong support. There it uses just countably many of the \(\omega_1\) independent copies. One can postpone the unused copy and its private raw inputs, because no other copy depends on them. This makes the input a term in a stream fresh for the unused copy. The covering family of codes in §8 supplies a simultaneous presentation of the closures. No right inverse to a surjection was presumed.
+- **Zorn and its limits, lines 217–253.** The only new chain bound uses strong support and the free raw permutations. It applies to an arbitrary external increasing sequence, without a support for that sequence. By contrast each proper initial sequence in the recursion is in \(H\) by closure. The E0-class order witnesses failure of the maximal-chain principle. A maximal-chain proof using Zorn on the set of chains would first require that set. Reflection uses the strong Collection result with satisfaction in the ambient model. The ultrafilter argument uses the projected two-order Fubini law. The total probability need not be an element of \(H\).
+
+## Checked files
+
+**Classifier note**
+
+- Markdown `1F1284B98FC7C8145CBF019E5AD52A896DBDC73B8C5B96A4F5814EB18BB0422D`
+- TeX `0C219D1DAC5D6CA48189FE42E8152E5EBB408B390BD705EB2172C2D45CB64FC0`
+- PDF `CC973F012BEF0F94C6CCEA96CE2236C5E03F2D2AFBDBEA352DE630B3C430F8FC`

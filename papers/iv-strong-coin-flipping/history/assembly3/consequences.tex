@@ -1,0 +1,1812 @@
+\section{A covering criterion for positive probability}\label{c:cover}
+
+Write $T=2^\omega$, $K=2^T$, and let $\oplus$ denote pointwise
+addition modulo two. We work in the particular symmetric model $M$
+of Theorem~\ref{thm:consistency}. Its canonical probability on the power set of $K$
+is denoted by $\mu$. The index set in a marginal is identified with
+a set of coins by an injection into $T$. We write $\tau_I$ for the
+resulting probability on $2^I$. Equivalently one can first embed
+$I$ in one half of $T$ and use the marginal there. Splitting and
+permutation invariance make these definitions agree. In particular,
+all injections of a well-orderable $I$ give the same law.
+
+\begin{theorem}\label{c:thm:cover}
+In $M$, if $I$ is well-orderable and injects into $T$, then for
+every $E\subseteq 2^I$,
+\[
+  \tau_I(E)>0
+  \quad\Longleftrightarrow\quad
+  \exists A\subseteq 2^I\ \bigl(A\text{ is well-orderable and }
+                                   A\oplus E=2^I\bigr).
+\]
+Here $A\oplus E$ consists of all $a\oplus x$ with $a\in A$ and $x\in E$.
+The family of these marginal probabilities is uniformly definable
+without parameters.
+\end{theorem}
+
+The last assertion follows from the criterion for positivity, applied
+also to $I\times\omega$. For $p\in[0,1]$ let
+\[
+ B(E,p)=\left\{v\in 2^{I\times\omega}:
+       \lim_{N\to\infty}\frac1N\sum_{n<N}\ind_E(v_n)=p\right\},
+ \qquad v_n(i)=v(i,n).
+\]
+The value $\tau_I(E)$ is the unique $p$ for which $B(E,p)$ has the
+covering property of the theorem. Indeed the section identities of the
+Fubini measure make the indicators pairwise independent with common
+mean $\tau_I(E)$. Chebyshev's inequality at square lengths, followed
+by interpolation, proves the asserted almost sure frequency.
+Both $I$ and $I\times\omega$ have allowed size. The empty index set is
+included, with its one-point probability space.
+
+
+For the proof we recall some features of the model of
+Theorem~\ref{thm:consistency}. We use the original raw array $A$,
+the distinction between a small closed diagram $D$ and its raw
+parameters $P$, and the presentation obtained by forgetting all
+graphs outside $D$. Recall that small means of ground size at most
+$\kappa$. We may include any given forcing condition in the support.
+The two features of this presentation we shall use are the freedom
+to permute raw positions over $P$ and the frequency law of
+Section~\ref{sec:a9} on fresh distinguished samples.
+
+\begin{lemma}\label{c:lem:wo}
+The full null ideal and all its marginal null ideals in $M$ are closed
+under well-ordered unions.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{m:ord} and take inverse images under the
+restriction maps for the marginal assertion.
+\end{proof}
+
+\begin{lemma}\label{c:lem:tables}
+The strong support assertion of Lemma~\ref{lem:a7} applies also to tables
+with a small ground list of Boolean or real arguments. Thus a table
+supported by $D,P$ is invariant under every probability automorphism
+fixing the $D$-graphs and $P$. This includes predicates about
+$2^\kappa$ evaluated on lists of $\kappa$ Booleans.
+\end{lemma}
+\begin{proof}
+Here is the change to the proof for real arguments. Given an
+automorphism $\sigma$ as above, start with the terms of the entire
+argument list and the Boolean coefficient at that list, together
+with the support. There are still at most $\kappa$ positions and
+tags after closing under memories. As in the strong support proof,
+close under terms for images and inverse images of all Booleans in
+the successive small algebras, supplying $\kappa$ spare raw positions
+at each successor stage. Each stage has size at most $\kappa$ since
+$\kappa^{\aleph_0}=\kappa$. The union after $\omega_1$ stages is closed
+under the required countable terms and has the individual spare sets
+required by the small-experiment extension lemma. That lemma extends
+the restriction of $\sigma$ to a member of the supporting subgroup
+agreeing with $\sigma$ on the list and the coefficient. Invariance
+under this member proves the assertion.
+\end{proof}
+
+\section{Translating on a well-orderable board}
+
+By transferring indices along a bijection, assume $I$ is a ground
+initial ordinal at most $\kappa$. Its injection into $T$ may be
+chosen in the ground. Work in the presentation retaining $D$ alone.
+
+\begin{lemma}\label{c:lem:row}
+Let $E\subseteq 2^I$ have support $D,P$ and be forced to have
+positive probability. Arrange distinct raw positions outside $P$
+in rows of shape $I$, in a ground list of length $\omega$.
+With Boolean value one the limiting frequency of membership
+of the rows in $E$ is $\tau_I(E)$. In particular some row belongs to
+$E$. The frequency assertion also holds without assuming positivity.
+If $E$ is null, then each row separately avoids $E$ with Boolean
+value one.
+\end{lemma}
+\begin{proof}
+Use first the restrictions of countably many fresh samples to the
+ground addresses for $I$. At their first service arrange that the
+bits for these addresses occupy specified fixed slots. This is an
+allowed enumeration since all these arguments are already present,
+there are at most $\kappa$ of them, and there are $\lambda$ requests
+at full width. The slots become raw positions when we forget all
+graphs outside $D$.
+A raw permutation fixing $P$ carries these slots to the proposed
+ones. Apply Lemma~\ref{c:lem:tables} to the frequency predicate
+with the supported real $\tau_I(E)$. The fresh sequence has the
+asserted frequency by Section~\ref{sec:a9} on the inverse
+image event. In the null case apply \eqref{eq:localfrequency}
+with $e=1$ before the permutation to conclude that each
+individual fresh sample misses the event. The same permutation
+transports these individual statements. The argument for a specified raw array uses the same free presentation
+on the retained graphs, with the forgotten positions relabelled if
+necessary.
+\end{proof}
+
+\begin{lemma}[Triangular translation]\label{c:lem:triangular}
+Let $\delta\leq\kappa$ and let $r_\xi$, $\xi<\delta$, be distinct raw
+bits outside $P$. Suppose $b_\xi$ is given by a term over $D$ using
+none of the raw positions for $r_\eta$ with $\eta\geq\xi$.
+There is a probability automorphism preserving the $D$-graphs and
+$P$ that sends $r_\xi$ to $r_\xi\oplus b_\xi$ for every $\xi$.
+\end{lemma}
+\begin{proof}
+Use the freedom of the release schedule. Reserve infinitely many
+padding positions at each step, disjoint from the selected positions,
+$P$, and every raw position occurring in the specified terms. This
+costs at most $\kappa$ positions. Release all unreserved, unselected
+raw positions initially. Before releasing the batch containing
+$r_\xi$, wait to a complete cut for $D$ on the raw positions then
+available. Thus $b_\xi$ belongs to the target history at this cut.
+The batch consists of $r_\xi$ and its padding.
+
+For precision, choose a regular ground cardinal $\theta$ below $\rho$
+larger than the periods of the small diagram and larger than
+$\kappa$. The cuts $\theta(\xi+1)$, followed by releases at their
+successors, suffice. Each such cut has cofinality $\theta$ and all
+the graph services are cofinal there. Even when $\xi$ is a limit,
+there is a complete interval after the supremum of the earlier
+releases. The large horizon leaves room for all these cuts and the
+final completion.
+
+Build an isomorphism from a source copy of this schedule to a target
+copy. Start identically. At a release send the selected source bit
+to the fresh target bit translated by $b_\xi$ in the target history,
+and fix the padding. This preserves the conditional fair-bit law
+and is invertible. At each graph service match requests by the
+isomorphism on the preceding history. The memory graphs and
+parameters have been carried along, so the domain and comparison
+tables give corresponding requests by the local-table and forgetting
+lemmas of Sections~\ref{sec:a4}--\ref{sec:a7}. Previously served requests correspond as well.
+Match the new independent responses according to this bijection.
+At limits take the metric completion of the physical histories.
+Cofinality at the final cut gives the full graph identities. Reading
+the resulting map in the original presentation by the free law proves
+the claim. The coefficients $b_\xi$ need not themselves be fixed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{c:thm:cover}]
+If $E$ is null, all translates of $E$ are null, so
+Lemma~\ref{c:lem:wo} rules out the covering property. Suppose it is
+positive. Work below a condition forcing this and default to the full
+event elsewhere. Enlarge the support $D,P$ accordingly.
+
+Choose a ground reservoir $R$ of $\kappa$ original raw positions
+outside $P$. In $M$ let $A$ consist of the $I$-tuples of bits
+obtained by reading the reservoir along all \emph{ground} injections
+$I\to R$. This is well-orderable as the image of a fixed ground
+well-order. The reservoir itself belongs to $M$ by short-sequence
+closure, or directly by its support.
+
+Fix any name for $y\in 2^I$. In the presentation retaining $D$, write
+a countable term for each bit of $y$. Enumerate $\omega\times I$ in
+the ground in order type $\delta\leq\kappa$, and put
+$b_\xi=y(i)$ when position $\xi$ enumerates $(n,i)$. At step $\xi$
+choose a still unused position of $R$ outside the raw positions of
+all the terms for $b_\eta$, $\eta\leq\xi$. Fewer than $\kappa$
+positions are excluded, since $|\xi|<\kappa$ and each term is
+countable. This argument needs no regularity of $\kappa$. All the
+choices are made in the ground on names.
+
+Let $r_\xi$ be the chosen bits, regrouped into rows $x_n\in A$.
+By construction $b_\xi$ uses no chosen position at or after $\xi$.
+Lemma~\ref{c:lem:row} gives a hit among the rows with Boolean value
+one. Transport the assertion by Lemma~\ref{c:lem:triangular}, using
+Lemma~\ref{c:lem:tables} for its invariance. There is a hit among the
+rows $x_n\oplus y$ with Boolean value one. Since this holds for
+each name $y$, it proves $A\oplus E=2^I$ in $M$.
+\end{proof}
+
+\begin{corollary}\label{c:cor:countable}
+For any $E\subseteq T$ in $M$, $\tau_\omega(E)$ is the unique $p$
+for which there is an array $(x_{\alpha n})_{\alpha<\omega_1,n<\omega}$
+of elements of $T$ with the following property. For every
+$(y_n)_{n<\omega}\in T^\omega$, all but countably many $\alpha$
+satisfy
+\[
+   \lim_{N\to\infty}\frac1N\sum_{n<N}
+         \ind_E(x_{\alpha n}\oplus y_n)=p.
+\]
+\end{corollary}
+\begin{proof}
+Take disjoint raw positions outside the support for all the rows.
+For $p=\tau_\omega(E)$ each row belongs to $B(E,p)$ with Boolean
+value one. This follows either by the fresh frequency assertion
+and raw permutation, or by avoidance of the null complement.
+The countably many bits of a name for $(y_n)$ use altogether only
+countably many raw positions in the retained presentation. At every
+untouched row the translation of Lemma~\ref{c:lem:triangular} therefore
+works without any dependence on earlier positions of the row. Take
+the assertion for all untouched ordinal indices at once.
+For uniqueness, draw $(y_n)$ under $\tau_{\omega\times\omega}$.
+Translation by any fixed row gives frequency $\tau_\omega(E)$ almost
+surely. By Lemma~\ref{c:lem:wo} a single $(y_n)$ gives this frequency
+for every row, which proves the result.
+\end{proof}
+
+\subsection*{Uniqueness among invariant probabilities}
+
+The countable marginal has a particularly short definition. We use
+two elementary consequences of the ordinal arithmetic in this model.
+
+\begin{lemma}\label{c:lem:ulam}
+In \(M\), any countably additive probability on the power set of
+\(\omega_1\) or of \(\omega_2\) is concentrated on a countable
+set. Hence the null ideal of any total countably additive probability
+is closed under unions indexed by either ordinal.
+\end{lemma}
+\begin{proof}
+The ground and the two extensions have the same initial ordinals.
+For \(\theta=\omega\) and then \(\theta=\omega_1\), fix in the
+ground a list of injections \(j_\beta:\beta\to\theta\) for
+\(\beta<\theta^+\). Suppose a total probability on \(\theta^+\)
+vanishes on points. By the preceding case it vanishes on every
+bounded set. For each \(\alpha<\theta^+\), partition the tail above
+\(\alpha\) according to \(j_\beta(\alpha)\), where \(\beta\) is
+the variable point of that tail. Some cell has positive probability,
+by applying the preceding case to the distribution on \(\theta\).
+For a fixed cell index in \(\theta\) the cells for different
+\(\alpha\)'s are disjoint, so at most countably many have positive
+probability. This is impossible since the union of \(\theta\) such
+well-ordered countable lists has size at most \(\theta\). For the
+latter count one can use \(\mathsf{DC}_{\omega_1}\) in \(M\).
+Removing the countably many points of positive mass proves the first
+assertion. For the second, if a union of null sets were positive,
+normalize on it and take the distribution of the first index
+witnessing membership.
+\end{proof}
+
+\begin{theorem}\label{c:th:uniqueT}
+In \(M\), \(\tau_\omega\) is the unique translation-invariant
+countably additive probability on \(\mathcal P(T)\).
+For every \(E\subseteq T\), positivity is equivalent to covering
+\(T\) by at most \(\aleph_1\) translates of \(E\).
+\end{theorem}
+\begin{proof}
+Let \(\nu\) be any such probability. In Corollary~\ref{c:cor:countable}
+use the constant shift \(y_n=y\). For each \(y\) the bad rows are
+bounded in \(\omega_1\). The least bound, taken strictly above
+all bad indices, is an ordinal-valued function of \(y\). By
+Lemma~\ref{c:lem:ulam} its distribution under \(\nu\) is concentrated
+on a countable set. Thus there is one \(\alpha<\omega_1\) for
+which almost every \(y\) gives the asserted limit. By bounded
+convergence and translation invariance,
+\[
+ \tau_\omega(E)
+  =\lim_N\frac{1}{N}\sum_{n<N}
+          \int_T\ind_E(x_{\alpha n}\oplus y)\,d\nu(y)
+  =\nu(E).
+\]
+No interchange of the two probabilities was used.
+For the covering statement take all the \(x_{\alpha n}\) as offsets.
+If the limit is positive, each shift has a hit. The converse follows
+from Lemma~\ref{c:lem:wo}.
+\end{proof}
+
+\begin{corollary}\label{c:cor:uniqueWO}
+If the ground satisfies \(\kappa=\aleph_1\) and
+\(2^\kappa=\aleph_2\), every
+well-orderable marginal in Theorem~\ref{c:thm:cover} is the unique
+translation-invariant total countably additive probability on its
+cube.
+\end{corollary}
+\begin{proof}
+Put \(m=\tau_I\). The family of ground injections in the proof of
+Theorem~\ref{c:thm:cover} has size at most \(\aleph_2\), so every
+\(m\)-positive set covers by at most \(\aleph_2\) translates.
+
+Let \(v\) be another invariant probability. Maximize \(v(N)\)
+over \(m\)-null sets \(N\) by taking a countable union. If the
+maximum is positive, every translate of a maximizer agrees with it
+modulo \(v\)-null sets, since their union is \(m\)-null. The
+normalized restriction of \(v\) to \(N\) is therefore invariant.
+It assigns zero to the \(m\)-conull complement of \(N\), contrary
+to the covering assertion and Lemma~\ref{c:lem:ulam}. Thus \(v\ll m\).
+
+Fix \(E\) and draw countably many shifts from the array marginal.
+For each fixed \(y\) the limiting frequency in \(E\) after
+translation by \(y\) is \(m(E)\) almost surely. Fubini for the two
+disjoint boards gives one sequence for which this holds for
+\(m\)-almost every \(y\), hence for \(v\)-almost every \(y\).
+Integration as in Theorem~\ref{c:th:uniqueT} gives \(v(E)=m(E)\).
+\end{proof}
+\section{Which probabilities can be sampled from one real?}\label{c:sample}
+
+Two total probabilities on \(T\) \emph{commute} if the two iterated
+integrals agree for every bounded function on \(T^2\), or equivalently
+for every indicator. Write \(\tau=\tau_\omega\).
+
+\begin{theorem}\label{c:th:sampling}
+In \(M\), for a countably additive probability \(\nu\) on
+\(\mathcal P(T)\) the following are equivalent.
+\begin{enumerate}
+\item \(\nu=f_*\tau\) for some \(f:T\to T\).
+\item \(\nu\) commutes with every total countably additive
+probability on \(T\).
+\item \(\nu\) commutes with itself.
+\item The null ideal of \(\nu\) is closed under well-ordered unions.
+\item The null ideal of \(\nu\) is closed under unions of length
+\(\kappa\).
+\end{enumerate}
+If the ground satisfies the continuum hypothesis, every total
+countably additive probability on \(T\) satisfies all five conditions.
+\end{theorem}
+
+The first step uses the same array as in
+Corollary~\ref{c:cor:countable}. It gives a mixed Fubini theorem
+without any assumption on the second probability.
+
+\begin{lemma}\label{c:lem:central}
+In \(M\), \(\tau\) commutes with every total countably additive
+probability on \(T\).
+\end{lemma}
+\begin{proof}
+Let \(R\subseteq T^2\) and let \(v\) be the other probability.
+Put \(p(y)=\tau\{x:R(x,y)\}\) and \(g(x)=v\{y:R(x,y)\}\).
+We claim there is an array \((x_{\alpha n})_{\alpha<\omega_1,n<\omega}\)
+such that for every \(\alpha\)
+\[
+    \lim_N\frac1N\sum_{n<N}g(x_{\alpha n})=\int g\,d\tau ,
+\]
+and for each \(y\) and all but countably many \(\alpha\)
+depending on \(y\)
+\[
+    \lim_N\frac1N\sum_{n<N}\ind_R(x_{\alpha n},y)=p(y).
+\]
+Take a common support \(D,P\) and use disjoint raw streams outside
+\(P\) for the entries of the array. For the first assertion apply
+fresh frequencies and raw permutation to the finitely many level
+sets of each dyadic approximation to \(g\). For the second, write
+a name for \(y\) as a real term after forgetting to \(D\). Outside
+countably many rows its positions avoid the row. For any such row
+move the extra positions of the term into the original raw array by
+a raw permutation fixing \(P\) and the row. The moved real now has
+support consisting of \(D,P\) and original positions avoiding that
+row. Its section therefore has correct frequency along the row by
+fresh frequencies and raw permutation. Undo the move using
+Lemma~\ref{c:lem:tables} for \(R,p\). This proves the two assertions
+with Boolean value one.
+
+As in Theorem~\ref{c:th:uniqueT}, Lemma~\ref{c:lem:ulam} gives a single
+row on which the second limit holds for \(v\)-almost every \(y\).
+Integrate it in \(y\) and use the first limit on that row to get
+\(\int p\,dv=\int g\,d\tau\).
+\end{proof}
+
+To obtain sampling on the whole power set, fix a support for the
+probability. The next lemma allows a test set for absolute continuity
+to have an arbitrarily larger support.
+
+\begin{lemma}\label{c:lem:jointnull}
+Fix a name for a total probability \(\nu\) on \(T\) with support
+\(D,P\). There is a list
+\((f_i:T\to T)_{i<\kappa}\), supported by \(D,P\), such that in
+\(M\)
+\[
+   (\forall i<\kappa)\ \tau(f_i^{-1}N)=0
+                 \quad\Longrightarrow\quad \nu(N)=0
+                 \qquad (N\subseteq T).
+\]
+\end{lemma}
+\begin{proof}
+Include spare raw positions in \(P\). List in the ground all real
+terms in the \(D\)-graphs, the bits in \(P\) and a variable real
+\(t\). Interpret the terms as functions \(f_i\), padding the list
+if needed. The number of terms is at most \(\kappa\) since
+\(\kappa^{\aleph_0}=\kappa\). In a presentation retaining \(D\)
+any real name can be written as \(f_i(w)\) for a stream \(w\)
+of distinct raw positions outside \(P\). Indeed a term mentions
+only countably many raw positions. List the distinct positions
+outside \(P\), pad with unused ones, and reuse the same variable
+whenever a position is repeated.
+
+Let \(\mathcal J\) be the ideal of sets satisfying the premise of
+the display. By countable choice there is \(N\in\mathcal J\)
+attaining \(s=\sup_{B\in\mathcal J}\nu(B)\). Use a name for such
+a maximizer, mixing on a maximal antichain if necessary. The number
+\(s\) has support \(D,P\). Let \(D\cup U,P\cup Q\) support \(N\),
+with the additional sets \(U,Q\) disjoint from the corresponding
+original sets. Enlarge them to include the necessary memories and
+parameters.
+
+We use the disjoint copies argument of Section~\ref{sec:h7}. Choose \(\omega_1\) copies
+\(D\cup U^\xi,P\cup Q^\xi\) over \(D,P\), with pairwise disjoint
+added tags and pairwise disjoint added positions. Namely, send
+\(Q\) to \(Q^\xi\) by a raw permutation over \(P\), transport
+the declarations of \(U\) in predecessor order and use fresh
+auxiliary tags for the transported declarations. The matching
+lemma gives the required group elements fixing \(D,P\). Let
+\(N^\xi\) be the corresponding images. The whole sequence has a
+small support. All its entries belong to \(\mathcal J\) and have
+\(\nu\)-mass \(s\), since the group elements fix the list,
+\(\tau\) and \(\nu\).
+
+We claim that each real belongs to only countably many \(N^\xi\).
+Here it is important that the residual parameters of the copies
+are disjoint. Put
+\[
+       D^*=D\cup\bigcup_{\xi<\omega_1}U^\xi,\qquad
+       P^*=P\cup\bigcup_{\xi<\omega_1}Q^\xi .
+\]
+The predicate on a real asserting uncountably many memberships has
+strong support \(D^*,P^*\). If it held with positive Boolean value
+at any name, forget to \(D^*\) and move the extra raw positions
+of its term into the original array \(A\) by a permutation over
+\(P^*\). This preserves positivity. It therefore suffices to treat
+a name in \(F_{D^*}(A)\).
+
+A term for that name avoids \(U^\xi,Q^\xi\) except at countably
+many indices. For any avoided \(\xi\), first complete the
+experiment on \(D^*\setminus U^\xi\) with raw array
+\(A\setminus Q^\xi\) before starting \(U^\xi\) and releasing
+\(Q^\xi\). The other copies have no dependencies on these data.
+If needed, postpone unused raw positions as padding. The term
+is already evaluated in this prefix. Forgetting to \(D\) there
+expresses it as \(f_i(w)\) for a stream outside \(P\). Its positions
+are original raw bits outside \(P\cup Q^\xi\) or response slots
+of the other copies in the prefix. These are also raw positions
+outside \(P\cup Q^\xi\) in the presentation retaining
+\(D\cup U^\xi\) of the whole experiment. The two readings agree
+by the delayed release and forgetting lemmas in Sections~\ref{sec:a4}--\ref{sec:a7}.
+
+In that presentation \(f_i^{-1}N^\xi\) is a supported
+\(\tau\)-null set. A fresh raw stream misses it with Boolean
+value one by the fresh-sample and permutation argument of
+Lemma~\ref{c:lem:row}. Thus the given name misses every avoided
+copy with Boolean value one, proving the claim.
+
+Finally, the function sending \(y\) to
+\(\sup\{\xi+1:y\in N^\xi\}\) takes values below \(\omega_1\).
+Its distribution under \(\nu\) is concentrated on a countable
+set by Lemma~\ref{c:lem:ulam}. All sufficiently late \(N^\xi\)
+are therefore \(\nu\)-null, giving \(s=0\).
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{c:th:sampling}]
+By Lemma~\ref{c:lem:central}, (1) implies (2), by composing the
+integrand in one variable with \(f\). Clearly (2) implies (3).
+Suppose (3) holds and a well-ordered union of null sets has positive
+measure. Take the first initial segment with positive union and
+normalize the probability on this union. It still commutes with
+itself. Let \(b(x)\) be the first witnessing index. The initial
+segments \(\{x:b(x)\le\xi\}\) have measure zero for all indices in
+the chosen segment. Thus \(b(x)<b(y)\) has iterated integrals zero
+and one, a contradiction. This proves (4), which implies (5).
+
+Assume (5), and use the list of Lemma~\ref{c:lem:jointnull}.
+Set \(\rho_i=(f_i)_*\tau\). For each \(i\) choose a \(\rho_i\)-null
+set \(B_i\) of maximal \(\nu\)-mass. Each maximum exists by countable
+unions and the simultaneous choices are permitted by
+\(\mathsf{DC}_\kappa\) in \(M\).
+On \(C_i=T\setminus B_i\) the restriction of \(\nu\) is
+absolutely continuous with respect to \(\rho_i\). The intersection
+of all \(B_i\) is null for each \(\rho_i\), hence for \(\nu\)
+by Lemma~\ref{c:lem:jointnull}. Thus the \(C_i\)'s cover almost
+everywhere. The distribution of the least covering index is
+concentrated on countably many indices. Indeed only countably
+many fibers have positive mass, and the union of the rest is
+null by (5).
+Consequently \(\nu\ll\rho\) for a countable convex mixture
+\(\rho\) of the corresponding \(\rho_i\)'s, with positive weights.
+
+Such a mixture is sampled from \(\tau\). Use one stream to choose
+the index by intervals of the prescribed lengths and an independent
+one as input to the corresponding \(f_i\). Here and below separate
+streams are given by disjoint infinite lists of coordinates in one
+real. The full Fubini identities apply to arbitrary subsets in the
+resulting finite groupings of streams.
+
+Here is a density argument to keep track of choice. Among the
+nonnegative simple functions $g$ with $g\rho\le\nu$ take a sequence
+approaching the supremum of $\int g\,d\rho$. Finite maxima preserve
+the inequality, by partitioning where each maximum is attained.
+Pass to running maxima $g_n$ and put $h=\lim_n g_n$. Then
+$\xi=\nu-h\rho$ is a nonnegative measure. If $\xi(T)>0$, put
+$\sigma=\xi-c\rho$ for $0<c<\xi(T)$. There is a set $P$ with
+$\sigma(P)>0$ on which $\sigma$ is nonnegative on every subset.
+Indeed, repeatedly remove from the remainder a set whose
+$\sigma$-value is less than half the infimum of the values on
+subsets, stopping when the infimum is zero. In an infinite run
+the removed values tend to zero since their absolute sum is at
+most $c$. The final remainder works. This construction uses only
+dependent choice. Now $\rho(P)>0$ by absolute continuity and
+$g_n+c\ind_P$ is admissible for each $n$, a contradiction.
+Thus $\nu=h\rho$, and we may change $h$ on a null set so that
+it is finite everywhere. Partition by \(D_j=\{j\le h<j+1\}\),
+\(j<\omega\), and first select \(j\) with probabilities
+\(\nu(D_j)\). For the selected positive-mass piece, draw successive
+independent pairs \((z,u)\) of laws \(\rho\) and uniform probability
+on \([0,1]\) and accept the first \(z\) satisfying
+\[
+                    z\in D_j,\qquad u<h(z)/(j+1).
+\]
+The probability of accepting in a given trial with value in \(E\)
+is \(\nu(E\cap D_j)/(j+1)\) for every \(E\subseteq T\).
+The geometric series gives the normalized restriction of \(\nu\)
+to \(D_j\). Default on the null event of no acceptance. This is
+a function of one real with law \(\tau\) and its law is \(\nu\)
+on the whole power set.
+
+This proves (1). Under the continuum hypothesis in the ground,
+Lemma~\ref{c:lem:ulam} gives (5) for every such \(\nu\).
+\end{proof}
+
+\begin{corollary}
+If the ground satisfies the continuum hypothesis, any group
+injecting into \(T\) admits at most one left-invariant total
+countably additive probability in \(M\). If one exists it is also
+right invariant.
+\end{corollary}
+\begin{proof}
+Transfer the commutation assertion along an injection. If \(v,w\)
+are left invariant, the pushforward \(\check w\) under group
+inversion is right invariant. Integrate \(\ind_E(xy)\) with
+\(x\) of law \(\check w\) and \(y\) of law \(v\). The two orders
+give \(v(E)=\check w(E)\). First take \(v=w\), then use arbitrary
+\(v,w\).
+\end{proof}
+
+\begin{corollary}\label{c:weak}
+In $M$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every total countably additive probability on $T$ is sampled
+from $\tau$.
+\item No ordinal below $\Theta$ carries a countably additive
+probability on its power set vanishing on points.
+\end{enumerate}
+If such an ordinal exists, the least one is a weakly inaccessible
+cardinal. Thus, for instance, the conclusion about sampling, and
+hence uniqueness of a left-invariant total probability on each
+group embeddable in $T$, holds also for $\Theta=\aleph_3$.
+\end{corollary}
+\begin{proof}
+An ordinal below $\Theta=h(T)$ embeds into $T$. A probability forbidden by
+(ii) would give under that embedding a probability supported on
+a well-ordered union of null singletons, contrary to
+Theorem~\ref{c:th:sampling}. Conversely if a probability cannot
+be sampled, condition (5) of that theorem fails. Normalize on
+the positive union of a $\kappa$-list of null sets witnessing
+failure and take the distribution of the least witnessing index.
+This is a probability of the forbidden kind.
+
+Let $\gamma$ be the least such ordinal. It is an uncountable
+cardinal. A probability vanishing on its points vanishes on every
+bounded set, by minimality. A shorter cofinal sequence would
+partition $\gamma$ into bounded pieces and the induced distribution
+would contradict minimality. Thus $\gamma$ is regular. If
+$\gamma=\theta^+$, take a family of injections
+$j_\beta:\beta\to\theta$ for $\beta<\gamma$. Here one needs
+choice only for a $\gamma$-list of nonempty sets of boards, since
+a single injection of $\gamma$ into $T$ lets us code the graphs.
+For each $\alpha<\gamma$, partition the tail at $\alpha$ by
+$j_\beta(\alpha)$ as in Lemma~\ref{c:lem:ulam}. One cell has
+positive probability by minimality. For a fixed cell index the
+disjoint positive cells occur at only countably many $\alpha$'s.
+They may be listed canonically by grouping according to the first
+positive integer $n$ for which their mass is at least $1/n$ and
+ordering each finite group by $\alpha$. Thus $\gamma$ injects
+into $\theta\times\omega$, a contradiction.
+\end{proof}
+
+\subsection*{The obstruction on the full board}
+
+Identify the real-indexed board with $T\times\omega$ via a
+ground-coded bijection, and denote its probability again by $\mu$.
+
+\begin{proposition}\label{c:prop:obstruction}
+There is a conull $U\subseteq 2^{T\times\omega}$ such that no
+well-orderable family of translates of $U$ covers the board. In
+fact, let
+\[
+  U=\{x:(\forall t\in T)(\exists n<\omega)\ x(t,n)=1\}.
+\]
+For every well-orderable family of boards there is one board
+agreeing with each member on an entire row.
+\end{proposition}
+\begin{proof}
+The all-zero event on a fixed row is null. The rows are disjoint,
+so autonomous completeness proves $\mu(U)=1$.
+
+Let $(a_\xi)_{\xi<\gamma}$ enumerate the given family. Take a support
+$D,P$ of this whole list, and use a fresh raw real $w$ outside $P$.
+For each $\xi$ the name
+\[
+       h_\xi(w)=(a_\xi(w,n))_{n<\omega}
+\]
+is the value of a real-argument table with support $D,P$. By strong
+support and the local-table lemma it belongs to the same small
+algebra $F_D(S)$, with $S$ containing $P$, the positions of $w$,
+and $\kappa$ spare positions. This algebra has at most $\kappa$
+real names. Consequently in the ground there is a partition of
+$\gamma$ into at most $\kappa$ classes on each of which the above
+names agree with Boolean value one.
+
+Give each class $c$ a distinct fresh raw real $w_c$, using disjoint
+streams. The $w_c$ are pairwise distinct with Boolean value one.
+Raw permutations over $P$ show that within each class the names
+$h_\xi(w_c)$ still agree with Boolean value one. In the extension
+put this common row at $w_c$, using the least member of $c$, and fill
+all other rows with zero. The resulting board $y$ belongs to $M$
+by the ground partition, the given list and short-sequence closure.
+For every $\xi$, $y\oplus a_\xi$ has an all-zero row. Thus
+$y\notin\bigcup_{\xi<\gamma}(a_\xi\oplus U)$.
+\end{proof}
+
+The obstruction can also be applied to the frequency criterion on
+the full cube. Group the coins as $\omega\times T\times\omega$.
+At a single $w_c$ record the countable matrix of all trial rows
+instead of one row. The same argument gives a shift making every
+trial of every member of the proposed well-ordered family miss $U$.
+
+
+
+\section{All countable prognostics under autonomous completeness}\label{c:orders}
+
+Return to the original space $T$ of coin sequences. A prognostic on
+this space compares \emph{all} subsets of $T$. We use exactly the
+six axioms of \cite[Definition~1.1]{PaperII}. In particular permutation invariance
+is assumed, whereas comparison with the copy of an event on the
+even coordinates is initially unrestricted.
+
+\begin{theorem}\label{c:mask}
+Suppose in $\ZF$ that a Fubini measure on $T$ as a set of sites
+has autonomous completeness. Let $\tau$ be its countable marginal.
+Any prognostic on the coin sequences whose trial law is
+$\nu_{\tau,p}$ is spreadable and is comparison by this law.
+\end{theorem}
+\begin{proof}
+Here $\nu_{\tau,p}$ is the law obtained by thresholding countably
+many streams at bias $p$ as in \cite[Theorem~1.4]{PaperII}.
+The endpoint cases follow from that result, so let $0<p<1$
+and put $\nu=\nu_{\tau,p}$. By the countable case of the
+trichotomy criterion of \cite[Theorem~1.5]{PaperII}, it suffices to prove
+that every $\nu$-null set is null for the prognostic. Interleave
+two sequences, view a $\nu$-null set as $N\subseteq T^2$, and put
+\[
+ B_0=\{y:\nu(N_y)>0\},\qquad N_0=N\setminus(T\times B_0).
+\]
+The section identity gives $\nu(B_0)=0$. Every section of
+$N_0$ at a second argument is null.
+
+Use the lemmas on random involutions and full laws of Borel
+experiments in \cite[Lemmas 6.1 and 5.3]{PaperII}, with binary alphabet, letter
+probabilities $1-p,p$ and approximation parameter $1$.
+In the present notation they give a coded family $(\pi_s)_{s\in T}$
+of permutations of order dividing two and a coded Borel
+$\nu$-null set $D$ with
+\[
+ x\notin D,\quad C\subseteq T,\quad \nu(C)=0
+       \quad\Longrightarrow\quad
+       \tau\{s:\pi_s x\in C\}=0 .
+\]
+Indeed outside $D$ the Borel law of the output for fixed $x$ is
+absolutely continuous with respect to Bernoulli probability of
+bias $p$, and the full law transport applies to that coded map.
+The exceptional set of inputs is independent of $C$.
+
+On one half of the large board use disjoint streams $s_y$ for
+$y\in T$, using a fixed bijection $T\cong T\times\omega$.
+For each $x\notin D$ the events
+$\{\pi_{s_y}x\in (N_0)_y\}$ are null and have disjoint supports.
+Their union is null by autonomous completeness. Use the other
+half to draw $x$ with law $\nu$ from countably many coordinates.
+Integrating first over the table half gives probability zero for
+a hit. Integrating in the opposite order gives one table with
+\[
+         \nu(A)=0,\qquad
+         A=\{x:\exists y\ ((\pi_{s_y}x,y)\in N_0)\}.
+\]
+This use of the full Fubini identities involves arbitrary events,
+including the displayed projection.
+
+The map $(x,y)\mapsto(\pi_{s_y}x,y)$ is an involution. On each
+section it is a permutation of coordinates. Thus (P4) and (P6)
+in both directions make the image of $N$ equivalent to $N$.
+This image lies in $(A\times T)\cup(T\times B_0)$. Both
+cylinders are prognostically null by the balanced comparison
+theorem of \cite[Theorem~1.3]{PaperII}. A subset of a union of two null events
+is null by positivity, cancellation and transitivity. This proves
+the assertion.
+\end{proof}
+
+\begin{corollary}\label{c:orders-unique}
+In $\ZF$, assume there is a Fubini measure on the real index
+set $T$ with autonomous completeness and let $\tau$ be its
+countable marginal. Then for each bias $p\in[0,1]$ there is
+exactly one prognostic on the power set of the countable board
+space.
+It compares by $\nu_{\tau,p}$, with $\tau=\tau_\omega$, and in
+particular satisfies trichotomy.
+\end{corollary}
+\begin{proof}
+Every prognostic has a trial law by the balanced comparison
+theorem. At interior bias this law comes from a countable fair
+Fubini law by the change of bias theorem. Call this fair law $\sigma$. It commutes
+with itself by the section identities. The commutation theorem
+of \cite[Theorem~21.3]{PaperIII}
+applies with $T$ covered by its singleton subsets. It follows
+that $\sigma$ commutes with the large law and hence with its
+marginal $\tau$. For any $E\subseteq T$, integrate
+$\ind_E(u\oplus v)$ with respect to $\sigma$ and $\tau$ in
+the two orders. Translation invariance gives
+$\sigma(E)=\tau(E)$. Now apply Theorem~\ref{c:mask}. Conversely each threshold law gives a
+prognostic by the same results of \cite[Theorems 1.3 and 1.4]{PaperII}, including the
+two point masses. Distinct biases are distinguished by their
+trial laws.
+\end{proof}
+
+\section{Unopened boxes}\label{c:sec:game}
+
+In this part write $X=2^T$ for the full board space. Identify $T$ with the reals
+by a fixed bijection, and a board $x\in X$ with the set of
+addresses where its bit is one. Addition on $X$ is modulo two.
+We work in the symmetric model $M$ of Theorem~\ref{thm:consistency},
+with its total Fubini probability $\mu$ on $X$. This model
+satisfies the continuum partition principle and
+$\mathsf{DC}_{<\Theta}$. Its measure satisfies autonomous
+completeness and finite-change mass transport. The resampling
+argument below uses the specific construction of $M$.
+
+A player inspects a set of boxes, sees all their bits, then
+chooses another set to inspect, and so on. The choice at any
+stage may use the entire history. The player must eventually
+stop. A strategy wins on a board if it leaves a set of unopened
+boxes equipotent to $T$ on which the bit is constant.
+
+Let $\mathcal W$ be the set of well-orderable subsets of $T$. In $M$,
+a subset of $T$ is outside $\mathcal W$ exactly when it is equipotent
+to $T$, by Lemma~\ref{lem:h2} and the failure of a well-order
+of $T$. Say that a set admits an \emph{orientation} if one
+can choose one member from each unordered pair of distinct
+elements. Write $u\mathrel R v$ if $u$ is chosen from $\{u,v\}$.
+A linear order supplies an orientation by choosing the lesser
+member.
+
+\begin{theorem}\label{c:th:game}
+Let $(\sigma_i)_{i\in L}$ be any family of strategies in $M$
+whose index set admits an orientation. Write $U_i(y)$ for the
+set of boxes left unopened by $\sigma_i$ on $y$. For
+$\mu$-almost every $x$, simultaneously for all $i\in L$ and
+all $y$ differing from $x$ on a well-orderable set, one has
+\[
+  |U_i(y)|=|T|
+  \quad\Longrightarrow\quad
+  |U_i(y)\cap y^{-1}(0)|=|U_i(y)\cap y^{-1}(1)|=|T|.
+\]
+In particular almost surely none of the strategies wins.
+\end{theorem}
+
+We isolate the two ingredients. Given $W\in\mathcal W$ and $p\in 2^W$,
+write $x[p]$ for the board obtained by overwriting $x$ on $W$
+with $p$. For $E\subseteq X$ put
+\[
+       E[p]=\{x:x[p]\in E\},\qquad
+       E^{\mathrm{wo}}=\{x:\exists y\in E\ (x\mathbin\triangle y\in\mathcal W)\}.
+\]
+The probability of $E[p]$ is taken on a new board with the
+specified coordinates overwritten. It makes sense even if
+the set of boards extending $p$ is null.
+
+\begin{definition}\label{c:def:prediction}
+A prediction consists of assignments $U(x)\subseteq T$ and
+$q(x)\in 2^{U(x)}$ to every board, subject to the condition
+\begin{equation}\label{c:eq:transcript}
+ y\res(T\setminus U(x))=x\res(T\setminus U(x))
+       \quad\Longrightarrow\quad (U(y),q(y))=(U(x),q(x)).
+\end{equation}
+Its exceptional event $E$ consists of the boards for which
+$|U(x)|=|T|$ and the disagreement bits
+$x(t)\oplus q(x)(t)$, $t\in U(x)$, are constant.
+\end{definition}
+
+A strategy gives such an assignment by taking $U$ to be the
+unopened boxes and $q$ identically zero. More generally $U$
+may be any designated subset of the unopened boxes and $q$
+any predictions computed from the transcript. Indeed the two
+plays in \eqref{c:eq:transcript} agree by induction through
+the first stopping stage. At each step they inspect the same
+boxes and get the same replies. At a limit the preceding histories
+agree. The stopping decision, designation and predictions are
+therefore the same. No common bound on play lengths is needed.
+
+\begin{lemma}[One prediction]\label{c:lem:one}
+For the exceptional event of a fixed prediction,
+$\mu(E[p])=0$ for every $W\in\mathcal W$ and $p\in 2^W$.
+\end{lemma}
+\begin{proof}
+Fix $W,p$ and put an edge from $x$ to $y$ exactly when
+\[
+ x\in E[p]\quad\text{and}\quad
+ y=x+\mathbf 1_{\{t\}}\quad\text{for some } t\in U(x[p])\setminus W.
+\]
+Every $x\in E[p]$ has infinitely many outgoing edges, since
+$U(x[p])$ is not well-orderable. Every $y$ has at most one
+incoming edge. For if $x$ is a predecessor then $y[p]$ and
+$x[p]$ differ at just the one hidden address $t$. By
+\eqref{c:eq:transcript} they have the same designated set and predictions.
+On that set the disagreement bits for $y[p]$ have exactly one
+exceptional value, which
+identifies $t$ and hence $x$.
+
+Apply finite-change mass transport with the identity map
+in \eqref{eq:mt}. For every positive integer $n$,
+\[
+ n\mu(E[p])
+   \le \int_X\deg^+(x)\,d\mu(x)
+    = \int_X\deg^-(y)\,d\mu(y)\le 1 .
+\]
+\end{proof}
+
+\begin{theorem}[unions after prescribed restrictions]\label{c:th:union}
+Suppose $L$ admits an orientation and $(E_i)_{i\in L}$ is a
+family of events in $M$. If $\mu(E_i[p])=0$ for every $i$ and
+every assignment $p$ on a well-orderable set, then
+\[
+                 \mu\left(\left(\bigcup_{i\in L}E_i\right)
+                                      ^{\mathrm{wo}}\right)=0 .
+\]
+\end{theorem}
+
+\begin{theorem}[Simultaneous predictions]\label{c:predictions}
+For a family of predictions $(U_i,q_i)$ indexed by any set
+admitting an orientation, almost surely the following holds for
+every $i$ and every well-orderable modification $y$ of the
+original board. If $|U_i(y)|=|T|$, then both the set of correct
+predictions and the set of incorrect predictions on $y$ have
+cardinality $|T|$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{c:lem:one} and Theorem~\ref{c:th:union} to the
+exceptional events. Off the resulting null set no well-orderable
+change produces an exception for any prediction in the family.
+If after one such change the disagreement bits on a designated
+set of size $|T|$ have a well-orderable colour class, flip
+precisely that class. By \eqref{c:eq:transcript} neither the
+designated set nor the predictions change. This produces an
+exception, whereas the two modifications together still have
+well-orderable support. The size dichotomy now gives the claim.
+Taking the zero predictions proves Theorem~\ref{c:th:game}.
+\end{proof}
+
+The hypothesis on the index set is essential. For each
+$B\subseteq T$ of size continuum take the strategy that opens
+$T\setminus B$ and stops. The size dichotomy puts a colour
+class of every board among these $B$, so some member of
+this unrestricted family always wins.
+
+\section{Resampling and ordered unions}\label{c:sec:resample}
+
+The following assertion allows the exceptional index to depend
+on the board. In particular it does not require a well-order
+of the index set or a choice of the first failure.
+
+\begin{theorem}[resampling]\label{c:th:resample}
+Suppose both $L$ and $Y$ admit orientations in $M$ and
+$(F_i:X\to Y)_{i\in L}$ belongs to $M$. For almost every
+$x\in X$, for each $i\in L$ there is a $W\in\mathcal W$ such that
+\begin{equation}\label{c:eq:constant}
+        \mu\{z:F_i(z[x\res W])=F_i(x)\}=1 .
+\end{equation}
+The set $W$ may depend on $x$ and $i$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{c:th:union} from
+Theorem~\ref{c:th:resample}]
+First apply the theorem to the indicators of the events.
+If a board satisfying the conclusion belongs to any $E_i$,
+then $E_i[x\res W]$ has measure one for some $W$,
+contrary to the hypothesis. This proves nullity of the union.
+
+To include all well-orderable changes, write $h(T)$ for the
+least ordinal not injecting into $T$. The set
+\[
+                  \mathcal S=\bigcup_{\alpha<h(T)}T^\alpha
+\]
+is linearly orderable by length and then by the first difference
+in the lexicographic order on $T$. Its ranges exhaust $\mathcal W$.
+Apply the preceding argument to the events
+\[
+                E_i+\mathbf 1_{\operatorname{ran}s}
+                  \qquad ((i,s)\in L\times\mathcal S).
+\]
+The product admits an orientation by first comparing unequal
+indices in $L$ and otherwise comparing the sequences. For any
+mask $c\in X$,
+\[
+              (E_i+c)[p]=E_i[p+c\res W]+c .
+\]
+Thus the translated events have the same nullity property by
+translation invariance. Their union is the desired set.
+\end{proof}
+
+\begin{corollary}\label{c:cor:ideal}
+For $E\subseteq X$ the following are equivalent in $M$.
+\begin{enumerate}
+\item $\mu(E[p])=0$ for every assignment on a well-orderable set.
+\item $\mu(E^{\mathrm{wo}})=0$.
+\end{enumerate}
+These events form an ideal closed under unions indexed by any
+set admitting an orientation.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{c:th:union} and $E[p]\subseteq E^{\mathrm{wo}}$.
+\end{proof}
+
+The restriction hypothesis matters. For any fixed countably
+infinite $W$, the events $\{x:x\res W=p\}$ for
+$p\in 2^W$ are null and cover $X$. Their index set admits a
+linear order.
+
+\subsection*{The source of the resampling property}
+Consider a fresh sample board $a$.
+A name for a bad index may use the whole graph of $a$ in
+its support. First we keep a small completed history and
+interchange two independent continuations over that history.
+The comparison of an ordered parameter with its exchanged
+copy can be read in the common history. It follows that the
+parameter itself is fixed on the condition of interest.
+Second, the new copy of the board can be replaced outside the
+old reals by a fresh distinguished sample. This second exchange
+is needed to apply the definition of $\mu$ to events involving
+the chosen parameter.
+
+\subsection*{Notation from the construction}
+All work with names takes place in the choice ground $V$.
+Set $\kappa=(2^{\aleph_0})^V$. Small means of cardinality at most
+$\kappa$ in $V$. Let $\lambda$ be the width of the construction,
+with $\lambda^\kappa=\lambda$, and let $\mathbb B$ be its complete
+probability algebra. For a complete subalgebra $C$, write $T_C$
+for the named set of reals with $C$-names. A real name here is a
+sequence of Boolean values. Identities of names are understood
+up to Boolean equality, also on parts of the algebra.
+
+Besides its independent raw bits the construction has a family
+of pairs of functions, indexed by \emph{tags}. A tag $j$ gives a
+fair bit at every real outside a listed small set $K_j$, and a
+fair real label for each class of an equivalence $E_j$ on a domain
+$L_j\subseteq T$. The data specifying which requests to answer
+depend only on the graphs in a small earlier memory $R_j$ and
+on small raw parameters. A diagram is closed if it contains the
+memories of its tags. An ordinary sample has empty memory,
+$K_j=L_j=\varnothing$, and its bit function is an element of $X$.
+
+For a small closed diagram $D$ and a small raw set $P$ containing
+its declared parameters, write $A(D,P)$ for the probability
+automorphisms fixing the $D$-graphs and the bits in $P$. Let
+$\Gamma$ be the symmetry group of Section~\ref{sec:a7}. A name with
+support $(D,P)$ is fixed by $\Gamma\cap A(D,P)$. A scalar
+Boolean fixed by this subgroup is fixed by all of $A(D,P)$,
+by Lemma~\ref{lem:a7} applied to a constant table. We shall use
+this extension only for a Boolean value, even if the names
+occurring in its definition have high rank.
+
+Every Boolean is given by a countable term in raw bits and
+graphs. Thus we can include any given condition in a support.
+The distinguished ordinary samples outside $D$ are fresh for
+$(D,P)$. For an event $U\subseteq X$ with this support,
+Section~\ref{sec:a9} gives
+\begin{equation}\label{c:eq:fresh}
+       \mathbb E_{\mathbb B}\mu(U)=m\bigl(\val{a\in U}\bigr),
+\end{equation}
+where $m$ is the ground probability of $\mathbb B$ and $a$ is any such
+sample. In particular avoidance of one fresh sample with Boolean
+value one implies nullity in $M$.
+
+For the proof we also use the defining frequency formula.
+For any ground list $(g_n)_{n<\omega}$ of distinct distinguished
+samples outside a support for $U$,
+\begin{equation}\label{c:eq:frequency}
+            \mu(U)=\lim_N\frac1N\sum_{n<N}\mathbf 1_U(g_n)
+                  \qquad\text{with Boolean value one}.
+\end{equation}
+Both \eqref{c:eq:fresh} and \eqref{c:eq:frequency} hold also for
+an event which has been made empty off a condition included
+in its support.
+
+\begin{lemma}[exchange of continuations]\label{c:lem:exchange}
+Let $(D,P)$ be a support and let $a$ be a distinguished sample
+outside $D$. Enlarge the support to $(J,S)$, including $a$ in $J$.
+One may enlarge $S$ further. Put $H=F_J(S)$, the algebra generated
+by terms on $J,S$. There are a symmetry
+$\sigma\in\Gamma\cap A(D,P)$ and an auxiliary binary graph $b$
+with original memory $J$, domain $T\setminus T_H$ and no label
+requests, satisfying the following conditions.
+\begin{enumerate}
+\item $\sigma$ fixes $H$ pointwise, and $\sigma^2$ fixes the
+original $J$-graphs and the raw positions $S$ pointwise.
+\item $\sigma a=(a\res T_H)\cup b$.
+\item For every name $u$ supported by $(J,S)$ and every
+relation $R$ supported by $(D,P)$,
+\[
+                         \val{u\mathrel{R}\sigma u}\in H .
+\]
+\end{enumerate}
+Here $T_H$ is well-orderable in $M$, with a name supported
+by $(J,S)$.
+\end{lemma}
+
+\begin{lemma}[replacement by a fresh sample]\label{c:lem:replace}
+In the situation of Lemma~\ref{c:lem:exchange}, let $e\in H$
+force $u\in Z$ and that $R$ orients $Z$. Assume $u$ has
+support $(J,S)$ and both $Z$ and $R$ have support $(D,P)$.
+For each distinguished sample $g$ outside $J$ there is a
+$\rho\in\Gamma\cap A(D,P)$ fixing $H$ pointwise such that
+\[
+          e\le\val{\rho u=u},\qquad
+          \rho a=g[a\res T_H].
+\]
+\end{lemma}
+
+\begin{proof}
+Put $d=e\wedge\val{u\mathrel{R}\sigma u}$. By the exchange lemma,
+$d\in H$ and $\sigma^2u=u$. Hence
+\[
+ d=\sigma d=e\wedge\val{\sigma u\mathrel{R}u}.
+\]
+Since $\sigma$ fixes $e$ and $Z$, both $u$ and $\sigma u$ belong
+to $Z$ on $e$. On any part where they differ the comparisons
+must be complementary. Thus $e\le\val{\sigma u=u}$.
+
+Now work in the \emph{original} diagram on $J,b,g$.
+It is closed because $b$ has precisely $J$ as its memory
+and $g$ has empty memory. There is a symmetry $\tau$ fixing
+the raw positions and the $J$-graphs with
+\[
+            \tau b=g\res (T\setminus T_H),\qquad
+            \tau g=(g\res T_H)\cup b .
+\]
+To see this, serve $b,g$ synchronously at a period above
+all periods in $J$. At the first common cut the history
+contains every $H$-name, since it is a complete $J$-experiment
+on the full raw array. On $T_H$ only $g$ has requests.
+On all other arguments the two tags have exactly the same
+fresh domains, at this and every later service. Exchange the
+paired fresh replies and keep the replies on $T_H$ unchanged.
+The indexing is determined in the request history. The history
+maps preserve $T_H$ and the earlier request domains, and
+transport intervening $J$-services by their memory maps.
+This is the synchronized construction of Lemma~\ref{lem:a8}.
+
+The displayed formulas and their inverses are supported tables
+on this base. The matching lemma Lemma~\ref{lem:a5} therefore
+extends the symmetry to the full algebra, pairing the remaining
+distinguished samples identically. This gives $\tau\in\Gamma$.
+In particular $\tau$ fixes $e,u,a$ since it fixes $J,S$.
+The composition $\rho=\tau\sigma$ has the required properties.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{c:th:resample}]
+Include $L,Y$, the family of functions, both orientations
+and a condition forcing the hypotheses in a support $(D,P)$.
+Orient $L\times Y$ by the first coordinate when the two indices
+differ and by the second otherwise. Choose a fresh sample $a$.
+By \eqref{c:eq:fresh} it suffices to show that $a$ cannot fail the
+conclusion on a positive part of the given condition.
+
+Suppose otherwise. The symmetric truth lemma gives a nonzero
+condition $e$ and a name $i$ for an index where the conclusion
+fails on $e$. On $e$ write $v=F_i(a)$ and $u=(i,v)$,
+using fixed defaults off $e$. Take a larger support $(J,S)$
+for these names including $a$ and a term for $e$, as in
+Lemma~\ref{c:lem:exchange}. In particular $e\in H$. Put $W=T_H$
+and consider the event
+\[
+           U=\{z:F_i(z[a\res W])=v\}
+\]
+on $e$, empty elsewhere. It is supported by $(J,S)$.
+
+For any distinguished $g$ outside $J$, apply
+Lemma~\ref{c:lem:replace} to $u$. Transport $F_i(a)=v$ by the
+resulting symmetry. It fixes $e$ and the family, and keeps
+both $i$ and $v$ unchanged on $e$. Thus
+\[
+                    e\le\val{F_i(g[a\res W])=v}
+                      \quad\text{and hence}\quad
+                    e\le\val{g\in U}.
+\]
+Take countably many distinct such $g$. The symmetry may vary
+with $g$, but $e,W,U$ are the same throughout.
+Equation~\eqref{c:eq:frequency} now gives $e\le\val{\mu(U)=1}$.
+This contradicts the choice of $i$, since $W$ is well-orderable.
+\end{proof}
+
+\section{Two continuations of one history}\label{c:sec:twocopies}
+
+We recall the features of the free experiments used below.
+The reference for the construction, including the conventions on
+supports, is Lemmas~\ref{lem:a1}--\ref{lem:a7}.
+In $F_J(S)$ each tag $j$ is served at cuts
+$r=\theta_j(\xi+1)$ below a horizon of cofinality greater than
+all periods. The $\theta_j$ are uncountable regular cardinals,
+strictly increasing along memory dependencies. The request
+history through $r$ determines which arguments and classes are
+new. Their answers at $r+1$ use a bank of independent bits
+indexed in that history. Raw bits may also be released at
+successor stages. The law on terms is independent of the
+allowed release schedule, the periods and the indexing of
+the banks. Forgetting tags outside a closed subdiagram turns
+their physical response slots into extra independent raw
+positions, at their actual release times. These are
+Lemmas~\ref{lem:a3} and~\ref{lem:a4}.
+
+Choose $S$ of size $\kappa$ containing all required positions
+and having $\kappa$ spare positions beyond them. Run $J$ on
+$S$ to a regular horizon $h<\lambda$ above its periods.
+All graphs on $T_H$ are then complete, since a real name
+uses countably many positions. Let $I$ be the set of physical
+bit positions of this experiment, including $S$. It has size
+$\kappa$, since each slot is recovered by a term and
+$\kappa^{\aleph_0}=\kappa$. As a probability algebra $H$ is
+the product on $I$. The list of all ground sequences of
+$H$-Booleans, interpreted as real names, has length at most
+$\kappa$ in a ground enumeration. Its evaluation as a list
+is supported by $(J,S)$, by term generation. Taking first
+occurrences gives a well-order of $T_H$ in $M$.
+
+\subsection*{The remaining requests}
+As in the proof of Lemma~\ref{lem:a6}, use $I$ as raw positions
+from now on. For each $j\in J$ replace its two domains by
+\begin{align*}
+ T\setminus\widetilde K_j&=T\setminus(K_j\cup T_H),\\
+ \widetilde L_j&=\{x\in L_j:\ \text{no }y\in L_j\cap T_H
+                                    \text{ satisfies }xE_jy\}.
+\end{align*}
+Retain $E_j$ on $\widetilde L_j$. The data on the right are evaluated
+using the original memory graphs, reconstructed recursively.
+For an old binary request one reads the answer in $H$.
+For a class meeting $T_H$ one reads the answer of any old
+representative, piecewise over the $H$-names. These answers
+agree on overlaps. All new requests use the remaining graphs.
+Call the resulting diagram $\widetilde J$, with closed part $\widetilde D$.
+
+The reclassification in Section~\ref{sec:a6} has two useful features.
+First, on the original full algebra this gives a free experiment
+with raw array $I\sqcup(A\setminus S)$, where $A$ was the original
+raw array. The tags outside $J$ retain their graphs. Second,
+the reclassification works also on completed memory histories.
+After forgetting to an original memory $R_j$, the physical slots
+of $H$ outside its retained responses are ordinary raw positions.
+Appending a new raw supply and continuing the original services
+there gives the same memory as running the remaining services
+with $I$ treated as raw and then reconstructing the old graphs.
+Indeed the old classes are precisely those answered through $h$.
+At each subsequent service the restored earlier graphs compute
+the original comparison, so removing those old classes leaves
+exactly the requests still to be served. This argument is by
+induction on the memory order, using restriction of the original
+tables at complete histories. It respects the physical slots,
+including the ones reclassified as raw.
+
+Take the free diagram
+\[
+                  C=\widetilde J^{\,0}\cup_{\widetilde D}\widetilde J^{\,1}.
+\]
+The two copies have common raw data $I$ and share the remaining
+$D$-graphs. All other tags occur twice. Each copy uses its own
+earlier memory outside $\widetilde D$. We first work with this abstract
+diagram. Its realization inside $\mathbb B$ is given in
+Section~\ref{c:sec:realize} below.
+
+For a raw set $U$ disjoint from $I$ write $B_U$ for the complete
+subalgebra generated by terms on $C$ and $I\sqcup U$, inside
+the full free $C$-experiment. We need the following special
+intersection assertion. The two sets $U,V$ used in it are sets
+of \emph{raw positions}. Each of $B_U$ and $B_V$ uses
+\emph{both} copies of the functions.
+
+\begin{lemma}\label{c:lem:intersect}
+Partition the raw positions outside $I$ into $U,V,W$, each of
+size $\lambda$. Then $B_U$ and $B_V$ are conditionally
+independent over $H$. In particular
+\[
+                              B_U\cap B_V=H .
+\]
+Every scalar Boolean invariant under all permutations of the
+raw positions outside $I$ belongs to $H$.
+\end{lemma}
+
+The usual independence lemma for free diagrams requires spare
+raw positions in the intersection beyond the parameters of the
+diagram. Here the remaining comparisons may use all of $I$.
+Applying that lemma directly to $C$ would leave a gap. We use
+the spare positions in $S$ for the \emph{original} comparison
+at each individual service.
+
+\begin{proof}
+Use the original periods in both copies, and horizon $h$ for
+the continuation. At time $1$ release $I$. In addition, at
+every successor time, including $1$, release $\lambda$ new
+raw bits from each of $U,V,W$. This is possible by partitioning
+each set in advance, since $h<\lambda$. These releases are
+allowed by Lemma~\ref{lem:a3}.
+
+We shall index the response banks in three parts. The $U$-part
+answers exactly the fresh requests made by the history using
+$I$, the $U$-bits and the earlier $U$-parts. The $V$-part does
+the same for $V$. All other requests are answered in the third
+part, which can use the full history for its indexing.
+In particular, the $U$- and $V$-histories are to be free
+experiments in their own right. We prove this by induction on
+the services. All statements about individual requests are
+Boolean statements, so witnesses may depend on the part of
+the probability space in question.
+
+\smallskip
+\noindent\emph{The comparison available at a service.}
+Suppose we have reached a cut $r$ for a tag in copy $i$,
+coming from $j\in J$. For a shared tag either copy works.
+Write $Q(r),Q_U(r),Q_V(r)$ for the full and two restricted
+histories through $r$. In the chosen copy retain only the
+memory $R_j$ and reconstruct its original functions. All
+nonmemory banks after $h$ in the concatenated experiment count
+as additional raw bits, including those of the other copy
+outside the shared part. Before $h$ we have just the one
+original history on $S$.
+
+In this description $Q(r)$ is an original completed
+$R_j$-experiment. Its original prefix is $H$ with just the
+$R_j$-functions retained. Its later raw positions are the new
+raw bits and the nonmemory slots through $r$. The corresponding
+descriptions of $Q_U(r)$ and $Q_V(r)$ keep only the later raw
+positions of the indicated part. They are canonical subarrays
+of the first description. To verify this, concatenate the
+prefix with the continuation. The service times agree since
+$\theta_k(h+\xi+1)=h+\theta_k(\xi+1)$ for each period $\theta_k<h$.
+Every cut of $j$ has cofinality above the periods in $R_j$, so
+the retained graphs are complete on the reals of that cut.
+At each earlier retained
+service, the induction hypothesis identifies the restricted
+answers with the full answers on the restricted arguments.
+The memory description above therefore reconstructs the
+same earlier functions on those arguments. The original
+comparison tables restrict by Lemma~\ref{lem:a1}. The embeddings
+so obtained agree on the raw slots and the graph operations,
+hence on all terms. At limits we take the probability algebra
+of the slots so far. The same verification applies to each
+earlier cut $t<r$ of this tag inside the current history.
+
+For this original memory the third entry of each row has
+as its \emph{raw index set} the intersection of the raw index
+sets of the first two entries.
+\[
+\begin{array}{c|c|c}
+ Q_U(r)&Q_V(r)&H\\
+ Q_U(r)&Q(t)&Q_U(t)\\
+ Q_V(r)&Q(t)&Q_V(t).
+\end{array}
+\]
+Indeed the original prefix contributes the same positions to
+all of them. Later a nonmemory slot has one specified part and
+one specified time. Every intersection contains the original
+supply $S$ with its $\kappa$ spare positions for $j$.
+
+\smallskip
+\noindent\emph{Why no new reply has to be shared.}
+For an original $E_j$-class represented in two of these
+subarrays, Lemma~\ref{lem:a2} gives a representative on their
+common raw subarray, on the part where the representatives
+are equivalent. For completeness, move the countably many
+raw positions used by the second name outside the intersection
+to disjoint fresh sets of spare positions inside the intersection.
+Avoid the positions used by either name and the original
+parameters. The original name and its copies are exchangeable
+over the first name for the original comparison. Among $n$
+such trials the probability that the original alone represents
+the class of the first name is at most $1/n$. Letting $n$ grow
+proves the assertion. The same proof applies to equality for
+binary requests.
+
+By the first row a class meeting both restricted histories
+already meets $T_H$, so was removed before this service.
+By the second row a class represented in $Q_U(r)$ and
+previously requested in the full history at $t$ was already
+represented in $Q_U(t)$. For a remaining class that earlier
+representative is eligible too. The third row gives the
+corresponding assertion for $V$. The binary case uses
+equality in place of $E_j$. Consequently a request fresh
+in either restricted history is fresh globally, and the two
+lists of fresh requests are disjoint.
+
+\smallskip
+\noindent\emph{Indexing the replies.}
+Each part requires exactly $\lambda$ bits. The upper bound
+counts names on at most $\lambda$ slots. For the lower bound
+write $r=\theta_j(\xi+1)$. The release at
+$\theta_j\xi+1$ gives $\lambda$ distinct independent streams
+in each part after all preceding request cuts for this tag.
+Each stream lies outside $T_H$ and outside every previous
+request history of the tag with Boolean value one, by
+independence. Every original deletion-list entry belongs to
+$T_H$. Thus the streams give $\lambda$ fresh binary arguments
+in each of the first two parts. The streams from $W$ are also
+independent of both restricted histories, so their arguments
+require replies in the third part. These assertions are
+simultaneous, since the join of any family of zero Boolean
+values is zero.
+
+Choose a bijection of each of the first two lists of required
+bits with a fixed bank of $\lambda$ slots in its own request
+history, and index the third list in the full history. This
+is an allowed conditional reindexing of a single bank of
+$\lambda$ bits. For simultaneous services use disjoint banks.
+This completes the induction. At the end, every term on
+$I\sqcup U$ and $C$ is read in the $U$-history, and likewise
+for $V$. The two physical histories use disjoint independent
+bits off $I$. This proves conditional independence, and the
+result holds in the original presentation by independence
+of the schedule on terms.
+
+For a Boolean in both subalgebras its conditional probability
+$p$ over $H$ therefore satisfies $p=p^2$. The Boolean agrees
+almost surely with $\{p=1\}$, giving the intersection assertion.
+Finally any scalar Boolean has a term using countably many
+extra raw positions. Move those positions first into $U$ and
+then into $V$ by permutations fixing $I$. If the Boolean is
+invariant it belongs to both subalgebras, hence to $H$.
+\end{proof}
+
+\section{Realization and exchange}\label{c:sec:realize}
+
+\begin{proof}[Proof of Lemma~\ref{c:lem:exchange}]
+Keep the actual remaining $J$-graphs as copy zero. We realize
+the second copy in the original full algebra. Here it matters
+both that the two branches are free over their common part and
+that realizing the second one costs no additional raw parameters
+outside $S$.
+
+\smallskip
+\noindent\emph{Realization.}
+Use the supply argument of the proof of Lemma~\ref{lem:a6}.
+The first new tag will be the second copy of the remaining
+part of $a$. This order is possible because $a$ has empty
+original memory. Over the original $J$ take an auxiliary tag
+$b$ with deletion list enumerating $T_H$, empty label domain,
+and raw support $S$. The list uses only $H$-names. This tag
+realizes exactly the requested second copy since it lies outside
+$J$ and is therefore unchanged by reclassification. In particular
+its original memory is precisely $J$, as needed for
+Lemma~\ref{c:lem:replace}. Adjoin the other new tags in an
+order respecting their memories.
+For the next tag enlarge its memory to the whole of $J$ and the
+already adjoined tags, lifting its type by forgetting the extra
+graphs. This does not change the term law, by the memory
+enlargement argument of Section~\ref{sec:a4}. The enlarged memory
+is original-closed. In the remaining language the new type
+uses only $I$ as raw parameters. Fixing $S$ and the original
+graphs of the enlarged memory fixes every bit of $H$ by term
+generation. It then fixes the remaining memory graphs and the
+new type. The deletion lists for the new tags use only $H$-names.
+Thus the type, read in the original language on this memory,
+is admissible with raw support $S$. The restriction and
+forgetting lemmas of Lemmas~\ref{lem:a1} and~\ref{lem:a4} identify its
+unique reading there. Choose an auxiliary copy with precisely
+this memory and support as supplied by Section~\ref{sec:a5}.
+Since it lies outside the original $J$, reclassification leaves
+its graphs intact.
+
+Let $K$ be the resulting small original-closed diagram.
+All its declared raw parameters lie in $S$. In the remaining
+presentation, forgetting everything beyond $K$ gives the
+experiment of Section~\ref{c:sec:twocopies}, with the forgotten
+tapes as additional raw positions. The two copies here carry
+the original abstract law on terms, including at limits of
+the enlarged memory order, by Sections~\ref{sec:a4}--\ref{sec:a6}.
+
+\smallskip
+\noindent\emph{Exchange.}
+On this small diagram at full raw width, exchange the two
+remaining branches and fix the common remaining graphs and
+raw positions. This preserves the law by symmetry of the
+abstract diagram. To extend it, use the matching lemma
+Lemma~\ref{lem:a5} in the remaining presentation, before
+forgetting the outside tags. Its base is the realized diagram
+on $K$. The raw action is the identity, base graphs are
+permuted, and exact supply on memories containing the base
+holds by Section~\ref{sec:a6}, since $J\subseteq K$. Pair all
+distinguished samples outside $K$ identically. The extension
+$\sigma$ belongs to $\Gamma$. Indeed it moves at most the
+small exceptional set of distinguished samples. Images of
+original graphs in either direction have small supports by
+reconstruction from $H$ and the matched graphs, as at the end
+of Lemma~\ref{lem:a6}. Outside the base the remaining graphs are
+matched by renaming.
+
+In particular $\sigma$ fixes $H$ pointwise. It preserves the
+original $D$-graphs by reconstruction, since $D$ is closed.
+Its square fixes the $J$-graphs and $S$. The old replies
+of $a$ on $T_H$ are fixed, and the remaining part is sent
+to $b$. This gives $\sigma a=(a\res T_H)\cup b$.
+
+\smallskip
+\noindent\emph{The comparison.}
+Every element of $\Gamma\cap A(K,S)$ fixes $u,R$ and
+$\sigma u$. For the last assertion it fixes the images
+under $\sigma$ of the $J$-graphs and $S$, which are
+reconstructed from the two branches and $H$. Conjugate by
+$\sigma$ to apply the support of $u$. Hence the scalar
+$d=\val{u\mathrel{R}\sigma u}$ is fixed by $A(K,S)$ by strong support.
+
+After forgetting to $C$, every permutation of the extra raw
+positions fixing $I$ induces a probability automorphism
+fixing all the remaining graphs of $C$. This automorphism
+fixes the original $K$-graphs by reconstruction and fixes
+$S\subseteq I$. It therefore fixes $d$, regardless of
+whether it belongs to $\Gamma$. Lemma~\ref{c:lem:intersect}
+gives $d\in H$, as required.
+\end{proof}
+
+\section{Simultaneous bisection and finite patterns}\label{c:sec:bisect}
+
+Here is a useful consequence of Theorem~\ref{c:th:resample} for
+real-valued functions. Suppose $(G_i:X\to[0,1])_{i\in L}$ is an
+oriented family, meaning that $L$ admits an orientation. If
+\[
+            \int G_i(z[p])\,d\mu(z)=c_i
+\]
+for every $i$ and every assignment $p$ on a well-orderable set,
+then almost surely $G_i(x)=c_i$ for all $i$ simultaneously.
+Indeed on a restriction witnessing \eqref{c:eq:constant} the
+integral equals $G_i(x)$.
+
+\begin{theorem}\label{c:th:bisect}
+Fix a positive integer $k$. In $M$, let $L$ admit an orientation.
+For $i\in L$ and $j<k$ let $q_{ij}:X\to T$ have null point
+fibres. Suppose for each $i$ the $k$ addresses $q_{ij}(z)$
+are pairwise distinct for almost every $z$. Then for almost
+every $x$, for every $i$ and $\varepsilon\in 2^k$,
+\[
+      \mu\{z:\ \forall j<k\quad x(q_{ij}(z))=\varepsilon(j)\}
+                            =2^{-k}.
+\]
+\end{theorem}
+
+\begin{proof}
+First, if $q:X\to T$ has null point fibres, then
+$\mu(q^{-1}(W))=0$ for every $W\in\mathcal W$. Otherwise well-order
+$W$ and take the shortest initial segment $B$ whose preimage
+has positive measure $r$. On two independent boards consider
+\[
+         q(z),q(w)\in B,\qquad q(z)<_Bq(w).
+\]
+Fixing $w$ first gives zero, since each strict initial segment
+has null preimage. Fixing $z$ first gives $r^2$ after integration,
+since point fibres too are null. This contradicts Fubini.
+
+Call the left side of the claimed identity $G_{i,\varepsilon}(x)$.
+For a fixed assignment $p$ on $W\in\mathcal W$, integrate
+$G_{i,\varepsilon}(x[p])$ over $x$ and exchange the two
+integrals. For almost every $z$ all the addresses are distinct
+and outside $W$. The probability of the prescribed bits is
+$2^{-k}$ by translation invariance. The preceding observation
+applied to the index set $L\times 2^k$ proves the result.
+\end{proof}
+
+\begin{corollary}\label{c:cor:interval}
+Let $(L,<)$ be a linear order in $M$ and let
+$(f_i:[0,1]\to[0,1])_{i\in L}$ be a family of injections in $M$.
+Write $\nu$ for the probability on $[0,1]$ induced by the
+countable-coordinate marginal of $\mu$. Almost every random
+subset $S_0$ of the interval satisfies
+\[
+                       \nu(f_i^{-1}(S_0))=\tfrac12
+                          \qquad\text{for every }i\in L .
+\]
+\end{corollary}
+\begin{proof}
+Fix a bijection $j:[0,1]\to T$ and distinct $d_n\in T$ for
+$n<\omega$. Put $p(z)=\sum_{n<\omega}2^{-n-1}z(d_n)$.
+Its law is $\nu$ on all subsets of the interval. Points have
+zero probability since each has at most two binary expansions.
+Use $k=1$ and $q_{i0}=j\circ f_i\circ p$ in the theorem,
+with $S_0=\{s:x(j(s))=1\}$.
+\end{proof}
+
+\begin{remark}
+The family in Corollary~\ref{c:cor:interval} is fixed before
+sampling. For every $S_0\subseteq[0,1]$ in $M$ some injection
+has preimage of $S_0$ equal to the whole interval or to the
+empty set. Indeed at least one of $S_0$ and its complement is
+not well-orderable, since the interval is not well-orderable.
+That side contains a copy of the interval by the size dichotomy
+of Lemma~\ref{lem:h2}. Thus one cannot require the conclusion
+for all injections at once.
+\end{remark}
+
+\section{The surjective Kinna--Wagner level}
+
+\begin{corollary}\label{c:cor:no}
+In $M$, every map $f:Y\to X$ from a set admitting an
+orientation has null range, even after closing the range
+under well-orderable changes. In particular no linear order
+maps onto $\Pow(\R)$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{c:th:union} to the singletons $\{f(i)\}$.
+After prescribing any well-orderable set of coordinates there
+are still arbitrarily many distinct free coordinates. Agreement
+on $n$ of them has probability $2^{-n}$.
+\end{proof}
+
+For a positive integer $n$,
+$\mathsf{KWP}_n^*$ asserts that every set is a partial surjective image
+of $\Pow^n(\eta)$ for some ordinal $\eta$. Here the power set is
+iterated $n$ times. Corollary~\ref{c:cor:no} rules out $\mathsf{KWP}_1^*$
+since every subset of $\Pow(\eta)$ is linearly ordered by
+comparison at the least differing ordinal. We give the matching
+upper bound.
+
+\begin{theorem}\label{c:th:upper}
+In $M$, for each nonempty set $Z$ there is an ordinal $\alpha$
+and a surjection $\alpha\times X\to Z$. Consequently
+$M\models\mathsf{KWP}_2^*+\neg\mathsf{KWP}_1^*$.
+\end{theorem}
+
+\begin{proof}
+For each hereditarily symmetric name $u$ choose in the ground,
+as needed for a set of names, an ordered list $s$ of its
+supporting graphs and raw bit values. There are at most
+$\kappa$ entries. Use distinct ground reals as indices. A
+single member of $X$ codes this list, using a fixed coding
+of finite tuples of reals by reals and separate markers for
+the domains, graphs and bit values. Denote the code name also
+by $s$. It is hereditarily symmetric, and every $\pi\in\Gamma$
+with $\val{\pi s=s}=1$ fixes $u$ by the support property.
+
+The implication holds on every Boolean part.
+\begin{equation}\label{c:eq:local}
+                       \val{\pi s=s}\le \val{\pi u=u}.
+\end{equation}
+This is Lemma~\ref{lem:descent} for the supporting tuple decoded
+from $s$. The code and that tuple have the same Boolean values
+of equality with their respective translates.
+
+Choose a hereditarily symmetric name $\dot Z$ for $Z$.
+In the ground enumerate $\operatorname{dom}(\dot Z)$ by $(u_\xi)_{\xi<\alpha}$
+and choose support codes $s_\xi$ for these names. Use all the pairs
+\[
+                \bigl((\xi,\pi s_\xi),\,\pi u_\xi\bigr),
+            \qquad \xi<\alpha,\quad \pi\in\Gamma ,
+\]
+as a name for a relation. Its name is invariant under $\Gamma$
+and its members are hereditarily symmetric. For any
+$\pi,\rho\in\Gamma$, apply \eqref{c:eq:local} to $\rho^{-1}\pi$
+and act by $\rho$ to obtain
+\[
+          \val{\pi s_\xi=\rho s_\xi}\le\val{\pi u_\xi=\rho u_\xi}.
+\]
+Thus the relation is a partial function. Restrict its values
+to $Z$. The identity presentations already cover $Z$. Choose
+one member of $Z$ to fill in unused arguments.
+
+Finally $\alpha\times X$ injects into $\Pow^2(\eta)$ for a
+large enough ordinal $\eta$. Use a separate singleton marker
+for the ordinal coordinate and subsets of a disjoint copy of
+$\omega$ for the reals. The empty target uses the empty
+partial map.
+\end{proof}
+
+
+\section{Consequences visible in three sorts}\label{c:transfer}
+
+We return to the notation $K=2^T$ and $v$ for the prescribed
+probability \eqref{eq:final}. For the next theorem one must
+keep track of the order of quantifiers on events. For example,
+a graph of a function from $K$ to $K$ can be universally quantified
+along with an event. A request to choose such a function after
+seeing the event would be an additional quantifier of higher type.
+
+\begin{theorem}\label{c:classifier}
+There is a finite list of $\Pi^3_1$ assertions true in the classifier
+over every choice ground such that, in $\ZF$ together with $\Phi$
+and \eqref{eq:inner}, they imply all the following conclusions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item CPP holds, $h(T)=\Theta$, and there is a largest
+well-orderable cardinal $\kappa$ embeddable in $T$. Dependent
+choice for rules on boards holds for every length below $\Theta$,
+with histories as arguments.
+\item $H=\{a:\operatorname{tc}(\{a\})\preccurlyeq T\}$ satisfies
+$\mathsf{ZF}^{-}+\mathsf{PP}+\mathsf{Zorn}+\neg\mathsf{AC}$,
+with Collection even for arbitrary ambient relations from a
+member of $H$ into $H$. Its height is $\Theta$. The additional
+size, choice, maximality and power set conclusions of
+Theorem~\ref{thm:H} hold, with $\kappa$ as in (a).
+\item The probability $v$ is invariant under autonomous products
+and satisfies the full transport identity \eqref{eq:mt}. Its null
+ideal is closed under well-ordered unions. The explicit conull
+event in Proposition~\ref{c:prop:obstruction} has no well-ordered
+cover by translates.
+\item Write $\tau$ for the countable marginal of $v$. Theorem
+\ref{c:th:uniqueT}, the equivalences in Theorem~\ref{c:th:sampling}
+with $\kappa$ as in (a), and Corollaries~\ref{c:orders-unique}
+and \ref{c:weak} hold. In particular $\tau$ commutes with every
+total countably additive probability on $T$.
+\item The resampling, union, prediction and finite-pattern
+conclusions of Theorems~\ref{c:th:resample}, \ref{c:th:union},
+\ref{c:predictions} and \ref{c:th:bisect} hold for index and
+target sets embeddable in $K$ and admitting orientations as
+specified there. In particular almost every board defeats every
+strategy in any such specified family, even after arbitrary
+well-orderable changes. The set $K$ admits no orientation.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We describe the finite assertions and their readings. All are true
+in the classifier by the preceding theorems. A finite tuple of
+boards can be coded by one board, using prefixes in the addresses,
+as can a sequence of boards indexed by any given subset of $T$.
+A real can be included in a tuple by its singleton code. Therefore
+an arbitrary predicate on such tuples is one event. A fixed finite
+list of event predicates can be coded by one event by the same
+tagging procedure. All quantifiers called lower below range over
+integers, reals or boards.
+
+\smallskip
+\noindent\emph{Small sets and choices.}
+An equivalence relation on $T$ and the graph of a classifying
+map into $T$ have board codes. Thus CPP uses only lower sorts.
+It implies that every image of a subset of $T$ embeds into $T$,
+by using the relation of equal images with unused arguments
+in one additional class. In particular $h(T)=\Theta$.
+Ordinals below this bound can be presented by well-orders of
+subsets of $T$. Being a well-order, comparison of two presentations
+and the existence of a bijection are lower tests, so the assertion
+of a largest cardinal embeddable in $T$ is lower. A rule giving
+permitted next boards at histories indexed by proper initial
+segments of a presented well-order is an event predicate. Totality
+at each history and existence of a complete run require only
+lower quantifiers. This proves the claim about dependent choice,
+including the choices needed in Corollary~\ref{c:weak}.
+
+A member of $H$ is coded by a well-founded extensional relation
+on a subset of $T$ with a distinguished root. Require every node
+to be joined to the root by a finite descending path. One board
+suffices, and all well-foundedness tests use only subsets of $T$.
+The collapse gives a set in $H$ and conversely an injection of
+the transitive closure supplies a code. Equality is isomorphism
+of the rooted codes. Membership is equality with the subcode
+below an immediate predecessor of the root. This interprets
+each fixed first-order assertion about $H$ in the lower sorts,
+including the stated cardinal comparisons, Zorn's lemma, failure
+of the Hausdorff maximal principle, the power set criterion and
+the assertions about choice for families.
+
+For Collection the single extra assertion, valid by
+Lemma~\ref{lem:h6}, is that for every total relation
+$\mathcal R\subseteq T\times K$ there exists $F\subseteq T^2$
+such that
+\begin{equation}\label{c:eq:supply}
+    (\forall x\in T)(\exists s\in T)\quad
+       \mathcal R(x,F_s),\qquad F_s=\{z:(s,z)\in F\}.
+\end{equation}
+Only $\mathcal R$ is an event variable. For any ambient total
+relation from $a\in H$ into $H$, embed $a$ into $T$. Ask for
+a code of a witness at each used input, accepting any board
+elsewhere. Keep the rows that actually code witnesses for some
+used input. Their decoded set $b$ meets every required section.
+All members of the transitive closures of these coded witnesses,
+including the witnesses, are images of pairs $(s,t)$, where $s$
+is a retained row and $t$ a node of its code. CPP bounds this
+image by $T$, hence $b\in H$. No row selector was used. Conversely
+such Collection applied to $T$ and the boards in a total relation
+gives \eqref{c:eq:supply} by injecting the collected set into $T$
+and placing each board at its image.
+
+The class $H$ is a set by the coding description. Its transitivity,
+closure under pairs, unions and subsets of its members, and
+containment of $\omega$ prove the elementary set axioms and
+full Separation. Collection just proved gives Replacement by
+Separation. Its ordinals are precisely those below $h(T)$. The
+scheme of dependent choices over $H$ also follows directly from
+(a) by playing with codes. Indeed, a list of codes indexed by
+any ordinal in $H$ decodes to a history in $H$ by the same
+pair-of-indices argument and CPP. Thus for a serial rule in $H$,
+even one given by a formula, permit every code of a legal move.
+An initial segment can be prescribed by requiring at each of its
+stages a code of the specified value. The resulting run decodes
+to a run in $H$.
+
+\smallskip
+\noindent\emph{Probability and transport.}
+Use a universally quantified correct record $C_*$ throughout
+each test. By Lemma~\ref{lem:rank} one exists, and all correct
+records agree. With $C_*$ given, every value $v(A)$ is read by a
+lower formula with a predicate for $A$. Consequently we can
+substitute a lower definition of $A$, including definitions
+using the given event predicates or already defined values on
+other sets. This is just finite formula substitution. No
+variable for the graph of $v$ is used.
+
+Describe a partition by an equivalence relation on $T$ and the
+block involutions by one event. At every site give the graph of
+the involution on its block, padding the partial boards by zero
+and requiring the same graph at equivalent sites. The product
+is read one site at a time. Totality and the involution identities
+are lower tests. To express preservation of the entire marginal
+as a hypothesis, use exactly \eqref{eq:marginaltest} for each
+block. This avoids an event quantifier inside the hypothesis.
+Corollary~\ref{cor:testing} proves equivalence even for blocks
+that are not well-orderable. We may now universally supply the
+graphs, an event for the preservation conclusion and a relation
+for \eqref{eq:mt}. Support of the latter on the required pairs
+is lower. For its outgoing integral use
+\[
+ \sum_{n=1}^\infty
+ v\{x:\text{there are at least $n$ distinct $y$ with }xRy\}.
+\]
+Finite lists of boards suffice, and equality of the two extended
+sums can be tested by rational strict lower bounds on partial
+sums. This proves the required arity for the whole transport
+assertion.
+
+To test well-ordered unions use a predicate for a prewellorder
+on any subset of $K$. Require totality and transitivity there,
+and absence of an infinite strictly descending sequence. The
+last test uses a single board and suffices by $\mathsf{DC}(K)$,
+since a nonempty subset with no minimal element would provide
+a serial decreasing relation. Require that if every equivalence
+class has value zero then the domain has value zero. This is
+a universal event assertion by substitution. It holds by
+Lemma~\ref{c:lem:wo}. Conversely a well-ordered family of null
+sets prewellorders its union by the first index of membership,
+and each class is null. Similarly, for the particular event
+$U$ in Proposition~\ref{c:prop:obstruction}, universally supply a
+set of offsets and a well-ordering of this set, an event after
+tagging. The test for a well-order is lower as above, and
+one board escaping the union suffices for the conclusion.
+
+\smallskip
+\noindent\emph{Laws on the reals.}
+The graph of a candidate law $\nu:\Pow(T)\to[0,1]$ is one
+event. Countable additivity, translation invariance and
+self-commutation use lower tests. For self-commutation one uses
+boards coding arbitrary subsets of $T^2$ and the lower and upper
+dyadic sums for their section measures. Likewise commutation
+with $\tau$ is lower after substitution. A family of at most
+$\aleph_1$ translates of a subset of $T$ has a board code, using a
+well-ordered subset of $T$ for the indexing. Here $\omega_1$
+embeds into $T$ in the classifier and this too is a lower
+assertion. This proves the stated arity for
+Theorem~\ref{c:th:uniqueT} and Lemma~\ref{c:lem:central}.
+
+Transfer the implication (5) to (1) of
+Theorem~\ref{c:th:sampling} for each candidate law. The
+$\kappa$-sequence of subsets of $T$ in (5) uses a single
+board, as does the graph of the sampler in (1). For the other
+implications, composing with the sampler proves (2) by centrality.
+Self-commutation excludes any positive well-ordered union of
+null sets by the first-index argument in that theorem. This
+gives all five conditions as equivalent. The proof of
+Corollary~\ref{c:weak} now applies. Finally a full prognostic
+on the countable space has graph contained in $K^2$. Its six
+axioms are lower with the graph given. To compare it with the
+threshold law use a real for $p$ and evaluate the inverse image
+under the explicit stream sampler by $\tau$. Thus one can
+universally test that every prognostic is such a comparison
+and check the existence and uniqueness for each bias by testing
+the specified comparisons directly.
+
+\smallskip
+\noindent\emph{Simultaneous prediction.}
+For index and target sets contained in $K$, their orientations,
+the graphs of the functions in the resampling assertion and the
+family of events in the union assertion can all be supplied as
+event predicates. The set $W$ in \eqref{c:eq:constant}, any
+prescribed values on it and a well-order of $W$ have board codes.
+All probabilities, including the outer probability of success
+for every index, therefore use only lower substitutions.
+The same holds for the finite-pattern assertion with the family
+of address functions supplied. For predictions supply the joint
+graph of $(i,x)\mapsto(U_i(x),q_i(x))$. Both
+\eqref{c:eq:transcript} and the comparisons of sizes of subsets
+of $T$ are lower. This formulation bypasses quantification over
+the lengths and histories of arbitrary plays. An actual family
+of strategies gives these graphs by the transcript argument
+following Definition~\ref{c:def:prediction}. Embeddings of the
+index and target sets into $K$ suffice by transporting the data.
+Finally if $K$ itself admitted an orientation, apply the union
+assertion to the singletons indexed by $K$. Prescribing a
+well-orderable set of bits leaves infinitely many free sites,
+so each such restricted singleton is null. This would give
+$v(K)=0$.
+\end{proof}
+
+The arity restriction in the theorem is significant. For example,
+the argument for Theorem~\ref{c:th:upper} uses representatives of
+arbitrary symmetric names. We make no inference about that global
+surjection assertion from the three sorts.

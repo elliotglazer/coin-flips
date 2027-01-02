@@ -1,0 +1,1850 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.10in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Coin-flipping theory},pdfsubject={Definable probability, size, and interpretations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\CFT}{\mathsf{CFT}}
+\newcommand{\Auc}{\mathsf{AuC}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\aeq}{\mathsf{AE}}
+\newcommand{\pre}{\preccurlyeq}
+\newcommand{\tie}{\asymp}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\ns}{\mathsf{Null}}
+\newcommand{\tc}{\operatorname{tc}}
+\newcommand{\Om}{\Omega}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[1]
+\title{Coin-flipping theory}
+\author{}
+\date{Working draft, 2 January 2027}
+\begin{document}
+
+\begin{abstract}
+We study set theory without Power Set in a language that compares
+the likelihoods of two formulas about a random subset of a set.
+We give equivalent presentations by real probabilities and by an
+almost-everywhere quantifier. The latter uses a calibration on
+finite truth tables and a principle about hitting nonnull events.
+The theory proves that the power set of the reals does not exist
+and that every set injects into the class of sets of reals.
+Under autonomous completeness every set injects into the reals.
+When the reals form a set, we prove a rigidity theorem for
+set-like interpretations whose null events admit an autonomous
+simulation. The proof recovers arbitrary subsets of the interpreted
+reals by exchanging two samples on selected rows.
+When every nonempty set is a surjective image of the reals,
+this recovers the underlying sets and the law on real sites.
+If all real quotients admit simulations, it suffices that
+conull tests have positive probability under simulation to
+recover the entire coin-flipping structure. We also prove
+simultaneous integration for arbitrary sets of tests and
+autonomous substitution under autonomous completeness. On
+countably many disjoint inputs we compute the optimal probability
+of identifying a fair real in an unordered pair. We then give a
+square-root criterion for equality of the null ideals of two
+autonomous families under a weak choice assumption.
+\end{abstract}
+\maketitle
+
+\section{A language for random subsets}\label{sec:languages}
+
+How should one ask whether a random subset of $Y$ has a property
+when there is no set of all subsets of $Y$? A formula $\phi(X,a)$
+can be evaluated at each individual subset of $Y$. We allow a
+second formula to be compared with it, writing
+\[
+ [X\subseteq Y:\phi(X,a)]\ \pre_Y\
+ [X\subseteq Y:\psi(X,b)]
+\]
+if $\psi$ is at least as likely as $\phi$. This is a formula
+constructor. The two occurrences of $X$ are bound separately.
+Its matrices may themselves contain comparisons. In particular an
+event can specify how a second random experiment behaves with
+the first outcome as a parameter.
+
+Take as base $\ZF$ with Power Set deleted and with Separation
+and Replacement for all formulas of the expanded language.
+Infinity and Foundation are retained. Collection, if desired, is
+a separate scheme. We use neither Choice nor Collection in the
+derivations below.
+
+Call a set $x\subseteq Y$ a \emph{board} and identify it with
+its indicator. Write $2^Y$ for the class of boards. An event on
+$Y$ is given by a formula on these boards with set parameters.
+An indexed family uses a single formula with an index variable.
+All statements about events have this schematic sense, including
+those with parameters and those applied to the events obtained
+by a construction. We require extensionality for formulas agreeing
+on all boards. Disjoint sums of sites represent joint experiments.
+For $D$ on $Y\sqcup Z$ write $D_z(x)$ for $D(x,z)$. For an
+injection $j:Y\to Z$ write $j^*E$ for the event $E(j^{-1}[z])$.
+Addition of boards is symmetric difference.
+
+\subsection*{Comparisons}
+Write $E\tie F$ for comparison in both directions and call
+$E$ null if $E\tie\varnothing$. We take the following version of
+the prognostic axioms of \cite{I,II}.
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=3.3em]
+\item The order on each board is a total preorder. The empty event
+is least and lies strictly below the certain event.
+\item If $D$ misses $E\cup F$, then
+$E\pre F$ if and only if $D\cup E\pre D\cup F$.
+\item $E+a\tie E$ for every fixed board $a$.
+\item $E\tie j^*E$ for every self-injection of the sites. More
+generally $E\pre_Y F$ if and only if $j^*E\pre_Z j^*F$
+for every specified injection $j:Y\to Z$.
+\item On a disjoint sum a null rectangle has a null factor.
+\item If $E_z\pre_Y F_z$ at every $z\subseteq Z$, then
+$E\pre_{Y\sqcup Z}F$.
+\end{enumerate}
+
+These schemes on all sets define \emph{coin-flipping theory},
+$\CFT$. The cross-board clause of (C4) specifies how the different
+experiments fit together. For example a comparison on finitely
+many sites can be made inside a countable board.
+
+\subsection*{Probabilities}
+For the numerical language take the graph $p_Y(E)=r$ as a
+formula constructor. A value $r$ is an individual real in $[0,1]$,
+represented by a rational cut. Require a unique such value,
+normalization, finite additivity, and countable additivity for
+uniformly definable disjoint sequences. Require invariance under
+translations and under pullback along injections, and on any
+disjoint sum the two section identities
+\begin{equation}\label{eq:fub}
+ p_{Y\sqcup Z}(D)
+  =\int p_Y(D_z)\,dp_Z(z)
+  =\int p_Z(D^x)\,dp_Y(x).
+\end{equation}
+These are the \emph{fair Fubini laws}. Integrals of bounded
+definable functions can be taken by dyadic approximation. For
+bounded convergence one uses continuity from above for the
+definable decreasing sets of errors exceeding each fixed rational
+tolerance somewhere on a tail. This uses no set of all functions
+or of all real numbers.
+
+\subsection*{Almost everywhere}
+Write $\ns_Y E$, or equivalently $\aeq_{X\subseteq Y}\neg E(X)$,
+for the third constructor. The following axioms use only nullity.
+\begin{enumerate}[label=\textup{(N\arabic*)},leftmargin=3.3em]
+\item Null events form a proper ideal closed under uniformly
+definable countable unions.
+\item Translations preserve nullity. Pullback along any injection
+of sites preserves and reflects nullity.
+\item On $Y\sqcup Z$, an event is null if and only if for almost
+every $z\subseteq Z$ its $Y$-section is null, and likewise in
+the other order.
+
+\item On the integer sites, let $C_n$ be a supplied sequence of
+tests each given by a finite set of sites and a truth table
+on that set. If the fractions of successful strings have finite
+sum, almost surely only finitely many $C_n$ occur.
+\item If $E$ is nonnull, almost every board on $\omega\times Y$
+has a row in $E$.
+\end{enumerate}
+The last two clauses calibrate the countable experiment and
+specify what it means to miss an event in repeated trials.
+We do not require a minimal list of axioms.
+
+\begin{theorem}\label{th:equiv}
+The three presentations are mutually definable by translations
+of formulas over the same sets. In the almost-everywhere
+language $p_Y(E)$ is the unique real $p$ such that
+\[
+ \aeq_{z\subseteq\omega\times Y}\quad
+       \lim_{n\to\infty}\frac1n\sum_{i<n}\1_E(z_i)=p .
+\]
+In the comparison language it is the cut determined by comparison
+with finite dyadic experiments.
+\end{theorem}
+
+The numerical laws give the comparisons by the order on
+probabilities. They give the null quantifier by equality to zero.
+All axioms follow from the numerical requirements. In particular
+the finite independent laws follow by iteration of \eqref{eq:fub},
+(N4) by the union bound on tails and (N5) by considering the first
+$n$ trials. The ordinary frequency assertion follows by the
+variance bound $1/(4n)$ along square lengths, countable additivity
+at each positive rational tolerance, and interpolation.
+Sections~\ref{sec:comp} and~\ref{sec:null} prove the converses.
+The translations are applied from the innermost occurrence outwards.
+Extensionality gives both round trips by induction on formulas,
+including the instances of Separation and Replacement.
+
+\section{From comparison to real probabilities}\label{sec:comp}
+
+\subsection*{The cut}
+Work in $\CFT$. Inclusion implies weak comparison by (C1) and
+cancellation. Null events are absorbed into every event, again
+by cancellation. We will use finite pasting. If $A\pre B$,
+$C\pre D$ and $A\cap C=B\cap D=\varnothing$, then
+\[
+ A\cup(C\setminus B)\pre B\cup C\pre (B\setminus C)\cup D.
+\]
+Add $B\cap C$ to both ends. This proves the comparison of
+the two unions, hence also finite pasting of ties.
+
+Pad the sites if necessary by countably many disjoint spare positions. Dyadic events \(D_r\) are given by the first \(r2^n\) strings on a block of \(n\) bits, in lexicographic order. Use a common denominator when needed. All atoms on a given finite block are tied by translations. No atom is null by finite cancellation and nontriviality. Equal-size unions are tied, and the order between unequal sizes is strict. These statements are uniform in the internal integers by expanded induction.
+
+Set
+\[
+      p(E)=\sup\{r\in[0,1]\text{ dyadic}:D_r\pre E\}.
+\]
+This is a cut by expanded Separation. Choices of positions and paddings agree by passing to a common disjoint enlargement, using marginal coherence and finite atom symmetry. Then \(p\) is monotone in the preorder, \(p(D_r)=r\), and translating or moving an event along an injection preserves \(p\). When \(r<p(E)\) the comparison \(D_r\prec E\) is strict, and similarly above.
+
+Here is a way to add disjoint events without any continuity assumption on the preorder. For disjoint \(E,F\) use a spare bit \(b\) and
+\[
+       L=(E\wedge b=0)\vee(F\wedge b=1).
+\]
+At each fixed original board the bit section is tied with the section of \((E\vee F)\wedge b=0\). Thus the two events are tied by conglomerability. On fixing the spare bit instead, sandwich the two sections of \(L\) by dyadic events an arbitrarily small distance below and above their cuts, using the empty and full events at the endpoints. Conglomerability gives corresponding bounds for \(L\), whose comparison events have dyadic masses equal to half the sum of those of the two sections. Hence \(p(L)=(p(E)+p(F))/2\). The same computation for the tied event gives \(p(E\vee F)/2\). This proves finite additivity.
+
+\subsection*{The largest waiting time}
+Let \(H_n\uparrow 1\) be a definable exhaustion and \(s=\sup_n p(H_n)\). On \(k\ge2\) disjoint copies take \(W_i\) to be the first \(n\) with copy \(i\) in \(H_n\), and put
+\[
+                  L_i=\{W_i\le\max_{j\ne i}W_j\}.
+\]
+At each fixed choice of the other copies the section is one \(H_n\). By comparison with every dyadic cylinder of size above \(s\), conglomerability gives \(p(L_i)\le s\). At least \(k-1\) of these events always occur. Finite additivity on the cells of the incidence patterns gives
+\[
+                        k-1\le\sum_{i<k}p(L_i)\le ks .
+\]
+Consequently \(s=1\). All finite lists here can have internally finite length. The inequalities follow by expanded induction for this one formula with an integer argument. Appending the complement of the union to any increasing sequence gives continuity from below and hence countable additivity. This proof uses neither a numerical independence assumption nor a representation theorem about Borel events.
+
+If \(p(E)=0\), let \(K\) be the event of at least one hit of \(E\) on countably many disjoint copies. It has \(p(K)=0\). Its even-row version \(K_0\) is tied to \(K\), so \(K\setminus K_0\) is qualitatively null by cancellation. The rectangle formed by a hit on odd rows and no hit on even rows lies in this difference. The latter factor has cut 1, hence is qualitatively nonnull. Weak independence makes the odd-row hit null. Thus \(E\) is qualitatively null by using one row. The converse follows from monotonicity of \(p\). This identifies the null ideals.
+
+\subsection*{Sections}
+A rectangle \(D_r\times B\) has mass \(r p(B)\) by partitioning into translates on the finite block. For any \(D(x,y)\) sandwich its sections by the neighboring dyadic cut bounds as above, using the next points on either side in case a section mass is a grid point. Conglomerability and the rectangle computation bound \(p(D)\) by the integrals of the two corresponding simple functions of \(y\).
+ Let the mesh tend to zero and interchange the roles to obtain both Fubini identities.
+
+Equal cuts still have to give a tie. This is the only direction
+that needs a matching argument. In Appendix~\ref{app:match} we prove the
+following lemma, using an independent marker and an elementary
+tree estimate.
+
+\begin{lemma}\label{lem:ties}
+If $p_Y(E)=p_Y(F)$ then $E\tie F$.
+\end{lemma}
+
+Since distinct cuts determine a strict comparison by totality,
+this lemma proves $E\pre F$ if and only if $p(E)\le p(F)$.
+Starting with numerical probabilities the same cuts give exactly
+those probabilities by finite fairness.
+
+\section{From almost all to real probabilities}\label{sec:null}
+
+In this section we use only (N1)--(N5). References to finite
+fractions are calculations on finite truth tables.
+
+\subsection*{Two samples and a random swap}
+Use successive disjoint blocks of row indices \(B_n\) of length \(2^n\), starting at zero. For any definable natural-valued label \(D\) of one board and any array \(z\) of boards let
+\[
+       F_n(z,t)=2^{-n}|\{i\in B_n:D(z_i)\le t\}|\qquad(t\in\omega).
+\]
+We claim that for almost every pair \(z,w\) of arrays,
+\begin{equation}\label{eq:swap}
+               \sup_{t\in\omega}|F_n(z,t)-F_n(w,t)|
+                                      \longrightarrow 0.            
+\end{equation}
+Fix two arrays and exchange their \(i\)-th rows when an auxiliary fair bit \(r_i\) is one. At each threshold the new difference is an average of independent signs times fixed coefficients in \(\{0,1,-1\}\) in the finite coin experiment. For \(m=2^n\), the fourth moment is at most \(3/m^2\), by expanding and keeping only paired indices. There are at most \(2m+1\) distinct coefficient lists as the threshold varies. The fair fraction where the supremum exceeds a fixed rational \(\epsilon>0\) is at most
+\[
+                   \frac{3(2m+1)}{m^2\epsilon^4}.
+\]
+These fractions are summable in \(n\). By (N4) and countable closure, the swapped pair has \eqref{eq:swap} for almost every \(r\). Change the order by (N3). For almost every fixed \(r\), almost every pair has \eqref{eq:swap} after the swap. For any one such \(r\), the swap is a permutation of positions, proving \eqref{eq:swap}.
+
+In particular, for each \(D\) there is one reference array \(w\) such that \eqref{eq:swap} holds at almost every \(z\). We do not choose such arrays simultaneously for different labels.
+
+\subsection*{Comparing lengths}
+For a definable event \(E\), let \(b_n(z)\) be its proportion on \(B_n\). Apply the preceding argument to its indicator. There are fixed numbers \(c_n\) such that \(b_n(z)-c_n\to0\) almost surely. We show \(c_n\) converges.
+
+Let \(k\mapsto n_k\) be any strictly increasing sequence. Partition \(B_{n_k}\) into \(2^k\) consecutive intervals of equal size \(2^{n_k-k}\). Use disjoint groups of fair bits to take one uniform index in each interval. For each fixed \(z\), in this finite experiment the sampled proportion at stage \(k\) has mean \(b_{n_k}(z)\) and variance at most \(1/(4\cdot2^k)\). The difference tends to zero for almost every string of choices by the finite calibration and countably many rational tolerances.
+
+For each fixed string the choices specify a single injection of row indices taking \(B_k\) to the selected entries of \(B_{n_k}\). Thus the sampled proportion differs from \(c_k\) by a sequence tending to zero for almost every \(z\). Using qualitative Fubini and properness, take one pair realizing both limits and the original reference comparison. It follows that \(c_{n_k}-c_k\to0\). Two subsequences tending to the lower and upper limits now show these limits equal.
+
+Define \(p(E)\) as the unique almost sure limit of the block proportions. This defines the graph of the number in the almost-all language. The reference arrays were only used in the existence proof. Invariance under translations and marginal coherence follow by applying the axiom to all rows together. Intersect the specified conull events for two disjoint events and their union to obtain finite additivity, and similarly for normalization. A null event has value zero by countable closure across the rows.
+
+\subsection*{No mass escapes}
+Let \(D\) be any total definable label in \(\omega\). Write \(s=\lim_t p(D\le t)\). Take \(w\) as in the two-sample argument. For each \(t\), \(F_n(w,t)\to p(D\le t)\), by \eqref{eq:swap} and the convergence just proved. If \(\eta=1-s>0\), take \(l\) with \(p(D\le l)>s-\eta/8\). Starting with \(r_{-1}=l\), choose increasing \(n_j\) so that
+\[
+       F_{n_j}(w,r_{j-1})\le s+\eta/8 .
+\]
+Then take \(r_j>r_{j-1}\) at least the maximum label of \(w\) on \(B_{n_j}\). All choices can be least choices. Set
+\[
+                     A=\bigcup_{j\ \mathrm{even}}(r_{j-1},r_j].
+\]
+At any \(z\) satisfying \eqref{eq:swap} with \(w\), each of these successive intervals, even or odd, contains a proportion at least \(7\eta/8-o(1)\) on its own block as \(j\to\infty\). The proportion with label at most \(l\) tends to \(p(D\le l)\). Along even blocks the \(A\)-proportion has lower limit at least \(7\eta/8\), and along odd blocks it has upper limit at most \(\eta/4\). This contradicts the existence of an almost sure limit applied to \(D\in A\). Hence \(s=1\).
+
+Applying this result to the labels of any uniformly definable countable partition gives countable additivity, including a complement cell if necessary. The argument uses the uniform threshold estimate in \eqref{eq:swap} only for the fixed reference \(w\) and one new predicate \(D\in A\).
+
+If \(p(E)=0\), the event that some row lies in \(E\) has mass zero by countable additivity. If \(E\) were nonnull, the same event would be conull by (N5) and hence have mass one. This identifies the given null operator with numerical zero.
+
+\subsection*{The section law}
+For a definable \(D(x,y)\), take a single \(y\) and an array \(z\) of \(x\)'s. For every \(y\), almost surely in \(z\) the block proportions of \(D(z_i,y)\) converge to \(p(D_y)\). By the section axiom the assertion holds almost surely on the combined board. Its exceptional class has numerical mass zero. Integrate the block proportions with respect to the combined law. Every summand has integral \(p(D)\) by coherence. The limit has integral \(\int p(D_y)\,dp(y)\) by coherence for simple dyadic functions and approximation. This proves the section formula by bounded convergence, and the other order follows by the same argument. Bounded convergence here needs only continuity of a supplied decreasing sequence of sets of exceptions for each rational tolerance.
+
+This proves the numerical axioms. Ordinary frequencies now converge
+by the square-length argument of Section~\ref{sec:languages}.
+In particular the original null quantifier determines the entire
+probability scheme, even without a set of all events.
+
+\section{The sizes of sets}\label{sec:size}
+
+Here and below $\R$ denotes the class of streams $2^\omega$.
+An injection into a class has a set as its range.
+We can use any of the three languages of Theorem~\ref{th:equiv}.
+
+\begin{theorem}\label{th:missing}
+In $\CFT$ there is no set containing every set of reals.
+\end{theorem}
+\begin{proof}
+Suppose otherwise. Then \(\R\) exists as a set by taking a union and separating, and \(\Pow(\R)\) exists by Separation. Let \(E_0\) be eventual equality on streams. Draw one board on \(\Pow(\R)\times\omega\), giving rows \(z_A\in \R\). Starting with \(A_0=\varnothing\), put
+\[
+        A_\alpha=\bigcup_{\xi<\alpha}[z_{A_\xi}]_{E_0}.
+\]
+This recursion is definable at every ordinal and its values are sets. For each fixed \(z\) there is a first stage \(\alpha\) at which the output class is repeated. Otherwise Separation on \(\Pow(\R)\) collects the range of the injective class function of ordinals \(\xi\mapsto [z_{A_\xi}]_{E_0}\), and Replacement by the inverse gives a set of all ordinals. This replaces the use of a Hartogs number in the proof in \cite{II}. There is a unique earlier occurrence \(\xi<\alpha\). The two inputs \(B=A_\xi,\ C=A_\alpha\) are distinct since each successor up through \(\alpha\) adds a new class and the inputs are increasing.
+
+Changing any fixed finite number of entire columns does not change a single output class, and therefore does not change the selected pair \((B,C)\). Freeze the exterior of columns \(n,\ldots,n+k-1\). The two chosen rows agree throughout the interval with conditional probability \(2^{-k}\), by fairness on distinct sites. Thus the probability of agreement from \(n\) onwards is at most \(2^{-k}\) for every \(k\), hence zero. Countable union contradicts the chosen eventual agreement. All tests are uniform formulas of the board and integers.
+\end{proof}
+
+\begin{lemma}\label{lem:positions}
+If $2^Z$ is a proper class then every set of boards on $Z$
+is null. For any set $Y$, a random array on $Y\times Z$ has
+pairwise distinct rows almost surely.
+\end{lemma}
+\begin{proof}
+If \(D\) is a set of boards, then \(D+D\) is a set. Given a finite list of pairwise disjoint translates of \(D\), the forbidden positions for the next translate lie in a finite union of translates of \(D+D\). This cannot contain the entire class of boards. Finite induction gives arbitrarily many disjoint translates. Equal probabilities and finite additivity therefore give \(p(D)=0\).
+
+Draw a board \(U\) on \(Y\times Z\). Suppose that, for each fixed \(a\subseteq Y\), the two sets of rows indexed by \(a\) and \(Y\setminus a\) almost surely have disjoint ranges in \(2^Z\). Then almost surely the row map is injective. Indeed draw \(a\) independently by flipping on \(Y\). At any noninjective \(U\) the probability of separating a fixed colliding pair in a prescribed direction is \(1/4\). No choice of a pair as a function of \(U\) is required. Integrating the collision across the cut in the two orders proves the claim.
+
+We verify the premise. For fixed \(a\), add the same independent board \(w\subseteq Z\) to every row on the first side. At each fixed \(w\) this is just a translation, so the collision probability is unchanged. At each fixed \(U\), the forbidden values of \(w\) form a set, a range indexed by \(a\times(Y\setminus a)\), hence are null. Apply Fubini.
+\end{proof}
+
+\begin{corollary}\label{cor:tworeal}
+Every set is equipollent to a set of sets of reals. If the reals
+do not form a set, every set is equipollent to a set of reals.
+\end{corollary}
+\begin{proof}
+If $\R$ exists take $Z=\R$ in Lemma~\ref{lem:positions}, using
+Theorem~\ref{th:missing}. Otherwise take $Z=\omega$. In the latter
+case we can also send each stream to its singleton.
+\end{proof}
+
+\begin{definition}
+A family $(A_i:i\in I)$ is \emph{autonomous} if it comes with
+pairwise disjoint sets of sites $P_i$ such that agreement on $P_i$
+determines membership in $A_i$. \emph{Autonomous completeness}
+$(\Auc)$ says on each board that the union of any such family of
+null events is null.
+\end{definition}
+
+\begin{theorem}\label{th:auc}
+In $\CFT+\Auc$, for any sets $Y,Z$ with $Z$ infinite, a random
+array on $Y\times Z$ has distinct rows almost surely.
+Consequently every set injects into the reals.
+\end{theorem}
+\begin{proof}
+We use the random cut in Lemma~\ref{lem:positions}.
+Each fixed board on \(Z\) has probability zero by the finite bounds \(2^{-n}\) using \(n\) distinct sites, with no need for one infinite choice.
+Fix a cut and a particular board on \(Z\). The probability of being hit by some row on the first side is zero by $\Auc$. Fubini with a fresh board on \(Z\) therefore shows that almost every first side has null range. After fixing one such side, all rows on the other side avoid that range simultaneously by $\Auc$. Thus the random cut argument applies.
+Take $Z=\omega$ for the last assertion.
+\end{proof}
+
+\begin{corollary}
+In $\CFT+\Auc$, if the power set of some infinite set exists,
+then the reals form a set and every existing power set of an
+infinite set is equipollent to the reals.
+\end{corollary}
+\begin{proof}
+If \(2^Z\) exists for any infinite \(Z\), then \(\R\) exists. To see this send \(Z\) injectively to a set of streams. Descend its binary tree by always taking the first immediate successor with infinitely many extensions in that set. Infinitely many discarded successors have an extension, or a tail cylinder contains just the limiting branch. Index the nonempty discarded pieces in order, obtaining a surjection \(Z\to\omega\) by giving the remaining point, if present, a default. The preimages of sets of integers now range over members of \(2^Z\), so \(\R\) is a set by Replacement. Consequently every existing power set of an infinite set is equipollent to \(\R\), by Theorem~\ref{th:auc} and Cantor--Bernstein.
+\end{proof}
+
+\section{One domain and the hereditary size bound}\label{sec:one}
+Let
+\[
+ \mathsf T=\CFT+\text{the existence of }\R+\Auc.
+\]
+Each transitive closure in $\mathsf T$ injects into $\R$. In
+particular the quotient of $\R$ by any equivalence relation
+injects into $\R$, since the quotient exists by Separation and
+Replacement.
+
+\begin{theorem}\label{th:one}
+The theory $\mathsf T$ has an equivalent presentation using only
+nullity on the real sites. Take the expanded base theory, the
+existence of $\R$, the statement that every set injects into
+$\R$, and (N1)--(N5) and $\Auc$ on that board.
+\end{theorem}
+\begin{proof}
+In the one-domain axioms use the following conventions.
+\begin{itemize}
+\item Test injections \(\R\to \R\) and translations. Use a fixed interleaving of two copies of \(\R\) for the section rule, and a fixed interleaving of countably many copies for repeated trials. Any two such choices give the same verdicts.
+\item Test the summable-cylinder rule at a fixed copy of the integers inside \(\R\).
+\item $\Auc$ is the scheme for formulas on the one board class with a set of indices and a supplied disjoint family of supports. It suffices to take indices in \(\R\), allowing blanks.
+\end{itemize}
+Given an event on \(Y\), use any injection \(j:Y\to \R\) to ask about its pullback by \(X\mapsto j^{-1}X\). This definition is independent of \(j\). Compose two placements with a fixed self-injection of \(\R\) leaving a disjoint copy of \(\R\) free. The two new complements are equipotent to \(\R\) by Cantor--Bernstein. Hence a permutation identifies the two new placements. Reflect each nullity comparison back using the fixed self-injection.
+
+Translated nullity inherits the section rule by placing the two sets of sites in the two halves before testing, and inherits the hitting rule by placing all repetitions in the countably many rows. Translations extend by zero. Coherence follows by composing injections. A family of disjoint supports remains disjoint after common placement, proving $\Auc$. These are definitions by formulas with an existential or universal quantifier on \(j\), giving the same result. There is no choice of injections across all sets.
+
+Conversely Theorem~\ref{th:auc} gives the size assertion, and the
+rest follows by restriction. The translations agree on every
+formula by Theorem~\ref{th:equiv}.
+\end{proof}
+
+A pointed code consists of a well-founded extensional relation on a subset of \(\R\), with distinguished root, every node below or equal to the root by a finite membership path. Pairing and tags code this by a single subset of \(\R\). These codes give exactly the sets of \(\mathsf T\). In one direction code the transitive closure of \(\{x\}\) by an injection into \(\R\). In the other use the set collapse at the root. Two codes give the same set exactly when isomorphic, and membership is isomorphism to a subcode under a child. All tests, including well-foundedness by nonempty subsets, can be written with set quantification only over the lower sorts of integers, streams and sets of streams, with the required relations coded by tagged boards. This gives an internal presentation by real-sized hereditary codes. The collapse and its inverse modulo code isomorphism are definable without choosing a code for each set.
+
+\begin{proposition}\label{prop:model}
+Suppose \(W\) is an ambient universe of ZF with a full fair Fubini probability on the board of real sites satisfying $\Auc$. Put
+\[
+ H=\{x: \operatorname{tc}(\{x\})\text{ injects into }\R\}^{W}.
+\]
+Assume $H$ has Collection for arbitrary ambient total relations
+from members of $H$ into $H$. Then $H$ has an expansion to
+$\mathsf T$ with expanded Collection.
+\end{proposition}
+\begin{proof}
+The code description makes \(H\) a set in \(W\). For \(Y\in H\) every ambient subset of \(Y\) is in \(H\), and a witnessing injection into \(\R\) is in \(H\) since its graph and its transitive closure have the required bound. Explicitly code each added ordered pair and its finitely many components by its argument in \(Y\) and a tag, giving any coincidences their first available type, and include the old transitive closures. Each individual expanded formula over \(H\) gives an ambient relation by finite recursion on the formula. At a random quantifier take the prescribed law on real sites by placement. Thus all the Fubini axioms, including $\Auc$, hold. Separation follows from closure under subsets, and expanded Collection by the assumed ambient relation property. These also give expanded Replacement. The underlying set axioms follow from transitivity and the hereditary size definition.
+\end{proof}
+
+The classifier of \cite{IV} supplies these hypotheses, including
+the extra Collection property. Only this application uses the
+ambient construction. The internal coding statement alone does
+not assert the existence of an outer universe providing a law
+on all external events.
+
+\section{Rigidity under autonomous simulation}\label{sec:rigid}
+
+Suppose $M$ interprets $N$ by formulas of the expanded language,
+possibly with parameters. We call the interpretation \emph{set-like}
+if the elements of each interpreted set are covered by an
+$M$-set of representatives modulo interpreted equality. Taking
+the quotient of that covering set gives an $M$-set of labels
+without repetitions. No transversal of a proper class is required.
+
+Assume the reals form a set in both models. Write $I$ for the
+$M$-set of labels for the reals of $N$. Each $N$-subset $b$ of its
+reals has a trace $[b]\subseteq I$. Let $S$ denote the class of
+all these traces and $[E]$ the class of traces of boards in a
+definable event $E$ in $N$. A formula evaluated on the traces
+uses the given interpretation. Extensionality in $N$ makes these
+tests unambiguous.
+
+\begin{theorem}\label{th:rigid}
+Suppose $M,N$ satisfy $\CFT$ and have sets of all reals.
+Assume the interpretation of $N$ in $M$ is set-like and every set in $M$ injects
+into its reals. In $M$ let $(A_i:i\in I)$ be an autonomous
+family on one board with report $A(z)=\{i:A_i(z)\}$. Suppose
+\begin{equation}\label{eq:sim}
+ \Pr_M(A\in S)>0,\qquad
+ \Pr_N(E)=0\ \Longrightarrow\ \Pr_M(A\in[E])=0
+\end{equation}
+for every definable event $E$ on the real sites in $N$, including
+all parameter instances. Then $M$ defines an isomorphism with $N$
+preserving the probabilities of all definable events.
+\end{theorem}
+
+In particular the theorem applies to two models of $\mathsf T$
+when the null assertions for the interpretation are equivalent
+to those for the simulated events, by taking the certain event.
+Only the source needs the maximum size bound. The proof does not
+assume any bias for the individual reports.
+
+\begin{proof}
+\emph{Disagreements.}
+In \(N\) fix a bijection of the square of the reals with the reals and use it to regard each board as a square. For any fixed board \(b\), the event
+\[
+                    \exists i\quad b'_i=b_i
+\]
+has probability zero in a fresh board \(b'\). To see this translate every row of \(b'\) by the same independent board \(v\) on the reals. At fixed \(v\) this preserves the probability. At fixed \(b'\) the forbidden values \(b_i+b'_i\) of \(v\) comprise a set by Replacement, hence are null by Theorem~\ref{th:missing} and Lemma~\ref{lem:positions}. Apply Fubini. Addition denotes symmetric difference.
+
+Take two independent copies of the simulator. With probability \(\gamma=\Pr_M(A\in S)^2>0\) both outputs are represented in \(N\) and they disagree in every row. Indeed for each fixed represented first output the exceptional second event is \(N\)-null by the preceding paragraph, so its simulation is null by hypothesis. Apply \(M\)-Fubini. Call the joint success event \(G\).
+
+\smallskip
+\emph{Fullness by swapping rows.}
+For \(x\subseteq I\) in \(M\) exchange the two input copies on all the supporting packets for the rows in \(x\), using the interpreted pairing. Denote the corresponding permutation by \(\sigma_x\). If both the old pair and the exchanged pair are in \(G\), the original and the exchanged \emph{first} boards are in \(N\). The set of rows where these two boards differ is an \(N\)-set by Separation. Its trace is exactly \(x\). This uses equality of rows, which is a universal test over their positions. It requires no well-order of the real sites.
+
+If \(x\notin S\), the event \(G\) is therefore disjoint from \(\sigma_xG\). For each \(i\in I\) put \(x_i=\{\langle i,t\rangle:t\in x\}\). For different \(i,j\), the trace \(x_i+x_j\) cannot belong to \(S\), since taking its \(i\)-section in \(N\) would recover \(x\). As the permutations compose by symmetric difference, the \(\sigma_{x_i}G\) are pairwise disjoint and have common probability \(\gamma\). The interpreted real sort contains an \(M\)-copy of \(\omega^M\). Indeed recurse through the interpreted numerals and use an interpreted injection of the integers into the reals. Thus arbitrarily large internally finite subfamilies are available, contradicting finite additivity. We conclude
+\[
+                   S=\{x\in M:x\subseteq I\}
+\]
+in the sense of classes. No maximum-cardinality assumption on \(M\) has been used so far.
+
+\smallskip
+\emph{Null events.}
+For every fixed \(x\subseteq I\) in \(M\), fullness now supplies an \(N\)-parameter for this mask. If \(E\) is \(N\)-null, its translate by the mask is \(N\)-null, so
+\[
+                       \Pr_M(A(z)+x\in[E])=0 .
+\]
+Take \(x\) itself to be an independent fair \(M\)-board on \(I\). At each fixed \(z\) the probability in \(x\) is the fair \(M\)-probability of \([E]\) by translation invariance. In formulae, if $\mu$ is the native law on $I$ and $\lambda$
+the reported law in $M$, we have
+\begin{equation}\label{eq:average}
+   0=\int\lambda([E]+x)\,d\mu(x)
+    =\int\mu([E]+A(z))\,dp_M(z)
+    =\mu([E]).
+\end{equation}
+Here $p_M$ on $z$ is the law of the input board.
+This argument uses no independence between report coordinates
+and makes no assertion that $\lambda=\mu$.
+
+\smallskip
+\emph{The two integer orders.}
+In $M$ define $j:\omega^M\to\omega^N$ recursively by
+\[
+                  j(0)=0^N,\qquad j(n+1)=S^N(j(n)),
+\]
+where $S^N$ here denotes successor and $\omega^N$ is presented by
+its interpreted labels. Induction in $M$ gives injectivity and
+preservation of order. Choose in $N$ an injection $e$ of its
+integers into its reals. The set $e[j[\omega^M]]$ exists in $M$
+by Replacement and is a subset of $I$. Fullness makes it the
+trace of an $N$-set. Its inverse image under $e$ in $N$ is
+therefore a set with trace $j[\omega^M]$. It contains zero and
+is closed under successor. Induction in $N$ now proves surjectivity.
+Neither integer order need be externally standard.
+
+The same reasoning on each subset of $\omega^M$ identifies
+$\R^M$ with $I$. In the reverse direction the bits of any
+interpreted real pull back by $j$ to a real by Separation in $M$.
+We use this identification below.
+
+\smallskip
+\emph{Sizes inside the interpretation.}
+Now any \(N\)-set \(a\) has an \(M\)-set \(D_a\) of labels for its elements by set-likeness. Choose an \(M\)-injection \(l:D_a\to I\) by the size assumption on \(M\) and the identification of the real sorts. Inside \(N\) take an injection \(q\) from \(a\) to sets of reals, by Corollary~\ref{cor:tworeal}. Use \(M\)-Separation to form
+\[
+          L=l[D_a],\qquad
+          B=\{(l(d),t): d\in D_a,\ t\in[q(d)]\}.
+\]
+Fullness and the interpreted pairing supply both \(L\) and \(B\) in \(N\). In \(N\), send each element of \(a\) to the unique \(i\in L\) whose \(B\)-section is its \(q\)-code. The range restriction avoids ambiguity for an empty section. This gives an injection of \(a\) into the reals \emph{inside} \(N\).
+
+\smallskip
+\emph{Collapse and probabilities.}
+For each \(a\in N\) choose, just for this \(a\), an interpreted injection \(e\) of the transitive closure of \(\{a\}\) into \(I\). This is possible by the preceding paragraph. Take its coded domain, distinguished point and coded membership relation in \(M\). These are sets by Separation on \(I\) and \(I^2\). Every \(M\)-subset of the domain is represented in \(N\) by fullness. Thus the coded relation is well-founded in \(M\), by applying Foundation in \(N\) to the preimage of any nonempty subset. Extensionality follows from transitivity. The set collapse gives a value \(c(a)\) at the distinguished point. Two choices of codes give isomorphic pointed relations since the change of code in \(N\) gives an \(M\)-set of pairs. Hence \(c\) is definable in \(M\) without a uniform choice. Coding two transitive closures together shows that \(c\) is injective on interpreted elements and preserves and reflects membership. Its range is transitive.
+
+Every assertion of well-foundedness here is relative to $M$.
+For quotient interpretations the collapse is a definable
+functional relation modulo interpreted equality. The map $c$
+acts on integers by $j^{-1}$ and on reals by pulling back their
+bits. By fullness the range contains every $M$-subset of $\R^M$.
+
+Finally every \(x\in M\) has a pointed transitive-closure code on a subset of the reals, using the size theorem in \(M\). Pairing reals by interleaving bits puts all the data in the range. Well-foundedness is downward absolute and the pointed collapse there gives \(x\) by uniqueness in \(M\). This proves surjectivity.
+
+Now use the collapse. Take any fixed \(N\)-definable event of probability \(p\). The event that its frequency on disjoint copies fails to converge to \(p\) is a definable null event in \(N\). After the identification of sites, the same failure is null in \(M\). Applying the frequency law to the interpreted event in \(M\) gives probability \(c(p)\) by uniqueness of the limit. Thus probabilities on all interpreted events agree. For an arbitrary set of sites use its embedding into the real sites in \(N\) and coherence.
+
+Induction on formulas now establishes agreement in the original language, including arbitrary finite nesting of the random operators. Plain equality and membership use the collapse. At a binder use the already proved agreement on interpreted events and the induction hypothesis for its matrix. This proves the theorem.
+\end{proof}
+
+The proof even allows \emph{one simulator per formula, uniform in all parameters}. For the swap argument take just the formula expressing equality of at least one row with a board parameter, and its simulator. Use the same simulator at both independent inputs. For the averaging argument take the formula expressing membership in an arbitrary given event after translation by a \emph{variable} mask and use its simulator for all masks. After fullness every output is represented, and disjoint supports are no longer needed for this latter step. If the assumption gives equivalence of nullity but does not require positive landing probability separately, include a flag parameter that makes the tested event the whole space on one setting. This forces positive landing probability for the simulator in the swap argument.
+
+A different arbitrary report for each parameter instance would
+give too little. With empty supports a constant report can make
+the test of any nonempty event certain, and a constant report
+outside any proper event can make it impossible.
+
+The conclusion above concerns the native laws in the two models.
+The report itself need not have that law. For example, in the
+identity interpretation report one chosen bit as the conjunction
+of that bit and an independent spare bit, leaving all other
+reports unchanged. Its probability of success is $1/4$.
+Nevertheless a test of the report is null exactly when both
+of its sections at that bit are null, as for the original law.
+
+\begin{proposition}[Testing a proposed law by repetition]\label{prop:repeat}
+Let $A(z)$ be any definable report on the sites $I$. Write
+$\mu$ for the native law there, $\lambda$ for the report law,
+and $\lambda^{[\omega]}$ for the law of
+$(A(z_n):n<\omega)$ on separate raw inputs. The following
+are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\lambda=\mu$ on definable tests with parameters.
+\item $\lambda$ is invariant under every fixed mask.
+\item For each test $E$, the assertion that the row frequency of
+$E$ tends to $\lambda(E)$ remains conull for $\lambda^{[\omega]}$
+after adding any fixed mask to every row.
+\end{enumerate}
+In particular, if the repeated report has a translation-invariant
+null ideal then $\lambda=\mu$.
+\end{proposition}
+\begin{proof}
+The first assertion implies the second. The second gives the
+third by the frequency law applied to the inputs $z_n$.
+If $\lambda(E)\ne\mu(E)$ then the averaging identity
+\[
+                 \mu(E)=\int\lambda(E+x)\,d\mu(x)
+\]
+supplies a fixed $x$ with $\lambda(E+x)\ne\lambda(E)$. The
+frequency test in (iii) has probability one on the unmodified
+reports and zero after adding this mask to each row. This
+proves the remaining implication.
+\end{proof}
+
+Even if the sites are in bijection with $\omega\times I$,
+the law of one report read as an array need not equal
+$\lambda^{[\omega]}$. In the example with one modified bit the
+former has just one biased site, the latter one per row.
+Theorem~\ref{th:rigid} assumes a native law in the interpretation.
+It does not make an arbitrary repeated experiment a new native law.
+
+An interpretation by a set cannot meet the hypotheses. Indeed,
+its board traces would then form a set by Replacement.
+Fullness and the identification of the real sorts would contradict
+Theorem~\ref{th:missing}.
+
+\subsection*{Fair reports}
+
+If the reports are individually fair, a different family for
+each test is allowed. Here we really can identify the full law
+of the reports. We use the following internal form of
+autonomous substitution from \cite{III}. We give a proof in
+the appendices that also works when no set of all reals exists.
+
+\begin{theorem}[Autonomous substitution]\label{th:gas}
+In $\CFT+\Auc$, two autonomous families on the same index set
+have the same probability of passing each definable test of
+their success sets if the corresponding individual probabilities
+agree. Conversely this substitution scheme implies $\Auc$.
+In particular the success set of an autonomous family of events
+of probability $1/2$ has the native board law.
+\end{theorem}
+
+\begin{corollary}\label{cor:fair}
+Let $M\models\mathsf T$ interpret a set-like $N\models\CFT$
+having a set of all reals. Suppose for each definable event
+$E$ in $N$, with its parameters fixed, there is a definable
+autonomous family of fair reports in $M$ for which
+\[
+        \Pr_N(E)=0\quad\Longleftrightarrow\quad
+                      \Pr_M(A\in[E])=0.
+\]
+Then the interpretation is definably isomorphic to $M$ in the
+coin-flipping language.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{th:gas} replaces the family in each test by the
+same raw family, one coordinate per index. The certain test in
+$N$ gives $\Pr_M(S)>0$. Theorem~\ref{th:rigid} applies.
+In this case fullness follows immediately as well. The class
+$S$ is a subgroup under symmetric difference. A missing $x$
+would give pairwise disjoint cosets $x_i+S$ of equal positive
+probability, using the same column copies as before.
+\end{proof}
+
+\section{The biases of a simulation}\label{sec:bias}
+
+We now suppose that the underlying sets have been identified and
+that one autonomous family works for all tests with parameters.
+Denote its law by $\lambda$ and the native fair law by $\mu$.
+For the next observation only $\lambda\ll\mu$ on elementary
+frequency tests is needed. In particular it can be used before
+proving equality of the two native laws. All computations of
+numbers and sequences are made in the common set universe.
+
+\begin{proposition}\label{prop:bias}
+Write $p_i$ for the probability of report $i$, and
+$\epsilon_i=p_i-1/2$. On any well-orderable set $J$ of positions,
+\[
+          \sup_{F\subseteq J\ {\rm finite}}
+                           \sum_{i\in F}\epsilon_i^2<\infty.
+\]
+In particular only countably many positions of $J$ are biased.
+\end{proposition}
+\begin{proof}
+For any $m>0$ only finitely many positions of $J$ can have
+$\epsilon_i\ge 1/m$. Otherwise take the first $\omega$ of them
+in a fixed well-order of $J$. The fair frequency is almost surely
+$1/2$. For the reported bits their averages almost surely differ
+from the averages of their expectations by a quantity tending to
+zero, by the same variance estimate along squares. Independence
+of each finite list follows from disjoint supports and Fubini.
+This contradicts the transfer of the fair null test of failure
+of frequency $1/2$. Use the other sign as well. The exceptional
+set is a countable union of finite subsets of a given well-order.
+Their increasing enumerations show it is countable without Choice.
+
+If the sum of squares is infinite, enumerate the biased positions
+without repetitions and take successively disjoint finite blocks
+$B_n$ with $v_n=\sum_{i\in B_n}\epsilon_i^2\ge 2^n$. For bits $b_i$
+consider the statistic
+\[
+       Z_n(b)=v_n^{-1}\sum_{i\in B_n}\epsilon_i(b_i-1/2).
+\]
+It has mean zero under the fair law and mean one under the report
+law. Its variance for either law is at most $1/(4v_n)$.
+The probabilities of deviations of size $1/3$ are summable.
+The two eventual tests are incompatible. All block and weight
+data are sets, so the fair null test can use these parameters.
+\end{proof}
+
+\begin{corollary}[Selecting fair sites]\label{cor:thin}
+In $\mathsf T$, identify the sites with $\R\times\omega_1$.
+Under the null implication above there is a function
+$x\mapsto\alpha_x$ such that the reports at $(x,\alpha_x)$
+have the full native law on $\R$.
+\end{corollary}
+\begin{proof}
+The ordinal $\omega_1$ exists here. Take the order types of
+well-orders of subsets of $\omega$ coded by reals, using Separation
+and Replacement. Their range is the first uncountable ordinal.
+It embeds in $\R$ by Theorem~\ref{th:auc}, so the identification
+exists by pairing and Cantor--Bernstein. For each $x$ take the least
+$\alpha$ in its column for which $p_{x,\alpha}=1/2$. The preceding
+proposition guarantees existence. Replacement and
+Theorem~\ref{th:gas} finish the proof.
+\end{proof}
+
+This is a second way to pass from an arbitrary simulation to the
+native law after the set-theoretic identification. Pull an
+$N$-null event back along the selected embedding of the sites.
+It is still $N$-null by coherence, so its simulation is null.
+The corollary identifies this simulation with the original event
+under the native law of $M$. Equation~\eqref{eq:average} gave the
+same implication without selecting sites.
+
+\begin{proposition}\label{prop:converse}
+In $\CFT+\Auc$, suppose the biased positions of an autonomous
+family are enumerated by a finite or countable list without
+repetitions, and $\sum_i\epsilon_i^2<\infty$. Then $\lambda\ll\mu$
+on every definable test. The null events agree in both directions
+if and only if all $0<p_i<1$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{th:gas} represent the reports by independent
+stream thresholds of lengths $p_i$, using one raw bit at each
+fair position. Write $q_i$ for dyadic approximations on the
+enumerated positions with summable errors, for instance
+$|p_i-q_i|\le2^{-i-2}$ in the enumeration. With the same streams,
+only finitely many reports change almost surely. The $q_i$ tests
+may be taken to use finite words, disregarding countably many
+binary endpoints.
+
+We couple these finite-word reports to a native fair board with
+only finitely many disagreements almost surely. Divide the list
+into finite blocks $B_n$ so that for $n\ge 1$ the sum of
+$(q_i-1/2)^2$ from the beginning of $B_n$ onwards is at most
+$2^{-4n}$. This uses least successive cutoffs. A finite list
+requires only the first block. On one block put $L$ equal to the
+ratio of the $q$-pattern weights to the uniform weights. Then
+\[
+       \mathbb E_{\rm unif}(L-1)^2
+       =\prod_{i\in B_n}(1+4(q_i-1/2)^2)-1.
+\]
+The variation distance is bounded by half the square root of
+this expression, hence is summable over blocks. Indeed the product
+is bounded by the exponential of the sum of the increments.
+
+In each block take a raw word long enough for the dyadic reports
+and for one fair bit per site. Permute its possible values to
+match as many equal patterns as possible between the dyadic
+report and the fair readout. For each pattern match the smaller
+of the two multiplicities, then biject the leftovers in order.
+The discrepancy probability is exactly the variation distance.
+The simultaneous word permutations preserve the full law by
+Lemma~\ref{lem:finite} below, using the finite translation groups
+on words. The fair positions outside the list are left unchanged.
+Thus a report and a native board differ almost surely on a finite
+subset of the given list.
+
+All translates of a fair null event by these countably many
+finite masks are null. This gives $\lambda\ll\mu$. If each bias
+is interior, a report-null test remains report-null under any
+such finite change. In fact all finite patterns have positive
+probability independently of the remaining inputs, so all its
+sections on the finite block are null. Apply the same coupling
+in reverse. A constant report defeats the reverse implication
+on its own one-site test.
+\end{proof}
+
+No general countability assertion about the exceptional positions
+on a non-well-orderable index set is used here.
+
+\subsection*{Countably many observations}
+
+The square-sum threshold also decides whether one can recognize
+a fair real from an unordered pair. We give a direct proof which
+handles arbitrary tests. It uses neither $\Auc$ nor the matching
+argument in the appendices.
+
+\begin{lemma}[Finite observations]\label{lem:observations}
+Let $P,Q$ be the laws of two sequences of observations, each
+sequence obtained from disjoint inputs, with the $i$th observation
+in the same enumerated finite alphabet on both sides. Let $P_J,Q_J$
+be the laws on a finite interval $J$ and put
+\[
+  d_J=\tfrac12\sum_u |P_J(u)-Q_J(u)|,\qquad
+  h_J=\sum_u\sqrt{P_J(u)Q_J(u)}.
+\]
+Write $d=\lim_n d_{[0,n)}$. For every definable test $E$,
+including tests with arbitrary parameters,
+\[
+                     |P(E)-Q(E)|\le d .
+\]
+This bound is sharp already as a supremum over finite tests.
+If $d=1$, a single Borel test separates the two laws almost
+surely.
+\end{lemma}
+
+\begin{proof}
+On a finite interval, summing positive differences gives the
+optimal test. Hence the prefix distances are nondecreasing.
+Writing $h_i=h_{\{i\}}$, we have
+\[
+       1-h_J\le d_J\le\sqrt{1-h_J^2},\qquad
+       h_J=\prod_{i\in J}h_i.
+\]
+Use $\min(a,b)\le\sqrt{ab}$ for the first inequality, factor the
+difference of squares of the square roots and apply
+Cauchy--Schwarz for the second, and use disjoint inputs for the
+product. If $d=1$, take successive prefix tests $E_j$ with
+$P(E_j)-Q(E_j)>1-2^{-j}$. Then $\liminf_j E_j$ separates the
+laws by summability.
+
+Suppose $d<1$. The prefix products of $h_i$ are bounded below
+by $1-d$, so all interval products sufficiently far out are
+uniformly close to one. Given $\epsilon>0$, divide $\omega$
+into consecutive finite intervals $J_0,J_1,\ldots$ so that
+$\sum_{j>0}d_{J_j}<\epsilon$. Indeed choose successive cutoffs
+so that each interval starting at or past cutoff $j\ge1$ has
+distance less than $\epsilon 2^{-j}$. Use least possible cutoffs.
+
+For each $J=J_j$ draw two lists of $m=m_j$ independent words
+from the original experiments on that interval. Use separate
+inputs throughout. Match the occurrences of each common word
+in order, then match the leftovers in order, giving a permutation
+$\pi_j$ from the first list to the second. The fraction of
+mismatches is the distance between the empirical laws. Its
+expectation is at most
+\[
+                   d_J+\frac{|\mathcal W_J|}{2\sqrt m},
+\]
+where $\mathcal W_J$ is the finite word space. Indeed each
+empirical frequency has variance at most $1/(4m)$.
+Choose $m_j$ so that the extra terms sum to less than $\epsilon$.
+
+Give each list position in each first list a fresh independent
+stream of priorities. Let $K_j$ be the position of least
+priority, breaking ties in order. Almost surely there are no ties
+in any list. Read position $K_j$ on the first side and position
+$\pi_j(K_j)$ on the second.
+
+These readouts have their original laws on \emph{every} test.
+For the first side fix the priorities. Taking the indicated
+copies is a single injection of the original sites. For the
+second side fix the lists first. The entire array of
+$\pi_j(K_j)$ has the law of the array of $K_j$, since permuting
+priority streams in each list is one permutation of sites.
+We may thus read $K_j$ on the second side as well and integrate
+in the other order. This use of Fubini avoids any extension
+argument from cylinder tests.
+
+The probability of any discrepancy is at most $d+2\epsilon$,
+by summing the expected fractions of mismatches. This bounds
+the difference on $E$. Let $\epsilon$ decrease to zero.
+\end{proof}
+
+In particular, two countable autonomous families with matching
+individual probabilities give identical laws on all tests.
+
+\begin{theorem}[Recognizing the fair real]\label{th:recognize}
+Draw a fair stream $r_0$ and, on disjoint inputs independent of
+$r_0$, let $r_1(i)$ report an autonomous event of probability
+$p_i=1/2+c_i$. There exists a rule $f$ on unordered pairs
+identifying $r_0$ almost surely if and only if
+\[
+                         \sum_i c_i^2=\infty .
+\]
+In fact let $P$ be the law of $(r_0,r_1)$ and $Q$ that of
+$(r_1,r_0)$, viewed as sequences of pairs of bits. With $d$ as
+in Lemma~\ref{lem:observations}, the best success probability is
+$(1+d)/2$, attained by a Borel rule.
+\end{theorem}
+\begin{proof}
+The two streams coincide on the first $n$ bits with probability
+$2^{-n}$, so the diagonal is null. We may make the output one
+of the two inputs by using the lexicographically smaller one
+as a default. Let $E$ be the test that the first entry is chosen.
+For success probability $s$ we have $P(E)=s$ and $Q(E)=1-s$,
+so $2s-1\le d$. Direct computation gives
+\[
+ h_i=\tfrac12+\sqrt{\tfrac14-c_i^2},\qquad
+       c_i^2\le 1-h_i=\frac{c_i^2}{h_i}\le2c_i^2 .
+\]
+Since $h_i\ge1/2$, the product vanishes exactly in the
+divergent case, equivalently $d=1$. In that case a separating
+Borel test on ordered pairs recognizes the correct order
+almost surely. Use it in both orders and break ties
+lexicographically. Alternatively, apply the disjoint-block
+statistic of Proposition~\ref{prop:bias} to each stream separately.
+
+For completeness, suppose $d<1$. Let $W=(P+Q)/2$.
+For a prefix $u$ of length $n$, write $a=P_n(u)$ and $b=Q_n(u)$,
+where the subscript denotes restriction to that prefix length.
+Put $s_n(u)=(a-b)/(a+b)$, with value zero for a zero denominator.
+These functions are antisymmetric. On each prefix of positive
+$W$-mass the average of $s_m$ for $m\ge n$ equals $s_n$
+by finite summation. Hence
+\[
+           \int(s_m-s_n)^2\,dW
+               =\int s_m^2\,dW-\int s_n^2\,dW .
+\]
+The right side tends uniformly to zero as $m\ge n\to\infty$.
+Take a subsequence with summable successive $L^1$ differences,
+using least suitable cutoffs. It converges almost surely.
+Its limit $s_\infty$, set to zero elsewhere, is Borel and
+antisymmetric, and $\int|s_\infty|\,dW=d$ since
+$\int|s_n|\,dW=d_{[0,n)}$.
+
+For every test $A$ we have
+\[
+            \tfrac12(P(A)-Q(A))=\int_A s_\infty\,dW .
+\]
+Indeed replacing $s_\infty$ by $s_n$, the error contributed
+by prefix $u$ is
+\[
+  \frac{ab}{a+b}\left(P_{\ge n}(A_u)-Q_{\ge n}(A_u)\right)
+\]
+with the same zero convention, by Fubini on the prefix and tail.
+The absolute tail difference tends uniformly to zero by
+Lemma~\ref{lem:observations} on the tail, since the tail products
+of the $h_i$ tend to one. The coefficients sum to at most $1/2$.
+Take the limit along the subsequence. Now choose the first entry
+when $s_\infty>0$, the second when $s_\infty<0$, and the
+lexicographically smaller in a tie. By symmetry of $W$ the
+integral over the first-entry event is $d/2$, as required.
+\end{proof}
+
+For example $c_i=1/(i+3)$ has divergent sum but permits no
+almost sure identification. Independence of the fair stream
+from the other inputs is essential. One could otherwise use
+$r_1(i)=r_0(i)\lor B_i$ with independent auxiliary bits of
+probabilities $2/(i+3)$. The same biases now give a strictly
+larger stream in the coordinatewise order almost surely.
+
+\subsection*{Comparison of autonomous families}
+
+We now compare arbitrary marginals. For a nonnegative family,
+a sum over $I$ means the supremum of the sums over finite
+subsets. Write $P\ll Q$ if every $Q$-null test is $P$-null.
+Write $P\perp Q$ if some test has probability one under $P$
+and zero under $Q$.
+
+\begin{theorem}\label{th:comparison}
+Assume $\CFT+\Auc$. Let $P,Q$ be the joint laws of two
+autonomous families of bits indexed by the same set $I$, with
+success probabilities $p_i,q_i$. The families need not be
+independent of each other. Put
+\begin{align*}
+ H_i&=(\sqrt{p_i}-\sqrt{q_i})^2+
+      (\sqrt{1-p_i}-\sqrt{1-q_i})^2,\qquad H=\sum_{i\in I}H_i,\\
+ D&=\sup_{F\subseteq I\ {\rm finite}}
+        \tfrac12\sum_{u\subseteq F}|P_F(u)-Q_F(u)|.
+\end{align*}
+Here $P_F,Q_F$ denote restriction to the sites in $F$.
+Then $D$ is the least upper bound for $|P(E)-Q(E)|$ on
+arbitrary definable tests. In particular $P=Q$ if and only if
+$p_i=q_i$ everywhere.
+
+Suppose in addition that every infinite subset of $I$ contains
+a countably infinite subset. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $P\perp Q$ if and only if $H=\infty$ or
+      $\{p_i,q_i\}=\{0,1\}$ at some site.
+\item $P\ll Q$ if and only if $H<\infty$ and
+      $p_i=q_i$ whenever $q_i\in\{0,1\}$.
+\item $P$ and $Q$ have the same null tests if and only if
+      $H<\infty$ and $p_i=q_i$ wherever either marginal is
+      zero or one.
+\end{enumerate}
+The extra assumption is unnecessary when $H<\infty$.
+\end{theorem}
+
+\begin{proof}
+The one-site affinities in Lemma~\ref{lem:observations} are
+$h_i=1-H_i/2$. The same finite inequalities hold on any finite
+set of sites. If $H=\infty$, then $D=1$ since
+\[
+        1-d_F\le\prod_{i\in F}h_i
+           \le\exp\left(-\tfrac12\sum_{i\in F} H_i\right).
+\]
+This proves the bound on arbitrary tests in this case. To
+obtain a single separating test, take a countable subfamily
+witnessing the divergence. Indeed if some level
+$J_m=\{i:H_i\ge1/m\}$, $m\ge1$, is infinite, use the extra
+assumption just there. Otherwise all these levels are finite
+and their union is countable. To see this, fix an injection
+of $I$ into the streams by Theorem~\ref{th:auc}. List the new
+elements of each successive level lexicographically. Now apply
+Lemma~\ref{lem:observations} on the countable subfamily.
+
+Suppose $H<\infty$. Every level $J_m$ is finite, so the same
+enumeration works for $J=\{i:p_i\ne q_i\}$. On $I\setminus J$
+the two families have the same full law by
+Theorem~\ref{th:gas}. Within each family this common part is
+on inputs disjoint from the others. Freeze its outcome, apply
+Lemma~\ref{lem:observations} to the section on $J$, and average
+over the common part by Fubini. This gives the upper bound $D$.
+Finite tests give the reverse bound.
+
+An opposite deterministic pair separates the laws immediately.
+Otherwise all $h_i>0$ and $\prod_{i\in J}h_i>0$, whence
+$D<1$ by the upper distance bound in
+Lemma~\ref{lem:observations}. This proves (i).
+
+For (ii) necessity of the endpoint condition is witnessed by
+a single bit. For sufficiency let $Q(E)=0$, and let $F_n$
+be the first $n$ sites of $J$, taking all available sites if
+there are fewer. Each pattern of positive $P_{F_n}$-probability
+has positive $Q_{F_n}$-probability. The corresponding section
+of $E$ is therefore null under the remaining $Q$-law. By the
+distance bound just proved on $I\setminus F_n$, its probability
+under the remaining $P$-law is at most
+\[
+                  \sqrt{1-\prod_{i\in J\setminus F_n}h_i^2}.
+\]
+This also bounds $P(E)$ and tends to zero. This proves (ii).
+Apply it in both directions for (iii).
+\end{proof}
+
+If both families take values in $[\eta,1-\eta]$ for some
+$\eta>0$, the criterion for equality of the null ideals is
+$p-q\in\ell^2(I)$. Indeed
+\[
+      \tfrac12(p_i-q_i)^2\le H_i
+                 \le \tfrac1{2\eta}(p_i-q_i)^2
+\]
+by rationalizing both differences of square roots. The ordinary
+square-sum criterion also works against a fair family if
+deterministic sites are excluded, since the fair side alone
+bounds both denominators away from zero.
+
+In general one can use a weighted square sum. With
+$m_i=(p_i+q_i)/2$, one has
+\[
+ \frac{(p_i-q_i)^2}{4m_i(1-m_i)}
+       \le H_i\le
+ \frac{(p_i-q_i)^2}{2m_i(1-m_i)},
+\]
+where $0/0$ denotes zero. This follows from
+$a+b\le(\sqrt a+\sqrt b)^2\le 2(a+b)$.
+
+Thus the ordinary $\ell^2$ formulation holds after a fixed
+change of coordinates. Write $\theta(p)=\arcsin\sqrt p$. Then
+\[
+         H_i=4\sin^2\left(\frac{\theta(p_i)-\theta(q_i)}2\right).
+\]
+Consequently $H<\infty$ exactly when
+$\theta(p)-\theta(q)\in\ell^2(I)$. Under the hypothesis of
+part (iii), equality of null ideals requires in addition that
+the deterministic outputs agree wherever either is deterministic.
+
+For a counterexample to the unweighted criterion on $\R$,
+choose distinct $x_n$ and set
+\[
+ p_{x_n}=\frac1{n+3},\qquad q_{x_n}=\frac1{(n+3)^2},
+ \qquad p_i=q_i=\tfrac12\quad(i\notin\{x_n:n<\omega\}).
+\]
+Realize the bits by thresholds on disjoint streams.
+The differences are square-summable, but infinitely many of the
+$x_n$ succeed almost surely under $P$ and only finitely many
+succeed under $Q$. Indeed under $P$ the chance of no success from
+$n$ through $k$ is $(n+2)/(k+3)$, and under $Q$ the tail sum
+tends to zero.
+
+\section{A sampling theorem without autonomous completeness}
+\label{sec:simultaneous}
+
+Assume $\CFT$ and the existence of $T=2^\omega$. Write $\tau$
+for the law of a stream and $v$ for that of a board on $T$.
+
+\begin{theorem}[Simultaneous orthogonality]\label{th:sim-orth}
+For any set $(h_i:i\in I)$ of bounded real functions on $T$,
+for $v$-almost every $b$, simultaneously for every $i\in I$,
+\[
+                 \int_T (-1)^{b(t)}h_i(t)\,d\tau(t)=0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Use the real inner product given by $\tau$-integration.
+We construct for each $w\subseteq T$ a nonempty class $D_w$
+of signs, mutually orthogonal across distinct $w$.
+There is no assumption of a simultaneous choice.
+
+Let $B$ be the set of finite binary strings. Identify $T$ by
+rearranging bits with the group $G$ of triples of binary
+functions on $B$, with product
+\[
+       (a,b,c)(a',b',c')=(a+a',b+b',c+c'+ab').
+\]
+Arithmetic is pointwise modulo two. Each left translation
+preserves $\tau$. Indeed on fixing the first two input components
+the last component is translated by a fixed mask. The first two
+components are themselves translated, so this follows by Fubini.
+Write $L_g f(x)=f(g^{-1}x)$.
+
+For $t\in T$ and $n<\omega$ let $d_{t,n}$ indicate the prefixes
+of $0^n1{}^\frown t$, and put
+\[
+ a_{t,n}=(d_{t,n},0,0),\quad b_{t,n}=(0,d_{t,n},0),
+ \quad z_{t,n}=(0,0,d_{t,n}),\quad z=(0,0,\mathbf1).
+\]
+These indicators together with $\mathbf1$ are linearly independent
+modulo finite support. Indeed a finite union of branches misses
+infinitely many nodes and each branch has only finitely many
+nodes on the other finitely many branches. The subgroup $K$ of
+triples of finite support is normal. Modulo $K$, generators
+$a_{t,n}$ and $b_{s,m}$ commute unless $(t,n)=(s,m)$, in which
+case their commutator is $z_{t,n}$.
+
+Let $H_w$ be generated by $K$, all $z_{t,n}z$, all $a_{t,n}$
+with $t\in w$, and all $b_{t,n}$ with $t\notin w$.
+We have $z\notin H_w$. In $G/K$ the listed generators commute
+and have order at most two. The first two components of a
+product equal to $z$ force all the $a$ and $b$ entries to cancel.
+Independence in the third component then excludes the remaining
+product.
+
+Let $D_w$ consist of signs invariant under $H_w$ and negated by
+$z$, modulo $\tau$-null sets. To prove nonemptiness use coin
+flipping on $(H_w\backslash G)\times\omega$. This quotient
+exists by Separation and Replacement. Give each coset a stream
+of bits. For each fixed $x$, the streams at $H_wx$ and $H_wzx$
+differ almost surely since the cosets are distinct. By Fubini
+there is a labeling for which they differ for $\tau$-almost every
+$x$. At $x$ take the sign determined by their lexicographic
+comparison, with a fixed default on ties. Centrality of $z$
+gives exact $H_w$-invariance and negation under $z$ almost
+everywhere.
+
+Take $f\in D_w$ and $g\in D_{w'}$ with, say, $t\in w\setminus w'$.
+The vectors $L_{a_{t,n}}g$, $n<\omega$, are orthonormal.
+Indeed $L_{b_{t,n}}$ fixes all except the $n$th, which it
+negates. Here $g$ is fixed by $K$ and $b_{t,n}$, and $z_{t,n}$
+acts on $g$ as $z$ does. Each scalar product with $f$ is
+$\langle f,g\rangle$ since $L_{a_{t,n}}$ fixes $f$.
+The finite Bessel inequalities give $\langle f,g\rangle=0$.
+
+For any bounded function $h$, there is a \emph{set} of all $w$
+such that some $f\in D_w$ has $\langle h,f\rangle\ne0$.
+For each $k\ge1$ there are at most $k^2\|h\|^2$ indices with
+absolute value greater than $1/k$, by the same finite inequalities.
+A definable class with a finite bound on its size is a set, by
+taking a list of maximum possible length. Use Replacement and
+union over $k$. This argument needs only finite choices.
+
+Write $\sigma_b(t)=(-1)^{b(t)}$. Suppose the event of a nonzero
+correlation in the theorem has probability $p$. For each fixed
+$w\subseteq T$, the event
+\[
+   \exists i\in I\ \exists f\in D_w\quad
+                    \langle\sigma_b h_i,f\rangle\ne0
+\]
+has probability at least $p$ in $b$, by fixing one $f$ and
+translating the board by its negative set. Conversely for each
+fixed $b$, the possible $w$ form a set by the preceding paragraph
+and Replacement on $I$. This set is $v$-null by
+Theorem~\ref{th:missing} and Lemma~\ref{lem:positions}.
+Integrate in both orders using a fresh board $w$ of law $v$.
+It follows that $p=0$.
+\end{proof}
+
+\begin{theorem}[Simultaneous integration]\label{th:sim-int}
+Let $Y,I$ be sets. Let $\phi_i(t,u)$ be any uniformly definable
+family of bounded real functions of $t\in T$ and $u\subseteq Y$,
+with $i\in I$. For almost every $Z\subseteq T\times Y$,
+simultaneously for every $i$,
+\[
+ \int_T \phi_i(t,Z_t)\,d\tau(t)=
+ \int_T\left(\int\phi_i(t,u)\,dp_Y(u)\right)d\tau(t).
+\]
+\end{theorem}
+\begin{proof}
+Take independent $Z,Z'$ and exchange their rows on a fresh board
+$b\subseteq T$. For fixed $Z,Z'$ put
+$h_i(t)=\phi_i(t,Z_t)-\phi_i(t,Z'_t)$. The differences of the
+two left sides after exchange are precisely the integrals of
+$\sigma_b h_i$. They all vanish for almost every $b$ by
+Theorem~\ref{th:sim-orth}. Reverse the order and use that each
+fixed exchange permutes coordinates. Thus the original integrals
+agree for all $i$ for almost every pair $Z,Z'$. Fixing one good
+section shows that the vector of integrals is almost surely
+constant. Its entries are found by averaging in $Z$ and applying
+Fubini at each fixed $i$.
+\end{proof}
+
+In particular, given any set-indexed family of null tests,
+almost surely each test fails on a $\tau$-null set of row labels.
+The exceptional labels may depend on the test.
+
+\begin{corollary}[Sets of outcomes]\label{cor:smallpower}
+Two such probability expansions on the same sets with the same
+$\tau$ agree on every common definable event on $Y$ if $2^Y$
+is a set.
+\end{corollary}
+\begin{proof}
+For an event $E$ and $x\subseteq Y$ use the tests
+$\mathbf1_E(u+x)$. Obtain arrays $Z,Z'$ by applying
+Theorem~\ref{th:sim-int} to both expansions. For every $x$, the
+$\tau$-average over $t$ of $\mathbf1_E(Z_t+x)$ equals the first
+probability of $E$, and similarly for $Z'$ and the second.
+Average $\mathbf1_E(Z_t+Z'_s)$ over two streams in the two
+orders. The integrals coincide. The integrands on pairs of
+streams are sets and the stream laws agree.
+\end{proof}
+
+\section{When all sets are covered by the reals}\label{sec:quot}
+
+Let $\mathsf{Cov}$ assert that every nonempty set is a surjective
+image of $T$. We distinguish preserving probabilities on real sites
+from preserving the binder on all sets of sites.
+
+\begin{theorem}\label{th:cover-rigid}
+In Theorem~\ref{th:rigid} replace the maximum cardinality
+assumption by $\mathsf{Cov}$ in $M$. Then $M$ defines an
+isomorphism of the underlying set universes. It preserves the
+probability of every interpreted event on the real sites, even
+when the defining formula in $N$ uses arbitrary random quantifiers.
+The same holds for sites which inject into $T$ or whose power
+set exists. In particular the two structures agree under this
+isomorphism on formulas whose binders range over these sites.
+\end{theorem}
+
+\begin{proof}
+The swap proof, the translation identity \eqref{eq:average} and
+the identification of the integers and reals in
+Theorem~\ref{th:rigid} apply verbatim. Thus the two models agree
+on the real sites, including every subset of them.
+
+For an interpreted nonempty $a$ let $D_a$ be the $M$-set of
+labels for its members. Take in $M$ a surjection $l:T\to D_a$.
+In $N$ take an injection $q$ of $a$ into the class of sets of
+reals, by Corollary~\ref{cor:tworeal}. The relation
+\[
+                B(s,t)\quad\Longleftrightarrow\quad
+                         t\in[q(l(s))]
+\]
+is an $M$-subset of $T^2$ and is represented in $N$. Within
+$N$ send $s$ to the unique member of $a$ with $q$-code $B_s$.
+This is a surjection, so $N$ also satisfies $\mathsf{Cov}$.
+
+Given $a$ in $N$, take in $N$ a surjection $e$ from $T$ onto
+$\tc(\{a\})$. Code equality and membership on $T$ by
+\[
+     s\sim t\ \longleftrightarrow\ e(s)=e(t),\qquad
+     sDt\ \longleftrightarrow\ e(s)\in e(t),
+\]
+and distinguish one name for $a$. In $M$ take the quotient.
+Each nonempty subset of the quotient pulls back to a nonempty
+saturated subset of $T$, which is represented in $N$. Thus $N$'s
+Foundation gives well-foundedness in $M$. The quotient is
+extensional by transitivity. Conversely every such well-founded
+code from $M$ is represented in $N$ and well-founded there.
+Isomorphisms of the quotients can be coded by their full
+preimages on $T^2$. As in Theorem~\ref{th:rigid}, collapse gives
+a definable bijection respecting membership, independent of
+all choices.
+
+Use the frequency argument of that theorem on $T$. It applies to
+the event as interpreted, without any agreement assumption on the
+binders in its definition. Placement handles each set injecting
+into $T$. In particular the two models have the same $\tau$.
+Corollary~\ref{cor:smallpower} handles each $Y$ with $2^Y$ a set,
+using the formula defining the interpreted event on the $M$ side.
+The fragment assertion follows by induction.
+\end{proof}
+
+\subsection*{Simulation on quotients}
+
+\begin{theorem}[Quasi-categoricity under quotient simulation]
+\label{th:quotient-simulation}
+Let $M$ and $N$ satisfy $\CFT$ with a set of all reals. Suppose
+$M\models\mathsf{Cov}$ and $N$ is interpreted set-like in $M$.
+For each quotient $Q$ of the reals in $N$, suppose there is
+a definable report $A_Q$ in $M$ on the labels of $Q$ such that,
+for every definable event $C$ on $Q$, with parameters,
+\begin{equation}\label{eq:possible}
+       \Pr_N(C)=1\quad\Longrightarrow\quad
+                         \Pr_M(A_Q\in[C])>0 .
+\end{equation}
+Require autonomy on the real sites, viewed as the quotient by
+equality. Then $M$ defines an isomorphism with $N$ preserving
+the full coin-flipping language.
+\end{theorem}
+
+\begin{proof}
+Use the real-site report $A$ and the square of the reals as in
+Theorem~\ref{th:rigid}. The certain event gives $\Pr_M(A\in S)>0$.
+For each represented board $b$, disagreement with $b$ in every row
+is conull in $N$. Thus for every first input with represented
+output, an independent second report has positive probability
+of being represented and disagreeing in every row with the first.
+Consequently the joint event $G$ of that proof has positive
+probability. Indeed a nonnegative definable function positive on
+a positive event has positive integral, by taking the countable
+union of its level sets above $1/n$. No common lower bound is needed.
+
+The row exchanges use only positivity of $G$. They give fullness,
+so the integer orders and the reals agree. The quotient collapse
+in Theorem~\ref{th:cover-rigid} now identifies the underlying sets
+and gives $\mathsf{Cov}$ also in $N$. No comparison of numerical
+probabilities enters that collapse.
+
+Let $B$ be a definable event of $N$ on a nonempty set $Y$, and
+let $p=\Pr_N(B)$. Identify the two set universes by the collapse.
+The sites $Y\times\omega$ are a quotient of the reals in $N$.
+Indeed if $q:T\to Y$ is onto, use $(t,n)\mapsto(q(t),n)$
+and a bijection of $T$ with $T\times\omega$.
+Transport a report for this quotient to $Y\times\omega$.
+Put
+\[
+ C=\left\{u:\lim_{k\to\infty}
+       \frac1k\sum_{n<k}\mathbf1_B(u_n)=p\right\},
+ \qquad u_n=\{y:(y,n)\in u\}.
+\]
+For every fixed mask $x$ on these sites, $C+x$ is conull in $N$.
+Every $M$-mask is available as an $N$-parameter. Thus, writing
+$A(z)$ for the transported report, we have in $M$
+\[
+ \begin{split}
+  0&<\int \Pr_z\{A(z)+x\in[C]\}\,dp_{Y\times\omega}(x)\\
+   &=\int \Pr_x\{x+A(z)\in[C]\}\,dp_M(z)
+     =\Pr^M_{Y\times\omega}([C]).
+ \end{split}
+\]
+The last equality is translation invariance at each fixed input.
+Yet by the frequency law in $M$ the limit for $[B]$ is almost
+surely $\Pr_M([B])$. The two integer orders and real limits have
+already been identified. Positive probability of $[C]$ therefore
+forces $\Pr_M([B])=p$. Empty domains are immediate. Induction on
+formulas, including nested random quantifiers, finishes the proof.
+\end{proof}
+
+In particular it suffices to have one autonomous family on each
+real quotient which detects nullity in both directions. The proof
+requires no compatibility between presentations of quotients.
+Even one-way transfer of nullity with positive probability of
+a represented output gives \eqref{eq:possible} by taking
+complements within the represented boards.
+
+The only uniformity needed in the first step is one autonomous
+report for the row-disagreement tests as the reference board
+varies. In the second step, for each fixed $B$ one report must
+work for all translates of its frequency test. Its coordinates
+need not be autonomous or individually fair. In particular there
+is no need to identify the distribution of a simulator, or to
+derive a simulator on $Y\times\omega$ by repeating one on $Y$.
+
+\subsection*{What real-site simulation alone gives}
+
+There is a distinction between the code for a board and a
+simulation of its law. Let $q:T\to Y$ be onto. Coding $x\subseteq
+Y$ by $q^{-1}[x]$ preserves all the information in $x$. But if
+$Y$ does not inject into $T$, the code of the certain event,
+\[
+ S_q=\{b\subseteq T:\forall s,t\ (q(s)=q(t)\ \Rightarrow\
+                                   b(s)=b(t))\},
+\]
+is $v$-null.
+Indeed for every $n$ there are $n$ disjoint pairs
+of distinct points in common fibers. Otherwise a finite maximal
+matching would meet every nonsingleton fiber with at most one
+point of that fiber left over. We could choose the lexicographically
+least point of each fiber. The probability of agreeing on the
+$n$ pairs is $2^{-n}$.
+
+Here is a sufficient replacement for placement. Say that a rule
+on real boards chooses a board on $Y$ \emph{equivariantly} if
+it is defined on a class $D$ of positive $v$-measure invariant
+under $S_q$ and satisfies
+\[
+               L(b+q^{-1}[x])=L(b)+x
+           \qquad (b\in D,\ x\subseteq Y).
+\]
+For example it suffices to have a uniform rule on each fiber
+$C_y=q^{-1}\{y\}$ assigning a bit to a subset of $C_y$ and
+reversing that bit on complementation. Apply this rule to
+$b\cap C_y$. The same argument works if all the rules apply
+together on an invariant positive class. Equivalently, an
+equivariant $L$ gives a representative $b+q^{-1}[L(b)]$
+depending only on the coset of $b$ in $D$ and conversely.
+
+\begin{proposition}\label{prop:orient}
+Suppose $N$ has such a definable rule, with parameters. Under
+the hypotheses of Theorem~\ref{th:cover-rigid}, the probability
+of every interpreted event on $Y$ is preserved.
+\end{proposition}
+\begin{proof}
+For such an event $E$ the ratio
+\[
+                   v\{b\in D:L(b)\in E\}/v(D)
+\]
+is common to both models, since all terms use only interpreted
+events on the real sites. In either model take an independent
+native $Y$-board $x$ and integrate
+$\mathbf1_D(b)\mathbf1_E(L(b)+x)$, understood as zero off $D$.
+For fixed $x$ the inner integral over $b$ gives the numerator
+by equivariance. For fixed $b\in D$ the integral over $x$
+is the native probability of $E$ by translation. Hence the
+common ratio is the required probability.
+\end{proof}
+
+These arguments leave a specific question. Under $\mathsf{Cov}$,
+are laws on real quotients determined by the real-site law even
+when the power set of the quotient does not exist and no such
+equivariant rule is given? Nullity of $S_q$ obstructs only
+the direct coding argument.
+
+\appendix
+\section{A matching lemma}\label{app:match}
+
+We prove Lemma~\ref{lem:ties} and prepare a simultaneous
+change of variables for Theorem~\ref{th:gas}. We follow
+\cite{I,II}, using involutions for every edge label.
+Thus, for disjoint sides, the matching can be implemented
+by a fixed finite number of operations on finite orbits,
+uniformly across an arbitrary family of experiments.
+
+Put $d=8192$. Let $\Gamma$ be the group of reduced words in
+$d$ involutions with no other relations and let $Q$ be its
+generators. The graph $g\sim qg$ for $q\in Q$ is a $d$-regular
+tree. Take a separate copy of a fixed experiment at each $g$.
+At each vertex we observe a finite tuple of bits given by
+arbitrary formulas on that copy, a word of at most five new
+independent bits, and finitely many extra independent streams
+including a marker. All auxiliary inputs use disjoint sites.
+A \emph{label cylinder} tests only finitely many of the indicated
+bits and stream digits. Let $H$ act by adding the same mask to
+the new word at every vertex. Use all masks on these bits, so
+$|H|\le32$. The group $\Gamma$ acts by shifting copies and
+commutes with $H$. Each action preserves probability and, in
+the comparison language, ties each event with its image.
+
+Call an event approximable if at every positive rational
+tolerance it differs from some label cylinder by less than
+that probability. Cylinder descriptions are coded by integers.
+Boolean operations and uniformly definable countable unions
+preserve approximation. For a union first truncate to a
+finite union by continuity, then approximate the terms.
+This also proves closure under given pointwise limits of
+indicators. There is no assertion that arbitrary events are
+approximable.
+
+\begin{lemma}\label{lem:expand}
+For an approximable event $Y$ with probability $u$,
+\[
+          p(QY)\ge\min(64u,15/16),\qquad
+          QY=\bigcup_{q\in Q}qY .
+\]
+\end{lemma}
+\begin{proof}
+Let $P$ denote the average of the $d$ shifts. For a mean-zero
+function $v$ of finitely many of the indicated labels and digits,
+\[
+                  \|Pv\|_2\le\frac{2\sqrt{d-1}}{d}\|v\|_2 .
+\]
+Use a common prefix length and take an orthonormal basis of
+the resulting finite one-copy law, discarding zero-mass atoms
+and starting with the constant one. Products of nonconstant
+basis vectors on finite nonempty decorated supports give the
+orthonormal expansion of a centered cylinder function, by
+finite independence. The shifts permute these products. On
+each orbit the stabilizer $K$ of a product is finite, since
+a fixed site of its support must move to one of finitely many
+sites. A coefficient family on this orbit lifts isometrically
+to the group by assigning to $g$ the coefficient at the
+translate by $g$ of a representative, divided by $\sqrt{|K|}$.
+This intertwines the shifts.
+
+It suffices to bound the adjacency operator of the tree on
+finitely supported vectors. Orient edges away from the root.
+For parent and child entries $a,b$, use
+\[
+            2|ab|\le(d-1)^{-1/2}a^2+\sqrt{d-1}\,b^2 .
+\]
+The total weight at a nonroot vertex is $2\sqrt{d-1}$, and
+that at the root is $d/\sqrt{d-1}\le2\sqrt{d-1}$. This bounds
+the absolute quadratic form. Compress to the finite support
+and its neighbors. For this symmetric finite matrix the same
+bound holds for its norm, giving the assertion after division
+by $d$. Sum the squared bounds over the finitely many relevant
+orbits.
+
+By approximation the estimate holds for $v=\1_Y-u$, since
+each shift is an isometry and $P$ a contraction.
+The function $P\1_Y$ is supported on $QY$ and has mean $u$.
+For $u>0$, Cauchy--Schwarz therefore gives
+\[
+ p(QY)\ge\frac{u}{u+(1-u)/2048}\ge\min(64u,15/16).
+\]
+For the last bound split at $u=15/1024$. The case $u=0$
+is immediate.
+\end{proof}
+
+\begin{lemma}\label{lem:match}
+Let $B,C$ be approximable with the same probability
+$b\ge 3/16$. Suppose $HB$ and $HC$ are conull.
+Join the two sides by the finite list $W=HQ$ of involutions,
+regarding $B,C$ as tagged copies if they overlap.
+There is a definable matching by these edges covering both
+sides up to null events. Its rule is uniform in the data.
+\end{lemma}
+\begin{proof}
+Ignore the null set where two distinct translates of the
+observed marker and auxiliary word at the identity coincide.
+For shifts with different group coordinate, the marker streams
+are independent and have zero probability of equality.
+At the same coordinate different masks give distinct words.
+Take all pairs from the specified countable group. The resulting
+good set is invariant. In an orbit the marker and word
+distinguish each vertex from all the others on the same side.
+
+For any approximable $Y$ in either side, let $N(Y)$ denote its
+neighbors. With $q=p(QY)$,
+\[
+             p(N(Y))\ge q/32,\qquad p(N(Y))\ge q+b-1 .
+\]
+Indeed almost every point of $QY$ can be moved to the opposite
+side by one of the masks, and the identity mask is available.
+Lemma~\ref{lem:expand} gives
+\begin{equation}\label{eq:grow}
+            p(N(Y))\ge 2p(Y)\quad\text{or}\quad p(N(Y))>b/2 .
+\end{equation}
+Start with the empty matching $M_0$. To pass from $M_i$ to
+$M_{i+1}$ eliminate augmenting paths of length at most $2i+1$.
+Such a path is simple, starts at an unmatched $B$-vertex,
+alternates unused and matched edges and ends at an unmatched
+$C$-vertex. Code all candidate simple paths of these lengths
+by the lists of their vertex markers, auxiliary words and side
+tags, with length included. A path has only finitely many
+other candidates meeting it. The shortest prefix of its binary
+code distinguishing it from these competitors is a color from
+a countable list.
+
+Visit each color infinitely often in a fixed schedule. At a
+visit flip all currently augmenting paths of that color.
+They are disjoint. Previously matched vertices stay matched,
+and each flip matches two new endpoints. Each edge changes
+only finitely often during this stage since it requires a new
+endpoint in a fixed finite ball. The limit $M_{i+1}$ has no
+short augmenting path by stabilization around each candidate
+and recurrence of its color.
+
+This is a formula on individual boards. At any board one can
+compute in its countable orbit, by set recursion, using the
+same data and rules regardless of the starting vertex.
+The membership tests in the construction are approximable.
+Indeed candidate and prefix tests use the two sides, finitely
+many group translates and countable operations on marker digits.
+Each visit uses a finite neighborhood. Eventual decisions use
+countable operations. Induction on stages and visits therefore
+proves approximability for the events used below.
+
+Let $u_i$ be the unmatched probability on each side in $M_i$.
+These are equal, by partition of matched vertices according to
+the finitely many edge labels. The vertices on either side
+changed while passing to $M_{i+1}$ have probability at most
+$(i+1)u_i$. At each visit partition the newly matched starting
+points by path words in $W$. Each vertex position along a
+given word is a probability-preserving translate of its start,
+and there are at most $i+1$ positions on each side. The starting
+sets of all visits in this stage are disjoint subsets of the
+initial unmatched set.
+
+For $i\ge1$ direct unused edges from $B$ to $C$ and matched
+edges back. Starting at the unmatched vertices of $B$, let
+$B_j,C_j$ denote the sets reached in at most $2j,2j+1$ steps,
+respectively. We have $C_j=N(B_j)$, since a matched neighbor
+of a reached $B$-vertex was reached earlier. For $j<i$ every
+vertex of $C_j$ is matched, so
+\[
+                       p(B_{j+1})=u_i+p(C_j).
+\]
+Reverse the directions and start in $C$ for the other search.
+Put $k=\lfloor(i-1)/2\rfloor$. The two sets reached on side $B$
+within $2k$ forward and $2k+1$ backward steps are disjoint.
+Otherwise deleting loops gives an augmenting path of length
+at most $4k+1\le2i-1$. One of the two sets has probability
+at most $b/2$. In the forward case the recurrence gives
+$p(C_j)\le b/2$ for $j<k$. In the backward case nesting gives
+this bound for the reverse odd stages through $k$. In either
+case \eqref{eq:grow} doubles the even-stage probability at least
+$k$ times. Thus $u_i\le b\,2^{-k}$.
+
+The changes have summable probabilities and the unmatched
+probabilities tend to zero. Take the edges present at every
+sufficiently late stage. This gives the required matching.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ties}]
+At each vertex take an independent copy of the original board
+and observe the indicators of $E,F$. Use one new bit per
+vertex. Let $R_i$ say the new bit at the identity is $i$.
+With $E_*,F_*$ the original events at the identity, apply the
+matching lemma to
+\[
+ B=R_{1-i}\cup(R_i\cap E_*),\qquad
+ C=R_{1-i}\cup(R_i\cap F_*).
+\]
+Their masses agree by the section law and are at least $1/2$.
+Each side covers the space under the two masks. Partition by
+the matched edge labels. Each piece is tied with its image,
+and the remaining events are qualitatively null by the cut
+argument. Finite pasting gives $B\tie C$. Cancel the common
+part $R_{1-i}$. Combining the two values of $i$ gives
+$E_*\tie F_*$. Reflect the comparison by (C4).
+\end{proof}
+
+\section{Internal autonomous substitution}\label{app:gas}
+
+Work in $\CFT+\Auc$. We draw as many independent copies as
+specified by a set of positions, always on disjoint sites.
+Every array we produce is a set by Separation and Replacement.
+Equality of laws means equality on every definable test with
+parameters. In particular one may hold disjoint auxiliary inputs
+fixed in such a comparison and then use Fubini.
+
+\begin{lemma}[Finite orbits {\cite{III}}]\label{lem:finite}
+On disjoint inputs let enumerated finite groups act by
+permutations of sites followed by fixed translations.
+Suppose each input is changed by a bijection taking each
+orbit onto itself. The simultaneous change preserves the law.
+Here and throughout, groups, actions and changes are uniformly
+specified.
+\end{lemma}
+\begin{proof}
+Independently assign a fresh stream of priorities to each group
+element in each row. Choose the element $g_i$ of least
+lexicographic priority, resolving ties in the given enumeration.
+Almost surely there are no ties in any row, by finite
+independence, diffuseness and $\Auc$. The selection array $g$
+has invariant law under arbitrary fixed permutations of the
+lists by a permutation of priority sites.
+
+For fixed inputs $z$, each evaluation map $u\mapsto uz_i$
+has equal-size fibers over its orbit. The desired change on
+that orbit lifts to a permutation of the list by matching
+the fibers in order. Thus the law of $gz$ for fixed $z$ is
+unchanged by the desired change. For fixed $g$ it is the
+original input law since the actions assemble to one signed
+permutation. Integrate in both orders.
+\end{proof}
+
+\subsection*{Reports bounded away from both endpoints}
+
+Write $U$ for the binary value of a stream, resetting value
+one to zero. Its probability of lying in a subinterval is the
+length of that interval by dyadic approximation. In threshold
+tests we can instead compare strings lexicographically with
+the nonterminating-ones convention excluded at dyadic cutoffs.
+All endpoint exceptions in distinct rows are simultaneously
+null by $\Auc$.
+
+\begin{lemma}\label{lem:bounded}
+Suppose each row has a finite-valued input $f_i$ in
+$[1/8,3/4]$ of mean $a_i\in[1/4,1/2]$. Fresh streams $U_i,V_i$
+in that row give
+\[
+            \big(\1_{U_i<f_i}\big)_i
+              \quad\text{and}\quad
+            \big(\1_{V_i<a_i}\big)_i
+\]
+the same law. The $f_i$ can be given by arbitrary formulas on
+their respective disjoint blocks.
+\end{lemma}
+\begin{proof}
+For one row make the copies of Appendix~\ref{app:match} and use
+the tests at the identity. The finite label is the value of
+$f$, encoded by bits. The auxiliary word consists of the first
+three bits of $U$ and first two of $V$. Keep both tails as
+extra streams. Write
+\[
+                B=\{U<f,\ V\ge a\},\qquad
+                C=\{U\ge f,\ V<a\}.
+\]
+Both events are approximable, by the dyadic bound on undecided
+comparisons. Both have probability $a(1-a)\ge3/16$. Changing
+the word can force either answer to each test independently.
+The first and last eighths for $U$ and the first and last
+quarters for $V$ suffice up to endpoints. Thus $HB,HC$ are
+conull.
+
+Use Lemma~\ref{lem:match}. Since $B,C$ are disjoint, for each
+label $w$ we can exchange the endpoints of all matched edges
+bearing that label and fix everything else. This is an orbit
+bijection for the two-element group generated by $w$. The
+list of labels is the same finite list in every row. Apply
+Lemma~\ref{lem:finite} simultaneously across rows, once per
+label. The composition interchanges the two tests wherever they
+differ, except on a row-null event. By $\Auc$ there is almost
+surely no exceptional row. This proves the identity.
+\end{proof}
+
+\subsection*{Return times at small probabilities}
+
+We use the following return construction from \cite{III}.
+The modification at small $p$ is to take many trial sequences
+in one row and move only a single selected sequence. This gives
+bounds proportional to $p$.
+
+\begin{proof}[Proof of Theorem~\ref{th:gas}]
+The answers of probabilities zero and one are simultaneously
+constant almost surely by $\Auc$. Complement those remaining
+with probability greater than $1/2$. Write $\beta(V)$ for
+the binary value of a stream. Thus the probability $p$ in a
+given row is now in $(0,1/2]$.
+
+Work first at one index and omit $j$. Choose the least power
+of two $b$ with $1/b\le\min(p,1-p)$. Augment one trial of
+the original bit $a$ by a fresh uniform number $v=\beta(V)$.
+The packet consists of the entire original raw input and
+this auxiliary stream. Give it the label
+\[
+      D=\lfloor b w\rfloor,\qquad
+      w=\begin{cases}
+          p v &\text{if } a=1,\\
+          p+(1-p)v&\text{if }a=0.
+        \end{cases}
+\]
+The point $w$ is uniform on $[0,1)$ in the sense of
+interval probabilities. In the two pieces the rescaled
+interval lengths are multiplied by the corresponding
+probabilities $p,1-p$. Hence the label is uniform on $\{0,\ldots,b-1\}$. Label $0$
+forces $a=1$ and label $b-1$ forces $a=0$.
+Since $bp<2$, only labels zero and one can give success.
+For $b=2$ only label zero can do so.
+
+\smallskip
+\noindent\emph{A finite class of trial sequences.}
+Take a sequence of independent packets. For each $i$ with
+$0<i<b$ let $R_i$ be reversal up to and including the first
+positive time when the counts of labels $0$ and $i$ agree.
+Use $R_0=\mathrm{id}$. Each return is almost sure.
+Indeed the differences of the two indicators give independent
+increments with probabilities $1/b$ of either sign. After
+a first positive step, the probability of reaching $k>1$
+before zero is $1/k$. Indeed the hitting probabilities
+$u(i)$ satisfy $2u(i)=u(i-1)+u(i+1)$ for $0<i<k$ by
+conditioning on the next step and cancelling the holding
+probability. Their successive differences are constant
+and $u(0)=0$, $u(k)=1$.
+Absorption in this finite interval is almost sure by
+considering stretches of $k$ negative steps. Let $k$ tend
+to infinity and use symmetry for a negative first step.
+An initial zero gives an immediate return.
+
+Reversal of a returning word negates its partial sums in
+reverse order. Thus $R_i$ preserves the first return time
+and is an involution. If the initial label is $0$ or $i$,
+the last nonzero increment is opposite to the first, so
+$R_i$ exchanges the initial labels $0$ and $i$. Work on
+the conull set where all these returns exist after every
+finite permutation of the packets. This is a countable
+intersection and is invariant under the reversals.
+
+If $z$ starts with label $i$, put $y=R_i z$. Then $y$
+starts with label $0$. The list
+\[
+                       R_0y,R_1y,\ldots,R_{b-1}y
+\]
+consists of distinct sequences with the respective initial
+labels. Starting from any of these sequences gives the
+same $y$ and hence the same list. Define $N(z)$ to be the
+maximum of $1$ and the return times used on $y$ in this
+list. The list is a class of $b$ elements, on which $N$
+is constant. Passing from any member to any other permutes
+only the first $N$ packets. Off the conull set put
+$N=\infty$ and leave the sequence fixed.
+
+\smallskip
+\noindent\emph{Selecting a single sequence.}
+Take $b$ independent trial sequences in the row.
+Distinguish an index $t$ maximizing $N$, breaking ties by
+the least index. Using a fresh word choose $r,s<b$ uniformly
+and independently. If $r\ne t$, move the $r$th sequence by
+$s$ places cyclically in its list. If $r=t$ make no change.
+Whenever any bound is infinite leave all sequences fixed.
+Report the initial answer of sequence $r$ after this operation.
+
+For fixed selections of $r,s$ in every row the reported array
+has the original law. Indeed fix also all sequences other than
+the selected one in each row. Their maximum bound is now
+fixed. If it is infinite use the identity. Otherwise the
+operation on the selected sequence is an orbit bijection
+under permutations of at most that many initial packets.
+The selection is moved only when its bound is no larger than
+the fixed maximum, and both the bound and the distinguished
+index are invariant under such a move. Lemma~\ref{lem:finite}
+and Fubini give preservation of the full input law. Reading
+the selected first packets is a single coordinate injection
+on the union of the original disjoint supports.
+
+In the other order fix all sequences. Almost surely all the
+bounds in every row are finite by $\Auc$. For index $r\ne t$
+let $c_r$ count the initial successes in its list, and let
+$a_t$ be the initial answer in the distinguished sequence.
+The finite choices give conditional probability
+\[
+                   f=\frac{a_t}{b}+
+                              \frac{1}{b^2}\sum_{r\ne t} c_r .
+\]
+Every $c_r$ is one or two, and for $b=2$ it is one.
+This gives $\mathbb E f=p$. On the exceptional event in its
+own row define $f=1/b$.
+
+Set $g=\min(1,4/b)$. For $b\ge4$ we have
+$(b-1)/b^2\le f\le 3/b$, and for $b=2$ we have
+$1/4\le f\le3/4$. Thus in all cases
+\[
+          \tfrac18\le f/g\le\tfrac34,\qquad
+          \tfrac14\le p/g\le\tfrac12 .
+\]
+\smallskip
+\noindent\emph{Comparison with fixed thresholds.}
+At fixed sequences the choices use $2\log_2 b$ fair bits.
+Permute the possible words so that the $b^2 f$ successes are
+the initial words in binary order. By Lemma~\ref{lem:finite}
+with the finite translation groups this preserves the whole
+array law. Equivalently require a prefix of $\log_2(1/g)$
+zero bits and, on the remaining stream, a value below $f/g$.
+One may append unused digits, since endpoint exceptions are
+simultaneously null by $\Auc$.
+
+Hold all these prefixes fixed. In the rows where the prefix
+test succeeds apply Lemma~\ref{lem:bounded} to $f/g$ and its
+mean $p/g$, using fresh streams for the comparison.
+The other rows report zero. Integrating the prefixes gives
+the desired law, namely a threshold of length $p$ on one
+fresh stream per row. The prefix and new tail concatenate to
+such a stream by a single reindexing of sites. Restoring the
+complements and the constant rows identifies the law from
+the list of probabilities alone. Conversely compare an
+autonomous family of null events with empty events and test
+whether the success set is nonempty.
+\end{proof}
+
+The proof only needed $\Auc$ for the supplied disjoint
+families of exceptional events. For a countable family
+ordinary countable additivity suffices.
+
+\begin{thebibliography}{9}
+\bibitem{I} \emph{Borel prognostics and Bernoulli probability},
+first paper in this series, version 1.0.0,
+\url{https://github.com/elliotglazer/coin-flips/tree/v1.0.0}.
+\bibitem{II} \emph{Full-domain prognostics and Fubini measures},
+second paper in this series.
+\bibitem{III} \emph{Autonomous completeness and substitution
+for Fubini measures}, third paper in this series, working manuscript.
+\bibitem{IV} \emph{Strong coin flipping and its consistency},
+fourth paper in this series, working manuscript.
+\end{thebibliography}
+\end{document}

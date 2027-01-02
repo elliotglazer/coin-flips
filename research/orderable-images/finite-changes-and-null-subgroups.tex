@@ -1,0 +1,694 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.12in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\theoremstyle{plain}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Law}{\operatorname{law}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\omega}
+\newcommand{\res}{\restriction}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Auc}{\mathrm{AuC}}
+\newcommand{\Gas}{\mathrm{GAS}}
+\newcommand{\Un}{\mathsf U}
+\newcommand{\Fin}{\operatorname{Fin}}
+\newcommand{\RR}{\mathrm{RR}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\smal}{\mathcal S}
+\newcommand{\sat}[1]{[#1]}
+\title[Finite changes and null subgroups]{Finite changes and null subgroups\\ of the real-indexed binary cube}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Let $\mu$ be a total Fubini probability on $2^T$, where $T=2^\omega$.
+Assume autonomous completeness, meaning that a union of null events
+on disjoint coordinate sets is null. We prove in $\ZF$ that the
+finite-change saturation of every null additive subgroup is null.
+The proof identifies the sets $J$ for which every $J$-indexed union of
+null events is null. They are exactly the sets admitting no surjection
+onto $T$. We also bound the set of influential coordinates of any
+observable with values in a surjective image of $T$. The bound for
+these observables uses just the Fubini measure axioms. Under autonomous
+completeness it extends to set-valued observations whose individual
+values admit no surjection onto $T$.
+\end{abstract}
+\maketitle
+
+\section{The problem}
+
+Write $K=2^T$ with addition modulo two. Identify a subset of $T$ with
+its indicator, put $e_t=\{t\}$ and let $D=\Fin(T)$ be the group of
+finite subsets of $T$. For $N\subseteq K$ write $\sat N=N+D$.
+
+\begin{definition}
+A \emph{Fubini measure} on $T$ is a countably additive probability
+$\mu$ on $\Pow(K)$ invariant under all translations and all coordinate
+permutations, with the following property. On splitting $T$ by its
+first bit and identifying each half with $T$, the two resulting fields
+have law $\mu$ and their joint law satisfies both Fubini identities
+for every subset of $K^2$.
+\end{definition}
+
+An event is supported on a set of coordinates if its membership
+depends only on the bits there. \emph{Autonomous completeness}
+($\Auc$) asserts that a family of null events with specified pairwise
+disjoint supports has null union. \emph{Robustness of randomness}
+($\RR$) asserts that $\mu(\sat N)=0$ whenever $\mu(N)=0$.
+It is equivalent to the same assertion with just one bit allowed to
+change, by iteration and countable additivity.
+
+\begin{theorem}\label{main}
+Assume $\Auc$. For every additive subgroup $H\le K$,
+\[
+                   \mu(H)=0\quad\Longrightarrow\quad\mu(H+D)=0 .
+\]
+For every homomorphism $\pi:K\to G$ to a group
+whose underlying set is a surjective image of $T$, the saturation of any null inverse
+image $\pi^{-1}(B)$ is null.
+\end{theorem}
+
+No selection of a finite change at each point of $H+D$ is needed.
+We will also prove a version for events whose traces on finite-change
+classes have few possible shapes. The question for an arbitrary null
+event remains open here.
+
+We work in $\ZF$. A \emph{real image} is a surjective image of $T$.
+We call a set $J$ \emph{small} if there is no surjection $J\to T$.
+In particular, $T$ itself is a real image and is not small.
+
+\subsection*{Independent samples}
+For $I$ with a specified injection into $T$ let $\mu_I$ denote the
+marginal on $2^I$. The law on a countably infinite sequence of distinct
+coins is denoted by $\tau$. It is diffuse, since each prescribed
+initial word of length $n$ has probability $2^{-n}$.
+Here and below diffuse means that singletons have measure zero.
+
+We recall why we have the same marginal on every copy
+of $I$, and both orders of integration for disjoint subarrays.
+Use two copies of the whole field given by the split. A bijection
+between coordinate sets in the different copies can be implemented
+by the permutation that exchanges corresponding positions and fixes
+the others. This proves independence of the embedding. To compute
+the joint law on two disjoint sets in one copy, exchange the second
+set with its copy in the other field. Apply the split law there.
+This proves both integration formulas, and iteration gives the
+finite product assertions we use. A field can likewise supply an
+array of whole fields indexed by $T$ or $\omega$, using fixed
+bijections of their coordinate products with $T$. Infinite arrays
+always have these marginal laws.
+
+A \emph{sampled law} is the distribution of a specified function of
+a field. Its restriction to a positive event, normalized, is again
+sampled. Use the first success among countably many independent
+trials, with a fixed default on the null failure event. The Fubini
+identities above pass to functions of separate inputs.
+Every sampled law annihilates well-ordered unions of null sets.
+Indeed, at the first initial segment with positive union, restrict to
+the union and assign to each point the first index covering it.
+Every lower or equal segment of this rank has probability zero.
+Comparing the ranks of two independent points by strict inequality
+gives incompatible iterated integrals.
+
+
+\section{Which unions preserve nullity?}
+
+\begin{lemma}\label{diffuse}
+Assume $\Auc$. If $\lambda$ is a diffuse sampled law on a set $S$,
+then every $\lambda$-positive subset of $S$ admits an injection
+from $T$.
+\end{lemma}
+\begin{proof}
+Restrict the law to the given subset and normalize. Draw one sample
+$Z_i$ on each of $T$ disjoint fields. We claim they are almost surely
+all distinct. Fix two disjoint basic cylinders $B,C$ of indices.
+For each fixed value $z$, all the samples indexed by $B$ avoid $z$
+almost surely by $\Auc$. Integrate in an independent $z$ with the
+restricted law and reverse the order. Almost surely the range of
+the samples over $B$ has measure zero. Fix the fields over $B$
+with this property. By $\Auc$ every sample over $C$ avoids that
+range almost surely. Integrate and intersect the conclusions for
+the countably many pairs $B,C$. Every pair of distinct indices is
+separated by such cylinders.
+\end{proof}
+
+\begin{theorem}\label{unions}
+Assume $\Auc$. The following are equivalent for any set $J$.
+\begin{enumerate}
+\item There is no surjection $J\to T$.
+\item Every $J$-indexed union of $\mu$-null sets is null.
+\item For every sampled law, every $J$-indexed union of null sets
+is null.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The second and third statements are equivalent by taking inverse
+images. If $J$ surjects onto $T$, the singleton cover of $T$ indexed
+by $J$ disproves the third statement for $\tau$.
+
+Suppose $(E_j)_{j\in J}$ are null and $E=\bigcup_j E_j$ has positive
+measure. Independently on disjoint fields indexed by $i\in T$ draw
+$X_i$ with law $\mu$ conditioned on $E$. Define
+\[
+        P_i=\{j\in J:X_i\in E_j,\ X_k\notin E_j
+                                 \text{ for every }k\ne i\}.
+\]
+These sets are pairwise disjoint. For each fixed $i$, condition on
+a value $x\in E$ of its sample. Take any one $j$ with $x\in E_j$.
+The other samples simultaneously avoid $E_j$ almost surely by
+$\Auc$. Thus $\PP(P_i\ne\varnothing)=1$ for each $i$.
+This used no assignment of $j$'s to the different $x$'s.
+
+Integrate over $i$ with law $\tau$. By Fubini we can fix an array
+for which $B=\{i:P_i\ne\varnothing\}$ is $\tau$-conull. By
+Lemma~\ref{diffuse} fix an injection $u:T\to B$. Map every member
+of $P_{u(t)}$ to $t$ and give the other members of $J$ a default
+value. This is a surjection onto $T$. We did not choose one element
+of each $P_{u(t)}$.
+\end{proof}
+
+\begin{corollary}\label{small}
+Assume $\Auc$. Small sets are closed under images, subsets, finite
+products and unions indexed by a small set. All well-orderable sets
+are small. In particular, if $J$ is small then so is $\Fin(J)$.
+\end{corollary}
+\begin{proof}
+For unions, group a family of null sets according to the given cover
+of the index set, and apply Theorem~\ref{unions} twice. The same
+proof works for products. The assertion for well-orderable sets
+uses well-ordered null completeness. Finally $\Fin(J)$ is the union
+over $k<\omega$ of images of $J^k$.
+\end{proof}
+
+The use of arbitrary index sets in Theorem~\ref{unions} is helpful
+in the absence of choice. In particular, when a set of possible
+addresses is small we may take a null union over \emph{all} the
+finite lists from it.
+
+
+\section{Influence and finite changes}
+
+The following bound on Boolean observations will be used twice.
+We derive it from full Fubini alone.
+
+\begin{lemma}\label{hartogs}
+Let $Y$ be a real image. There is no family of functions
+$F_A:K\to\Pow(Y)\setminus\{\varnothing\}$ indexed by $A\subseteq T$
+such that
+\[
+           \PP(F_A(X)\cap F_B(X)\ne\varnothing)=0
+                        \quad\text{whenever }A\ne B.
+\]
+\end{lemma}
+\begin{proof}
+Pull the sets back by a surjection $T\to Y$ to reduce to $Y=T$.
+Let $\theta$ be the Hartogs ordinal of $\Pow(T)$. Given $x\in K$,
+write $b,c$ for its two fields in the split. Define functions
+$g_\alpha:K\to\Pow(T)\setminus\{\varnothing\}$ by recursion for
+$\alpha<\theta$, setting
+\[
+             R_\alpha(b)=\bigcup_{\xi<\alpha}g_\xi(b),
+       \qquad g_\alpha(x)= F_{R_\alpha(b)}(c).
+\]
+Inductively the earlier sets are pairwise disjoint almost surely.
+By well-ordered null completeness this holds simultaneously at
+almost every $b$. Thus for every $\beta<\alpha$ we have
+$R_\beta(b)\subsetneq R_\alpha(b)$, since $g_\beta(b)$ is nonempty.
+At each such $b$ the given hypothesis on the two fixed indices
+makes $g_\alpha(x)$ and $g_\beta(x)$ disjoint almost surely in $c$.
+This proves the induction step by Fubini. Well-ordered null
+completeness at $\theta$ gives a single $x$ with pairwise disjoint
+nonempty sets $g_\alpha(x)$ for all $\alpha<\theta$, contradicting
+the choice of $\theta$.
+\end{proof}
+
+For $B\subseteq T$ write $X[B\gets Z]$ for $X$ with its bits in $B$
+taken from an independent field $Z$. A block $B$ is \emph{active}
+for $h$ if
+\[
+             \PP\{h(X[B\gets Z])\ne h(X)\}>0 .
+\]
+Any superset of an active block is active. Indeed, if $B$ is
+inactive, for almost every fixed exterior of $B$ two independent
+fillings give the same value almost surely. By Fubini there is a
+single value almost surely on that section. Replacing any subset
+of $B$ preserves the filling law and hence the value almost surely.
+For a singleton $B=\{t\}$ the resampling disagreement probability
+is half the disagreement probability under addition of $e_t$.
+
+\begin{lemma}\label{bool}
+For a Boolean observable $h$ and disjoint specified blocks
+$(B_i)_{i\in J}$, the set of active indices is small.
+\end{lemma}
+\begin{proof}
+A surjection of the active indices onto $T$ would, by grouping
+blocks in its fibers, give disjoint active blocks $(D_t)_{t\in T}$.
+For $A\subseteq T$ put
+\[
+          h_A(X,Z)=h\left(X\left[\bigcup_{t\in A}D_t
+                                       \gets Z\right]\right).
+\]
+For different $A,B$, exchanging the two input fields on the
+blocks of $A$ shows that the disagreement probability of $h_A,h_B$
+is the resampling disagreement on the union of the blocks of
+$A\triangle B$. This union is active. Apply every $h_A$ to the
+same countable array of independent pairs $(X_n,Z_n)$, obtaining
+a real $r_A$. For each fixed $A\ne B$ with disagreement probability
+$p>0$, the chance that the first $m$ bits agree is $(1-p)^m$.
+Thus the singletons $\{r_A\}$ contradict Lemma~\ref{hartogs}.
+\end{proof}
+
+
+\begin{corollary}\label{powers}
+For a Boolean test and disjoint blocks indexed by a subset of $T$,
+if $I$ is the set of active indices, every finite power of $I$
+is small. In particular $\tau(I)=0$.
+\end{corollary}
+\begin{proof}
+The case of a single factor is Lemma~\ref{bool}. For the induction
+step, take a separate copy of an inner Boolean
+experiment at each outer index $i$, using its answer to choose which
+of two independent outer fields supplies the block $B_i$. Apply the
+outer Boolean test to the assembled field, using the first outer
+field off all these blocks. Resampling block $l$ of the inner
+experiment at $i$ changes the composite answer with probability
+$p_l^{\mathrm{in}}p_i^{\mathrm{out}}$, where the factors are the
+resampling disagreement probabilities. Indeed, fix both versions
+of the inner data. When the bit switches, the pair of outer inputs
+is a pair resampled on $B_i$ by a fixed reindexing. Thus every
+finite power is realized on disjoint blocks, and
+Lemma~\ref{bool} applies. Here all indices lie in $T$, so the
+copied fields fit in the cube. Finally, a $\tau$-positive $I\subseteq T$
+admits a maximal finite disjoint packing by translates. The
+corresponding finite translates of $I+I$ cover $T$, so $I^3$
+surjects onto $T$, using a third member of $I$ to label the finitely
+many translates. This proves the required nullity.
+\end{proof}
+
+
+We need the corresponding result when the output space is a real
+image. A sequence of points of such a space need not come with a
+sequence of real names. The next argument avoids this lifting problem.
+
+\begin{theorem}\label{influence}
+Let $Y$ be a real image and $(B_i)_{i\in J}$ a specified disjoint
+family of coordinate blocks.
+\begin{enumerate}
+\item For every $h:K\to Y$, the set of active indices is small.
+\item Assume $\Auc$. The same is true for every $U:K\to\Pow(Y)$
+whose values are small subsets of $Y$.
+\end{enumerate}
+\end{theorem}
+
+Before proving the theorem we record a reindexing of the blocks.
+Identify $T$ with $T^2$ by interleaving. On a separate field take
+a stream $G(u)$ for each $u\in T$. Put
+\[
+                 L(j,u)=(u,j+G(u)).
+\]
+For every $G$ this is a bijection from the grid to $T$. For any
+fixed $j$ and $P\subseteq T$,
+\begin{equation}\label{grid}
+       \tau\{u:L(j,u)\in P\}=\tau(P)
+                      \quad\text{almost surely in }G.
+\end{equation}
+In fact the mean is $\tau(P)$ by the two-stream split. For the
+second moment use independent $u,v$. They are distinct almost surely,
+so the two added streams are independent for almost every fixed
+$u,v$. The second moment is $\tau(P)^2$. This computation works
+for every given $P$, with an exceptional set allowed to depend on $P$.
+
+\begin{proof}[Proof of Theorem~\ref{influence}]
+Use $U(x)=\{h(x)\}$ in the first case. In the proof we use the
+null-union property for each individual set $U(x)$. For singletons
+this needs no hypothesis. In the second case use
+Theorem~\ref{unions}.
+
+Suppose the active indices surject onto $T$ and group their blocks
+to give disjoint active $D_t$ as in Lemma~\ref{bool}. For $w\in Y$
+define
+\[
+ \begin{aligned}
+ P_w(x)&=\{t:\PP_Z(w\notin U(x[D_t\gets Z]))>0\},\\
+ V(x)&=\{w\in U(x):\tau(P_w(x))>0\}.
+ \end{aligned}
+\]
+We have $\PP(V(X)\ne\varnothing)>0$. Indeed, after choosing $t$
+independently with law $\tau$, the probability of a change is
+positive, and by symmetry there is positive probability of losing
+some member of $U(X)$. At fixed $x$, if $V(x)$ is empty, the set of
+$t$ in any $P_w(x)$ for $w\in U(x)$ is null. At every other $t$
+the union over these same $w$ of the loss events in $Z$ is null.
+Integrating proves the claim.
+
+Use independent $G,X,Y'$ with $X,Y'$ whole fields. For $A\subseteq T$
+put
+\[
+             X_A=X\left[\bigcup_{\substack{j\in A\\u\in T}}
+                                     D_{L(j,u)}\gets Y'\right].
+\]
+For every fixed $G$ this field has law $\mu$ by fixed reindexing,
+so $X_A$ is independent of $G$. For each fixed $j$ we may therefore
+apply \eqref{grid} with $P=P_w(X_A)$ simultaneously for
+$w\in U(X_A)$ almost surely. First fix $X_A$ and use its
+null-union property, then integrate.
+
+Take $j\in A\setminus B$. Freeze $G,X$ and all of $Y'$ except
+the blocks $D_{L(j,u)}$, $u\in T$. Then $U(X_B)$ is fixed. For
+each fixed $w\in U(X_B)$ apply Lemma~\ref{bool} to the Boolean
+test $w\in U(X_A)$ on the remaining field. One may pad the
+remaining field by unused coordinates. The active $u$ form a
+$\tau$-null set by Corollary~\ref{powers}.
+Consequently, for almost every filling of the unfrozen row, if
+$w\in U(X_A)$ then
+\[
+                 \tau\{u:L(j,u)\in P_w(X_A)\}=0.
+\]
+Indeed for almost every $u$ the resampling disagreement probability
+is zero, so by Fubini the conditional probability of losing $w$ is
+zero at almost every filling. Resampling this part of $Y'$ resamples
+exactly the stated block of $X_A$. The conclusion holds simultaneously
+for $w\in U(X_B)$ by the null-union property of that fixed set.
+Integrate the frozen inputs and compare with \eqref{grid}. We obtain
+\[
+           V(X_A)\cap U(X_B)=\varnothing
+                                    \quad\text{almost surely}.
+\]
+In particular, $V(X_A)$ and $V(X_B)$ are almost surely disjoint
+for every fixed distinct pair of indices, by interchanging them
+if needed.
+
+Repeat the whole construction on countably many independent fields.
+For $A$ use the first trial $n$ on which $V(X_{A,n})\ne\varnothing$
+and return $\{n\}\times V(X_{A,n})$. Use a fixed singleton default
+on the null failure event. The results for any two distinct indices
+are disjoint almost surely, as unequal trial numbers have disjoint
+tags. Since $\omega\times Y$ is a real image this contradicts
+Lemma~\ref{hartogs}.
+\end{proof}
+
+
+\section{Null subgroups and orbit traces}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\pi:K\to G$ be as in the second assertion. By
+Theorem~\ref{influence}, the set
+\[
+                      I=\{t:\pi(e_t)\ne 0\}
+\]
+is small. Indeed these are precisely the directions in which a
+singleton flip changes $\pi$ at every point. For $N=\pi^{-1}(B)$
+and any $d\in D$ we have $N+d=N+(d\cap I)$, whence
+\[
+                   \sat N=\bigcup_{a\in\Fin(I)}(N+a).
+\]
+If $N$ is null this union is null by Corollary~\ref{small} and
+Theorem~\ref{unions}.
+
+For the first assertion suppose $H+D$ has positive measure.
+This is a subgroup, so it has finite index. Otherwise we could
+take arbitrarily many disjoint translates of a fixed positive
+set. It follows that $K/H$ is a real image. Indeed, the finite
+sets of reals are coded by single reals, and finitely many
+translates of their images cover the quotient. Apply the second
+assertion to the quotient map and the singleton of the identity.
+\end{proof}
+
+In fact if $H+D$ is positive, then $H$ is positive and has finite
+index. No classification of quotients of the reals has entered
+the proof.
+
+\begin{corollary}\label{width}
+If $\mu(\sat N)>0$, then some finite sum $m(N+N)$ is a subgroup
+of finite index in $K$.
+\end{corollary}
+\begin{proof}
+Fix $a\in N$ and put $H=\langle N+N\rangle$. Then $N\subseteq a+H$,
+so $H$ is positive by Theorem~\ref{main}. As $0\in N+N$, some
+$B=k(N+N)$ is positive by countable additivity. Take a maximal
+finite disjoint family of translates $a_i+B$ with $a_i\in H$.
+Maximality gives $H=\bigcup_i(a_i+B+B)$. The finitely many $a_i$
+have bounded word length in $N+N$, giving the assertion.
+\end{proof}
+
+For an arbitrary event $N$ put
+\[
+           A_x=\{d\in D:x+d\in N\}.
+\]
+On the finite-change class of $x$ these sets are all translates
+of $A_x$, since $A_{x+d}=A_x+d$. Say that two such sets have the
+same \emph{shape} if one is a translate of the other in $D$.
+
+\begin{theorem}\label{shapes}
+Assume $\Auc$ and $\mu(N)=0$. For any small collection of shapes
+of nonempty subsets of $D$, the set of $x$ for which $A_x$ has
+one of these shapes is null.
+\end{theorem}
+\begin{proof}
+It suffices by Theorem~\ref{unions} to treat a single shape.
+Fix a representative $P\ne\varnothing$. Let
+$C=\{x:A_x\in\{P+d:d\in D\}\}$. On $C$ read $A_x$ and elsewhere
+return a separate default value. This observable takes values in
+a real image. Every flip preserves $C$, and for each
+$t\in I=\{t:P+e_t\ne P\}$ the observable changes everywhere on $C$.
+If $\mu(C)>0$, Theorem~\ref{influence} makes $I$ small. Now each
+nonempty $A_x$ on $C$ is invariant under addition of finite sets
+disjoint from $I$. Thus if $d\in A_x$, also $d\cap I\in A_x$. This
+puts $C$ inside the null union of $N+a$ over $a\in\Fin(I)$,
+a contradiction.
+\end{proof}
+
+\begin{corollary}\label{smallprofiles}
+Assume $\Auc$. For every $N$, almost every $x$ in $\sat N$ has
+$N\cap(x+D)$ surjecting onto $T$.
+\end{corollary}
+\begin{proof}
+On the invariant event $C$ where $A_x$ is nonempty and small,
+return $A_x$, and off it return the empty set. Apply
+Theorem~\ref{influence}(2) with $Y=D$. At a fixed $x\in C$, the
+union of the finite masks in $A_x$ is small by
+Corollary~\ref{small}, hence $\tau$-null by Theorem~\ref{unions}
+applied to singletons. For every $t$ outside that union, $A_x+e_t$
+differs from $A_x$. By Fubini, positive measure of $C$ would make
+the active set of directions $\tau$-conull, which is impossible.
+Finally $d\mapsto x+d$ identifies $A_x$ with the indicated trace.
+\end{proof}
+
+
+\section{Simultaneous tests for possible repairs}
+
+Assume $\Auc$ throughout this section. A useful consequence of
+Theorem~\ref{influence} is that a random set of arbitrarily many
+coordinates may be resampled without affecting a given observable.
+The point of the next lemma is that the same set can be used for
+an entire collection of sampling rules.
+
+\begin{lemma}\label{master}
+Let $h$ be one of the observables in Theorem~\ref{influence}, or a
+specified finite tuple of them. Let $S_j(Z)\subseteq T$, $j\in T$,
+be given functions of a fresh field such that
+\[
+                 \PP(t\in S_j(Z))=0\qquad(j,t\in T).
+\]
+There is a randomly sampled set $P\subseteq T$ coupled with samples
+$S'_j$ of the respective laws such that almost surely $P$ is inactive
+for $h$. For each fixed $j$ and fixed finite $a\subseteq T$,
+\[
+             a\subseteq S'_j\quad\Longrightarrow\quad
+             a\subseteq P\qquad\text{almost surely}.
+\]
+More generally, for every fixed family $\mathcal F\subseteq\Fin(T)$
+and fixed $j$,
+\[
+ \PP\{\exists a\in\mathcal F\ (a\subseteq P)\}
+ \ \ge\ \PP\{\exists a\in\mathcal F\ (a\subseteq S_j)\}.
+\]
+\end{lemma}
+\begin{proof}
+On disjoint fields $Z_{ij}$ put
+\[
+   R_i=\bigcup_{j\in T} S_j(Z_{ij}),\qquad
+   P_i=R_i\setminus\bigcup_{k\ne i}R_k .
+\]
+The sets $P_i$ are pairwise disjoint on every outcome. By
+Theorem~\ref{influence} the indices of the active ones form a
+small set, hence a $\tau$-null set. Integrate in $i$ and reverse
+the order. Permuting the first indices of the array preserves its
+law, so the probability of activity is the same for each fixed
+$i$, and is therefore zero. This works for a finite tuple by
+taking the union of the exceptional sets.
+
+Fix one $i$ and set $P=P_i$, $S'_j=S_j(Z_{ij})$. Every fixed
+$t$ is avoided by the union of the other rows almost surely by
+$\Auc$ applied to the individual samples in those rows.
+Freeze row $i$. If a member of $\mathcal F$ is contained in
+$S'_j$, take any such finite set for this one fixed row. It
+survives the deletion with probability one. Integration proves
+the inequality, and the singleton family gives the implication.
+\end{proof}
+
+The assertion about a single finite set in this lemma is weak by
+itself, since the probability of including any given nonempty
+finite set is zero. The assertion for a whole family is what we use.
+
+\begin{theorem}\label{repairtest}
+Let $N\subseteq K$ be null. Suppose $U(x)$ is a family of finite
+masks such that $x+a\in N$ for every $a\in U(x)$. Suppose $U$ is a
+function of a finite tuple $h$ as in Lemma~\ref{master}. For any
+fixed sampling rules as in that lemma, almost every $x$ satisfies
+\[
+     \PP_Z\{\exists a\in U(x)\ (a\subseteq S_j(Z))\}=0
+                                        \quad\text{for every }j\in T .
+\]
+\end{theorem}
+\begin{proof}
+First fix an inactive $P$. At almost every fixed exterior of $P$
+the section of $N$ is null, and $h$ is almost surely constant over
+the fillings of $P$. Hence $U$ has one fixed value almost surely
+there. If this value contained any finite $a\subseteq P$, translating
+a conull set of fillings by that fixed $a$ would land in the null
+section of $N$. This is impossible.
+
+Take $P$ from Lemma~\ref{master}, independently of $X$. By Fubini
+almost every fixed $x$ has probability zero over $P$ of admitting
+such an $a$. At this $x$ apply the inequality of that lemma to
+the single family $U(x)$ and any $j$. The left side vanishes
+independently of $j$, which gives the simultaneous assertion.
+\end{proof}
+
+
+For example let $W(x)=\{t:x+e_t\in N\}$, and suppose the range
+of $W$ is a real image. For a given $Z$ use $S(Z)=W(Z)$.
+The singleton probabilities vanish by translation invariance. With
+$U(x)=\{e_t:t\in W(x)\}$, Theorem~\ref{repairtest} gives
+\[
+                 W(X)\cap W(Z)=\varnothing
+                          \quad\text{almost surely}
+\]
+on two independent fields. The same proof works if $W(x)$ is
+small for each $x$. If either hypothesis holds only on a conull
+set, replace $W$ by the empty set elsewhere.
+
+Here is a version using a specified family of large address sets.
+Suppose $(B_j)_{j\in T}$ comes with surjections
+$p_j:B_j\to T$. For a fresh real $r$ of law $\tau$ take
+$S_j=p_j^{-1}(\{r\})$. If $W(x)$ is determined by $h$ as above,
+then almost surely $W(x)$ contains no $B_j$, simultaneously in $j$.
+Taking all perfect subtrees of the binary tree, coded by reals,
+we see that almost surely $W(x)$ contains no perfect set. Indeed,
+the paths through a perfect tree map onto $T$ by reading successive
+splitting decisions. No choice of a particular path is required.
+
+\begin{proposition}\label{onestep}
+For any $N\subseteq K$, suppose every $W(x)$ is small. Then
+$\mu(N)=0$ and $\mu\{x:W(x)\ne\varnothing\}=0$.
+More generally it suffices that the $W(x)$ be small almost surely
+and that $\tau(W(y))<1$ at every $y\in N$.
+\end{proposition}
+\begin{proof}
+Use the small-set-valued observable $W$, replacing its exceptional
+values by the empty set. By Theorem~\ref{influence} and
+Theorem~\ref{unions}, for $\mu$-almost every $x$ we have
+$W(x+e_t)=W(x)$ for $\tau$-almost every $t$. Here translation
+invariance and Fubini remove the exceptional inputs also at $x+e_t$.
+If $s\in W(x)$, then $y=x+e_s\in N$ and $y+e_t\in N$ for almost
+every $t$, a contradiction. The nullity of $N$ follows by any
+fixed singleton translation. If all $W(x)$ are small, they are
+$\tau$-null by Theorem~\ref{unions}.
+\end{proof}
+
+\section{Adaptive disclosure and a prediction game}
+
+There is a separate way of locating possible finite changes which
+requires only the Fubini measure axioms. A disclosure rule chooses
+a sequence of fresh blocks $B_n$ for $n<\omega$ and reads all bits
+in each block. Each block is prescribed by the previous blocks and
+the replies on them. Write $Q(x)$ for the union of the blocks read
+on $x$. Require that every possible block marginal itself satisfies
+$\RR$ on that block. For instance this holds for individually
+well-orderable blocks by well-ordered null completeness. Under
+$\Auc$ it holds for small blocks by Theorem~\ref{unions}.
+
+\pagebreak[3]
+\begin{theorem}\label{adaptive}
+For every such rule and every null event $N$, the set
+\[
+    \{x:\exists y\in N\quad x+y\in\Fin(Q(y))\}
+\]
+is null. In particular if membership in $N$ is determined by the
+complete disclosure record, $\sat N$ is null.
+\end{theorem}
+\begin{proof}
+For a fixed $n$, the operation of allowing any finite change in
+$B_n$ takes null sets to null sets. To see this, disclose the
+preceding $n$ blocks. At a fixed earlier record their complement
+has the original marginal in the following precise sense. One may
+integrate any nonnegative test by successively drawing each new
+block with its own marginal, then filling the remaining coordinates
+from an independent field. This follows by induction, splitting
+the remaining field at the next fixed block by Fubini. Only finitely
+many integrations are used. Thus at almost every earlier record a
+given null set has a null section. Freeze also the exterior of the
+now fixed $B_n$ in the remaining coordinates. Almost every resulting
+section is null on $B_n$, so its finite-change saturation there is
+null as well. Changes in $B_n$ preserve the earlier record. Integrate
+to get the assertion.
+
+Starting at $y$, make the desired changes in decreasing order of
+the rounds in which their coordinates are disclosed on $y$. Changes
+already made do not affect the earlier blocks. This uses finitely
+many of the null-preserving operations just proved, and there are
+only countably many possible lists of rounds.
+
+If $x+y$ is any finite set with $y\in N$, change $y$ first on the
+part of $x+y$ outside $Q(y)$. This leaves the entire record unchanged
+by induction. When $N$ is determined by the record the resulting
+point is in $N$, reducing the assertion to the first part.
+\end{proof}
+
+For example, a deterministic procedure asking one bit at each
+ordinal below $\omega^2$ can decide only events with this property.
+At the start of each successive interval of length $\omega$ all
+possible addresses for that interval lie in a countable set, indexed
+by finite binary histories. Disclose that whole set, omitting sites
+already known, and simulate the interval. An arbitrary terminal
+decision from the complete history is allowed.
+
+Finally consider a simultaneous binary hat game. Player $t$ sees
+all bits except $x(t)$ and either passes or guesses the value of
+$x(t)$. The following formulation isolates the part of robustness
+left over when arbitrary dependence on the other coordinates is
+allowed.
+
+\begin{proposition}
+$\RR$ is equivalent to the assertion that in every such game, if
+the probability that anyone guesses incorrectly is zero, then the
+probability that anyone speaks is zero.
+\end{proposition}
+\begin{proof}
+If someone speaks, either there is an error or flipping the bit of
+a speaker creates an error. This gives one direction. Conversely,
+given a null event $N$, let player $t$ speak exactly when one of the
+two possible fillings, and only one, belongs to $N$. The player
+guesses the bit of the filling outside $N$. Every error occurs in
+$N$, and outside $N$ someone speaks precisely when $W(x)$ is
+nonempty. The asserted game property gives nullity of the one-step
+neighborhood, which suffices by iteration.
+\end{proof}
+\end{document}

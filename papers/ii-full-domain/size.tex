@@ -1,0 +1,135 @@
+\section{The size of the set of positions}\label{law:size}
+
+The obstruction on $\Pow(T)$ rules out an injection of that set
+into a set of positions carrying a Fubini measure. For a strict
+cardinal bound we also need an injection in the other direction.
+We obtain one by sampling an array. The main point is to rule
+out \emph{all} collisions of rows at once. We write $|Y|<|X|$
+when there is an injection of $Y$ into $X$ and no bijection.
+
+\begin{lemma}[A random cut]\label{siz:cut}
+Let $Y,Z$ be nonempty. Let $U\in 2^{Y\times Z}$ be sampled as
+a subarray of a Fubini experiment. Write $U_y$ for its row at $y$.
+Suppose that for each fixed $A\subseteq Y$ the two ranges
+\[
+          \{U_y:y\in A\},\qquad \{U_y:y\in Y\setminus A\}
+\]
+are almost surely disjoint. Then almost surely $y\mapsto U_y$
+is injective.
+\end{lemma}
+\begin{proof}
+Take a separate copy of the experiment and use a column to
+sample $A\subseteq Y$ by fair bits. At every fixed noninjective
+$U$, take two distinct indices with equal rows. With probability
+$1/4$ the first is in $A$ and the second outside it. Thus the
+conditional probability of a collision across the cut is at
+least $1/4$ at each such $U$. This estimate does not require
+choosing the pair as a function of $U$. In the reverse order
+the iterated probability is zero, by hypothesis. The two orders
+agree by \eqref{eq:fub}.
+\end{proof}
+
+\begin{theorem}[Random injections]\label{law:cardinal}
+Suppose $Y,Z$ are nonempty and $Y\times Z$ embeds into a set of
+positions carrying a Fubini measure. If there is no surjection
+\[
+                     \N\times Y^4\longrightarrow 2^Z,
+\]
+then almost surely the sampled array has distinct rows.
+In particular $|Y|<|2^Z|$. For $Y\cong Y^2$ with at least two
+elements, the hypothesis on surjections says simply that $Y$
+does not map onto $2^Z$.
+\end{theorem}
+\begin{proof}
+Fix $A\subseteq Y$. For an array $U$ put
+\[
+       D(U)=\{U_y+U_{y'}:y\in A,\ y'\in Y\setminus A\}.
+\]
+Let $\sigma$ be the one-row law on $2^Z$. We claim that
+$\sigma(D(U))=0$ for \emph{every} $U$. If $D=D(U)$ is nonempty,
+then $D+D$ is an image of $Y^4$, using a fixed default value
+on quadruples outside the prescribed cuts. Hence any nonempty
+finite union of translates of $D+D$ is an image of
+$\N\times Y^4$ and cannot exhaust $2^Z$. Given finitely many
+pairwise disjoint translates $D+w_i$, a further translate $D+w$
+disjoint from them is obtained by taking
+\[
+                 w\notin\bigcup_i(w_i+D+D).
+\]
+For each $n$ this gives $n$ disjoint translates by finite induction.
+They have equal $\sigma$-measure by translation invariance,
+proving the claim.
+
+For each fixed $w\in 2^Z$, adding $w$ to every row of $U$ on the
+$A$ side of the cut preserves the array law and replaces $D(U)$ by
+$D(U)+w$. Consequently $\Prob_U\{w\in D(U)\}$ is constant in $w$.
+Its integral against $\sigma$ is zero by the claim and
+\eqref{eq:fub}, since both laws are marginals of the same
+experiment. Setting $w=0$ verifies the hypothesis of
+Lemma~\ref{siz:cut}. A board with distinct rows gives the desired
+injection. Any surjection in the same direction would violate the
+hypothesis by projection onto one $Y$-coordinate.
+
+Finally, if $Y\cong Y^2$ and $|Y|\ge 2$, fix two injections
+$i,j:Y\to Y$ with disjoint ranges using the two slices of a pairing
+bijection. For any $y_0\in Y$ the points $i^n(j(y_0))$ are distinct.
+Thus $\N$ embeds into $Y$, and $\N\times Y^4\cong Y$ by
+Cantor--Bernstein.
+\end{proof}
+
+\begin{corollary}[The bound below $\beth_2$]\label{law:quotients}
+Let $Y$ be nonempty. Suppose every nonempty surjective image $X$
+of $\N\times Y^5$ satisfying $X\cong X\times\N$ carries a Fubini
+measure. Then
+\[
+                    |Y|<|\Pow(T)|=\beth_2 .
+\]
+If $\N\times Y^4$ does not map onto $T$, then $|Y|<|T|=\beth_1$.
+
+In particular, if $Y\cong Y^2$ and $|Y|\ge 2$, one need only
+assume the existence of a Fubini measure on each nonempty quotient
+of $Y$ absorbing countably many copies. The sharper bound then
+holds whenever $Y$ does not map onto $T$.
+\end{corollary}
+\begin{proof}
+If $\N\times Y^4$ does not map onto $T$, take $Z=\N$ in
+Theorem~\ref{law:cardinal}. The required law exists on $Y\times\N$
+by the hypothesis. The singleton injection and Cantor's theorem
+give $|T|<|\Pow(T)|$.
+
+Otherwise $\N\times Y^5$ maps onto $Y\times T$, so this product
+carries a Fubini measure. Here $T$ absorbs countably many copies
+by prefix coding. Also $\Pow(T)$ absorbs countably many copies,
+by coding a number on one half of $T$ and a subset on the other.
+Hence $\N\times Y^4$ cannot map onto $\Pow(T)$, for then
+$\N\times Y^5$ would do so too and we would obtain a Fubini
+measure on $\Pow(T)$, contrary to Corollary~\ref{law:obstruction}.
+Apply Theorem~\ref{law:cardinal} with $Z=T$.
+
+The specialization uses $\N\times Y^5\cong\N\times Y^4\cong Y$
+as in the preceding proof.
+\end{proof}
+
+We use classes of sets defined with parameters and closed under
+equipotence. When representatives are specified, we admit all
+their equipotent copies. Call such a class
+$\mathcal S$ \emph{cohereditary} if it contains the empty set
+and is closed downwards under surjections. Thus whenever
+$Y\in\mathcal S$ and $X$ is nonempty, a surjection $Y\to X$
+implies $X\in\mathcal S$. Equivalently, one may allow partial
+surjections, since a map from a subset of $Y$ onto a nonempty
+$X$ extends by one default value.
+
+\begin{corollary}\label{siz:coherent}
+Let $\mathcal S$ be a cohereditary class containing $\N$ and
+closed under finite products. Suppose every nonempty $X\in\mathcal S$
+with $X\cong X\times\N$ carries a Fubini measure. Then every
+$Y\in\mathcal S$ has size strictly below $\beth_2$. If
+$T\notin\mathcal S$, every $Y\in\mathcal S$ has size strictly
+below $\beth_1$. Neither a simultaneous choice of the measures
+nor agreement between different measures is needed.
+\end{corollary}
+\begin{proof}
+For nonempty $Y\in\mathcal S$ both $\N\times Y^5$ and $\N\times Y^4$
+belong to $\mathcal S$. Apply Corollary~\ref{law:quotients}.
+\end{proof}

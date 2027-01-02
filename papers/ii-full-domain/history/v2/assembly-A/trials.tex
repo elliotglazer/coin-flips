@@ -1,0 +1,242 @@
+\section{From balanced copies to a probability}\label{sec:trials}
+
+For any board law and any set of addresses $I$ with an injection
+into $S$, the marginal on $2^I$ is independent of the injection.
+Indeed, follow two placements by a fixed balanced embedding of $S$.
+The two resulting complements are equipotent to $S$, so a
+permutation carries one placement to the other. Invariance under
+the balanced embedding gives the assertion. In particular a given
+finite list of disjoint subarrays, with their union so placed, has
+the joint law obtained from separate copies of $S$ by projection.
+Equation~\eqref{eq:fub} applies between any two groups of these
+arrays, in either order, including after applying arbitrary
+functions to the two groups. We use \emph{independent} in this
+sense for such samples. For an infinite array the joint law
+always comes from a specified reindexing. Finite-dimensional
+probabilities alone would not specify it on the full power set.
+
+\subsection{Order calculus}
+Monotonicity follows by adding $E$ to $\varnothing\pre F\setminus E$
+when $E\subseteq F$. Thus a subset of a null event is null. Adding
+$E$ to $N\setminus E\eqv\varnothing$ shows that a null event $N$
+may be absorbed into any event. In particular $\I$ is an ideal.
+If $E\subseteq F$ and $E\eqv F$, cancellation makes $F\setminus E$
+null. We also have finite pasting. If $A\pre B$, $C\pre D$,
+$A\cap C=B\cap D=\varnothing$, then
+\[
+ A\cup(C\setminus B)\pre B\cup C\pre (B\setminus C)\cup D .
+\]
+Add $B\cap C$ to the two ends and iterate. Thus piecewise
+equivalence on two finite disjoint partitions implies equivalence
+of their unions, even when the two unions overlap.
+
+Fix a balanced $k$ and define $E\pre_* F$ by $k^*E\pre k^*F$.
+Any two such $k$ differ by an ambient permutation, so this is
+well defined. Constant sections in (P6) give
+$\pre\,\subseteq\,\pre_*$. As $k\circ j$ is balanced for any
+injection $j$, the derived order is spreadable. It satisfies (P1)--(P3).
+For (P5) place the two lifted blocks in the two halves, leaving
+a spare copy of $S$ in each. They satisfy the support requirement
+in the original order. For (P6), place the variable block into a
+balanced subblock of the first half, and use the entire second half
+for the parameter. Each section is now a balanced copy of the old
+section. Apply (P6) in the original order. This proves that $\pre_*$
+is a spreadable prognostic. Translation symmetry, if present, passes
+to it by translating only the used positions.
+
+Until the end of this section work with a spreadable prognostic,
+for example $\pre_*$. Suppress the star. With the fixed bijection
+$\N\times S\cong S$ write $z[n]$ for row $n$. For $E\subseteq\Om$
+consider the map
+\[
+             T_E(z)=(\1_E(z[n]))_{n\in\N}.
+\]
+Compare coded Borel subsets of $T$ by their inverse images under
+$T_E$. This gives a prognostic in the sense of \cite[Definition~1.1]{I}.
+Indeed inverse images preserve Boolean operations, row permutations
+are coordinate permutations, and the even and odd rows provide a
+balanced splitting. The inverse images of events supported on the
+respective halves are supported on the corresponding blocks. Use the same row enumeration on each half, so that the sequence
+of successes on the whole board is the literal interleaving of the
+two half-board sequences. For (P6) substitute the success sequence of the actual parameter rows
+and apply (P6) on the board. Neither surjectivity of $T_E$ nor a
+choice of representatives of parameter sequences is used.
+
+By the Bernoulli characterization \cite[Theorem~1.2]{I} this
+comparison is the numerical comparison for $\beta_{\nu(E)}$ at a
+unique $\nu(E)\in[0,1]$. The one-trial event and spreadability give
+\begin{equation}\label{eq:trialnull}
+              \nu(E)=0\quad\Longleftrightarrow\quad E\in\I.
+\end{equation}
+The strong law gives a conull event
+\begin{equation}\label{eq:frequency}
+ C(E,\nu(E))=\left\{z:\lim_{n\to\infty}
+             \frac1n\sum_{i<n}\1_E(z[i])=\nu(E)\right\}.
+\end{equation}
+For this use it suffices to apply the variance bound $1/(4n)$ to
+the averages at squares, sum the deviation probabilities for
+each positive rational tolerance and interpolate between consecutive
+squares. The null event pulled back is a single coded Borel event.
+By (P1), conull events have nonempty finite intersections. Thus
+the limit is unique and finite additivity follows by intersecting
+the three frequency events for two disjoint events and their union.
+Also $\nu(\Om)=1$. Reindexing inside every row gives invariance under
+injections, and similarly under translations if these preserve the
+prognostic. All values are uniquely specified.
+
+\subsection{Two finite comparisons}
+We give the arguments of \cite[\S5]{I} on full boards since
+compression here will move rows of arbitrary size.
+A track is an infinite list of rows in a fixed partition of the rows
+into finitely many infinite lists.
+
+\begin{lemma}\label{lem:sigma}
+The null ideal of a spreadable prognostic is closed under countable
+unions.
+\end{lemma}
+\begin{proof}
+Write a union of null events as $B=\bigsqcup_j B_j$ by disjoint
+differences. Let $K$ say that some row is in $B$ and let $K_i$ be
+the same event on track $i$ of three tracks. Spreadability gives
+$K_i\eqv K$, so $K\setminus K_i$ is null and
+$G=\bigcap_{i<3}K_i\eqv K$. On $G$ let $a_i$ be the first hit
+in track $i$ and $b_i$ the index of its part $B_{b_i}$.
+Let $L_i$ consist of the points of $G$ where $i$ is the unique
+maximizer of neither $a$ nor $b$. These three sets cover $G$.
+With the other tracks fixed, a nonempty section of $L_i$ bounds
+both $a_i,b_i$ by the respective maxima on those tracks. This section
+is contained in the finite union of the corresponding row copies
+of $B_j$. These are null by spreadability. By (P6) every $L_i$ is
+null, hence so are $G$ and $K$. A single row copy of $B$ lies in
+$K$ and is equivalent to $B$.
+\end{proof}
+
+\begin{lemma}[Compression defect]\label{lem:defect}
+Let $h:\Om\to\Om$ be injective and let $(g_j)_{j\in\N}$ be a
+sequence of coordinate permutations such that $h(x)=g_jx$ for
+some $j$ at each $x$. Then $C=\Om\setminus h[\Om]$ is null.
+\end{lemma}
+\begin{proof}
+Use six tracks and let $K,K_i,G$ be as in the preceding proof with
+$C$ in place of $B$. Again $G\eqv K$. Let $d(x)$ be the first
+implementing index of $h$ at $x$. On $G$ write $a_i$ for the
+first hit of $C$ on track $i$, set $a=\max_i a_i$, and put
+$b_i=\max_{m\le a}d(z_i[m])$ with $z_i[m]$ row $m$ of track $i$.
+Let $R_i$ say on $G$ that $i$ uniquely maximizes at least one of
+$a_i,b_i$, and $L_i=G\setminus R_i$. At most two $R_i$ occur.
+
+We claim $L_i\pre R_i$. Fix the other tracks. In a nonempty
+$L_i$-section the number $a$ equals the maximum $a_0'$ of the
+other first hits. Thus $b_i$ is bounded by the competitors'
+maximum taken through row $a_0'$. Apply $h$ to the first $a_0'+1$
+rows of track $i$. This is a finite pasting of coordinate
+permutations on the section, because the tuple of branch indices
+is bounded. Its images are disjoint by injectivity. No image has
+a hit through $a_0'$. Thus by (P6), $L_i$ is dominated by the
+event that all competing tracks hit and track $i$ first hits later
+than all of them or never hits. The latter possibility lies in
+$K\setminus K_i$, a null event. The former lies in $R_i$.
+
+Partition $G$ according to the set of indices for which $R_i$
+occurs. Cells with equally many indices are equivalent by symmetry.
+The event $R_0$ consists of one singleton cell and five doubleton
+cells, while $L_0$ contains five singleton cells and ten doubleton
+cells. Thus $L_0$ contains two disjoint unions each equivalent to
+$R_0$, hence to $L_0$ by our claim. Cancelling the first from
+$L_0$ makes the second null. Consequently $L_0$ and all its
+translates $L_i$ are null. They cover $G$, and one row copy of
+$C$ lies in $K\eqv G$.
+\end{proof}
+
+\subsection{No loss of mass along a partition}
+
+\begin{proposition}\label{prop:additive}
+The function $\nu$ is countably additive.
+\end{proposition}
+\begin{proof}
+Let $(E_i)_{i\in\N}$ be a partition of $\Om$, permitting empty
+parts. Label each row by the index of its part. By
+Lemma~\ref{lem:sigma}, almost surely in the qualitative sense all
+label frequencies exist and equal $d_i=\nu(E_i)$. Write $X$ for
+the set of sequences in $\N^\N$ with these frequencies.
+It is invariant under finite permutations. Put $s=\sum_i d_i\le1$.
+Suppose $s<1$. Choose $K$ so large that
+\[
+       r=\sum_{i<K}d_i,\qquad \frac{s-r}{1-r}<\frac14 .
+\]
+Every sequence in $X$ has a first position $m$ with label $i\ge K$.
+Call $(m,i)$ its type. On the finite orbit obtained by permuting
+the first $n$ positions of a fixed sequence in $X$, the fraction
+of points of type $(m,i)$ tends to $r^m d_i$. Indeed all distinct
+orbit points have the same number of implementing permutations.
+Sampling the first $m+1$ entries without replacement differs
+from sampling with replacement by at most $\binom{m+1}{2}/n$ in
+probability, by coupling up to the first repeated index.
+
+Assign to each type the quota
+\[
+             q_{m,i}=2r^m d_i+2^{-e(m,i)-2},
+\]
+where $e$ is a fixed injection into $\N$, with $0^0=1$.
+The sum of the quotas is at most $2(s-r)/(1-r)+1/2<1$.
+The following construction assigns to each point of $X$ two distinct
+targets in its finite-permutation orbit, all targets globally distinct.
+
+At stage $n$ work in each orbit $H$ of permutations of the first $n$
+positions. Retain old assignments. A type is eligible in $H$ when
+twice the number of its points in $H$ is at most $q_{m,i}|H|$.
+Assign two unused targets in $H$ to each remaining point of every
+eligible type. This is possible because for each type the number of
+targets consumed in $H$ is bounded by its quota times $|H|$.
+For ineligible types the bound is inherited by summing over the
+previous orbits inside $H$, and for eligible types it is the defining
+inequality. The sum of the quotas bounds the combined demand.
+Order the finite lists of sources and targets lexicographically to
+make these assignments unique. Every point is eventually served by
+the limiting fraction and the strict allowance in its quota.
+
+Use the first target as an injective map on $X$. Its range misses a
+point in every orbit, since the second targets lie outside it.
+Lift this map to arrays with label sequence in $X$ by the first
+finite permutation in a fixed enumeration implementing the map on
+the labels. The map carries each entire fiber bijectively onto the
+fiber over its target. In particular, reversal of the permutation
+proves surjectivity on that fiber even when labels repeat. Extend by
+the identity off these arrays. Lemma~\ref{lem:defect} makes the
+range defect null. Every array over $X$ is a finite row permutation
+of one over the defect, using its own second target. Countable
+closure and invariance make the entire inverse image of $X$ null.
+This contradicts its conullity. Therefore $s=1$, which gives
+countable additivity by appending the complement of a disjoint union.
+\end{proof}
+
+\begin{proposition}\label{prop:trial}
+The function $\nu$ is a board law. Its null ideal determines it,
+even in the sense that $\Null_\nu\subseteq\Null_{\nu'}$ for another
+board law implies $\nu=\nu'$.
+\end{proposition}
+\begin{proof}
+For a two-block event $D$, apply \eqref{eq:frequency} to $D_y$ at
+every fixed $y$. By (P6) the convergence
+\[
+       n^{-1}\sum_{i<n}\1_D(z[i]\oplus y)\ \longrightarrow\ \nu(D_y)
+\]
+holds jointly on a conull event of $(z,y)$, which is $\nu$-conull
+by \eqref{eq:trialnull}. Under interleaving, projection onto $y$ and
+each map $(z,y)\mapsto z[i]\oplus y$ preserve $\nu$ by coordinate
+injection invariance. Integrate and pass to the limit to obtain the
+first identity of \eqref{eq:fub}. Interchange the blocks for the
+second. For any board law, success indicators on the rows have
+independent finite distributions by these section formulas.
+The squares argument in \eqref{eq:frequency} therefore applies.
+If the null ideals are nested, the conull frequency assertion for
+the first law must hold for the second, which gives equality on
+each event. More precisely, if $\nu(E)\ne\nu'(E)$, then
+$C(E,\nu(E))$ has probability one for $\nu$ and zero for $\nu'$, so
+the laws are mutually singular.
+\end{proof}
+
+For a general prognostic we now take the trial law of $\pre_*$.
+Thus $k^*E\in\I$ exactly when $\nu(E)=0$ for any balanced $k$,
+and $\I\subseteq\Null_\nu$. We still have to recover comparisons
+of events of positive mass.

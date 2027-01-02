@@ -1,0 +1,109 @@
+\input{preamble}
+\title{Strong coin flipping and its consistency}
+\author{}
+\date{}
+\begin{document}
+\begin{abstract}
+We formulate a strong coin-flipping axiom by requiring countable
+elementary presentations of events over transitive models of
+Zermelo set theory with Choice. We prove that this ground theory
+suffices by coding sets on bounded carriers. The axiom is a single
+\(\Pi^3_1\) sentence, and its addition to \(\ZF\) is equiconsistent
+with \(\ZFC\). It gives a
+definable fair Fubini probability on all events of a family of
+coins indexed by the reals. This probability has autonomous
+completeness and satisfies finite-change mass transport. Its
+countable marginal is the unique translation-invariant probability
+on all sets of binary reals.
+
+We determine how many bits can be prescribed without spoiling
+several almost sure conclusions. The resulting ideals of exceptional
+sets have sharp closure properties. We give applications to
+prediction, stationary patterns and simultaneous bisection.
+
+Starting with any choice ground, we construct two symmetric models
+with the same reals and the same subsets of the reals. The first
+satisfies the axiom. The second has a unique fair Fubini probability
+on the real sites, extending the first model's probability, but
+fails the axiom. We also give stronger consistency results for
+presentations over full transitive grounds, and separate
+autonomous completeness from preservation of nullity under
+one-bit changes.
+\end{abstract}
+\maketitle
+
+\begin{center}
+\textsc{The two models}
+\end{center}
+Let \(T=2^\omega\) and \(K=2^T\). A board belongs to \(K\), and
+an event is a subset of \(K\). In one forcing extension \(V[G]\)
+we obtain
+\[
+       V\ \subseteq\ M\ \subsetneq\ M^+\ \subseteq\ V[G],
+       \qquad
+       K^M=K^{M^+},\quad \Pow(K)^M\subsetneq\Pow(K)^{M^+}.
+\]
+In both models every quotient of \(T\) injects into \(T\).
+In both, the first nonzero ordinal \(\Theta\) that is not an
+image of \(T\) is the successor of the ground continuum, and
+dependent choice holds at every length below \(\Theta\).
+
+The first model \(M\) has a parameter-free prescription for
+the probability of an event. A positive event contains a
+positive subset of a particular simple form. The second model
+\(M^+\) contains a new event which meets every old positive
+event and contains none. It therefore defeats that prescription.
+The extra events also rule out every rival to the extension of
+the original probability. Whether the law on all real sites was
+already unique in \(M\) remains open.
+
+For the construction and comparison see
+Theorems~\ref{thm:consistency} and~\ref{cs:main} and
+Corollary~\ref{co:inner}. For consequences of the axiom,
+see Theorem~\ref{c:classifier} and the table in
+Section~\ref{cal:section}.
+
+\clearpage
+\tableofcontents
+\clearpage
+\input{intro}
+\input{model}
+\input{pure}
+\input{generation}
+\input{smalltruth}
+\input{prescription}
+\input{testing}
+\input{consequences}
+\input{adaptive}
+\input{presentations}
+\input{ideals}
+\input{labels}
+\input{calibration}
+\input{marginals}
+\input{stability}
+\input{coset}
+\input{small-sites}
+\input{coset-transport}
+\input{coset-representatives}
+\input{coset-obstruction}
+\input{coset-width}
+\input{extensions}
+\appendix
+\input{counterexample}
+\input{marked}
+\begin{thebibliography}{9}
+\bibitem{PaperI} \emph{Borel prognostics and Bernoulli probability},
+first paper in this series, version 1.0.0.
+\bibitem{PaperII} \emph{Prognostics, Fubini measures and coin-flipping theory},
+second paper in this series, version 2.0.0.
+\bibitem{PaperIII} \emph{Strong axioms for coin flipping},
+third paper in this series, version 2.1.0.
+\bibitem{KW} E.~Glazer,
+answer to \emph{Does Foundation increase the strength of second-order logic?},
+MathOverflow, answer 506933, 2026.
+\url{https://mathoverflow.net/a/506933}.
+\bibitem{Jech} T.~Jech, \emph{Set Theory}, Third Millennium Edition,
+revised and expanded, Springer, 2003, corrected fourth printing, 2006.
+\url{https://doi.org/10.1007/3-540-44761-X}.
+\end{thebibliography}
+\end{document}

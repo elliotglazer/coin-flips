@@ -1,49 +1,39 @@
-# Full-domain prognostics and Fubini measures
+# Part II · Prognostics, Fubini measures and coin-flipping theory
 
-Part II · 1 January 2027 · Tag `prognostics-ii-v1.4.0` · 49 pages
+Part II · 2 January 2027 · 75 pages · Public version 2.0.0 · `prognostics-ii-v2.0.0`
 
-[Manuscript](main.pdf) · [TeX](main.tex) · [Part I](https://github.com/elliotglazer/coin-flips/tree/v1.0.0)
+[Manuscript](main.pdf) · [TeX](main.tex) · [Scope](PROJECT.md) · [Verification](INVENTORY.md) · [Findings](FINDINGS.md) · [Research](RESEARCH.md) · [Source history](WORK.md) · [Release](RELEASE.md)
 
-**Protocol_A tracked author verification.** The standard used is [edition 2, with the 16 December research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). See the [project](PROJECT.md), [inventory](INVENTORY.md), [findings](FINDINGS.md) and [cumulative handoff](RESEARCH.md).
+**Protocol_A tracked author verification**, under [edition 2 with the research handoff amendment](https://github.com/elliotglazer/protocols/blob/ed51f74964c5fcddeb6ce0c517c1c1c4937b332a/Protocol_A.md). **Public edition.** [`elliotglazer/coin-flips`](https://github.com/elliotglazer/coin-flips/tree/prognostics-ii-v2.0.0/papers/ii-full-domain) at tag `prognostics-ii-v2.0.0`.
 
-## Scope of the check
+The random model, games, size bound, three internal presentations, coherent systems and simulation theorems make this a new edition. The application chapters and appendices follow them.
 
-Version 1.4.0 adds [Lemma 12.5, Theorem 12.6 and Corollary 12.7 on pages 37–38](main.pdf#page=37). Suppose an infinite well-ordered cardinal embeds in the reals and the reals do not map onto its power set. For a fair Fubini measure on the real positions, almost every subset of the square has measure one half in every vertical and every horizontal section, using the induced length law. The proof gives simultaneous product integrals for whole-section tests.
+## Scope of verification
 
-The author checked the final TeX, the earlier inputs used by the new proof, its consequences and the revised introduction and abstract. See [SQ1–SQ5](INVENTORY.md), [F29–F31](FINDINGS.md) and the [cumulative handoff](RESEARCH.md). An additional [agent check](research/sections/ROW-AVERAGING-CHECK.md) covered the mathematical argument before final typesetting. No new external theorem or computation is required. The scope of the [previous edition](https://github.com/elliotglazer/coin-flips/tree/prognostics-ii-v1.3.0/papers/ii-full-domain) and the earlier checks is recorded below.
-
-Version 1.3.0 added [Theorem 12.4 on pages 36–37](main.pdf#page=36) and its statement in the abstract. Assuming a Fubini measure on the well-ordered cardinal κ and no surjection from the reals onto its power set, the range of the sampled sequence has full Lebesgue outer measure. More generally the range almost surely meets all sets of any fixed real-indexed family of positive one-coordinate probability.
-
-The author checked the assembled paper, including the two section calculations, the scope of the nonsurjection assumption, and the passage to outer measure without countable choice. See [OZ1–OZ5](INVENTORY.md) and [F26–F28](FINDINGS.md). The [working proof](research/outer-measure/range.md) and [first TeX text](research/outer-measure/first-proof.tex) accompany this edition. This addition has author verification only. The earlier reviews below concern their specified versions.
-
-The [first public edition](https://github.com/elliotglazer/coin-flips/tree/prognostics-ii-v1.2.1/papers/ii-full-domain) remains available. The [source history](history/README.md) covers the development from the first draft through D13. All earlier public tags are preserved. [VERSIONS.tsv](history/VERSIONS.tsv) locates each TeX input for drafts D3–D13. The [cumulative guide](RESEARCH.md) links the working proofs and reviews.
-
-In D11, the author checked the new local proof of the comparison with Part III and all changes against D10. See [P1–P3](INVENTORY.md) and [F24–F25](FINDINGS.md). The Lean package at the repository root concerns Part I only.
-
-The author check of [D10](history/D10/SOURCES.sha256) covers the strengthened Lemma 4.1 and all its uses, the formula for recovering a board law from its null ideal, Proposition 5.6, Lemmas 15.1–15.2, Theorem 15.3 and their statements in the introduction and abstract. See [CH1–CH2, LM1–LM4 and SP0–SP4](INVENTORY.md) and [F19–F23](FINDINGS.md). The D5 checks remain in force for unchanged proofs. Additional agent checks covered the [stationary proof](research/patterns/PATTERNS-D6-CHECK.md), [chain and LM proofs](research/patterns/LEBESGUE-D8-CHECK.md), [D9 revisions](research/patterns/LEBESGUE-D9-CHECK.md) and the [D10 quotient argument](research/patterns/PATTERNS-D10-CHECK.md). The stationary reviewer contributed the finite translation argument.
-
-The implications are proved in ZF. The countable example assumes LM. The separate finite support construction is cited for context and its model properties are specified in LM4. The array theorem assumes a Fubini measure for each quotient as in Corollary 12.3 and one family giving injections of all ordinals below the Hartogs number into the reals. Only the comparison with Part III uses autonomous completeness. No unresolved input remains for the stated implications.
-
-The mathematical checks are by the writing team, with the additional reviews identified in the records. This release carries no claim of formal verification, independent human refereeing or freedom from error. No sampled computation supplies a premise of the proof.
+The mathematical checks concern the results and hypotheses specified in [the project](PROJECT.md) and [the inventory](INVENTORY.md), including the abstract, applications and inter-paper dependencies. [The findings](FINDINGS.md) preserve objections, resolutions and boundaries. Additional agent checks concern only the parts they identify. This is author verification. No claim of formal verification or independent human review is made. No unresolved premise is used silently. Subsequent open problems in the handoff are outside the claims.
 
 ## Reproduction
 
-Check out the tag above and run these commands in `papers/ii-full-domain/` with Python 3.10 or later. The first command needs only the standard library. The second also needs a working pdfLaTeX installation and the packages in the preamble.
+Use a byte-preserving checkout of the tag. From this paper's directory run
 
 ```text
 python -B verify.py
+python -B history/revisions.py
 python -B verify.py --exact
 ```
 
-[verify.py](verify.py) checks the entries in [SHA256SUMS](SHA256SUMS), copies only the top-level TeX to a temporary directory and runs pdfLaTeX with shell escape disabled. It omits PDF dates and trailer IDs, fixes the source date, and checks auxiliary-file stability and reference diagnostics. Use `--build` instead of `--exact` to report a different PDF digest without requiring identical bytes across installations. The verifier is unchanged from v1.0.0. Earlier manifest tests with a wrong digest, a repeated entry, a malformed line, a drive path and a parent-directory path were all rejected.
+The first command checks [the file inventory](SHA256SUMS), excluding the inventory itself. The second resolves the sources identified by the new reviews from the complete repository and verifies the recorded working assemblies. The last rebuilds in a temporary directory. Python 3.14.7 and MiKTeX 25.3 with pdfTeX 1.40.27, shell escape and package installation disabled, produced stable cross-references after three passes. The [build script](verify.py) specifies the epoch, omission of PDF dates and trailer IDs, and checks for unresolved references. Other toolchains can use `--build` to compare bytes without requiring identical PDF metadata. No mathematical assertion relies on a software check.
 
-Two clean builds with Python 3.14 and MiKTeX-pdfTeX 4.21 (MiKTeX 25.3) reached stable references in three passes and produced identical 49-page PDFs. The following values use SHA-256.
+Use the [shared guide](../../research/series/README.md) to check the additional working sources and historical edits. The files for all three papers are released together. A complete checkout is necessary for the cross-paper references.
 
-| Object | Digest |
-|---|---|
-| Entry point | `20b57cb9aa74818680f9825dd92fec65aa6526e158f8b0af421e03c9119fdefb` |
-| D13 source list | `55c0fa92c9e8b35c6bb0c9bddac39d4f5d7f373a6471c736c83ba54e94074109` |
-| Released PDF | `184bf6a314ca89d21f9f88c480b7970fb8240aa46d9ba2ab0d8fe3ac3e47f7e9` |
-| Page rendering list | `b30bd090d2ec2de387ca20423a2927b40bd47a40f2b49e73c07ed25b677ee3a2` |
+| Artifact | SHA-256 |
+| --- | --- |
+| [main.tex](main.tex) | `6da30d3e08c9d677d2c4fab859b034c14af4eb472217451f9ef05c658a61e8be` |
+| [main.pdf](main.pdf) | `0067bdb3762b615a0c7354acf00ec174675657b93eb95f9375a649b7ee3ee187` |
+| [history/V1-SOURCES.tsv](history/V1-SOURCES.tsv) | `47334fd327840bf417a646f9a204fba24756d0aa3205c8f91e4198a323fa165a` |
+| [history/V2-SOURCES.tsv](history/V2-SOURCES.tsv) | `321233b9b7acbf7de8ea93d9c4cfc40f5cec34f30bf6457ab4a402638b7022bd` |
+| [review/INPUTS.tsv](review/INPUTS.tsv) | `1477c9a446e2cade4f9d21c43b2f6ec3ab2d9170066c9eb8a384aa7dfbe9adc0` |
 
-All pages rendered with `pdftoppm -scale-to 1060 -png main.pdf page`. The page list contains one lowercase SHA-256 digest of the PNG bytes per page in numerical order, each followed by LF. This last digest is specific to the rendering installation. The source build, page checks and review files are separate from the mathematical arguments.
+The final build contains 75 pages. Text extraction and page bounds disclosed no blank pages, unresolved reference markers or clipping. See the [research guide](RESEARCH.md) for original notes, recovered versions and missing material.
+
+The earlier [1.4.0 release](https://github.com/elliotglazer/coin-flips/tree/prognostics-ii-v1.4.0/papers/ii-full-domain) and preceding tags remain unchanged.

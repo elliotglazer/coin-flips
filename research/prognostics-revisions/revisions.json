@@ -1,0 +1,463 @@
+{
+  "format": 1,
+  "edits_sha256": "b0fb1271d3eba73a24f65811f8f7ed5cae3f235aff32d89f40b758212c611e07",
+  "origin": "Earlier working TeX states recovered by reversing complete, matching saved file edits. Later step numbers identify earlier drafts. The corresponding starting files are listed in the shared series inventory. The five-step substitution state also matches the independently recorded December 27 digest.",
+  "versions": {
+    "a-universal-sentence-for-the-real-classifier-model/back-01.tex": {
+      "base": "a-universal-sentence-for-the-real-classifier-model.tex",
+      "steps_back": 1,
+      "input_sha256": "bc3188d8034b8017e9b11b207e965966a56f85f84fdcb9614aa21fb2c995f3f8",
+      "reconstructed_sha256": "97ec0555493bab4283112b093ccd279973c7431065538a8c1bf13cdeee89625b",
+      "bytes": 50319,
+      "end_document": true
+    },
+    "adaptive-block-predictions/back-01.tex": {
+      "base": "adaptive-block-predictions.tex",
+      "steps_back": 1,
+      "input_sha256": "a121e24129279be53663a49c958db7e2df0865dfca2b8bdd1e9dc6e40f201f3e",
+      "reconstructed_sha256": "5c61dcf3eb61b60f0110de54096f196705cf7343bebfde7a1c3ff3ce404b5386",
+      "bytes": 65018,
+      "end_document": true
+    },
+    "adaptive-block-predictions/back-02.tex": {
+      "base": "adaptive-block-predictions.tex",
+      "steps_back": 2,
+      "input_sha256": "5c61dcf3eb61b60f0110de54096f196705cf7343bebfde7a1c3ff3ce404b5386",
+      "reconstructed_sha256": "f13ab415f75601fc75869ad4635a0d8e014149c769fa18ed3f1950bcb5b1d718",
+      "bytes": 64897,
+      "end_document": true
+    },
+    "adaptive-block-predictions/back-03.tex": {
+      "base": "adaptive-block-predictions.tex",
+      "steps_back": 3,
+      "input_sha256": "f13ab415f75601fc75869ad4635a0d8e014149c769fa18ed3f1950bcb5b1d718",
+      "reconstructed_sha256": "cfeaa051de2a46e5363d589a7cbcd59bae8420207cf80781afcde570c486ca68",
+      "bytes": 62194,
+      "end_document": true
+    },
+    "adaptive-block-predictions/back-04.tex": {
+      "base": "adaptive-block-predictions.tex",
+      "steps_back": 4,
+      "input_sha256": "cfeaa051de2a46e5363d589a7cbcd59bae8420207cf80781afcde570c486ca68",
+      "reconstructed_sha256": "4200a165fc268a63644918fbb7cd8e9a38622ce583467dd74d111025be0b07e0",
+      "bytes": 60904,
+      "end_document": true
+    },
+    "adaptive-block-predictions/back-05.tex": {
+      "base": "adaptive-block-predictions.tex",
+      "steps_back": 5,
+      "input_sha256": "4200a165fc268a63644918fbb7cd8e9a38622ce583467dd74d111025be0b07e0",
+      "reconstructed_sha256": "9cd6e6e7f601cdc22be313808b74e96bf156f0027586bdfd5c23e059c1656f75",
+      "bytes": 53502,
+      "end_document": true
+    },
+    "autonomous-completeness-and-one-bit-changes/back-01.tex": {
+      "base": "autonomous-completeness-and-one-bit-changes.tex",
+      "steps_back": 1,
+      "input_sha256": "54ddeed0bd126e9e79d57856631ea6393451d6b44e5b223aa041dca1fb94c38b",
+      "reconstructed_sha256": "4b1b0b30be957842b44675c7ec72313cd9d730a5bdde45f08a3c6333cec367bd",
+      "bytes": 156868,
+      "end_document": true
+    },
+    "autonomous-completeness-and-one-bit-changes/back-02.tex": {
+      "base": "autonomous-completeness-and-one-bit-changes.tex",
+      "steps_back": 2,
+      "input_sha256": "4b1b0b30be957842b44675c7ec72313cd9d730a5bdde45f08a3c6333cec367bd",
+      "reconstructed_sha256": "f84cc55889ee6ec0281e900e46ee230ad6c54cbd7ef0431fb2839830036fee6a",
+      "bytes": 159064,
+      "end_document": true
+    },
+    "autonomous-completeness-and-one-bit-changes/back-03.tex": {
+      "base": "autonomous-completeness-and-one-bit-changes.tex",
+      "steps_back": 3,
+      "input_sha256": "f84cc55889ee6ec0281e900e46ee230ad6c54cbd7ef0431fb2839830036fee6a",
+      "reconstructed_sha256": "4a4696701d9cc54f7bfcc10d100799907eb45b0ef422fb25702ae033f90ab2ec",
+      "bytes": 159045,
+      "end_document": true
+    },
+    "binary-expansion-and-rotations/back-01.tex": {
+      "base": "binary-expansion-and-rotations.tex",
+      "steps_back": 1,
+      "input_sha256": "ffa8181a708852424766bea01aa1ba52fab63d8f6c79fcc592b724eaceff7aa9",
+      "reconstructed_sha256": "5604680d0406fdfe3645539e593e4b391f15e4c3d4ca500e0d371e5a4da4e032",
+      "bytes": 20247,
+      "end_document": true
+    },
+    "binary-expansion-and-rotations/back-02.tex": {
+      "base": "binary-expansion-and-rotations.tex",
+      "steps_back": 2,
+      "input_sha256": "5604680d0406fdfe3645539e593e4b391f15e4c3d4ca500e0d371e5a4da4e032",
+      "reconstructed_sha256": "c857cef7657dbaa968c371dbcb688d85b85f823ab6b58dd217a24296f2adb03d",
+      "bytes": 20035,
+      "end_document": true
+    },
+    "binary-expansion-and-rotations/back-03.tex": {
+      "base": "binary-expansion-and-rotations.tex",
+      "steps_back": 3,
+      "input_sha256": "c857cef7657dbaa968c371dbcb688d85b85f823ab6b58dd217a24296f2adb03d",
+      "reconstructed_sha256": "514908831d0430acdf57050052c40de9c1d54233d1e15383e321ef9de72953ee",
+      "bytes": 11865,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-01.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 1,
+      "input_sha256": "c55ecd36942aba5022cae1109d7056ce95df66da747c292396c64d06a7ffbe13",
+      "reconstructed_sha256": "4d12485689692a24fbbc6415a6f6c65a0f3ffffc261b6bedaff107c7b219e347",
+      "bytes": 95061,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-02.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 2,
+      "input_sha256": "4d12485689692a24fbbc6415a6f6c65a0f3ffffc261b6bedaff107c7b219e347",
+      "reconstructed_sha256": "8f90c73b44a962a287fdbd29250c0cbe7d03c28a5f987b5abe6a4a77f29a7514",
+      "bytes": 96132,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-03.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 3,
+      "input_sha256": "8f90c73b44a962a287fdbd29250c0cbe7d03c28a5f987b5abe6a4a77f29a7514",
+      "reconstructed_sha256": "dc9c17c4628818c7974b5120d2a39ba97ee1e57d3cb7574021f3004f8d5d5349",
+      "bytes": 95106,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-04.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 4,
+      "input_sha256": "dc9c17c4628818c7974b5120d2a39ba97ee1e57d3cb7574021f3004f8d5d5349",
+      "reconstructed_sha256": "bd42d0a02fcf153c2d0a80e3e1f8af2edf1000f0fb77d64539f9d4d7ce64df58",
+      "bytes": 90393,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-05.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 5,
+      "input_sha256": "bd42d0a02fcf153c2d0a80e3e1f8af2edf1000f0fb77d64539f9d4d7ce64df58",
+      "reconstructed_sha256": "26e7baf09a63a32d9e89f36c331b0d4cbdfe2b91a90a000b6793c589fed357f1",
+      "bytes": 77044,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-06.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 6,
+      "input_sha256": "26e7baf09a63a32d9e89f36c331b0d4cbdfe2b91a90a000b6793c589fed357f1",
+      "reconstructed_sha256": "557d6dd0450c3a3d569b4bfcf7e02248951d769163cffdb8411c03fa3625475a",
+      "bytes": 70896,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-07.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 7,
+      "input_sha256": "557d6dd0450c3a3d569b4bfcf7e02248951d769163cffdb8411c03fa3625475a",
+      "reconstructed_sha256": "83301f8303fdf0bc557559d5671089258a6dbcf823c2fdc838d69971c5a96c74",
+      "bytes": 62468,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-08.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 8,
+      "input_sha256": "83301f8303fdf0bc557559d5671089258a6dbcf823c2fdc838d69971c5a96c74",
+      "reconstructed_sha256": "8d5af2399f075abdf9f7d9f2230bb2821b0d8d1f1ea545d7d76641f1d299ca01",
+      "bytes": 50585,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-09.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 9,
+      "input_sha256": "8d5af2399f075abdf9f7d9f2230bb2821b0d8d1f1ea545d7d76641f1d299ca01",
+      "reconstructed_sha256": "eb2d7cea03c01e5623e787289d8548dbdfd8de8d50af2046853cdc5241a8bea0",
+      "bytes": 37498,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-10.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 10,
+      "input_sha256": "eb2d7cea03c01e5623e787289d8548dbdfd8de8d50af2046853cdc5241a8bea0",
+      "reconstructed_sha256": "3d0cc0721c2125a047d404e04561145e851e4fceeab123daaf451a601ada53f4",
+      "bytes": 23959,
+      "end_document": true
+    },
+    "definable-marginals-in-the-real-classifier-model/back-11.tex": {
+      "base": "definable-marginals-in-the-real-classifier-model.tex",
+      "steps_back": 11,
+      "input_sha256": "3d0cc0721c2125a047d404e04561145e851e4fceeab123daaf451a601ada53f4",
+      "reconstructed_sha256": "511a4071ccba7f64a1fdd224056e0b9eca13c74c7412fa4ba4aeb154e8d98aea",
+      "bytes": 18634,
+      "end_document": true
+    },
+    "finite-changes-and-null-subgroups/back-01.tex": {
+      "base": "finite-changes-and-null-subgroups.tex",
+      "steps_back": 1,
+      "input_sha256": "24493c867b6c0221ebb6a2c619b69a71f675e7d2eade1d49336d226c2cda7559",
+      "reconstructed_sha256": "5cfb8b61cf0633bff06374221d56d9a590cbda3393826e09936ecd5bf77dc261",
+      "bytes": 30492,
+      "end_document": true
+    },
+    "generalized-autonomous-substitution/back-01.tex": {
+      "base": "generalized-autonomous-substitution.tex",
+      "steps_back": 1,
+      "input_sha256": "70cfafa5ef25739be9d632964c25852c0564ddb85bf67e68ee425eb1dfcdceb7",
+      "reconstructed_sha256": "6af641c4bd4f2cb419bc0d5b2f6c4916f69e70bf0fb7ee18780960d91963eed2",
+      "bytes": 94662,
+      "end_document": true
+    },
+    "generalized-autonomous-substitution/back-02.tex": {
+      "base": "generalized-autonomous-substitution.tex",
+      "steps_back": 2,
+      "input_sha256": "6af641c4bd4f2cb419bc0d5b2f6c4916f69e70bf0fb7ee18780960d91963eed2",
+      "reconstructed_sha256": "23580b8e109a4c48f7c229b07fe14c5528f3f855650f546680c889b0ab73a125",
+      "bytes": 94431,
+      "end_document": true
+    },
+    "generalized-autonomous-substitution/back-03.tex": {
+      "base": "generalized-autonomous-substitution.tex",
+      "steps_back": 3,
+      "input_sha256": "23580b8e109a4c48f7c229b07fe14c5528f3f855650f546680c889b0ab73a125",
+      "reconstructed_sha256": "bddc1692faab387f359d68eb122b5ef248bf9fcd4ff9bbb917776f576778d606",
+      "bytes": 83442,
+      "end_document": true
+    },
+    "generalized-autonomous-substitution/back-04.tex": {
+      "base": "generalized-autonomous-substitution.tex",
+      "steps_back": 4,
+      "input_sha256": "bddc1692faab387f359d68eb122b5ef248bf9fcd4ff9bbb917776f576778d606",
+      "reconstructed_sha256": "89e92e4536328c9915c9bd0d152b27ccb08d5a9cb8c3e860cedc8057ae717c63",
+      "bytes": 72215,
+      "end_document": true
+    },
+    "generalized-autonomous-substitution/back-05.tex": {
+      "base": "generalized-autonomous-substitution.tex",
+      "steps_back": 5,
+      "input_sha256": "89e92e4536328c9915c9bd0d152b27ccb08d5a9cb8c3e860cedc8057ae717c63",
+      "reconstructed_sha256": "4d7f0a987952591fd80d85e642dc69c988e4eb3dcd18ad40606b6dbdbc2bae6e",
+      "bytes": 63488,
+      "end_document": true
+    },
+    "generalized-autonomous-substitution/back-06.tex": {
+      "base": "generalized-autonomous-substitution.tex",
+      "steps_back": 6,
+      "input_sha256": "4d7f0a987952591fd80d85e642dc69c988e4eb3dcd18ad40606b6dbdbc2bae6e",
+      "reconstructed_sha256": "f2f60023d89e4dbc6f434cd7b9dd7f11c43478aafb93bec6227224ee4c0e5280",
+      "bytes": 57682,
+      "end_document": true
+    },
+    "generalized-autonomous-substitution/back-07.tex": {
+      "base": "generalized-autonomous-substitution.tex",
+      "steps_back": 7,
+      "input_sha256": "f2f60023d89e4dbc6f434cd7b9dd7f11c43478aafb93bec6227224ee4c0e5280",
+      "reconstructed_sha256": "f79c0cab9168671a6b504fce47b49e380c6ae274c22b18b81ae7eddc9c10182b",
+      "bytes": 52456,
+      "end_document": true
+    },
+    "generalized-autonomous-substitution/back-08.tex": {
+      "base": "generalized-autonomous-substitution.tex",
+      "steps_back": 8,
+      "input_sha256": "f79c0cab9168671a6b504fce47b49e380c6ae274c22b18b81ae7eddc9c10182b",
+      "reconstructed_sha256": "588309ac7c271af58e924a1c2a60d2fab2059bda7117c7c4d837af1f9af68031",
+      "bytes": 45308,
+      "end_document": true
+    },
+    "generalized-autonomous-substitution/back-09.tex": {
+      "base": "generalized-autonomous-substitution.tex",
+      "steps_back": 9,
+      "input_sha256": "588309ac7c271af58e924a1c2a60d2fab2059bda7117c7c4d837af1f9af68031",
+      "reconstructed_sha256": "2b2ec1408198862b3bdfa25bb8b5e9b03a4ce3674da76b324b75160ad4bfef31",
+      "bytes": 37288,
+      "end_document": true
+    },
+    "generalized-autonomous-substitution/back-10.tex": {
+      "base": "generalized-autonomous-substitution.tex",
+      "steps_back": 10,
+      "input_sha256": "2b2ec1408198862b3bdfa25bb8b5e9b03a4ce3674da76b324b75160ad4bfef31",
+      "reconstructed_sha256": "eeda81216317603a52564bb42cecb03eb7af3f5b2705a91950b3bef715d4d69c",
+      "bytes": 33307,
+      "end_document": true
+    },
+    "ordinal-definability-of-the-fubini-measure/back-01.tex": {
+      "base": "ordinal-definability-of-the-fubini-measure.tex",
+      "steps_back": 1,
+      "input_sha256": "eebb9aea2169e97861800072b92d5d58c4752e4144bbbbb0bfe05f529417353e",
+      "reconstructed_sha256": "62bd66e4d4b848dcb132f878c3dcd1313abf6f6dfe557127f83e31b7ff051aae",
+      "bytes": 102665,
+      "end_document": true
+    },
+    "ordinal-definability-of-the-fubini-measure/back-02.tex": {
+      "base": "ordinal-definability-of-the-fubini-measure.tex",
+      "steps_back": 2,
+      "input_sha256": "62bd66e4d4b848dcb132f878c3dcd1313abf6f6dfe557127f83e31b7ff051aae",
+      "reconstructed_sha256": "0ed772c94c8f8da45e5e05708a7890d0eb29916d2d0aaab442a7bd4b541336cc",
+      "bytes": 89542,
+      "end_document": true
+    },
+    "ordinal-definability-of-the-fubini-measure/back-03.tex": {
+      "base": "ordinal-definability-of-the-fubini-measure.tex",
+      "steps_back": 3,
+      "input_sha256": "0ed772c94c8f8da45e5e05708a7890d0eb29916d2d0aaab442a7bd4b541336cc",
+      "reconstructed_sha256": "cdadab23aace562c7951b60a74ea1e73e1efabd45debe3ff720ba24f22b42dbd",
+      "bytes": 88389,
+      "end_document": true
+    },
+    "permutation-invariance-does-not-imply-spreadability/back-01.tex": {
+      "base": "permutation-invariance-does-not-imply-spreadability.tex",
+      "steps_back": 1,
+      "input_sha256": "e604cc8c275e1b3d790295d21fcf27609bc71839b95741599485a18e26d908c2",
+      "reconstructed_sha256": "2432497be2dd182301da04044c9e8467d40a68ab1293a58a5e19f842556b855e",
+      "bytes": 68681,
+      "end_document": true
+    },
+    "permutation-invariance-does-not-imply-spreadability/back-02.tex": {
+      "base": "permutation-invariance-does-not-imply-spreadability.tex",
+      "steps_back": 2,
+      "input_sha256": "2432497be2dd182301da04044c9e8467d40a68ab1293a58a5e19f842556b855e",
+      "reconstructed_sha256": "a77476ec396cbd58a9abed1e0f5725f6a1d28c4ed0abbdaa03a2145078988d34",
+      "bytes": 65012,
+      "end_document": true
+    },
+    "permutation-invariance-does-not-imply-spreadability/back-03.tex": {
+      "base": "permutation-invariance-does-not-imply-spreadability.tex",
+      "steps_back": 3,
+      "input_sha256": "a77476ec396cbd58a9abed1e0f5725f6a1d28c4ed0abbdaa03a2145078988d34",
+      "reconstructed_sha256": "ace16f445730291f86f070b93b6095ae7bd7c07b8090f50e9c628d18057b237c",
+      "bytes": 53027,
+      "end_document": true
+    },
+    "replacement-and-hidden-branches/back-01.tex": {
+      "base": "replacement-and-hidden-branches.tex",
+      "steps_back": 1,
+      "input_sha256": "2fc008cb03760df771a9773edc635306f474cbe3ffbee1bc8a3a3b104de0fd9f",
+      "reconstructed_sha256": "39bae33dd411d81559e1518e4c695e115f21e99575c9edd0f524d6375b39ce48",
+      "bytes": 34075,
+      "end_document": true
+    },
+    "replacement-and-hidden-branches/back-02.tex": {
+      "base": "replacement-and-hidden-branches.tex",
+      "steps_back": 2,
+      "input_sha256": "39bae33dd411d81559e1518e4c695e115f21e99575c9edd0f524d6375b39ce48",
+      "reconstructed_sha256": "fe7297c594096960a05dc1fcabc52a94947fa176dba3c3c0eb3e59c15f4d34a7",
+      "bytes": 27584,
+      "end_document": true
+    },
+    "replacement-and-hidden-branches/back-03.tex": {
+      "base": "replacement-and-hidden-branches.tex",
+      "steps_back": 3,
+      "input_sha256": "fe7297c594096960a05dc1fcabc52a94947fa176dba3c3c0eb3e59c15f4d34a7",
+      "reconstructed_sha256": "efb0bd405ec6cf684364571d99e4f6ff32f0a68e1f62463ffc40c320bdd5b0da",
+      "bytes": 21760,
+      "end_document": true
+    },
+    "replacement-and-hidden-branches/back-04.tex": {
+      "base": "replacement-and-hidden-branches.tex",
+      "steps_back": 4,
+      "input_sha256": "efb0bd405ec6cf684364571d99e4f6ff32f0a68e1f62463ffc40c320bdd5b0da",
+      "reconstructed_sha256": "31b2beadfe2cd715d8826773a44cc93da14ceffdada775a969b778857a39c271",
+      "bytes": 21570,
+      "end_document": false
+    },
+    "replacement-at-the-first-limit/back-01.tex": {
+      "base": "replacement-at-the-first-limit.tex",
+      "steps_back": 1,
+      "input_sha256": "3859fde14bf8b46acd1b89390b4eeae8e82a5eed09df29b1bf1d2870df6ac164",
+      "reconstructed_sha256": "e90e38679074cc66b5dd105e161f486306ad9d5a70286b8da3dd36b8b6cf87da",
+      "bytes": 115173,
+      "end_document": true
+    },
+    "replacement-at-the-first-limit/back-02.tex": {
+      "base": "replacement-at-the-first-limit.tex",
+      "steps_back": 2,
+      "input_sha256": "e90e38679074cc66b5dd105e161f486306ad9d5a70286b8da3dd36b8b6cf87da",
+      "reconstructed_sha256": "459cbeef939cf646f0fa85898632ded0d01ad5290b2a430974152a977e0091eb",
+      "bytes": 109121,
+      "end_document": true
+    },
+    "replacement-at-the-first-limit/back-03.tex": {
+      "base": "replacement-at-the-first-limit.tex",
+      "steps_back": 3,
+      "input_sha256": "459cbeef939cf646f0fa85898632ded0d01ad5290b2a430974152a977e0091eb",
+      "reconstructed_sha256": "31ed0419758c5122bf71de4b18ac24872de32cc6bbae8bf6ba3d0f5aef5575a6",
+      "bytes": 103431,
+      "end_document": true
+    },
+    "replacement-at-the-first-limit/back-04.tex": {
+      "base": "replacement-at-the-first-limit.tex",
+      "steps_back": 4,
+      "input_sha256": "31ed0419758c5122bf71de4b18ac24872de32cc6bbae8bf6ba3d0f5aef5575a6",
+      "reconstructed_sha256": "64d6ef3496872230ee58794190c68dbf8ed2de016fb6e6a0bceac89304267554",
+      "bytes": 91463,
+      "end_document": true
+    },
+    "replacement-at-the-first-limit/back-05.tex": {
+      "base": "replacement-at-the-first-limit.tex",
+      "steps_back": 5,
+      "input_sha256": "64d6ef3496872230ee58794190c68dbf8ed2de016fb6e6a0bceac89304267554",
+      "reconstructed_sha256": "548aa37eb1f5378fca19b68a90730b7a9df127091e2fdd5add9f1ca33c14c88d",
+      "bytes": 79031,
+      "end_document": true
+    },
+    "replacement-at-the-first-limit/back-06.tex": {
+      "base": "replacement-at-the-first-limit.tex",
+      "steps_back": 6,
+      "input_sha256": "548aa37eb1f5378fca19b68a90730b7a9df127091e2fdd5add9f1ca33c14c88d",
+      "reconstructed_sha256": "ca7d07ec7875d838d3c131c762125d145548ee3223dc0ffadefd8ecb020dd155",
+      "bytes": 74888,
+      "end_document": true
+    },
+    "reversing-stopped-experiments/back-01.tex": {
+      "base": "reversing-stopped-experiments.tex",
+      "steps_back": 1,
+      "input_sha256": "21034aee4775a81a5b1be3b2cf7dff7c445426ae434a9043c3cd3beb6cea6e2a",
+      "reconstructed_sha256": "4907587d903525621b4627c65f7a39fdc2e76045c3dc58fae9956a781022537a",
+      "bytes": 36165,
+      "end_document": true
+    },
+    "spreadability-in-the-real-classifier-model/back-01.tex": {
+      "base": "spreadability-in-the-real-classifier-model.tex",
+      "steps_back": 1,
+      "input_sha256": "0586ab89a46e3a5577ed7937f9dc24492cb11ae4b86edf8cb1f01fb91ed63d20",
+      "reconstructed_sha256": "44e353cbeb38108353580d432892e5679353d488861204f1ab903284f0fac443",
+      "bytes": 57114,
+      "end_document": true
+    },
+    "substitution-and-finite-observations/back-01.tex": {
+      "base": "substitution-and-finite-observations.tex",
+      "steps_back": 1,
+      "input_sha256": "dc982523bb6222b9523e50fb31728b2650454488f172a6d72ddd77acdb58d120",
+      "reconstructed_sha256": "f887cf122b5992491d8f33ff1a22c5fb31548964dacacdfbdbbe70b8f0355754",
+      "bytes": 28877,
+      "end_document": true
+    },
+    "substitution-and-finite-observations/back-02.tex": {
+      "base": "substitution-and-finite-observations.tex",
+      "steps_back": 2,
+      "input_sha256": "f887cf122b5992491d8f33ff1a22c5fb31548964dacacdfbdbbe70b8f0355754",
+      "reconstructed_sha256": "d3d43d26a048eee079f01ec9be42ed5ccb693e1eed08913fedc23448dd19e8a0",
+      "bytes": 24233,
+      "end_document": true
+    },
+    "trichotomy-and-spreadability/back-01.tex": {
+      "base": "trichotomy-and-spreadability.tex",
+      "steps_back": 1,
+      "input_sha256": "74eb26968f2043b8b56214a2fd6d1ef9895c7f84a4f6f9db008a7b5e1fc2bc1c",
+      "reconstructed_sha256": "9f33d87d920bed49bd041f6423af570fb8f9a3236d756054f409c8e72f27cab3",
+      "bytes": 41024,
+      "end_document": true
+    },
+    "well-ordered-unions-and-spreadability/back-01.tex": {
+      "base": "well-ordered-unions-and-spreadability.tex",
+      "steps_back": 1,
+      "input_sha256": "73cd9a01fb4022eb3dd9d91aaa35d7f87743ba838bf69d76082910a6265bdbc2",
+      "reconstructed_sha256": "5609c55ad0280484c9a81a89d01053e42f60f66ef49a18b9f6ba030f417e31df",
+      "bytes": 27252,
+      "end_document": true
+    },
+    "well-ordered-unions-and-spreadability/back-02.tex": {
+      "base": "well-ordered-unions-and-spreadability.tex",
+      "steps_back": 2,
+      "input_sha256": "5609c55ad0280484c9a81a89d01053e42f60f66ef49a18b9f6ba030f417e31df",
+      "reconstructed_sha256": "471a72e6cd0eb2dfa271f69caf2a428e60357d9322683606fae07398b72ce2a8",
+      "bytes": 23406,
+      "end_document": true
+    }
+  }
+}

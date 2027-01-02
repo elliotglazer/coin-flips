@@ -1,0 +1,1165 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.95in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\forces}{\Vdash}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Lang}{\mathcal L}
+\newcommand{\Bit}{\mathcal B}
+\newcommand{\val}[1]{\lVert #1\rVert}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\raw}{\mathbin{\sqcup}}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sol}{\mathsf{Sep}}
+\newcommand{\WO}{\mathsf{WO}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\au}{\mathsf{AuC}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\rr}{\mathcal R}
+\title[A universal sentence for the real-classifier model]{A universal fourth-order sentence\\for the real-classifier model}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We give a parameter-free \(\Pi^3_1\) sentence true in the
+real-classifier symmetric extension of every choice ground.
+In \(\ZF\) it implies that the binary cube indexed by the
+reals admits a total Fubini probability satisfying autonomous
+completeness. The same definition recovers the canonical
+measure in all these extensions. The ground need not be
+constructible or definable. We use small intermediate random
+extensions to recover the data of a choice ground from
+sets of reals. A comparison of the two systems of small
+experiments shows that the value obtained is independent
+of the intermediate extension. We replace the selection
+of constructible formula codes by an increasing recursion
+on pairs of Boolean conditions.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Put \(T=2^\omega\), and identify \(K=2^T\) with the set of
+subsets of \(T\). Call an element of \(K\) a board. An event
+is any subset of \(K\). The sorts in order are natural numbers,
+reals, boards, and events. The notation \(\Pi^3_1\) means one
+universal block over events followed by a finite formula
+with quantifiers over at most boards. In particular the
+superscript of a real quantifier is one.
+
+A Fubini measure on \(T\) is a countably additive probability
+on all events, invariant under coordinate permutations and
+translations by boards under addition modulo two. For every
+identification of \(T\) with two disjoint copies of itself
+and every event \(D\subseteq K^2\), its value on \(D\) is
+both iterated integrals of \(\ind_D\). These requirements
+also give invariance under coordinate injections.
+Autonomous completeness, denoted by \(\au\), says that
+a union of null events supported on specified pairwise
+disjoint sets of coordinates is null. All the statements
+are unchanged by a fixed definable bijection \(T\to\R\).
+
+\begin{theorem}\label{th:main}
+There is a parameter-free \(\Pi^3_1\) sentence \(\Phi\)
+such that
+\begin{enumerate}
+\item every real-classifier symmetric extension of
+\cite{base} over a ground of \(\ZFC\) satisfies \(\Phi\),
+\item \(\ZF+\Phi\) proves that there is a Fubini measure on
+\(\R\) satisfying \(\au\).
+\end{enumerate}
+In all these extensions the same parameter-free prescription
+gives the canonical measure. Its rational cuts have both
+\(\Sigma^3_1\) and \(\Pi^3_1\) definitions there.
+\end{theorem}
+
+The statement concerns a specific prescription. A variable
+for an arbitrary function on the events would have order
+five. At the other extreme no sentence quantifying only
+over numbers and reals can have the two stated properties.
+The full forcing extension and its symmetric submodel have
+the same reals. The full extension satisfies choice, so
+it admits no such measure. Indeed its countable marginal
+would be a translation-invariant total probability on
+\(2^\omega\). The countably many translates of a transversal
+of the finite-change subgroup would contradict countable
+additivity.
+
+We use the free experiments and symmetric interpretation of
+\cite{base} and the invariant-predicate and small-truth
+theorems of \cite{od}. In the constructible case one can
+choose a first list of formulas in \(L\) as in \cite[\S11]{od}.
+There are two problems in dispensing with constructibility.
+There need not be a prescribed well-order of the formulas
+and there is no supplied parameter identifying the ground.
+Sections~\ref{sec:sep} and~\ref{sec:anchors} address these
+two issues. Section~\ref{sec:basechange} proves the comparison
+needed for the second one.
+
+\section{Calculations in a choice ground}\label{sec:ground}
+
+Let \(V\) be the ground, \(W=V[G]\) the full probability-algebra
+extension and \(M\) its real-classifier symmetric model. Put
+\[
+ \kappa=(2^{\aleph_0})^V,\qquad
+ \HH=H_{\kappa^+}^V,\qquad
+ \rho=\aleph_{\kappa^+}^V,\qquad
+ \lambda=(2^\rho)^{+V},
+\]
+where the cardinal operations are in \(V\). Write \(B\)
+for the full probability algebra, \(A\) for the original
+raw positions and \(\mu\) for the canonical probability
+of \cite{base}. Small means of size at most \(\kappa\) in
+the ground. In \(M\) the least ordinal not injecting into
+\(T\) is \(\kappa^+\), and all sequences in \(W\) of length
+at most \(\kappa\) of members of \(M\) are in \(M\).
+In particular the two models have the same reals.
+
+Here are the features of the small calculation we need.
+A small diagram \(D\) records a predecessor-closed family of
+random functions called tags. At a real argument a tag gives
+a bit except on a small exclusion list. It may also supply
+one real label per class of an equivalence relation on a
+domain of reals. Its comparisons depend only on its prescribed
+earlier tags and raw parameters. A free experiment \(F_D(P)\)
+on raw positions \(P\) includes all declared parameters and
+the requisite \(\kappa\) spare positions. Boolean elements
+have countable terms in raw bits, Boolean operations, and
+the readings of graphs at reals given by earlier terms.
+Ordinary distinguished samples are binary tags with empty
+memory, no exclusions and no label requests.
+
+Work with infinitary formulas on reals and pairs
+\((p,g)\in 2^\kappa\times K^\kappa\). They test bits and
+apply individual graphs to real arguments. Allow negation,
+ground disjunctions and quantification over one more
+variable in a finite context. We use only the pure language
+of \cite[\S10]{od}, with no event or probability predicates.
+A board is coded by the first board of a pair, padding
+the other entries by zero when a canonical code is needed.
+Fix the convention that the variable bound by a quantifier
+is the last one of the extended context.
+
+A description \(s\) in \(V\) consists of a small diagram,
+a small raw set with spares, and a description of the tuple
+of names in question. Its comparison tables and tuple
+components are given by small formulas quantifying only
+over reals, using the appropriate graphs and bits as
+parameters. The algebra of the description is
+\(C_s=F_D(P)\). An extension \(e:s\to s'\) includes the
+injections specifying the old indices. It induces the
+complete embedding \(i_e:C_s\to C_{s'}\) on terms. When
+\(e\) names one additional argument, put
+\[
+      p_e(a)=\bigwedge\{c\in C_s:a\le i_e(c)\}
+                             \qquad(a\in C_{s'}).
+\]
+The meet belongs to the displayed set by completeness.
+All these data and their tests are first-order over \(\HH\),
+with the individual indices and algebras in \(\HH\).
+
+We record explicitly the uses of the results of \cite{od}.
+\begin{enumerate}
+\item Every tuple of names has such a description. Each
+pure formula \(\varphi\) has a value \(b_s(\varphi)\in C_s\),
+correct in every realization. It respects all ground
+Boolean operations. The rule for an existential projection is
+\begin{equation}\label{eq:projection}
+      b_s(\exists v\,\varphi)
+           =\bigvee_{e:s\to s'}p_e(b_{s'}(\varphi)).
+\end{equation}
+The join is over extensions naming the additional variable.
+This is the upper-bound rule of \cite[Lemma~10.3]{od}.
+\item Every event in \(M\) is \(\{x:\psi(d,x)\}\) for a
+pure ground formula and a pair \(d\). For every such formula
+and rational \(q\), the predicate
+\(\mu\{x:\psi(d,x)\}>q\) has a pure ground formula on \(d\).
+These are consequences of the invariant-table theorem,
+local support and elimination of the real probability test
+in \cite{od}. The coding of the test uses only the ground
+injection of \(\omega_1\times\omega\times\omega\) into
+\(\kappa\).
+\item On a countable list of distinct distinguished samples
+outside a support of an event, the frequency in the event
+converges almost surely to its canonical measure. Its null
+ideal is closed under well-ordered unions. For the latter
+assertion, a sample outside a support for the entire list
+avoids each member with Boolean value one.
+\end{enumerate}
+
+The small calculation of \cite[\S10]{od} works over any
+choice ground. The changes are that \(|\HH|=2^\kappa\)
+need not be \(\kappa^+\), and \(\kappa\) may be singular.
+The real-formula pruning and the history counts use
+\(\kappa^{\aleph_0}=\kappa\). The short periods
+\(t_\alpha=\kappa^{\omega^\alpha+1}\), using ordinal powers
+for \(\alpha<\kappa^+\), have size \(\kappa\). Their
+cofinality is \(\operatorname{cf}(\kappa)>\omega\) by
+K\"onig's theorem, and \(t_\beta t_\alpha=t_\alpha\)
+for \(\beta<\alpha\). Thus countable terms occur in
+bounded histories at service cuts and the required lower
+services remain cofinal. The two-axis verification in
+\cite[Lemma~10.2]{od} applies. We do not use a bound by
+\(\kappa^+\) on the number of descriptions.
+
+\section{A list of tests with no choice of representatives}\label{sec:sep}
+
+Work first in \(V\). Say that two descriptions in the same
+context with conditions \(c\in C_s\), \(d\in C_t\) are
+separated if a pure formula \(\varphi\) satisfies
+\[
+           c\le b_s(\varphi),\qquad d\wedge b_t(\varphi)=0.
+\]
+We give a recursion which both detects separation and supplies
+a particular separating formula.
+
+Start with the empty relation and iterate the following
+rules, retaining everything produced. Use unions at limits.
+In a rule all premises about \(\Sol\) must have been obtained
+at an earlier step. Write \((s,c;t,d)\) for the ordered
+argument of \(\Sol\).
+\begin{enumerate}
+\item Admit the argument if \(c=0\), if \(d=0\), or if an
+atomic formula separates it.
+\item Admit \((s,c;t,d)\) from \((t,d;s,c)\).
+\item For \(U\subseteq C_s\) with \(c=\bigvee U\), admit
+\((s,c;t,d)\) if \((s,a;t,d)\) is admitted for every
+\(a\in U\).
+\item Given \(e:s\to s'\) with an additional variable and
+\(a\in C_{s'}\) with \(p_e(a)=c\), admit \((s,c;t,d)\)
+if for every extension \(f:t\to t'\) by a variable of the
+same sort we have
+\[
+                       \Sol(s',a;t',i_f(d)).
+\]
+\end{enumerate}
+
+\begin{lemma}\label{lem:sep}
+The least resulting relation is exactly separation.
+Each admitted argument has a separating formula determined
+by the recursion alone.
+\end{lemma}
+\begin{proof}
+At the first admission of an argument form the disjunction
+of the formulas given by \emph{all} applicable rules with
+strictly earlier premises. For the zero cases use false
+and true respectively, and include all separating atoms.
+The second rule gives the negation of the earlier formula.
+The third gives the disjunction of the indicated earlier
+formulas. In the last rule use
+\begin{equation}\label{eq:rule}
+            \exists v\ \bigwedge_{f:t\to t'}
+                 \varphi_{s',a;t',i_f(d)} .
+\end{equation}
+The conjunction covers \(a\) at \(s'\), so the projection
+covers \(c\) at \(s\). At any \(t'\) the corresponding
+conjunct avoids \(i_f(d)\). Formula~\eqref{eq:projection}
+therefore makes the projection avoid \(d\) at \(t\).
+This proves soundness. We may use set-indexed disjunctions
+here. In the choice ground they can be put in ground
+ordinal order, and their readings do not depend on that
+order.
+
+Conversely argue by induction on a separating formula.
+Negation uses reversal. For a disjunction with children
+\(\varphi_j\), use the third rule with the set of values
+\(c\wedge b_s(\varphi_j)\). For \(\exists v\,\varphi\)
+and each \(e:s\to s'\), put
+\[
+                     a_e=i_e(c)\wedge b_{s'}(\varphi).
+\]
+Each pair in the last rule with this \(a_e\) is separated
+by \(\varphi\), since the existential avoids \(d\).
+The resulting \(p_e(a_e)\)'s join to \(c\) by
+\eqref{eq:projection} and
+\(p_e(i_e(c)\wedge b)=c\wedge p_e(b)\), which follows
+from the defining least-upper-bound property of \(p_e\).
+The third rule finishes. Even if the disjunction or the
+family of extensions is large, the set used in that rule
+is a subset of just one \(C_s\), and belongs to \(\HH\).
+\end{proof}
+
+Define a formula in the context of \(s\) by
+\[
+           A_{s,c}=\bigwedge_{\Sol(s,c;t,d)}
+                            \varphi_{s,c;t,d}.
+\]
+Its value at \(s\) covers \(c\). At \(t\) its value is
+the unique \(b\in C_t\) such that
+\begin{equation}\label{eq:annihilator}
+           d\wedge b=0\quad\Longleftrightarrow\quad
+                     \Sol(s,c;t,d)\quad(d\in C_t).
+\end{equation}
+Indeed the forward implication uses \(A_{s,c}\) itself,
+and the reverse uses the corresponding conjunct. Thus
+\(A_{s,c}\) has the least formula table covering \(c\)
+at \(s\). In particular every formula \(\psi\) is equivalent
+in the forcing to the ground disjunction
+\begin{equation}\label{eq:representation}
+                       \bigvee_s A_{s,b_s(\psi)} .
+\end{equation}
+This proves the basis identity without choosing any
+representative formula from a nonempty family.
+
+\subsection*{From the list to a number}
+
+Take the context of two pairs, evaluating the second at
+the padded code of a board \(x\). For a finite list \(i\)
+of indices \((s,c)\) in this context let \(\psi_i(d,x)\)
+be the disjunction of the corresponding \(A_{s,c}\).
+Use all finite lists, including the empty list. For a
+description \(s\) of the first pair alone, adjoin countably
+many ordinary samples \(Z_j\) and denote the inclusion by
+\(e:s\to s^+\). In \(C_{s^+}\) evaluate \(u_j\), the
+Boolean of \(\psi_i(d,Z_j)\), by \eqref{eq:annihilator}
+and finite joins. For a rational \(q\) put
+\[
+     L_{s,i,q}=
+       \bigvee_{\substack{r\in\mathbb Q\\r>q}}
+       \ \bigvee_{m\ge1}\ \bigwedge_{n\ge m}
+              \left[\sum_{j<n}\ind_{u_j}>nr\right].
+\]
+The brackets denote the Boolean of a finite count. Define
+\begin{equation}\label{eq:chidef}
+    \chi_{i,q}(d)=\bigvee_{s,c:\ i_e(c)\le L_{s,i,q}} A_{s,c}(d).
+\end{equation}
+The inclusion and the fresh sample indices here can use
+fixed disjoint tags on the old indices and the new natural
+number indices.
+
+By Section~\ref{sec:ground}, the test
+\(\mu\{x:\psi_i(d,x)\}>q\) has a pure formula \(\chi\).
+Taking fresh distinguished samples over any concrete
+realization gives
+\(i_e(b_s(\chi))=L_{s,i,q}\). Thus \eqref{eq:chidef}
+gives exactly its table, by \eqref{eq:representation}.
+
+Let \(v_V\) denote the prescription which interprets this
+list in the actual sorts of \(M\) and takes
+\begin{equation}\label{eq:read}
+ \sup\Bigl(\{0\}\cup\{q\in\mathbb Q\cap[0,1]:
+   \exists i,d\ [\chi_{i,q}(d)\ \wedge\
+              (\forall x\in K)(\psi_i(d,x)\Rightarrow x\in E)]\}\Bigr).
+\end{equation}
+It gives \(\mu(E)\). Indeed every admitted test is a lower
+bound, while for one fixed \(d\) the represented event is
+a ground-indexed union of basis sections by
+\eqref{eq:representation}. Its measure is the supremum for
+the finite subunions. To verify this, take finite subunions
+in ground order approaching that supremum and take their
+countable union. The remainder of each member outside this
+union is null by continuity from below. The union of these
+remainders is null by well-ordered completeness. This also
+explains the need for the finite lists in \eqref{eq:read}.
+
+We next show that a range of other grounds can be used
+for this computation, with the same actual event \(E\)
+and the same actual sorts.
+
+\section{Passing to a small intermediate ground}\label{sec:basechange}
+
+Let \(C\subset B\) be a small complete subalgebra in \(V\),
+and put
+\[
+          V_0=V[G\cap C],\qquad B'=B/(G\cap C).
+\]
+The latter denotes the quotient as a complete probability
+algebra in \(V_0\). We compute formulas for \(V_0\) by
+Sections~\ref{sec:ground}--\ref{sec:sep}, using a reference
+real-classifier construction in that ground. Evaluate their
+codes in the original \(M\).
+
+\begin{theorem}\label{th:rebase}
+For every such \(C\), \(V_0\subseteq M\), the continuum
+of \(V_0\) is \(\kappa\), and in \(M\)
+\[
+                      v_{V_0}(E)=\mu(E)
+                    \qquad(E\subseteq K).
+\]
+\end{theorem}
+
+We need to compare formula values and sample readings.
+We do not assume that all new small memories in \(V_0\)
+already have exact copies among the ground memories in \(V\).
+
+\subsection*{Factoring the experiment}
+
+Enclose \(C\) in a small experiment \(H=F_J(S)\)
+for a small original-closed \(J\) and a small raw \(S\)
+with the required spares, using terms for its elements.
+The pointwise stabilizer of \(J,S\) fixes every Boolean
+in \(C\). Hence every \(C\)-name is hereditarily symmetric
+as a \(B\)-name, which proves \(V_0\subseteq M\).
+Small ccc forcing preserves cardinals, adds at most
+\(\kappa^{\aleph_0}=\kappa\) reals, and preserves the
+value of \(2^\rho\) by counting names for subsets of
+\(\rho\). Thus \(\kappa,\rho,\lambda\) can be used in
+both grounds.
+
+Recall a few facts about the quotient. For \(b\in B\)
+the conditional probability of its image is the
+interpretation of \(\mathbb E(\ind_b\mid C)\). It is
+positive exactly on the support of this conditional
+expectation, the least \(C\)-element covering \(b\).
+This gives the strictly positive probability in the
+quotient. Countable additivity follows from conditional
+monotone convergence, since a name for a sequence of
+quotient elements can be lifted entry by entry in \(V\)
+using mixing on \(C\). The same argument gives metric
+completeness, or one can lift a limsup of a rapidly
+converging subsequence. In particular the quotient is ccc.
+For any intermediate history \(P\) containing \(C\),
+a real name over \(P/(G\cap C)\) is represented by a
+\(P\)-name interpreted in two steps. Boolean tests computed
+in the history agree under this factorization. This is the
+ordinary factor theorem for complete Boolean algebras.
+
+Use the change of presentation in the small-experiment
+lemma of \cite{base}, with \(H\) completed first. Its
+physical bits and \(A\setminus S\) form the new raw array.
+The \(J\)-graphs are replaced by their remaining graphs.
+This deletes the already served binary arguments and the
+label classes with an old representative in \(H\).
+The old graphs are recovered from the remaining graphs
+and the bits of \(H\), using the comparison tables in
+memory order. Tags outside \(J\) are retained intact.
+For every small original-closed \(D\supseteq J\), every
+admissible type over these new \(D\)-graphs and raw
+positions has \(\lambda\) auxiliary copies with that exact
+original memory. This is the exact-supply clause of that
+lemma. All these statements so far are in \(V\).
+
+Choose a ground reserve of \(\kappa\) further original raw
+positions disjoint from \(S\). After factoring out \(C\)
+combine \(H/(G\cap C)\) and this reserve into a raw array
+of \(\kappa\) independent bits. Here is an explicit
+identification in \(V_0\). Enumerate the quotient of \(H\)
+as \(b_\xi\) for \(\xi<\kappa\), with repetitions as needed,
+and partition the entire reserve into countable streams,
+giving independent uniform random variables \(U_\xi\). Let \(p_\xi\) be the conditional probability
+of \(b_\xi\) given the earlier \(b_\eta\)'s. Put
+\[
+  V_\xi=\begin{cases}
+        p_\xi U_\xi&\text{on }b_\xi,\\
+        p_\xi+(1-p_\xi)U_\xi&\text{off }b_\xi .
+        \end{cases}
+\]
+Conditionally on the earlier \(b_\eta,U_\eta\) this is
+uniform. Inductively recover \(b_\xi\) by \(V_\xi<p_\xi\)
+and then \(U_\xi\) by inversion on the appropriate interval
+of positive length. These statements hold modulo null sets,
+also when \(p_\xi\) is zero or one. The digits give the
+desired raw presentation, with an unchanged array of
+width \(\lambda\) outside this one small part.
+
+\begin{lemma}\label{lem:conditionalfree}
+In \(V_0\) the quotient with the remaining graphs has the
+free law on every small original-closed diagram containing
+\(J\), using the new raw array. Its terms agree under
+inclusion of these diagrams. In a large enough such diagram
+one can include any given Boolean of \(B'\).
+\end{lemma}
+\begin{proof}
+Use the reclassified presentation in \(V\) with its entire
+raw array initial. At each tag choose small pure real
+formulas for the data over the prescribed memory by the
+fixed-diagram theorem of \cite{od}, and terms for the
+exclusion list. Include the physical bits of \(H\) and
+the reserve as parameters whenever needed. They have
+term readings on the new small raw array in \(V_0\).
+These substitutions give pure real descriptions in
+\(V_0\), with the same small memories.
+
+Run the old schedule in the quotient. Its regular periods
+and horizons are preserved. Every request history contains
+the entire reclassified raw array, so it factors over \(C\).
+In a history complete for the indicated memory, the old
+formula readings at real arguments agree with the substituted
+readings after factoring. Indeed factor the Boolean
+calculation of the formula there. At a real quantifier
+all quotient witnesses lift to old history names.
+Disjunctions in the old formula have the same ground
+indices. The induction on the service history identifies
+the preceding graph readings, including those used to
+compare a new argument with old representatives.
+
+Consequently the old enumeration of requests is still
+an enumeration of exactly the required slots. Each new
+physical bank, independent over the preceding history,
+remains an independent product bank after factoring over
+its subalgebra \(C\). Indeed, for a finite cylinder \(e\)
+in the bank, an earlier history \(P\) and \(a\in P\),
+\[
+ \mathbb E(\ind_{a\wedge e}\mid C)
+  =\mathbb E\bigl(\ind_a\,\mathbb E(\ind_e\mid P)\mid C\bigr)
+  =m(e)\mathbb E(\ind_a\mid C).
+\]
+Here \(m\) is the original probability. The slots have
+ground ordinal indices, so this suffices for all finite
+cylinders. At a limit lift a Boolean to the old history
+and take its countable term there. In particular a
+ground-indexed join factors directly, while a new list
+of quotient names is treated by lifting its entries. This proves the free
+presentation by induction on memories, with the banks
+outside a retained memory kept in their original positions
+as extra raw bits. The comparisons are admissible since
+their pure formulas use just the memory and small raw
+parameters. On a larger diagram the same physical
+identification preserves all earlier terms. Finally lift
+a Boolean to \(B\) and include its term positions and closed
+tag support, enlarging to include \(J\).
+\end{proof}
+
+\subsection*{Matching small nodes in the two experiments}
+
+Work in \(V_0\). On the actual side use small original-closed
+diagrams containing \(J\), with small raw sets including
+the recoded part and the required parameters and spares.
+We call these nodes. On the reference side use the
+ordinary construction of \cite{base} in \(V_0\) and
+its small nodes. A match pairs the raw positions and
+graphs of the nodes, with corresponding types. We allow
+memories of added tags to be enlarged by earlier tags,
+using the lifted readings of their comparisons. This
+does not change the law on terms, by the presentations
+lemma of \cite{base}. In particular a match identifies
+the two small algebras by their terms. It also identifies
+their versions with extra raw positions, by making the
+same addition on both sides.
+
+\begin{lemma}\label{lem:match}
+Every actual node can be matched to a reference node.
+A match extends in either direction to include any further
+small node on the specified side. A countable list of
+fresh ordinary distinguished samples can be paired with
+such a list on the other side.
+\end{lemma}
+\begin{proof}
+In the direction from actual to reference, include the
+required data and use the supply of all types in the
+reference construction. The actual diagram can always
+be enlarged to an original-closed one in \(V\).
+Indeed ccc covers any new small set of old indices by
+a ground set of size at most \(\kappa\), by taking the
+countably many possible values at each index of an
+enumeration. Close that set under the original memories.
+A newly included type can be read with a memory containing
+the old node and all earlier additions in a well-order
+respecting dependencies. Transport the type in that
+presentation and use a fresh copy on the reference side.
+This works also to start a match, by
+Lemma~\ref{lem:conditionalfree}.
+
+In the other direction there is a point to check.
+A new memory or a new type specified in \(V_0\) need
+not have been specified in \(V\). First enlarge the raw
+sets on both sides as needed, matching the new positions.
+On the reference side put the required additional tags
+in a well-order of length \(\zeta<\kappa^+\) respecting
+predecessors, and enlarge the memory of each to the base
+and its entire preceding list. Transport these specifications
+to the actual raw indices and old node. They may be
+given by small pure real formulas and exclusion lists
+of terms, now in \(V_0\). We will choose \emph{two} additional actual tags at
+each step, in a ground sequence of length \(\zeta\).
+
+Return to \(V\). The actual base \(D\) is original-closed
+in \(V\). Use a \(C\)-name for the transported list, with ordinal
+placeholders for prospective earlier tags, on a condition
+in \(G\cap C\) forcing the stated properties and length. Off the condition take an ordinary default
+list of the same length with the same predecessor
+convention. The recoding of the small raw part also has
+a \(C\)-name. We use recursion in \(V\). Suppose the
+actual pairs \(j_\eta^0,j_\eta^1\) have been chosen for
+\(\eta<\xi\), with the choice of one from each pair
+specified by a \(C\)-name. Then
+\[
+                D_\xi=D\cup\{j_\eta^a:\eta<\xi,\ a<2\}
+\]
+is a small original-closed ground memory. The induction
+assertion on the chosen condition is that the selected
+prefix realizes the transported prefix on its full-width
+memory experiment, with the unused siblings forgotten.
+Substitute the selected names for the earlier placeholders.
+This assertion ensures that the next domain and comparison
+satisfy the type axioms on that condition. On the reclassified
+\(D_\xi\)-experiment before factoring, read the \(C\)-name
+of the next comparison by the two-step interpretation.
+Use the selected earlier tags when reading the
+formulas. We verify the admissibility of this reading.
+
+In addition to the parameters of the memory, fix all
+physical bits of \(H\), the reserve and a small ground
+cover of the other raw positions mentioned by the
+\(C\)-name. To get this cover use ccc on the lists of
+positions. A probability automorphism fixing these bits
+and the memory graphs fixes \(C\) pointwise. It acts on
+the quotient over \(C\), preserving conditional probability,
+since conditional expectations against every \(C\)-set
+are preserved. There it fixes the recoded small raw
+array, whose bits are obtained from \(H\) and the reserve
+over \(C\). It fixes the specified parameters and the
+memory graphs, so it preserves the new comparisons.
+Equivalently, this follows by induction on the named
+pure real formulas in the quotient. The two-step
+interpretation therefore gives the required invariant
+tables in \(V\). For an exclusion list of varying length the
+distinction between empty and nonempty is important.
+Split \(1_C\) according to whether the specified list
+is empty. For type zero take the desired data on the
+empty branch and the ordinary type on the other branch.
+Its exclusion list is empty everywhere. For type one
+take the desired data on the nonempty branch, repeating
+the first entry as needed to reach length \(\kappa\).
+On the other branch delete just the zero real, repeated
+to length \(\kappa\), and use empty label domain.
+This list lifts entry by entry by factorization.
+Choose terms for these entries in the reclassified
+\(D_\xi\)-experiment and include their raw positions
+in the support, still of size at most \(\kappa\).
+The split lies in \(C\), so the support argument applies
+to both comparison tables.
+
+The exact supply over \(D_\xi\) in the reclassified
+presentation gives two fresh actual tags. Both have
+memory \(D_\xi\). Use the split in \(C\) to select
+the correct one. In \(V_0\) the other has the corresponding
+default type and can be paired with an additional fresh
+auxiliary tag on the reference side chosen outside
+the entire prescribed reference node. Include both in
+the match, lifting subsequent reference comparisons to
+ignore the additional tags. By the free law at the
+successor step, forgetting the unused sibling gives
+the required selected prefix. All pairs were chosen in
+the ground, so even at limit steps the entire preceding
+list of pairs is a ground set.
+At a limit the same assertion follows by the free law
+on the entire enlarged diagram, since each paired type
+uses the transported reading on its own completed memory. It
+does not identify an experiment at a countable limit
+with the completion of its bounded stages. This proves
+the extension assertion. For ordinary samples, take
+unused distinguished tags directly, enlarging their
+empty memories only for the comparison.
+\end{proof}
+
+\subsection*{Comparison on the actual sorts}
+
+The names of the actual reals, boards and pairs, viewed
+over \(B'\), are exhausted by the small real-formula
+descriptions on actual nodes, allowing equality on
+Boolean pieces. In one direction, an original supported
+board has such a description by \cite[Theorem~4.2]{od}.
+Include its old support together with \(J,S\). The
+reconstruction of the original \(J\)-graphs uses their
+remaining graphs and the recorded answers of \(H\).
+In particular the condition that a class already has a
+representative in \(H\) is the disjunction over the
+small list of \(H\)-real names of the comparison with
+that name. These readings use pure real formulas and
+terms on the new raw part. The two-step reading of the
+board therefore gives the specified description.
+The argument applies to small lists. If a name is given
+by mixing, include the countably many pieces as terms in
+a larger node.
+
+Conversely all the graphs of an actual node belong to
+\(M\), by the definition of the remaining graphs from
+the original ones and the records in \(H\). The needed
+codes in \(V_0\) belong to \(M\), and the raw bits and
+small lists required for the descriptions belong to \(M\)
+by short-sequence closure. A pure real formula on this
+data defines the same set of reals in \(M\) and \(W\),
+since they have all the same reals. Thus these descriptions
+give actual boards. These arguments apply in the forcing
+interpretation, since the original names of the sorts
+can themselves be factored over \(C\). A witness to an
+existential statement can be taken on a positive piece
+from the indicated descriptions, or obtained by countable
+mixing. No conclusion about choice for families of
+witnesses in \(M\) is involved.
+
+\begin{lemma}\label{lem:truth}
+Let a tuple have a small description on matched nodes.
+Every pure formula of \(V_0\) at this tuple has the same
+Boolean reading on those nodes in the actual and reference
+experiments.
+\end{lemma}
+\begin{proof}
+On the reference side the value belongs to the specified
+small algebra by Section~\ref{sec:ground}. We show that
+the actual value is its image under the term identification.
+For atoms use Lemma~\ref{lem:conditionalfree} and the
+description by real formulas. Compute with temporary
+spare raw positions beyond the parameter lists and
+restrict the resulting scalars back, as in the small-truth
+lemma of \cite{od}. Pure real readings in the actual
+experiment have this restriction property locally.
+For a real quantifier capture a witness and any proposed
+countercondition in a larger actual node. Forget the
+added graphs there, retaining their tapes as raw positions.
+Move the countably many extra term positions of the witness
+into the temporary spares, fixing parameters, arguments
+and the countercondition when testing a bound in the
+smaller array. This proves restriction by induction on
+the real formula. It uses no permutation of the full
+actual board sort. Negations and disjunctions follow by the
+complete embedding on terms.
+
+For the existential case let \(b\) be the proposed actual
+value obtained from the reference existential. Every
+actual witness over a larger node can be compared in
+an extension of the match, by Lemma~\ref{lem:match}.
+The induction hypothesis for its matrix puts that
+witness value below \(b\). This bounds the actual join.
+
+For the converse suppose a positive actual Boolean
+\(a\le b\) is disjoint from the actual existential.
+First extend the actual node and the match to include
+\(a\). Its reference counterpart is positive and below
+the reference existential. In the reference construction
+take a witness with matrix value meeting this piece
+positively. Extend the match in the other direction
+to include its description. The induction hypothesis
+for this matrix gives an actual witness meeting \(a\)
+positively, a contradiction. This argument also shows
+why we need comparison in both directions. We made no
+prior assumption that the actual existential belongs
+to the small algebra.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rebase}]
+Take the list of tests constructed in \(V_0\).
+For a parameter \(d\) on an actual node, compare a
+countable list of fresh ordinary samples with fresh
+distinguished samples on the reference side. The actual
+list can be taken outside a support of the event defined
+by \(\psi_i(d,x)\). To see this in the original forcing,
+include the supports of the old graphs, the small
+reclassified part and the code data over \(C\). Data
+from \(V_0\) have \(C\)-names, and small lists of
+indices can be enclosed in small ground sets by ccc.
+The recoded raw part uses just \(H\) and the reserve.
+Thus the original frequency theorem applies. By
+Lemma~\ref{lem:truth}, both the cut formula and all
+the individual sample readings agree in the matched
+nodes, using one match for the whole sample list.
+Countable Boolean operations transfer the
+eventual frequency test, so in the actual model
+\[
+        \chi_{i,q}(d)\quad\Longleftrightarrow\quad
+                   \mu\{x:\psi_i(d,x)\}>q.
+\]
+
+Finally every event in the actual \(M\) has a representation
+by some pure formula in \(V\) with a parameter pair.
+That formula is also in \(V_0\), with the same pair
+indices. In the reference experiment its representation
+\eqref{eq:representation} holds on all names. Apply
+Lemma~\ref{lem:truth} to this equivalence on each
+actual tuple. Thus in \(M\) the event is a well-ordered
+union of sections from the list computed in \(V_0\).
+The well-order is available since \(V_0\subseteq M\).
+The finite-union argument of Section~\ref{sec:sep}
+gives \(v_{V_0}=\mu\), as required.
+\end{proof}
+
+\section{Finding the data without a ground parameter}\label{sec:anchors}
+
+Fix recursive codings of countable sequences of reals and
+of finite tuples of reals by reals. In any ambient universe
+write \(\WO(b)\) if \(b\subseteq T\) admits a well-order.
+For \(R\subseteq T\) put
+\[
+ \mathcal A_R=\{X\subseteq R:
+       \text{for every }(r_n)\in R^\omega
+       \text{ coded in }R,\ 
+            (\ind_X(r_n))_{n<\omega}\in R\}.
+\]
+This formula uses only quantifiers of orders at most three.
+The collection \(\mathcal A_R\) is used as a predicate.
+
+For a well-orderable \(b\subseteq T\) use the following
+requirements on \(R\).
+\begin{enumerate}
+\item \(b\subseteq R\), \(R\) is well-orderable and
+\(R\) is closed under Borel maps \(T\to T\) with codes
+in \(R\).
+\item For every \(a\subseteq b\) equipotent to \(b\)
+there is a surjection \(u:a\to R\) such that for every
+sequence \((a_n)\) from \(a\) with code in \(b\), the
+sequence \((u(a_n))\) has code in \(R\).
+\end{enumerate}
+Borel maps here can be coded by a sequence of Borel
+codes for the inverse images of the digit tests. All
+the requirements, including existence of the maps \(u\),
+can be tested with quantifiers over at most boards.
+Use a pairing of reals to record a graph on reals.
+
+\begin{lemma}\label{lem:approx}
+If \(R=T\cap V_0\) for an intermediate ground as in
+Theorem~\ref{th:rebase}, then in \(M\)
+\[
+                         \mathcal A_R=\mathcal P(R)\cap V_0.
+\]
+\end{lemma}
+\begin{proof}
+The forward inclusion uses the countable approximation
+argument of \cite{marginals}. We recall it here. The
+forcing product of \(B'\) with itself is ccc, since
+incompatible pairs give disjoint positive rectangles
+in the measure product. Suppose a condition forces a
+new subset \(X\) of a ground set with all its intersections
+with countable ground sets in the ground, here \(V_0\).
+At stage \(\alpha<\omega_1\) strengthen that same original
+condition to decide the restriction to the countably
+many points used earlier. Choose a new point and two
+further refinements deciding its membership oppositely.
+This is possible since otherwise the set would be decided
+in the ground. The pairs so obtained form an uncountable
+antichain in the product. Indeed at any earlier point the
+two later refinements agree, and the two earlier ones
+differ. This is impossible.
+
+For \(X\in\mathcal A_R\) every countable set in \(V_0\)
+of members of \(R\) has its membership pattern in \(V_0\),
+by enumerating it there. Thus \(X\in V_0\).
+Conversely a sequence coded in \(R\) is a sequence in
+\(V_0\), which gives the other inclusion.
+\end{proof}
+
+\begin{proposition}\label{prop:grounds}
+In \(M\), let \(b\) be any well-orderable set of reals
+containing \(b_0=T\cap V\). Then there is at least one
+\(R\) satisfying the two requirements. Every such \(R\)
+is the set of reals of some \(V_0\) as in
+Theorem~\ref{th:rebase}.
+\end{proposition}
+\begin{proof}
+First prove the last assertion. The cardinality of \(b\)
+is \(\kappa\) by the bound on well-orderable sets of reals.
+Use the second requirement with \(a=b_0\). Take in \(V\)
+a \(B\)-name for the resulting map \(u\) in \(W\).
+Off a condition in \(G\) forcing the indicated domain
+and codomain, use a fixed default map \(b_0\to T\). Let \(C\) be the complete subalgebra
+generated by the bits of these values. It has size at
+most \(\kappa\), since countable Boolean operations suffice
+in a probability algebra and \(\kappa^{\aleph_0}=\kappa\)
+in \(V\). In \(V_0=V[G\cap C]\) the function \(u\)
+is available, so \(R\subseteq T\cap V_0\).
+
+Conversely any real of \(V_0\) is a ground Borel function
+of a sequence \((u(a_n))\) for some \((a_n)\) in \(V\).
+Indeed read the countable Boolean terms for all its bits,
+grouping their countably many indices into one sequence.
+The input index sequence has code in \(b_0\). The second
+requirement puts the sequence of values, as a real, in
+\(R\). The Borel function has a code in \(b_0\), so the
+first requirement puts the output in \(R\). This proves
+\(R=T\cap V_0\).
+
+For existence choose a small complete subalgebra \(C\)
+so that \(V_0\) contains a \(\kappa\)-enumeration of \(b\).
+Use the bits of any name for such an enumeration. Then
+\(R=T\cap V_0\) satisfies the first requirement.
+For an arbitrary \(a\subseteq b\) of size \(\kappa\)
+in \(M\) it need not be true that \(a\in V_0\).
+Take in \(V_0\) a quotient name for \(a\) and a condition
+forcing it to have size \(\kappa\). In \(V_0\) construct
+\(\kappa\) disjoint countable subsets of \(b\), each
+forced by this condition to meet \(a\). At each step
+the earlier sets use fewer than \(\kappa\) points.
+The join of the Boolean assertions of membership for the
+remaining points covers the condition. Take a countable
+subjoin with this property, using ccc. Label these
+disjoint sets by all the reals of \(R\) in a ground
+enumeration in \(V_0\), giving a function \(f:b\to R\)
+in \(V_0\) with arbitrary default off their union.
+Then \(f\res a\) is onto. Since \(f\in V_0\) and every
+sequence coded in \(b\) is in \(V_0\), the required
+image sequence has code in \(R\). The map \(f\res a\)
+belongs to \(M\) by separation from \(f\). This proves
+the second requirement without simultaneous choice over
+the possible \(a\)'s.
+\end{proof}
+
+\section{The universal verification}\label{sec:verification}
+
+We explain in some detail how to make a single universal
+test out of the preceding prescription. In particular we
+do not assume a choice of formula records for a family of
+possible grounds.
+
+\subsection*{Small structures}
+
+For \(R\) as above, a code for an element of the proposed
+small structure consists of a well-founded extensional
+pointed relation on a subset of \(R\), using codes in
+\(\mathcal A_R\) for both the domain and the relation.
+Pair reals by interleaving. Require that the domain be
+generated downwards by the point. Compare two such codes
+by isomorphism and use the predecessor relation to interpret
+membership on their collapses. These are tests on boards,
+including the tests of all subsets for well-foundedness
+and the existence of isomorphisms on sets of reals.
+Write \(\HH_R\) for this interpretation. We may always
+use all representatives for an element. The relations
+on the quotient are unambiguous by uniqueness of collapse.
+
+For \(R=T\cap V_0\) as in Proposition~\ref{prop:grounds}
+we get exactly \(H_{\kappa^+}^{V_0}\). Indeed
+Lemma~\ref{lem:approx} identifies the allowed code
+relations, and well-foundedness and the collapses agree
+between \(V_0\) and the ambient model. In \(V_0\) its
+set of reals has size \(\kappa\), so all the required
+structures have such codes.
+
+For indices of pairs supply a well-order of \(R\) whose
+code belongs to \(\mathcal A_R\), of least order type
+among these well-orders. Test leastness by order
+comparison on sets of reals. At a genuine \(R\) the
+type is \(\kappa\) since all the well-orders of \(R\)
+in \(V_0\) are present and no other ones pass the test.
+An assignment of a pair is coded by a board using this
+order for its \(R\)-indexed coordinates. The ordinal
+of the well-order is represented in \(\HH_R\) by a
+pointed code, with its indices identified by initial
+segments. Include such a code and identification in
+the data, or require their existence by the same
+lower-order tests. Such codes exist at genuine \(R\)'s.
+Denote by \(r\) the combined data for \(R\) and its
+indexing. We use \(\rr(b,r)\) for the two requirements
+of Section~\ref{sec:anchors} and these indexing tests.
+All the data in \(r\) fit into a board.
+
+\subsection*{A single simultaneous recursion}
+
+Use the fixed first-order tests of Section~\ref{sec:ground}
+over \(\HH_R\) to interpret the descriptions, algebras,
+atoms, embeddings and projections. In particular the
+subsets \(U\) in the third separation rule are taken
+\emph{inside} \(\HH_R\). The rule itself applies to all
+the members of such a \(U\). At a genuine \(R\) these
+are all the sets needed by the proof of
+Lemma~\ref{lem:sep} in \(V_0\).
+
+Here and in what follows, all first-order tests on the
+small structure can be read literally as tests on the
+codes, using the indicated interpretation of equality.
+We use the same fixed coding of syntax in every copy.
+The interpretation of the rules makes sense even at
+other \(R\)'s. Use the graphs of the first-order operations
+as relations. For instance a projection rule uses every
+proposed extension and element satisfying the indicated
+tests, and its premises range over all matching extension
+data on the other side. For a premise that uses the
+value of an operation require the corresponding graph
+entry, with an existential quantifier over its code.
+This convention is positive in the earlier separation
+relation. Quantify over these outputs locally for each
+extension, using the same output in the earlier-admission
+and the corresponding truth test. Contexts always have
+actual finite length. Uniqueness below is modulo
+isomorphism of the pointed codes. A missing or ambiguous value in a subsequent
+Boolean calculation requiring a unique value is treated
+as a failed test. No choice of witnesses is part of the
+interpretation.
+
+Carry out the separation recursion simultaneously for all
+\(r\), on the set of arguments
+\[
+                       (r,s,c,t,d).
+\]
+These are coded by boards, using the quotient convention
+above. Equivalently, on the actual codes use every
+isomorphic representative in the rules, so that the
+admission stages are unchanged under isomorphism.
+There is a least closed relation in \(\ZF\). The increasing
+iteration stabilizes, since distinct stages of strict
+increase give distinct subsets of a set. At the first
+admission of an argument also compute the truth of its
+separating formula on every actual assignment in that
+context. This uses the explicit clauses in
+Lemma~\ref{lem:sep}, without making any choices of syntax.
+For example the projection clause is true if one more
+actual argument makes all the indicated earlier formulas
+true. Thus it quantifies over a real or a board and over
+individual extension indices. Take the disjunction over
+all rules available at that first step.
+
+After stabilization obtain actual truth for \(A_{s,c}\)
+by conjunction. Use \eqref{eq:annihilator} to obtain the
+Boolean values on descriptions and the displayed finite
+and countable operations preceding \eqref{eq:chidef}
+to test \(i_e(c)\le L_{s,i,q}\). All required joins
+are least-upper-bound tests over a single small algebra.
+Evaluate \eqref{eq:chidef} by its indicated disjunction.
+In particular no recursion over an unknown family of
+ground formulas remains. At a genuine \(R\) the results
+are precisely the actual readings of
+Sections~\ref{sec:sep}--\ref{sec:basechange}. The
+admission stages there agree with the computation in
+\(V_0\) by induction, since the entire domain and every
+premise of the ground rules are unchanged. Truth on
+the actual assignments is then obtained by the stated
+clauses in the ambient model.
+
+\begin{lemma}\label{lem:rank}
+Assume dependent choice for relations on subsets of \(K\).
+The simultaneous computation can be verified by a
+fourth-order record with only lower-order quantifiers
+in the verification. A correct record exists and all
+correct records give the same results.
+\end{lemma}
+\begin{proof}
+Supply the admitted domain together with a total preorder
+of first admission on it. Require no infinite strictly
+descending sequence, which under the hypothesis makes
+the order on the classes well founded. The sequence test
+uses one board, since a sequence of boards is coded by
+one board. For every class, the arguments at or before
+that class must be exactly the earlier arguments together
+with all conclusions obtainable using only the strictly
+earlier arguments. Require also closure of the final
+domain under all rules. These are tests on individual
+arguments and rule data. Induction on classes proves
+that this is precisely the iteration up to its first
+fixed point, since no class is empty. One need not
+choose a representative of any class.
+
+Supply the truth relation on admitted arguments and
+finite assignments and verify each first-admission
+clause with this preorder. Its uniqueness follows by
+the same induction. The remaining tests can be performed
+directly from these relations. Every entry is indexed
+by a finite tuple of boards and lower-sort data, hence
+the whole record has order four. Conversely the actual
+iteration and truth recursion give one such record
+by replacement and separation. This does not require
+a well-ordering of the boards.
+\end{proof}
+
+\subsection*{Removing the ground parameter}
+
+For an event \(E\), write \(\operatorname{Hit}(r,E,q)\)
+for the existential test inside \eqref{eq:read}, using
+the readings just constructed. This test uses only
+lower-order quantifiers once the record is given.
+Define
+\begin{equation}\label{eq:final}
+\begin{split}
+ v(E)=\sup\bigl(\{0\}\cup\{q\in\mathbb Q\cap[0,1]:\
+ &\exists b\ \bigl[\WO(b)\ \wedge\\[-2pt]
+ &\forall b'\supseteq b\
+   \bigl(\WO(b')\Rightarrow
+       \exists r\ [\rr(b',r)\wedge\operatorname{Hit}(r,E,q)]\bigr)
+                   \bigr]\}\bigr).
+\end{split}
+\end{equation}
+All the variables \(b,b',r\) have order three.
+The formula always specifies a number in \([0,1]\).
+
+In \(M\), if \(0\le q<\mu(E)\), use \(b=b_0=T\cap V\).
+For every well-orderable \(b'\supseteq b_0\) there is a
+candidate \(r\), by Proposition~\ref{prop:grounds}.
+It computes the correct supremum by
+Theorem~\ref{th:rebase}, and all strict lower cuts pass
+by the cut formula and the finite-subunion argument.
+Conversely, given any proposed \(b\), take
+\(b'=b\cup b_0\). This is still well-orderable. Every
+candidate for \(b'\) comes from a genuine intermediate
+ground, so no \(q\ge\mu(E)\) passes. Hence
+\[
+                             v(E)=\mu(E).
+\]
+This argument explains the two quantifiers on
+well-orderable sets. We do not need to recognize \(b_0\)
+inside the model, or to give any correctness guarantee for
+a candidate based on an arbitrary small \(b'\) missing \(b_0\).
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let \(\Phi\) be the conjunction of dependent choice for
+relations on subsets of \(K\) with
+\[
+  \forall C_*\ \forall Z\
+      \bigl(\operatorname{Record}(C_*)\ \Rightarrow\
+                       \operatorname{Axioms}(C_*,Z)\bigr).
+\]
+Here \(C_*\) is the record of Lemma~\ref{lem:rank}, and
+\(Z\) codes the events and families in a proposed instance
+of the Fubini and autonomous completeness axioms, evaluated
+by \eqref{eq:final}. Dependent choice of the stated kind
+itself universally quantifies over a relation on \(K\)
+and its domain, with a sequence of boards as witness.
+Finite tuples and countable sequences in \(K\) are coded
+in \(K\). Thus this first conjunct is \(\Pi^3_1\).
+
+For clarity the second conjunct uses no graph variable
+for \(v\). Require the values at the empty and full
+events to be zero and one. A sequence of events uses
+one relation on \(\omega\times K\) and the countable
+additivity test uses a numerical limit. The transformations
+and splittings are lower-order data. For a relation
+\(D\subseteq K^2\) use the limit of
+\[
+               2^{-n}\sum_{j=1}^{2^n}
+                   v\{y:v(D_y)\ge j2^{-n}\}
+\]
+for the integral, in both orders. Substitute the inner
+membership test directly in the outer use of
+\eqref{eq:final}. For autonomous completeness use an
+equivalence relation on \(T\) and a relation \(U\) on
+\(T\times K\). Repeat one null event \(U_t\) at every
+index in its supporting class. Check its support and
+constancy on that class, and require the union to have
+value zero. This coding requires no transversal.
+All these tests have only lower-order quantifiers once
+the two indicated relations \(C_*,Z\) are given. The
+fixed clauses of the preceding sections can be substituted
+as finite formulas, so the conjunction gives one
+\(\Pi^3_1\) sentence.
+
+In the real-classifier model the requisite dependent
+choice holds and \eqref{eq:final} gives the canonical
+measure. The axioms then hold by \cite{base}. Conversely
+in \(\ZF+\Phi\) a correct record exists by
+Lemma~\ref{lem:rank}. Use it in \eqref{eq:final} and
+form the function on all events by replacement. The
+second conjunct of \(\Phi\) verifies the required axioms.
+Finally an existential record giving a positive cut
+or an existential record giving its negation supplies
+the two definitions of a cut under the stated dependent
+choice hypothesis.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{base}
+\emph{Fubini measures with autonomous completeness, mass
+transport, and the continuum partition principle},
+research manuscript, December 2026. We use the free law,
+presentations, matching, small-experiment extension and
+strong support lemmas, and the symmetric interpretation.
+\bibitem{od}
+\emph{Ordinal definability of the Fubini measure in the
+real-classifier model}, research manuscript, December 2026,
+especially Theorems 1.3 and 4.2, Lemmas 10.2 and 10.3,
+and Section 11.
+\bibitem{marginals}
+\emph{Definable marginals of the Fubini measure in the
+real-classifier model}, research manuscript, December 2026,
+Section on a filter on small sets of reals.
+\end{thebibliography}
+\end{document}

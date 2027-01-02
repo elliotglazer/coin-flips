@@ -1,0 +1,460 @@
+\section{How many changes preserve a typical outcome?}\label{cal:section}
+
+A change of countably many bits can make two sampled streams
+identical. The same change cannot destroy a stationary set of
+agreements between two rows of length \(\omega_1\). We give
+bounds for the exceptional events themselves. The hypotheses
+throughout are \(\ZF+\SCFA\). All the assertions concern the
+\emph{same} prescribed law \(v\). We transport it along fixed
+bijections of the sites and take marginals on specified subsets.
+For a marginal, membership in \(\I_\lambda\) means membership
+of the inverse image in \(K\). This is independent of placement.
+Every overwrite restricts to one on the marginal sites, and
+every overwrite there extends to the full board without
+enlarging its domain.
+
+\subsection{Strong axioms for the prescribed law}
+
+By Theorem~\ref{c:classifier}(c) the finite-change transport
+identity \eqref{eq:mt} holds over every autonomous product \(H\)
+of marginal-preserving involutions. Thus we have the transport,
+pasting and robustness axioms of
+\cite[Definition~2.1 and Theorem~2.2]{PaperIII}. Indeed, for
+a bijection \(F_0\) with \(F_0(x)=_{\rm fin}H(x)\), apply
+\eqref{eq:mt} to its graph restricted to an arbitrary event.
+The two degrees are the indicators of that event and its image.
+For robustness take \(H\) to be the identity and send edges
+from every member of a null event to all its finite changes.
+The outgoing integral is zero even with infinite degrees there,
+whereas the incoming degree is positive on the entire saturation.
+Theorem~\ref{th:prescription} supplies \(\au\), so generalized
+autonomous substitution, including the finite-answer version,
+follows by the autonomous substitution theorem of \cite{PaperIII}.
+We will use it for trials of unequal probabilities.
+By the game criterion of \cite[Theorem~2.4]{PaperIII}, in every simultaneous
+binary hat game the expected numbers of right and wrong
+guesses agree, allowing infinite values.
+
+There is also an internal interpretation. Theorems~\ref{thm:H}
+and~\ref{c:classifier}(a),(b) give CPP and the Collection
+hypothesis of the hereditary-size criterion of
+\cite{PaperII}, in particular \eqref{c:eq:supply}.
+Thus the sets of hereditary size at most \(|T|\) with the
+induced comparisons satisfy the coin-flipping theory of
+\cite{PaperII} with Collection and with \(\au\) by
+\cite[Proposition~26.4]{PaperIII}. For transport on a set of sites embedded
+in \(T\), suppose the block involutions preserve the full
+ambient marginals, as they do for identity maps.
+Extend the autonomous product by the identity off the image
+and lift the relation by requiring identical exterior bits.
+The two degrees are the pullbacks of the original degrees, so
+\eqref{eq:mt} descends to the marginal. This uses the ambient
+event defined by each formula, without requiring a set of
+all boards in the hereditary structure.
+
+The following table lists \emph{failures} of the stated conclusions.
+In the middle rows \(\omega_1\le\rho\le\kappa\) is regular.
+Each difference of ideals is exact. The proofs follow below.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.63\linewidth}l@{}}
+\hline
+Conclusion & Exceptional event\\
+\hline
+Distinct streams, correct finite pattern densities,
+or mutual randomness over a fixed inner model of \(\ZFC\)
+& \(\I_\omega\setminus\I_{\omega_1}\)\\
+Stationary occurrence of every finite pattern in
+real-indexed rows of length \(\rho\)
+& \(\I_\rho\setminus\I_{\rho^+}\)\\
+Outer measure one for the range of a
+\(\rho\)-sequence of sampled reals
+& \(\I_\rho\setminus\I_{\rho^+}\)\\
+Nonmeagerness of both colours in every open interval
+& \(\I_{\R}\)\\
+Simultaneous bisection in all horizontal and vertical
+sections for the binary marginal
+& \(\I_{\R}\)\\
+Continuum many errors on continuum many hidden
+blocks as in Theorem~\ref{ad:errors}
+& \(\I_{\R}\)\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Counting bits and recognizing the standard cut}
+
+Write the board on \(T\times\omega\) as a family of streams.
+By the finite-tuples lemma and its corollary on mutual randomness
+in \cite{PaperIII}, almost surely the streams are distinct,
+all patterns on finite tuples of distinct rows have their
+fair natural densities and every such tuple is random over
+a fixed inner model of \(\ZFC\), chosen before the draw.
+Setting two entire rows to zero falsifies each conclusion
+on every board. Each failure therefore lies in
+\(\I_\omega\setminus\I_{\omega_1}\).
+
+The arithmetic example of \cite{PaperII} has a threshold
+determined by the model. Identify the universe \(S\) of a
+model of Peano arithmetic with a subset of \(T\) and read
+the predicate \(P\subseteq S\) from those bits of the board.
+
+\begin{proposition}\label{cal:cut}
+Let \(E\) be the event that \(P\) has a binary code in the
+model on some nonstandard initial segment. For every infinite
+cardinal \(\lambda\le\Theta\),
+\[
+ E\in\I_\lambda
+ \quad\Longleftrightarrow\quad
+ \text{no nonstandard \(b\) satisfies \(|[0,b)|<\lambda\).}
+\]
+Thus \(E\in\I_{\R}\) precisely if no nonstandard initial
+segment is well-orderable.
+\end{proposition}
+\begin{proof}
+If a segment fits, prescribing zeros there works with code zero
+on every board. For the converse fix a nonstandard \(b\), write
+\(E_b\) for the event at this length and fix an assignment \(p\)
+on \(W\) of size less than \(\lambda\). We can find a progression
+\[
+                 d,\ d+1,\ d+2,\ldots
+\]
+in \([0,b)\setminus W\). If \(W\) is finite, start at a standard
+numeral above all standard numerals in \(W\). Otherwise discard
+from the segment all standard finite predecessors, including
+distance zero, of members of \((W\cap S)\cup\{b\}\).
+The discarded set has size at most \(|W|\), so a remaining
+\(d\) starts such a progression.
+
+Partition this progression into infinitely many infinite sets
+by a partition of \(\omega\). The translates of \(E_b[p]\)
+flipping one of these sets at a time are pairwise disjoint.
+Indeed two coded predicates below \(b\) would differ there
+exactly on the union of two of the sets. This nonempty bounded
+difference, definable from the codes and \(b\) in the arithmetic
+language, must have a greatest element by induction. The union
+has none. Thus \(v(E_b[p])=0\), so \(E_b\in\I_\lambda\).
+The \(E_b\) form an inclusion chain. Proposition~\ref{id:chain}
+takes their union.
+\end{proof}
+
+\subsection{Stationary successes after inspection}
+
+Fix an uncountable cardinal \(\rho\le\kappa\). At the end of
+an inspection as in Section~\ref{ad:section} the record may
+specify pairwise disjoint nonempty blocks of unopened sites
+\(B_\xi\), \(\xi<\rho\), and a test \(G_\xi\subseteq 2^{B_\xi}\)
+on each block. Write
+\[
+ D=\{\xi<\rho:v_{B_\xi}(G_\xi)>0\},\qquad
+ A=\{\xi<\rho:x\res B_\xi\in G_\xi\}.
+\]
+Here \(D\) is fixed by the record and \(A\) is determined
+by the actual fillings. A test may be empty, so the record
+can restrict attention to a specified set of indices.
+
+\begin{theorem}\label{cal:stationary}
+Outside an event in \(\I_\rho\) the following implications hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(|D|=\rho\), then \(|A|=\rho\).
+\item If \(\rho\) is regular and \(D\) is stationary, then \(A\)
+is stationary.
+\end{enumerate}
+Both conclusions hold simultaneously for any fixed family
+of these procedures indexed by \(T\), or more generally by
+a well-ordered union of images of \(2^\eta\) for cardinals
+\(\eta<\rho\).
+\end{theorem}
+\begin{proof}
+First freeze the blocks and tests and give them fresh bits.
+Put \(D_n=\{\xi:v_{B_\xi}(G_\xi)>2^{-n}\}\) for \(n\ge1\).
+For each infinite \(D_n\), partition it into \(|D_n|\) disjoint
+countably infinite sets. On each, the probability of no success
+in the first \(k\) trials is at most \((1-2^{-n})^k\) by
+independence on finitely many disjoint blocks. By well-ordered
+union closure, almost surely each part has a success. Thus
+\(|A|\ge |D_n|\) almost surely for each infinite \(D_n\).
+If \(|A|<\rho\) and all these inequalities hold, the union
+\(D\) has size at most \(\max(\omega,|A|)<\rho\).
+Indeed countably many injections of the \(D_n\) into this
+bound can be chosen by Theorem~\ref{c:classifier}(a), coding
+relations on \(\rho\) by boards using an injection into \(T\).
+This proves (i) even at a singular cardinal.
+
+Suppose now \(D\) is stationary in regular uncountable \(\rho\).
+Some \(D_n\) is stationary. Otherwise choose countably many
+clubs witnessing nonstationarity by the same coding. Their
+intersection is club, since above any starting point we may
+visit the clubs successively, each infinitely often, and take
+the supremum below \(\rho\).
+By generalized autonomous substitution we may compute the
+law of \(A\) on \(\Pow(\Pow(\rho))\) using disjoint fair
+streams, one for each \(\xi<\rho\), and testing whether the
+binary fraction is less than \(v_{B_\xi}(G_\xi)\).
+On \(D_n\) the first \(n\) digits all zero suffice. By the
+stationary splitting theorem of \cite{PaperII}, the first
+column of bits leaves a stationary set of zeros in \(D_n\)
+almost surely. Freeze this column and apply the same fact
+on the surviving stationary set to the second column.
+Iterating the section identity \(n\) times proves (ii).
+
+We now test any fixed overwrite \(p\) on \(W\) of size
+less than \(\rho\). A change on \(W\) could alter the
+entire inspection. Start a new inspection by reading \(W\).
+Simulate the original procedure on \(x[p]\), supplying
+\(p\) in response to requests in \(W\) and reading the other
+requested bits from \(x\). Write \(R_p(x,z)\) for the board
+obtained by filling all sites still unread in this new
+inspection from \(z\). Then the original procedure on
+\(R_p(x,z)[p]\) has exactly the record it had on \(x[p]\).
+
+For each fixed \(x\), discard the blocks meeting \(W\).
+Their indices inject into \(W\) by taking first intersection
+points in a well-order of \(W\). Removing them preserves size
+\(\rho\) in (i) and stationarity in (ii), since in (ii)
+their indices are bounded. The remaining trials on
+\(R_p(x,z)[p]\) use only \(z\). The frozen calculation shows
+that if \(E\) is the failure event, then
+\[
+                 v\{z:R_p(x,z)\in E[p]\}=0.
+\]
+Apply replacement, Corollary~\ref{ad:transfer}, to this new
+inspection and the event \(E[p]\), obtaining \(v(E[p])=0\).
+Thus \(E\in\I_\rho\). Use Corollary~\ref{id:limit} and
+Proposition~\ref{id:chain} for the simultaneous assertion.
+\end{proof}
+
+\begin{corollary}\label{cal:patterns}
+Let \(\omega_1\le\rho\le\kappa\) be regular and fix a stationary
+\(D\subseteq\rho\). In a board on \(T\times\rho\), outside
+an event in \(\I_\rho\), every finite pattern on every tuple of
+distinct rows occurs stationarily often in \(D\). In a board on
+\(\rho\times\omega\), write \(X_\xi\) for the binary fraction
+in row \(\xi\). Given any fixed real-indexed family of sets
+of positive mass for the binary fraction law \(\ell\), outside
+an event in \(\I_\rho\) the sequence hits each member
+stationarily often in \(D\). In particular its range has
+Lebesgue outer measure one outside an event in \(\I_\rho\).
+\end{corollary}
+\begin{proof}
+For a fixed nonempty tuple and pattern use its bits in column
+\(\xi\) as the block and test for the pattern on \(D\), with
+empty tests off \(D\). The arities, tuples and patterns have
+real codes. For the second assertion use the stream at \(\xi\)
+as the block. Apply Theorem~\ref{cal:stationary}(ii) with no
+inspection. For outer measure take complements in \([0,1]\)
+of countable unions of rational open intervals with sum of
+lengths less than one. Their codes are reals, and every set
+of outer measure below one misses such a complement.
+
+For either the pattern conclusion or outer measure one,
+prescribe zeros on one entire bit row of length \(\rho\)
+or on the whole \(\rho\times\omega\) array, respectively.
+The resulting failures show sharpness at \(\rho^+\).
+\end{proof}
+
+The proof uses no simultaneous assignment of injections
+\(\alpha\into T\) for \(\alpha<\Theta\). It works separately
+at every regular uncountable \(\rho\le\kappa\), using just
+one injection \(\rho\into T\).
+
+\subsection{Guesses from the exterior}
+
+Let \(B_j\) be pairwise disjoint blocks, indexed by a set
+\(J\) embeddable in \(T\), and let \(E_j\subseteq K\).
+Fix an infinite cardinal \(\lambda\le\Theta\). Suppose that,
+at every exterior, the section of \(E_j\) on \(B_j\) remains
+marginally null after each prescription of fewer than
+\(\lambda\) bits of \(B_j\). Then
+\[
+                  \bigcup_{j\in J}E_j\in\I_\lambda .
+\]
+Indeed, for every such prescription \(p\) on the whole board,
+each section of \(E_j[p]\) is null. First overwrite the
+exterior and then use the hypothesis inside \(B_j\).
+By the simultaneous avoidance theorem of \cite[Theorem~2.6]{PaperIII}
+applied to the events \(E_j[p]\), their union is null.
+This works even at \(\lambda=\omega\), whereas a union of
+null events indexed by \(T\) can be the whole space.
+For example, prescribe every possible filling of a single
+countably infinite block.
+
+\subsection{The top ideal}
+
+For single-bit predictions or block predictions, the event
+that the player leaves continuum many targets and makes
+fewer than continuum many errors belongs to \(\I_{\R}\)
+under the hypotheses of Theorem~\ref{ad:errors}. Indeed
+Corollary~\ref{ad:transfer} excludes failure even after every
+well-orderable change. The same holds for correct predictions
+under its additional positivity hypothesis. By
+Theorem~\ref{id:quotients} the exceptional events may be
+combined over any given oriented image of \(\alpha\times K\)
+for an ordinal \(\alpha\). We use this same range of indices
+in the following simultaneous assertion. In the classifier
+one can use any set admitting an orientation, by
+Theorem~\ref{c:th:upper}. In contrast, Theorem~\ref{hi:result}
+shows why the restriction on indices in the union property
+cannot simply be dropped under \(\SCFA\).
+
+\begin{proposition}\label{cal:average}
+Let \(g_i:K\to[0,1]\) and \(a_i\in[0,1]\) be given for
+such indices. Then \(\{x:\exists i\ \ g_i(x)\ne a_i\}\in\I_{\R}\)
+if and only if, for every \(i\) and every prescription \(p\)
+on a well-orderable set,
+\[
+ \int g_i(x[p])\,dv(x)=a_i .
+\]
+\end{proposition}
+\begin{proof}
+Necessity follows by testing each \(p\). Conversely fix \(i,p\).
+Apply Theorem~\ref{c:th:resample} as transferred in
+Theorem~\ref{c:classifier}(e) to the single function
+\(f(x)=g_i(x[p])\). For almost every \(x\) there is a
+well-orderable \(W\) such that \(f(z[x\res W])=f(x)\)
+for almost every \(z\). Composing two such prescriptions
+gives another, so integration in \(z\) gives \(f(x)=a_i\).
+Use the definition of \(\I_{\R}\), then its union property.
+\end{proof}
+
+For example, let \(\nu\) be the law of a function of a fresh
+board, on any set \(S\). For \(s\in S\) let \(f_s:K\to[0,1]\)
+depend only on the sites in \(U_s\), where
+\(\nu\{s:t\in U_s\}=0\) for every site \(t\). Then
+\[
+ \int f_s(x)\,d\nu(s)
+        =\int\!\left(\int f_s(z)\,dv(z)\right)d\nu(s)
+           \qquad\text{off an event in \(\I_{\R}\).}
+\]
+Indeed for any fixed well-orderable \(W\), almost every \(U_s\)
+misses \(W\), by well-ordered union closure pulled back to the
+fresh board. Thus every overwrite there leaves the left side
+unchanged. Its mean is the right side by the Fubini identity
+on two boards. Apply Proposition~\ref{cal:average}, also for
+families of these data. The sets \(U_s\) need not be disjoint.
+
+In particular take the sites to be \([0,1]^2\), take \(s\)
+of law \(\ell\) as in Corollary~\ref{cal:patterns}, and
+use the horizontal line at height \(s\) as \(U_s\).
+For a finite list of distinct abscissas \((t_j)_{j<n}\)
+test a pattern of bits at these points of the line and
+membership of \(s\) in a dyadic interval. These tests have
+real codes. Off one event in \(\I_{\R}\), simultaneously
+for all these lists and all \(\varepsilon\in 2^n\),
+\[
+ \ell\{s\in Y:x(t_j,s)=\varepsilon(j)\ (j<n)\}
+                  = 2^{-n}\operatorname{Leb}(Y)
+\]
+for every Lebesgue measurable \(Y\subseteq[0,1]\). Indeed,
+after multiplying by \(2^n\) the measure on the left agrees
+with length on the dyadic intervals. Approximate arbitrary
+intervals and then bound both \(Y\) and its complement by
+interval covers. Include the transposed tests as well. For
+a fixed family of injections \(f_i:[0,1]\to[0,1]\), with
+indices as in Proposition~\ref{cal:average}, test the bit
+at \(f_i(s)\). The inverse image of each site has at most one
+point. This gives the bisection conclusion of
+Corollary~\ref{c:cor:interval} with exceptions in \(\I_{\R}\).
+In the classifier model one may take any linearly orderable
+index set.
+
+For the category assertion in the table, both colours of a
+random subset of the line are almost surely nonmeager in every
+open interval, by \cite{PaperII}. The same paper proves that
+every well-orderable set of reals is meager. Consequently
+failure is invariant under all well-orderable changes and
+lies in \(\I_{\R}\). This includes the event that the subset
+has the property of Baire.
+
+\subsection{Dependence on the extension of length}
+
+Even for one real-indexed row there is a distinction between
+\(\ell\) and an arbitrary total extension of length.
+
+\begin{proposition}\label{cal:bisection}
+Fix a countably additive probability \(\nu\) on all subsets
+of \([0,1]\) extending Lebesgue measure. Read the board as
+\(X\subseteq[0,1]\). Let \(E_\nu\) denote failure of
+\[
+      \nu(X\cap Y)=\tfrac12\operatorname{Leb}(Y)
+       \qquad\text{for all Lebesgue measurable \(Y\subseteq[0,1]\).}
+\]
+Then, for \(\omega\le\lambda\le\Theta\) a cardinal,
+\[
+ E_\nu\in\I_\lambda
+   \quad\Longleftrightarrow\quad
+ \nu(W)=0\quad\text{whenever }|W|<\lambda.
+\]
+For every fixed \(\nu\) one has \(E_\nu\in\I_{\omega_1}\).
+The assertion that \(E_\nu\in\I_{\R}\) for every such \(\nu\)
+is equivalent to the assertion that every countably additive
+probability on \(\Pow(T)\) is sampled from \(\tau\).
+\end{proposition}
+\begin{proof}
+By the bisection theorem of \cite{PaperII}, \(v(E_\nu)=0\).
+If \(\nu\) vanishes on the indicated sets then all allowed
+overwrites leave the test unchanged. Conversely prescribe
+zeros and ones on the same \(W\) of size less than \(\lambda\).
+If \(E_\nu\in\I_\lambda\), both prescriptions succeed on
+a common conull event. Taking \(Y=[0,1]\) and subtracting
+gives \(\nu(W)=0\). Countable sets are always \(\nu\)-null.
+
+More generally the assertion for every \(\nu\) at level
+\(\lambda\) is equivalent to the absence of a point-null
+probability on any ordinal below \(\lambda\). In one direction
+normalize \(\nu\) on a positive \(W\) of size less than
+\(\lambda\) and transport to an ordinal. In the other, embed
+an ordinal carrying such a law into \([0,1]\) and let \(m\)
+be the image probability. Its distribution function
+\(F(t)=m([0,t])\) is continuous, with endpoint values zero
+and one. For \(0\le u\le1\) take the last \(t\) with
+\(F(t)=u\). Then \(m\{s:F(s)\le u\}=u\).
+Thus \(F_*m\) agrees with length on intervals and hence
+on Lebesgue measurable sets by the same cover argument.
+It is carried by an image of the ordinal, a well-orderable
+set of size less than \(\lambda\).
+At \(\lambda=\Theta\) use Corollary~\ref{c:weak}
+via Theorem~\ref{c:classifier}(d).
+\end{proof}
+
+If \(\gamma<\Theta\) is the least ordinal carrying a point-null
+probability, the construction in the proof gives
+\(E_\nu\in\I_\gamma\setminus\I_{\gamma^+}\).
+Thus one may replace clause \textup{(iii)} of
+Corollary~\ref{c:ground-strength} by
+\(\ZF+\SCFA\) with a total extension of length whose
+bisection failure is outside \(\I_{\R}\).
+
+\begin{corollary}\label{cal:near}
+For \(0<\epsilon<1\) consider all countably additive total
+extensions of length satisfying
+\[
+           (1-\epsilon)\ell\le\nu\le(1+\epsilon)\ell .
+\]
+Each \(E_\nu\) belongs to \(\I_{\R}\), yet their union is \(K\).
+Neither this family of probabilities nor the measure algebra
+of \(\ell\) admits a choice function on pairs.
+\end{corollary}
+\begin{proof}
+The bound makes every well-orderable set \(\nu\)-null.
+Apply Proposition~\ref{cal:bisection}. For each board \(X\)
+outside \(E_\ell\), put
+\[
+        \nu_X(A)=(1-\epsilon)\ell(A)+2\epsilon\ell(X\cap A).
+\]
+Since \(X\) bisects every Lebesgue measurable set for \(\ell\),
+this is an extension of length satisfying the bounds.
+But \(\nu_X(X)=(1+\epsilon)/2\), so \(X\in E_{\nu_X}\).
+For \(X\in E_\ell\) put \(\nu_X=\ell\).
+The range of this map is a quotient of \(K\). An orientation
+of the range would put \(K\) in \(\I_{\R}\) by
+Theorem~\ref{id:quotients}. Finally the range embeds in the
+measure algebra. Send \(\ell\) to the zero class and each
+other \(\nu_X\) to the class of \(X\). Indeed, for two
+bisectors the probabilities agree exactly when the symmetric
+difference is \(\ell\)-null, by testing on the two differences.
+\end{proof}
+
+This argument varies the extension of length while keeping
+the Fubini law of the board fixed.

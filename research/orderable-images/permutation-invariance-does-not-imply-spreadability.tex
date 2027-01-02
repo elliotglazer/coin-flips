@@ -1,0 +1,1631 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.95in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\forces}{\Vdash}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Lang}{\mathcal L}
+\newcommand{\Bit}{\mathcal B}
+\newcommand{\val}[1]{\lVert #1\rVert}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\raw}{\mathbin{\sqcup}}
+\newcommand{\sym}{\mathbin{\triangle}}
+\usepackage{enumitem}
+\newcommand{\pre}{\preceq}
+\newcommand{\eqv}{\simeq}
+\newcommand{\Null}{\mathcal N}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\Prob}{\mathop{\rm Pr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\au}{\mathrm{AuC}}
+\newcommand{\Om}{\Omega}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\old}{\operatorname{old}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\DC}{\mathrm{DC}}
+\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\ZFC}{\mathrm{ZFC}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\col}{\chi}
+\newcommand{\op}{\mathsf{o}}
+\newcommand{\spc}{\mathsf{s}}
+\title[Permutation invariance and spreadability]{Permutation invariance does not imply\\spreadability for prognostics}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We construct a symmetric model with a translation-invariant
+prognostic on the full power set of \(2^\omega\) which is
+invariant under permutations of the coordinates and fails
+spreadability. A nonnull event becomes null when tested on
+the even coordinates alone. In a second example it suffices
+to omit one coordinate. Both examples satisfy weak
+independence and pointwise conglomerability. The model
+can satisfy dependent choice of any prescribed well-ordered
+length. In the same model there is a family of pairwise
+singular total Fubini probabilities indexed by the reals.
+The construction first forces a coloring of names in a
+probability algebra and then samples the algebra. We compare
+events using extensions of the coloring by a fresh sample,
+including tests that record whether a name recovers
+the entire sample. After conditioning on one half, a test
+of this kind remembers the observed half. This gives the
+section axiom while keeping the two marginal tests ordinary.
+\end{abstract}
+\maketitle
+
+\section{The problem and the counterexample}
+
+Let \(S\) be an infinite well-ordered set, let
+\(\Om=2^S\), and use addition modulo two. Fix a bijection
+between \(S\) and two copies of \(S\). Write \(x\oplus y\)
+for the associated interleaving. For \(E\subseteq\Om\)
+write \(E_y=\{x:x\oplus y\in E\}\) and
+\(E^x=\{y:x\oplus y\in E\}\). For an injection
+\(j:S\to S\) write \(j^*E=\{x:x\circ j\in E\}\).
+Call \(j\) balanced when the complement of its image is
+equipotent to \(S\).
+
+\begin{definition}\label{def:prog}
+A prognostic is a reflexive transitive relation \(\pre\) on
+\(\Pow(\Om)\). Write \(E\eqv F\) for mutual comparison and call
+\(E\) null if \(E\eqv\varnothing\). The following axioms are
+required.
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=3.35em]
+\item \emph{Nontriviality.} \(\Om\not\eqv\varnothing\).
+\item \emph{Positivity.} \(\varnothing\pre E\).
+\item \emph{Cancellation.} If \(D\cap(E\cup F)=\varnothing\),
+then \(E\pre F\) if and only if \(D\cup E\pre D\cup F\).
+\item \emph{Permutation invariance.} \(E\eqv j^*E\) for every
+permutation \(j\) of \(S\).
+\item \emph{Weak independence.} If \(E,F\) are supported on
+the first and second blocks respectively and \(E\cap F\)
+is null, then \(E\) or \(F\) is null.
+\item \emph{Conglomerability.} If \(E_y\pre F_y\) for every
+\(y\in\Om\), then \(E\pre F\).
+\end{enumerate}
+Spreadability means that \textup{(P4)} holds for all injections.
+Translation invariance means \(E\eqv E+u\) for every \(u\in\Om\).
+\end{definition}
+
+
+In (P6) the comparison on sections is the original one
+on \(\Pow(\Om)\). The domain is the whole power set.
+We do not require that all events be comparable.
+For \(S=\omega\) take the two blocks to be the even and
+odd coordinates. On coded Borel sets the six axioms give
+the order of a single Bernoulli probability and in
+particular give spreadability \cite{prog}. The question
+is whether spreadability still follows on the full domain.
+
+A Fubini probability on \(S\) is a countably additive
+probability \(\mu\) on \(\Pow(\Om)\), invariant under
+translations and coordinate injections, satisfying
+\begin{equation}\label{eq:Fub}
+  \mu(E)=\int\mu(E_y)\,d\mu(y)=\int\mu(E^x)\,d\mu(x)
+\end{equation}
+for every event and every balanced splitting. Coordinate
+injections can equivalently be replaced by permutations
+in this definition. Indeed the marginal identities give
+invariance under balanced injections, and for any injection
+\(j\) and balanced \(k\) the composite \(k\circ j\) is balanced.
+
+\begin{theorem}\label{thm:main}
+Let \(V\models\ZFC\), and let \(\theta\le\kappa\) be
+infinite cardinals of \(V\) with \(\kappa^\omega=\kappa\).
+There is a symmetric extension \(M\models\ZF+\DC_\kappa\)
+preserving cardinals through \(\kappa^+\) with the following
+properties for \(S=\theta\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a translation-invariant prognostic
+\(\pre\) on \(\Pow(\Om)\) and an event \(A\) such that
+\[
+               A\not\pre\varnothing,\qquad
+               j^*A\eqv\varnothing
+                    \quad\text{for every balanced }j .
+\]
+\item There are a function \(\col:\Om\to\Om\) and a
+family of Fubini probabilities \((\mu_b)_{b\in\Om}\)
+with \(\mu_b\{x:\col(x)=b\}=1\). In particular these
+probabilities are pairwise singular.
+\item For every balanced \(j\) and all events \(E,F\),
+\[
+             j^*E\pre j^*F\quad\Longleftrightarrow\quad
+                             \mu_0(E)\le\mu_0(F),
+\]
+where \(0\) is the zero board. The order on the
+\(\mu_0\)-null events contains an isomorphic copy of
+\((\Pow(\Om),\subseteq)\).
+\item A second translation-invariant prognostic has
+the same balanced comparisons and the same witness \(A\),
+with \(j^*A\) null for \emph{every nonsurjective} injection
+\(j\). Both prognostics satisfy the section axiom with
+any injection specifying the variable coordinates.
+\end{enumerate}
+\end{theorem}
+
+In particular, relative to consistency of \(\ZF\), the
+six axioms fail to imply spreadability even with translation
+invariance on the countable board. One can take \(\kappa=2^\zeta\) in the ground
+for arbitrarily large \(\zeta\). No large cardinal is needed. We use the full domain throughout. On the
+countable board, if the order itself is required to be
+total, spreadability follows in ZF, even without translation
+invariance \cite[Theorem 1.2]{positive}.
+Section~\ref{sec:linear} describes the incomparability
+in our example.
+On the countable board the second example separates all
+the finite numbers of omitted coordinates
+(Corollary~\ref{cor:chain}).
+
+The model constructed here differs from two models in
+which all prognostics on the countable board are
+spreadable. These are the real-classifier model
+\cite{positive} and the symmetric random extension with
+the full group of probability automorphisms
+\cite{ordered}. In the present construction the action
+on the random algebra also acts on a new coloring.
+
+\subsection*{Idea of the proof}
+A coloring on a small probability algebra specifies, locally
+on Boolean parts, the color of each board read on that
+algebra. A closed forcing adds a coherent system of such
+colorings. A second forcing evaluates the boards and colors.
+The group acts on both factors at once. Once a coloring on
+a support is fixed, every supported assertion there has a
+Boolean value on that very support.
+
+To test an event, extend the support by a fresh board \(w\).
+One extension gives color zero to every new board. A second
+one gives a specified color to boards from which the whole
+fresh board can be recovered over the old parameters.
+Both extensions give color zero to a single half of \(w\).
+For the section axiom we allow more tests. A parameter
+\(y\) may have been removed from the information available
+for recovery. In that case we require recovery of
+\((y,w)\). If \(w=x\oplus t\) and \(t\) is revealed first,
+the same test on \(x\) remembers the pair \((y,t)\).
+This equality of the full colorings is the reason the
+comparison survives conditioning.
+
+\section{Names and supports in a probability algebra}\label{sec:raw}
+
+All constructions until the interpretation in the symmetric
+extension take place in \(V\). Write \(I=\kappa^+\) and
+let \(\BB\) be the probability algebra of independent fair
+bits indexed by \(I\), with probability \(m\). Subalgebras
+are complete, and automorphisms preserve probability. For
+a subalgebra \(D\) put \(\RR(D)=D^S\), the names for
+boards on \(D\). A bit of such a name is identified with
+the Boolean value that it is one. We use Boolean truth
+values \(\val{u=v}\), including all their restrictions to
+Boolean parts. For \(z\) a name, \(D[z]\) denotes the
+complete algebra generated by \(D\) and the bits of \(z\).
+
+Every join in a probability algebra is the join of a
+countable subfamily. In particular, a member of a generated
+algebra uses just countably many generators and countable
+Boolean operations. Each bit of a board on \(\BB\) uses
+countably many coordinates, and a board uses at most
+\(\theta\) coordinates. We have
+\(\kappa^\omega=\kappa\). An algebra is \emph{small} if
+it has size at most \(\kappa\). An algebra generated by
+at most \(\kappa\) elements is small. Smallness always
+bounds the algebra. There is no bound of \(\kappa\) on
+the number of board names or entries in a coloring.
+
+For independent subalgebras \(D,H\) let \(D\otimes H\)
+denote their generated algebra with the product
+identification. Two subalgebras \(D_1,D_2\) containing
+\(D\) are relatively independent over \(D\) if
+\[
+ \E_D(\ind_{a_1}\ind_{a_2})
+       =\E_D(\ind_{a_1})\E_D(\ind_{a_2})\qquad(a_i\in D_i).
+\]
+Here \(\E_D\) denotes conditional expectation. We repeatedly
+use the following fact, including for uncountable \(S\).
+
+\begin{lemma}[Common representatives]\label{lem:agree}
+If \(D_1,D_2\) are relatively independent over \(D\)
+and \(u_i\in\RR(D_i)\), then
+\[
+ \val{u_1=u_2}=
+ \bigvee_{v\in\RR(D)}
+       \big(\val{u_1=v}\wedge\val{u_2=v}\big).
+\]
+\end{lemma}
+\begin{proof}
+There is a countable \(J\subseteq S\) such that equality
+on \(J\) already has the full Boolean value of equality.
+This follows by taking a countable subjoin of the coordinate
+disagreements. Conditional on \(D\), the two restrictions
+to \(J\) have independent distributions on \(2^J\).
+These probability kernels can be obtained from the
+conditional expectations of the countable cylinder
+algebra. In particular no separability of \(D\) is needed.
+
+The diagonal mass of a product of two probabilities on
+\(2^J\) is concentrated on common atoms. The atoms of
+the first kernel can be listed measurably, for example
+by embedding \(2^J\) in \([0,1]\) and taking its quantiles
+at the rationals in \((0,1)\). Every atom contains such
+a quantile in its jump interval. Using defaults when
+needed, this gives countably many \(D\)-names \(v'\)
+on \(J\) whose common agreement parts cover the diagonal.
+
+Fix such a \(v'\), and put
+\(U_i=\val{u_i\res J=v'}\). Then \(U_1\wedge U_2\)
+implies agreement of all the bits. Define the \(s\)-th
+bit of a board \(v\) over \(D\) by the positivity set of
+\(\E_D(\ind_{U_1}\ind_{\{u_1(s)=1\}})\).
+On \(U_1\wedge U_2\) this equals the common bit. Indeed
+outside that positivity set the first bit cannot be one
+on \(U_1\). On the positivity set the second bit cannot
+be zero on \(U_2\), by relative independence and absence
+of a disagreement. Each bit agrees on the same Boolean
+part \(U_1\wedge U_2\), so the meet over all \(s\)
+still contains this part.
+Joining the countably many parts proves the lemma.
+\end{proof}
+
+A \emph{coordinate presentation} is the image of the
+original generating family of \(I\) bits under an
+automorphism of \(\BB\). A \emph{frame} is the subalgebra
+generated by at most \(\kappa\) positions in some such
+presentation. A frame has an independent complementary
+coordinate algebra of size of index set \(I\). Any
+probability isomorphism between frames extends to a
+probability automorphism of \(\BB\) by identifying their
+complements. Every small algebra is contained in a frame
+in any specified presentation.
+
+A \emph{pure enlargement} of a frame \(D\) is obtained
+by adjoining at most \(\kappa\) more coordinates in a
+presentation exhibiting \(D\). Thus \(D'=D\otimes H\).
+In particular we can include any specified small algebra
+in a pure enlargement of \(D\). A \emph{fresh board} over
+\(D\) uses \(\theta\) distinct complementary positions in
+such a presentation, one per bit. Any two choices are
+conjugate by an automorphism fixing \(D\) pointwise.
+
+\begin{lemma}\label{lem:frame}
+Any two frames have a common pure enlargement.
+\end{lemma}
+\begin{proof}
+Use presentations for the two frames. In the first one
+include both frames in a small set of coordinates. In the
+second include the resulting algebra in a small set of
+coordinates. Continue alternately, keeping all the
+previously selected indices at each return to a presentation.
+The complete algebra generated at the countable limit is
+generated by the union of the selected positions in either
+presentation. The two descriptions follow from cofinality
+of the respective subsequences. Each set of positions still
+has size at most \(\kappa\).
+\end{proof}
+
+\section{Forcing a coloring}\label{sec:color}
+
+A coloring of a small algebra \(D\) is a function
+\(c:\RR(D)\to\RR(D)\) satisfying
+\begin{equation}\label{eq:local}
+          \val{z=z'}\le\val{c(z)=c(z')}.
+\end{equation}
+An assignment of board names on disjoint Boolean parts
+can be combined into one board name by specifying each
+bit separately. We also combine assignments on overlapping
+parts when their values agree on each overlap.
+
+Let \(\PP\) consist of pairs \((D,c)\) with \(D\) a small
+subalgebra of \(\BB\) and \(c\) a coloring. A stronger
+condition enlarges the algebra and extends the table
+exactly on all old names. Restricting a coloring to a
+smaller algebra requires that the answers there belong to
+that algebra. We only use such restrictions when this
+has been verified.
+
+\begin{lemma}\label{lem:color}
+The following extension properties hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A coloring extends to any larger small algebra.
+The forcing \(\PP\) is closed under descending sequences
+of length at most \(\kappa\).
+\item If two conditions extend \((D,c)\) and their
+algebras are relatively independent over \(D\), then the
+two conditions have a common extension on the algebra
+they generate.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Given a compatible partial table, at a new argument \(z\)
+use the old answer at \(v\) on \(\val{z=v}\) for every
+old \(v\), and use the zero board off the join of these
+parts. Agreement on overlaps follows from \eqref{eq:local}.
+This prescription is local in \(z\), since equal arguments
+have the same old agreement parts wherever they agree.
+For a descending sequence take the algebra generated by
+the union. It is small and any two old entries occurred
+together in one condition. Hence the prescription gives
+a lower bound, even when the completion adds new arguments.
+
+For (ii), if \(u_i\) are arguments on the two sides, their
+agreement is covered by common \(D\)-representatives by
+Lemma~\ref{lem:agree}. On each such part both answers
+agree with that of \(c\). Thus the combined partial table
+is compatible, and the same prescription applies.
+\end{proof}
+
+Force with
+\[
+                  \QQ=\PP\times\BB^+,\qquad
+                  \BB^+=\BB\setminus\{0\}.
+\]
+Write \((D,c,a)\) for the condition with coloring \((D,c)\)
+and probability part \(a\). Conditions with \(D\) a frame
+and \(a\in D\) are dense by Lemma~\ref{lem:color}.
+We call these framed conditions. Use the group of all
+ground probability automorphisms \(\gamma\) of \(\BB\),
+acting on both factors by
+\[
+ (D,c,a)\longmapsto
+  (\gamma D,\gamma c\gamma^{-1},\gamma a),
+\]
+where the action on board names is bitwise.
+Use the filter of subgroups generated by
+\(\Fix(D)=\{\gamma:\gamma\res D=\mathrm{id}_D\}\)
+for frames \(D\). It is normal because automorphisms
+take frames to frames, and closed under intersections of
+at most \(\kappa\) ground subgroups in the filter, since
+the union of that many small supports is contained in
+a frame.
+
+Let \(H\times G\) be generic. Take the symmetric model
+\(M\) of hereditarily symmetric names, so \(M\models\ZF\)
+by the symmetric extension theorem
+\cite[Theorem 2.8]{Karagila}. A frame supports a name when
+its pointwise stabilizer fixes the name. We use ordinary
+forcing for statements about these names which are absolute
+between \(M\) and the full extension.
+
+\begin{lemma}\label{lem:raw}
+The following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every board in the full extension is the evaluation
+of a ground name \(z\in\RR(\BB)\). Each such name is
+hereditarily symmetric. The same local choice of ground
+representatives is possible for permutations and injections
+of \(S\).
+\item The model \(M\) preserves the ground cardinals
+through \(\kappa^+\) and satisfies \(\DC_\kappa\).
+\item The generic colors give a function
+\(\col:\Om\to\Om\) in \(M\) with a name fixed by the
+whole group. On a condition \((D,c,a)\) and for
+\(z\in\RR(D)\) the identity \(\col(z)=c(z)\) is forced.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First force with \(\PP\). Its closure adds no sequences
+of ground objects of length at most \(\kappa\). The
+probability algebra remains complete and ccc. Indeed
+there are no new countable sequences of its elements,
+and in a probability algebra the join of any family is
+obtained by a sequence of finite subjoins with measures
+approaching the supremum of their measures.
+Thus after forcing with \(\BB^+\), an \(S\)-sequence of
+bits has a name in \(V[H]\) consisting of \(\theta\)
+Boolean values, which is already in \(V\). Its support
+is small. We use the canonical names for sets of ordinals
+specified by their bit values, with trivial first forcing
+factor. They transform equivariantly. The same argument
+applies to subsets of \(S\times S\). For a given product
+name one may need to strengthen the condition to decide
+which ground representative works. Such decisions are dense.
+
+The first forcing preserves cardinals through \(\kappa^+\)
+by closure, and the second is ccc. Preservation passes
+to \(M\), since ground bijections remain present.
+For dependent choice fix \(X\in M\) with a hereditarily
+symmetric name \(\dot X\). Every sequence of members of
+\(X\) of length at most \(\kappa\) in the full extension
+belongs to \(M\). To see this take the ground set of
+hereditarily symmetric names occurring as members of
+\(\dot X\). In the full extension choose a sequence of
+labels from this ground set whose evaluations give the
+entries of the sequence. In \(V[H]\) the labels can be
+read by countable \(\BB\)-antichains with ground labels.
+A sequence of at most \(\kappa\) such lists belongs to
+\(V\) by closure. The supports of all the labels and the
+bits of all these antichains lie on one small frame.
+Mix the original product names along these antichains
+and assemble the resulting sequence. This gives a
+hereditarily symmetric name for the required sequence.
+In the full extension a branch of length \(\kappa\) for
+a serial extension rule on \(X\) can now be built by
+recursion. Every initial segment belongs to \(M\) by
+the same argument, so the rule continues to apply. This
+proves \(\DC_\kappa\).
+
+For each \(z\in\RR(\BB)\) it is dense to put its bits
+in the domain algebra of a condition. The generic tables
+then prescribe a board \(c(z)\), which we evaluate at \(G\).
+Two names which evaluate to the same board have the same
+color by \eqref{eq:local} on a common condition and the
+Boolean truth lemma. The graph may be named by listing
+\((z,c(z))\) on all conditions carrying the entry. This
+name is fixed by the diagonal action and its constituent
+names are hereditarily symmetric. This proves (iii).
+\end{proof}
+
+By an event name we mean a name forced to be a subset
+of \(\Om\). We normalize arbitrary supported names \(E\)
+by listing the canonical raw board name \(z\) with each
+condition \(q\in\QQ\) forcing \(z\in E\). The resulting
+name is forced equal to \(E\cap\Om\), by dense decisions
+of raw representatives. Normalization commutes with
+automorphisms, so the same support works. All such
+supported normalized names form a ground set, being
+subsets of the product of the raw names with \(\QQ\).
+They are hereditarily symmetric and cover all events
+of \(M\). Sections at a raw parameter have the same kind of
+name, by listing \(x\) on conditions forcing
+\(x\oplus t\in E\). The support may be any frame
+supporting \(E\) and containing the bits of \(t\).
+
+\section{Local Boolean values}\label{sec:loc}
+
+\begin{lemma}[Locality]\label{lem:loc}
+Let \(D\) be a frame and \(c\) a coloring of \(D\).
+For a statement \(\psi\) with names fixed by \(\Fix(D)\)
+there is a unique Boolean value
+\([\,\psi\,]_{D,c}\in D\) such that, beneath the first-factor
+condition \((D,c)\), the truth of \(\psi\) is membership
+of this value in \(G\). If a colored frame \((D',c')\)
+extends \((D,c)\), the value is unchanged.
+These values are equivariant under the group.
+\end{lemma}
+\begin{proof}
+For a probability part \(a\in\BB\) write
+\(\pi_D a\) for the least member of \(D\) above \(a\).
+It is the positivity set of \(\E_D\ind_a\).
+Consider two conditions extending \((D,c,1)\)
+whose probability parts have overlapping projections to
+\(D\). In coordinates presenting \(D\), each of the two
+conditions uses at most \(\kappa\) positions outside \(D\),
+including the positions used by its probability part.
+By a permutation of the complement fixing \(D\), move
+the second such set of positions off the first. The
+conditions now have relatively independent algebras over
+\(D\), enlarging each if necessary to include its probability
+part. Their colorings amalgamate by Lemma~\ref{lem:color}.
+The probability parts have positive intersection since
+their conditional probabilities have positive product on
+a positive part of \(D\). Thus the first condition and
+the moved second condition are compatible.
+
+In particular if the original two conditions force
+opposite values of \(\psi\), their projections must be
+disjoint. Take the join of the projections of all conditions
+forcing \(\psi\) below \((D,c,1)\). Density of deciding
+conditions makes the complementary join precisely the
+one for \(\neg\psi\). This proves existence and uniqueness.
+The same Boolean statement continues to hold under any
+stronger first-factor condition. This gives persistence,
+and transporting the construction gives equivariance.
+\end{proof}
+
+For example \([z\in E]_{D,c}\) is defined for every
+\(D\)-supported event name \(E\) and \(z\in\RR(D)\).
+These readings commute with Boolean operations and with
+joins indexed by any fixed ground set of names supported
+on \(D\), by the ordinary forcing theorem. They respect
+equality on parts. If \((D,c,a)\) forces \(E=F\), then
+the readings of \(z\in E\) and \(z\in F\) agree on \(a\)
+on every larger colored frame containing the bits of \(z\).
+
+The same result applies to names for bounded real numbers,
+by taking the local Boolean values of their rational cuts.
+Their readings are bounded \(D\)-measurable random variables,
+identified up to \(m\)-null sets. Inequalities of readings
+on \(a\) always mean inequalities almost everywhere on
+that Boolean part. This use of ordinary probability takes
+place in the ground.
+
+\section{Extending the color of a fresh board}\label{sec:probes}
+
+Fix a colored frame \((D,c)\) and a fresh board \(w\)
+over \(D\). We call the following specific extensions of
+the coloring to \(D[w]\) \emph{probes}. They describe
+tests of supported events. We specify them before choosing
+which tests will enter the preorder.
+
+For \(z\in\RR(D[w])\) put
+\[
+       \old_D(z)=\bigvee_{v\in\RR(D)}\val{z=v}.
+\]
+On this part every probe inherits the value of \(c\),
+using \(c(v)\) on \(\val{z=v}\). A board can be old on
+a proper Boolean part. All the following prescriptions
+apply on the complementary part.
+
+\begin{definition}\label{def:probes}
+A parameter \(b\in\RR(D)\) supplies a color.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The ordinary probe \(\op_b\) assigns color \(b\)
+to every new argument.
+\item For a special probe choose a complete subalgebra
+\(C\subseteq D\) and a board name \(y\in\RR(D)\) with
+\(D=C[y]\). No independence of \(y\) from \(C\) is
+required. We allow \(y\) to be absent if \(C=D\).
+The special probe \(\spc_{C,y,b}\) assigns color \(b\)
+on
+\begin{equation}\label{eq:recover}
+ \rec_C(y,w;z)=
+    \bigvee_{v\in\RR(C[z])}\val{v=\langle y,w\rangle}
+\end{equation}
+and the zero board elsewhere. Here \(\langle y,w\rangle\)
+denotes a fixed interleaving, or \(w\) if \(y\) is absent.
+\end{enumerate}
+\end{definition}
+
+The background \(C\) specifies what information can be
+used freely. The remembered board \(y\) specifies the
+remaining information in the algebra \(D\).
+The join in \eqref{eq:recover} allows recovery by different
+names on different parts, with no restriction on the rank
+of the countable Boolean expressions used.
+
+\begin{lemma}\label{lem:valid}
+The probes are colorings extending \(c\). Each is preserved
+as a table by every probability automorphism of \(D[w]\)
+fixing \(D\) pointwise.
+\end{lemma}
+\begin{proof}
+On \(\val{z=z'}\), any name over \(C[z]\) agrees with
+a name over \(C[z']\) by substituting \(z'\) for \(z\)
+in the countable Boolean expressions for its bits.
+Consequently \eqref{eq:recover} is local in \(z\).
+On a part where \(z\) equals a \(D\)-name, the same
+substitution would recover \(w\) there by a \(D\)-name.
+A fresh board agrees with any fixed such name on a zero
+part, already by restricting to a countably infinite set
+of positions. Hence recovery and oldness are disjoint.
+These facts and \eqref{eq:local} give the coloring property.
+
+If an automorphism over \(D\) takes \(w\) to \(w'\),
+then \(C[y,w]=C[y,w']=D[w]\). Each of the tuples
+\((y,w)\), \((y,w')\) is readable from the other and
+\(C\). Substitution on Boolean parts therefore shows
+that their recovery tests at any one argument have the
+same value. Transporting \eqref{eq:recover} now proves
+the assertion for special probes, and inheritance and
+the ordinary prescription are immediate.
+\end{proof}
+
+For a probe \(P\) write \(c^P\) for its extension, and
+define its test of a \(D\)-supported event \(E\) by
+\begin{equation}\label{eq:test}
+    t_{D,c}^{P}(E)=
+       \E_D\big(\ind_{[w\in E]_{D[w],c^P}}\big).
+\end{equation}
+This is a \(D\)-measurable number in \([0,1]\), independent
+of the choice of fresh coordinates by conjugacy over \(D\)
+and Lemma~\ref{lem:loc}. We often omit the subscripts.
+For each probe these tests are positive, normalized and
+additive for disjoint events. For a supported sequence
+of disjoint events they are countably additive, by
+locality and countable additivity of conditional expectation.
+A hypothesis forced only on \(a\in D\) yields the
+corresponding identity on \(a\).
+
+\begin{lemma}[Symmetries]\label{lem:sym}
+Translation of the input by a \(D\)-board and permutation
+of its coordinates by a \(D\)-name for a permutation leave
+all the tests \eqref{eq:test} unchanged.
+\end{lemma}
+\begin{proof}
+Either change is a probability automorphism of \(D[w]\)
+over \(D\). For permutations with values depending on the
+base, check this on a finite list of fresh bits by splitting
+the base according to the values of the finitely many
+indices. The images are conditionally independent fair
+bits, and the inverse permutation gives the inverse map.
+This gives the automorphism by completion. Translation is
+the same calculation. Extend the automorphism to the whole
+algebra using the independent complement of the frame
+\(D[w]\). It fixes the support of \(E\) and carries the
+probe table to itself by Lemma~\ref{lem:valid}. Use
+equivariance of the local reading and invariance of
+conditional expectation onto \(D\).
+\end{proof}
+
+\section{Changing the support and conditioning}\label{sec:stability}
+
+\begin{lemma}[Persistence under a pure enlargement]\label{lem:pure}
+Let \((D',c')\) extend \((D,c)\) with \(D'=D\otimes H_0\)
+a pure enlargement. Lift an ordinary probe by keeping
+\(b\), and a special probe by keeping \(y,b\) and using
+\(C'=C\otimes H_0\). For every \(D\)-supported \(E\)
+the lifted test on \(D'\) is the original test read on
+\(D'\).
+\end{lemma}
+\begin{proof}
+Take \(w\) fresh over \(D'\) in the presentation of the
+enlargement. It may serve as the fresh board over \(D\)
+as well. We prove that the lifted coloring on \(D'[w]\)
+extends the original probe coloring on \(D[w]\).
+
+For \(z\in\RR(D[w])\), any equality with a \(D'\)-name
+is covered by agreements with common \(D\)-names, by
+Lemma~\ref{lem:agree} applied over \(D\) to \(D[w]\)
+and \(D'\). Hence its old part does not grow, and the
+inherited color on that part is unchanged. This uses
+no rule about the colors that \(c'\) assigns to arguments
+genuinely new over \(D\).
+
+For recovery, observe the relative independence
+\[
+ D[w]\quad\text{and}\quad
+ C'[z]=C[z]\otimes H_0
+       \quad\text{over}\quad C[z].
+\]
+Indeed \(H_0\) is independent of the whole \(D[w]\).
+One checks the identity first on products of an event of
+\(C[z]\) and an event of \(H_0\), then by completion.
+If a \(C'[z]\)-name agrees with \(\langle y,w\rangle\)
+on a part, Lemma~\ref{lem:agree} covers that part by
+agreements with \(C[z]\)-names. Thus the entire Boolean
+value in \eqref{eq:recover} is unchanged. This proves
+the asserted restriction of the lifted coloring.
+
+Locality gives the same reading of \(w\in E\). Its
+conditional expectation on \(D'\) is the original one
+on \(D\), since the reading belongs to \(D[w]\) and
+\(H_0\) is independent of that algebra.
+\end{proof}
+
+\begin{corollary}\label{cor:ordinary}
+For any extension of colored frames \((D,c)\subseteq
+(D',c')\), every ordinary test at a color \(b\in\RR(D)\)
+of a \(D\)-supported event is unchanged. The same holds
+for the special test with \(y\) absent.
+\end{corollary}
+\begin{proof}
+Take a common pure enlargement \(K\) by
+Lemma~\ref{lem:frame}, and extend \(c'\) to it.
+The two probes lift to the identical probe on \(K\).
+Apply Lemma~\ref{lem:pure} twice.
+\end{proof}
+
+\begin{lemma}[Conditioning]\label{lem:split}
+Write the fresh board \(w=x\oplus t\), splitting its
+coordinates into two fresh boards.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item An ordinary probe \(\op_b\) on \(D[w]\) restricts
+to \(\op_b\) on \(D[t]\). Over this colored frame it is
+again \(\op_b\) on adjoining \(x\).
+\item A special probe \(\spc_{C,y,b}\) restricts to
+\(\op_0\) on \(D[t]\). Over this colored frame it is
+the special probe with background \(C\), remembered
+board \(\langle y,t\rangle\), and color \(b\) on
+adjoining \(x\).
+\end{enumerate}
+The same assertions hold with \(x,t\) interchanged.
+\end{lemma}
+\begin{proof}
+For (i), a new argument receives the same color whether
+it is first encountered at \(D[t]\) or after adjoining
+\(x\). On an agreement part with a \(D[t]\)-name use
+locality of the two tables. Off the join of all such parts
+both prescriptions give \(b\).
+
+For (ii) a name over \(D[t]\) cannot recover \(x\) on any
+positive part, since \(x\) is independent and diffuse.
+Thus the restriction is ordinary with color zero. We have
+\[
+              D[t]=C[\langle y,t\rangle],
+\]
+where the remembered board is just \(t\) if \(y\) was absent.
+Recovery of \(\langle y,x\oplus t\rangle\) is equivalent
+on every Boolean part to recovery of
+\(\langle\langle y,t\rangle,x\rangle\), by a fixed
+rearrangement of coordinates. The two tables agree on
+old \(D[t]\)-parts by the restriction just proved, and
+on their complement by this recovery identity. This is
+equality for all arguments of \(D[w]\).
+\end{proof}
+
+In particular, writing \(P_t\) for the remaining probe
+over \(D[t]\) and \(c_t\) for the restricted coloring,
+\begin{equation}\label{eq:tower}
+     t_{D,c}^{P}(E)=
+           \E_D\big(t_{D[t],c_t}^{P_t}(E_t)\big).
+\end{equation}
+Indeed \([x\in E_t]=[x\oplus t\in E]\) on the common
+final colored frame, and the tower rule applies in the
+ground probability algebra. This is a statement about
+the tests of \emph{arbitrary supported} events.
+
+\section{The comparison relation}\label{sec:comparison}
+
+The tests used in the preorder are \(\op_0\) and
+\emph{all} the special probes of
+Definition~\ref{def:probes}. Call them the comparison
+tests. The other ordinary probes will be used for the
+family of probabilities. Lemma~\ref{lem:split} shows
+that the remaining test after conditioning a comparison
+test is still a comparison test.
+
+Let \(E,F\) be supported event names. A framed condition
+\(p=(D,c,a)\) supporting both is \emph{good for \(E,F\)}
+if for every colored frame \((D',c')\) extending
+\((D,c)\), including itself, and every comparison test
+\(P\) there,
+\begin{equation}\label{eq:good}
+                 t_{D',c'}^P(E)\le t_{D',c'}^P(F)
+                                   \quad\text{on } a .
+\end{equation}
+This is a ground definition. Define a name for \(\pre\)
+by listing the ordered pair \((E,F)\) on every such good
+condition, ranging over the normalized event names of
+Section~\ref{sec:color}. The name is fixed by the entire
+group, since the supports, extensions, decompositions
+and tests are carried to one another by automorphisms.
+Its members are hereditarily symmetric. In particular
+the interpreted relation is a set of \(M\).
+
+The following converse is needed because a pair of events
+can have many different names. It also ensures that a test
+cannot be discarded by passing to a larger support.
+
+\begin{lemma}[Exact forcing criterion]\label{lem:criterion}
+For any framed \(p=(D,c,a)\) supporting the event names
+\(E,F\),
+\[
+         p\forces E\pre F
+        \quad\Longleftrightarrow\quad
+         p\text{ is good for }E,F .
+\]
+If a comparison test at \((D,c)\) has the strict reverse
+inequality on \(a\), then \(p\forces E\not\pre F\).
+\end{lemma}
+\begin{proof}
+The forward forcing assertion from goodness holds by the
+definition of the name. One may first normalize the names,
+since this preserves the local readings.
+
+Suppose a comparison test \(P\) has strict reverse
+inequality on \(a\). If some extension forced \(E\pre F\),
+one could strengthen it to a condition \(q\le p\) below a
+condition good for a pair \(E',F'\), with
+\[
+                 q\forces E=E',\quad F=F'.
+\]
+This follows from the membership clause for the named
+relation, by deciding a witnessing entry and the two
+equalities. Enlarge the first-factor algebra of \(q\)
+further to a frame \(K\) pure over \(D\), including the
+probability part \(a'\) of \(q\) and all supports in use.
+This is possible in a presentation exhibiting \(D\).
+Extend the coloring of \(q\) to \(K\), calling it \(d\),
+and keep \(a'\) unchanged.
+
+Now lift the failed probe from \(D\) to \(K\) by
+Lemma~\ref{lem:pure}, taking fresh coordinates \emph{after}
+this enlargement. It is still a comparison test. Its
+strict inequality persists on \(a'\le a\). The probe
+extension of \((K,d)\), together with \(a'\), is a
+strengthening of \(q\). Thus the readings at the new
+fresh board agree on \(a'\) for the two versions of
+each event. Since \(a'\in K\), conditional expectation
+on \(K\) preserves these equalities on \(a'\). The
+strict reverse inequality now holds for \(E',F'\) on
+\(a'\). This contradicts goodness of the condition
+listing them, since \((K,d)\) extends its coloring and
+\(a'\) lies below its probability part. This proves the
+last assertion.
+
+If goodness fails at a larger colored frame, restrict the
+probability part there to the nonzero part of \(a\) on
+which the strict reverse inequality holds. The last
+assertion gives a strengthening forcing noncomparison
+in the indicated direction. Thus \(p\) could not have
+forced \(E\pre F\).
+\end{proof}
+
+The criterion is used on arbitrary framed conditions
+supporting the parameters of a proposed instance of an
+axiom. Such conditions are dense after naming the
+parameters. All event and relation equalities in these
+checks are ordinary forcing statements. The quantifier
+over boards in (P6) is absolute by Lemma~\ref{lem:raw}.
+For quantification over events of \(M\), each event has
+a supported name, so it suffices to verify the instances
+for these names.
+
+\section{The six axioms and failure of spreadability}\label{sec:axioms}
+
+\begin{proposition}\label{prop:axioms}
+In \(M\) the relation \(\pre\) of Section~\ref{sec:comparison}
+is a translation-invariant prognostic.
+\end{proposition}
+\begin{proof}
+Fix the event names of any instance and a framed condition
+supporting them. Pass to stronger such conditions whenever
+needed to force hypotheses. By Lemma~\ref{lem:criterion},
+a forced comparison is a simultaneous inequality for every
+test in \eqref{eq:good}. Conversely, establishing all those
+inequalities forces the comparison.
+
+Reflexivity, transitivity, positivity and nontriviality
+follow from the corresponding properties of the tests,
+which take values zero and one on the empty and full
+events. For (P3), on a part forcing disjointness the
+same summand is added on the two sides of each test.
+This gives cancellation in both directions.
+For (P4) and translations use Lemma~\ref{lem:sym}.
+Indeed we can locally take a raw representative for the
+permutation or translating board and include its bits
+in the frame. A name which is a permutation only on the
+given part may be set to the identity elsewhere.
+
+For (P5), consider \(E,F\) on the first and second
+blocks respectively on the current part \(a\). On that
+part they equal the cylinders on \(U,V\subseteq\Om\)
+obtained by taking their sections at the zero board on
+the unused block. These names have the same support.
+In the rest of this check we work on \(a\). Put
+\[
+        u=t_{D,c}^{\op_0}(U),\qquad
+        v=t_{D,c}^{\op_0}(V).
+\]
+Every comparison test evaluates \(E,F\) as \(u,v\),
+by the two marginal assertions of Lemma~\ref{lem:split}
+and locality. These values persist at every larger
+colored frame by Corollary~\ref{cor:ordinary}. In the
+ordinary test \(\op_0\), the value of \(E\cap F\) is
+\(uv\). In fact the two membership readings are in
+\(D[x]\) and \(D[t]\), respectively, since the joint
+coloring restricts to their ordinary colorings, and
+these algebras are relatively independent over \(D\).
+If the rectangle is forced null on \(a\), then \(uv=0\)
+on \(a\). Split \(a\) into the part where \(u=0\) and
+the remaining part where \(v=0\). All comparison tests
+vanish on the corresponding cylinder on each respective
+part, including after enlargement. The criterion forces
+the required disjunction.
+
+For (P6), let \(p=(D,c,a)\) force
+\(E_t\pre F_t\) for every board \(t\). Take any colored
+frame extending \((D,c)\), temporarily denoting it by
+\((D',c')\), and any comparison test \(P\) there.
+Split the fresh board as \(x\oplus t\). By
+Lemma~\ref{lem:split} the coloring on \(D'[t]\) is the
+ordinary zero coloring over \((D',c')\). With probability
+part \(a\) this is a condition below \(p\), so it forces
+the section comparison at this very \(t\). The section
+names are supported there. By Lemma~\ref{lem:criterion}
+that comparison holds for the remaining probe \(P_t\)
+on adjoining \(x\). Taking conditional expectations onto
+\(D'\) and using \eqref{eq:tower} gives
+\[
+                 t_{D',c'}^P(E)\le t_{D',c'}^P(F)
+                                             \quad\text{on }a .
+\]
+Both the extension and the comparison test were arbitrary.
+The criterion gives \(p\forces E\pre F\), proving (P6).
+\end{proof}
+
+\begin{proposition}\label{prop:failure}
+Let \(A=\{z:\col(z)\ne0\}\). Then \(A\) is nonnull and
+every balanced \(j^*A\) is null.
+\end{proposition}
+\begin{proof}
+On any support take the special probe with \(C=D\),
+no remembered board and \(b\) the constant all-ones
+board. The fresh board \(w\) recovers itself everywhere
+and is old nowhere, modulo a zero Boolean part. Its color
+is \(b\). Thus the test of \(A\) is one and
+Lemma~\ref{lem:criterion} forces \(A\not\pre\varnothing\).
+
+For the first coordinate inclusion, all comparison tests
+give the ordinary zero coloring on the first block. Its
+fresh board has color zero, so the cylinder on \(A\)
+tests as zero on every extension. The criterion forces
+nullity. Every balanced inclusion is obtained from the
+given inclusion by an ambient permutation, so (P4)
+proves the assertion.
+\end{proof}
+
+This proof of failure is independent of the construction
+of numerical probability functions in the next section.
+
+\section{Many Fubini probabilities on the same cube}\label{sec:measures}
+
+We now use the ordinary probes at all colors, including
+colors which are themselves boards of the symmetric
+extension. The numerical functions will be elements of
+\(M\), although the entire collection of tests used to
+define the preorder need not be a family of internal
+probabilities.
+
+\begin{lemma}\label{lem:function}
+There is a function \((b,E)\mapsto\mu_b(E)\) in \(M\)
+whose reading at any colored frame supporting \(E\) and
+containing the bits of \(b\) is \(t_{D,c}^{\op_b}(E)\).
+For each \(b\) it is a countably additive probability.
+\end{lemma}
+\begin{proof}
+For each rational \(r\) list the triple \((b,E,r)\)
+in a name for the strict lower cuts on every framed
+condition \((D,c,a)\) with \(b\in\RR(D)\), \(E\)
+supported on \(D\), and
+\begin{equation}\label{eq:cut}
+                    t_{D,c}^{\op_b}(E)>r
+                                      \quad\text{on }a .
+\end{equation}
+Use raw names for \(b\) and the normalized event names.
+The list is equivariant, hence defines a hereditarily
+symmetric name.
+
+For a fixed pair of names over a colored frame, the
+part of \eqref{eq:cut} forces the indicated membership.
+Its complement forces nonmembership. Indeed a contrary
+witness using other names could be refined to a common
+framed condition forcing the two colors equal and the
+two events equal. The tests of both pairs persist there
+by Corollary~\ref{cor:ordinary}. It remains to check
+carefully what happens when \(b,b'\) agree only on a
+Boolean part \(a\) of this common frame, now denoted by
+\((D,c)\).
+
+Use independent fresh boards \(w,u\) and put \(w'=w\)
+on \(a\), \(w'=u\) off \(a\). This is another fresh
+board, by the automorphism interchanging the two blocks
+off \(a\) over \(D\). Put the \(\op_b\) coloring on
+\(D[w]\) and the \(\op_{b'}\) coloring on \(D[w']\).
+They have a common extension. Indeed on \(a\), two
+arguments agreeing there have the same old pieces there
+and the same prescribed new color. On the complement
+the two algebras are relatively independent over the
+restricted base. There any equality is covered by old
+agreements by Lemma~\ref{lem:agree}. Thus the partial
+tables agree on all overlaps and the extension prescription
+of Lemma~\ref{lem:color} applies.
+
+In this common colored extension the two readings agree
+on \(a\) since the fresh inputs agree there and the
+event names are forced equal there. The conditional
+expectations on \(D\) agree on \(a\) as well. This
+contradicts opposite cut inequalities. The argument
+avoids inferring compatibility of two complete color
+tables merely from their agreement on one part.
+
+It follows that the displayed cuts give exactly the
+claimed bounded real at each supporting condition.
+They cover all pairs by Lemma~\ref{lem:raw}. Replacement
+in \(M\) gives the function. Normalization and finite
+additivity hold by \eqref{eq:test}. For a disjoint
+sequence take a support for the sequence and the color,
+and a condition forcing disjointness. Each term, and also
+the union, has a name on this support. Apply countable
+additivity of the one ordinary test there. This proves
+the assertion on the internal full power set.
+\end{proof}
+
+\begin{proposition}\label{prop:many}
+Each \(\mu_b\) is a Fubini probability, and
+\(\mu_b\{z:\col(z)=b\}=1\).
+\end{proposition}
+\begin{proof}
+Translation and permutation invariance follow from
+Lemma~\ref{lem:sym}. A fresh board is new on a part of
+full probability, so in the ordinary \(b\)-probe its
+color is \(b\), giving the last assertion.
+
+Use a common frame for \(E,b\). For
+\(f(t)=\mu_b(E_t)\), Lemma~\ref{lem:function} says that
+the reading of \(f(t)\) on the ordinary extension
+\((D[t],c_t)\) with color \(b\) is
+\(t_{D[t],c_t}^{\op_b}(E_t)\). Moreover
+\[
+              \int f\,d\mu_b
+\]
+has reading equal to the conditional expectation on \(D\)
+of this reading on \(D[t]\). This follows first for
+indicator functions by \eqref{eq:test}, then for the
+dyadic lower simple functions of \(f\), with error at
+most \(2^{-n}\) at level \(n\). Lemma~\ref{lem:split}(i)
+and \eqref{eq:tower} now give the first section identity.
+Interchanging blocks gives the second. Permutations
+transport the calculation to every other splitting and
+the marginal identities give spreadability.
+\end{proof}
+
+\begin{corollary}\label{cor:balanced}
+For every balanced \(j\) the comparison of \(j^*E\) with
+\(j^*F\) is the numerical comparison of \(\mu_0(E)\)
+with \(\mu_0(F)\).
+\end{corollary}
+\begin{proof}
+Take the first block inclusion by (P4). By the restriction
+calculation in Proposition~\ref{prop:axioms}, every
+comparison test on a cylinder gives its ordinary zero
+marginal, and the value persists under all extensions.
+Apply Lemmas~\ref{lem:criterion} and~\ref{lem:function}
+on the two Boolean parts specifying the numerical
+comparison and its strict reverse.
+\end{proof}
+
+For distinct \(b,d\) the law \(\mu_b\) and the law
+\(\mu_d\) do not satisfy a mixed Fubini identity. For
+example, integrate \(\ind_{\{\col(x+y)=b\}}\) with
+respect to \(\mu_b\) in \(x\) and \(\mu_d\) in \(y\).
+The inner integral in \(x\) is always one, whereas the
+inner integral in \(y\) is always zero. This is consistent
+with \eqref{eq:Fub} separately for each law.
+
+\section{Incomparability on events of balanced probability zero}
+\label{sec:linear}
+
+\begin{proposition}\label{prop:dimension}
+In \(M\), for \(X\subseteq\Om\setminus\{0\}\) put
+\(A_X=\{w:\col(w)\in X\}\). Then
+\[
+              \mu_0(A_X)=0,\qquad
+              A_X\pre A_Y\quad\Longleftrightarrow\quad
+                                      X\subseteq Y.
+\]
+\end{proposition}
+\begin{proof}
+The equality follows from Proposition~\ref{prop:many}.
+Inclusion gives the corresponding comparison by (P2)
+and (P3). For the converse, work on a condition forcing
+\(b\in X\setminus Y\) with \(b\ne0\), using a raw
+representative on a frame supporting \(X,Y\).
+In the special probe of color \(b\) with no remembered
+board the fresh board receives color \(b\) with
+probability one. Thus the test of \(A_X\) is one there
+and the test of \(A_Y\) is zero. Apply
+Lemma~\ref{lem:criterion}. Every failure of inclusion
+admits such a local witness.
+\end{proof}
+
+There is an injection of \(\Om\) into
+\(\Om\setminus\{0\}\), by reserving one position for a
+one and shifting a countable list of positions. This
+proves the order embedding in Theorem~\ref{thm:main}(iii).
+
+In particular, if the order on the \(\mu_0\)-null sets
+is presented as the intersection of total preorders
+indexed by \(J\), a subset of \(J\) must map onto
+\(\Om\). Indeed for each nonzero \(b\) some preorder
+must fail the comparison of \(A_{\{b\}}\) with the event
+corresponding to its complementary set of nonzero colors.
+No total preorder witnessing such a failure for \(b\)
+can witness another for \(d\ne b\), by inclusion and
+transitivity. These nonempty sets of witnessing indices
+are pairwise disjoint. This gives the asserted partial
+surjection without choosing witnesses.
+
+For context, the following general observation describes
+why it is important to distinguish the full power set
+from totality of the comparison relation.
+
+\begin{proposition}\label{prop:linear}
+Work in \(\ZF\). Suppose a prognostic has the balanced
+comparisons of Corollary~\ref{cor:balanced} for a Fubini
+probability \(\mu\). If the restriction of the preorder to
+the \(\mu\)-null events is total, every \(\mu\)-null event
+is prognostically null.
+\end{proposition}
+\begin{proof}
+Let \(N\) be \(\mu\)-null. The parameters \(y\) where
+\(\mu(N_y)>0\) form a null set by \eqref{eq:Fub}, so
+their cylinder is prognostically null. Replace these
+sections by the empty set and write \(C_y\) for the
+remaining sections. For almost every \(y\),
+\[
+                  \mu\{z:C_y\pre C_z\}>0 .
+\]
+Otherwise on the square of the exceptional set both
+directions of comparison would have product probability
+zero by \eqref{eq:Fub}, contradicting totality there.
+
+Use countably many disjoint copies of \(S\) for samples
+\(Y_n\) of law \(\mu\). The section identities give
+independence of finite subfamilies. For each \(y\)
+satisfying the inequality, almost surely some
+\(C_{Y_n}\) dominates \(C_y\). Applying the section
+identities once more to \(y\) and the full array gives
+a single sequence \((y_n)\) working for almost every
+\(y\). Then \(C=\bigcup_n C_{y_n}\) is \(\mu\)-null.
+Off the exceptional parameter cylinder the sections
+are dominated by \(C\). The cylinder over \(C\) is
+prognostically null. Apply (P6) and absorb the two
+exceptional cylinders by (P2) and (P3).
+\end{proof}
+
+\section{What happens when just one coin is omitted}\label{sec:omit}
+
+For an injection \(j:S\to S\) and
+\(t\in 2^{S\setminus j[S]}\), let \(E_{j,t}\) be the
+section obtained by putting \(x(s)\) at \(j(s)\) and
+putting \(t\) on the unused positions. Consider the
+stronger form of (P6)
+\begin{equation}\label{eq:allsections}
+       (\forall t\ E_{j,t}\pre F_{j,t})
+                      \quad\Longrightarrow\quad E\pre F.
+\end{equation}
+To check this or to compute the order of lifts one can
+use one fixed ground injection for each possible size
+of the complement. Every other injection is its
+postcomposition with a permutation, since the coordinates
+are well ordered and the relevant cardinals are preserved.
+Transport by the latter permutation and reindex \(t\).
+
+\begin{proposition}\label{prop:finite}
+The comparison of Section~\ref{sec:comparison} satisfies
+\eqref{eq:allsections} for every \(j\). It preserves
+every event class under cofinite injections. For any
+injection with infinite complement its lifted order is
+the numerical order of \(\mu_0\).
+\end{proposition}
+\begin{proof}
+Split \(w\) into a fresh full board \(x=w\circ j\)
+and the remaining bits \(t\). If there are unused
+positions, \(D[t]\) is an intermediate frame, and the
+color restriction there in any comparison test is
+ordinary zero since the whole \(x\) is missing. The
+remaining special test remembers \(y\) and \(t\), coded
+in a board using the ground index sets, padding with
+zeros if needed. Their bits with \(C\) generate
+\(D[t]\). Thus the argument of Lemma~\ref{lem:split}
+and the proof of (P6) apply even for a single unused
+position. With no unused positions use (P4).
+
+For a lift, restrict the coloring instead to \(D[x]\).
+If infinitely many bits are omitted, even a countable
+substream of them cannot be recovered on a positive part.
+Thus this restriction is ordinary zero and the proof of
+Corollary~\ref{cor:balanced} applies. If finitely many
+bits are omitted, for every \(z\in\RR(D[x])\) the
+recovery values for \((y,x)\) and \((y,w)\) coincide.
+Indeed every witness for the smaller tuple can be
+completed by the finitely many possible guesses for the
+missing bits, whose agreement parts cover the witness
+part. The reverse direction is immediate. Hence the
+restriction to \(D[x]\) is the very same type of probe,
+with the same \(C,y,b\). All tests of \(j^*E\) and \(E\)
+agree, proving the cofinite assertion.
+\end{proof}
+
+We next give a second order for which a single missing bit
+suffices. It uses the same forcing and the same coloring
+\(\col\). We change only the rule in \eqref{eq:recover}.
+One needs to distinguish a probability isomorphism from
+a map which can be inverted on finitely many pieces.
+
+Let \(F=D[w]\), \(C\subseteq D\) as in
+Definition~\ref{def:probes}. Introduce a separate
+probability algebra \(K\) of \(\kappa\) independent fair
+bits. It is used only in the ground definition below.
+In \(F\otimes K\) call \(v\) a generator over
+\(C\otimes K\) if its bits are independent fair bits
+independent of \(C\otimes K\), and
+\[
+                      (C\otimes K)[v]=F\otimes K .
+\]
+As in Lemma~\ref{lem:loc}, \(\pi_F e\) denotes the
+least element of \(F\) above \(e\). Put
+\begin{equation}\label{eq:gen}
+        G_C^F(z)=\bigvee_v\pi_F\val{z=v},
+                \qquad z\in\RR(F),
+\end{equation}
+where the join is over all these generators. An empty
+join is zero. On old parts retain the old color as before.
+Elsewhere give color \(b\) on \(G_C^F(z)\) and zero
+on its complement. Use the ordinary zero probe and all
+these modified special probes in the definition of the
+second relation \(\pre'\).
+
+\begin{lemma}\label{lem:gen}
+The modified probes are colorings, with the same symmetry,
+persistence under pure enlargement, and conditioning
+properties needed in Sections~\ref{sec:comparison}
+and~\ref{sec:axioms}, including the conditioning of
+\eqref{eq:allsections}.
+\end{lemma}
+\begin{proof}
+Projection satisfies
+\(\pi_F(e\wedge a)=\pi_F(e)\wedge a\) for \(a\in F\).
+This proves locality of \eqref{eq:gen} in \(z\).
+A generator agreeing with a \(D\)-name on a positive
+part would allow \(w\) to be read there from \(D\otimes K\)
+by substitution, which is impossible. Thus the rule
+is consistent with inheritance. The join is preserved by
+automorphisms of \(F\) fixing \(D\) after extending them
+by the identity on \(K\).
+
+For persistence let \(D'=D\otimes H_0\) be a pure
+enlargement. Put \(F'=F\otimes H_0\), \(C'=C\otimes H_0\).
+For \(z\in\RR(F)\) we claim
+\begin{equation}\label{eq:genstable}
+                         G_{C'}^{F'}(z)=G_C^F(z)
+\end{equation}
+under the natural inclusion. For the lower bound a
+generator over \(C\otimes K\) remains one after adding
+the independent factor \(H_0\) to both algebras. The
+projection of its agreement with \(z\) onto \(F'\)
+is just the old projection onto \(F\), by independence.
+For the reverse bound take any generator over
+\(C\otimes H_0\otimes K\) in \(F\otimes H_0\otimes K\).
+Identify \(H_0\otimes K\) with \(K\) by a fixed
+reindexing of the independent bits, fixing \(F\).
+This makes the generator eligible in the old definition.
+For its agreement event \(e\) before reindexing,
+\(\pi_{F'}e\le\pi_F e\), and the right side is bounded
+by \(G_C^F(z)\) by this identification. This proves
+\eqref{eq:genstable}. Old parts are unchanged by the
+first argument of Lemma~\ref{lem:pure}. The lifted test
+therefore persists.
+
+For conditioning write \(w=(x,t)\) as in
+Proposition~\ref{prop:finite}. A generator cannot agree
+on a positive part with any board from \(D[t]\), since
+then \(x\) would be readable on that part from
+\(D[t]\otimes K\). Thus the restriction there is ordinary
+zero. Over \(D[t]\) use the same \(C\), including \(t\)
+in the remembered data. Both \(F\) and \(C\) in
+\eqref{eq:gen} are unchanged. The rule agrees on all
+arguments, including the newly inherited parts. This
+proves the conditional identity.
+\end{proof}
+
+\begin{proposition}\label{prop:generator}
+The relation \(\pre'\) is a translation-invariant
+prognostic satisfying \eqref{eq:allsections} and the
+balanced comparisons of Corollary~\ref{cor:balanced}.
+For \(A=\{z:\col(z)\ne0\}\) we have
+\[
+       A\not\pre'\varnothing,\qquad
+       j^*A\pre'\varnothing
+                    \quad\text{for every nonsurjective }j.
+\]
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:gen} supplies the lifting in the proof
+of Lemma~\ref{lem:criterion}, with the same choice of
+fresh coordinates after refinement. The remaining
+arguments for the six axioms, the balanced comparisons
+and \eqref{eq:allsections} use precisely the symmetry
+and conditioning conclusions of the lemma and the
+unchanged ordinary tests. Thus they give the assertions
+for \(\pre'\). When \(C=D\), \(w\) itself is a generator
+over \(D\otimes K\). Take \(b\ne0\) to prove nonnullity
+of \(A\).
+
+Fix a ground nonsurjective injection and put \(z=w\circ j\).
+It is a fresh board over \(D\). For any generator \(v\)
+in \eqref{eq:gen}, \(v\) and \(z\) have the same product
+law over \(C\otimes K\). Thus substitution of \(z\) for
+\(v\) gives a probability isomorphism
+\[
+  h:F\otimes K=(C\otimes K)[v]\longrightarrow (C\otimes K)[z]
+\]
+fixing \(C\otimes K\). Put \(e=\val{v=z}\). For every
+\(d\in F\otimes K\), \(d\wedge e=h(d)\wedge e\)
+by substitution. In particular \(e\le h(e)\).
+Preservation of probability gives \(e=h(e)\), so
+\(e\in (C\otimes K)[z]\). Let \(d\) be a single
+omitted bit of \(w\). It is fair and independent of
+\((C\otimes K)[z]\), which contains both \(e\) and
+\(h(d)\). Hence on \(e\) the probability of a discrepancy
+between \(d\) and \(h(d)\) is \(m(e)/2\) in unnormalized
+measure. It is zero by substitution, so \(e=0\).
+Therefore \(G_C^F(z)=0\), and every comparison test gives
+\(z\) color zero. Apply the forcing criterion and (P4).
+This completes the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+
+The distinction between taking a section and forming a
+cylinder is important here. Suppose \(j\) omits a single
+position. Both fixed-bit sections \(A_{j,t}\) are nonnull
+for \(\pre'\). To see this, extend any supporting frame
+\(D\) by a fresh bit \(h\) and use \(C=D\), remembering
+\(h\). Inserting \(h\) or \(1-h\) at the omitted position
+of the fresh input gives two generators over \(C\otimes K\).
+Their agreement parts with the board obtained by inserting
+the prescribed bit \(t\) cover the whole space. This
+last board is new, so the test of the section at a
+nonzero color is one. The extension can be made below
+every condition. By contrast, \(j^*A\) ignores one of
+the fresh bits and is null.
+
+\begin{corollary}\label{cor:chain}
+On the countable board in this model there is a strictly
+increasing chain of translation-invariant prognostics
+\[
+    \pre_0\ \subsetneq\ \pre_1\ \subsetneq\ \cdots\
+                     \subsetneq\ \pre_\infty
+\]
+with strictly increasing null ideals. All satisfy
+\eqref{eq:allsections}. The order \(\pre_\infty\) is that
+of \(\mu_0\), and its null ideal properly contains the
+union of the preceding null ideals.
+\end{corollary}
+\begin{proof}
+Put \(j_n(i)=n+i\) for \(n<\omega\), \(j_\infty(i)=2i\),
+and set
+\[
+       E\pre_n F\quad\Longleftrightarrow\quad
+                     j_n^*E\pre' j_n^*F .
+\]
+For each index, (P1)--(P4) and translation invariance
+are inherited, extending permutations by the identity and
+translations by zeros on the unused positions. For (P5)
+the two lifted blocks can be placed in separate halves
+by a permutation, assigning the unused positions to the
+first half. For \eqref{eq:allsections} with variable
+positions given by \(j\), use the injection that takes
+\(j_n(i)\) to \(j_n(j(i))\) and fixes every position
+outside \(j_n[\omega]\). Its sections are exactly the
+lifts of the original sections. This also proves (P6).
+The case \(n=\infty\) has the stated numerical description
+by Proposition~\ref{prop:generator}.
+
+By \eqref{eq:allsections} with constant sections every
+comparison for \(\pre'\) persists under each lift.
+Composition and permutation invariance thus give all the
+inclusions. For \(k<\omega\) put
+\[
+        E_k=\{x:\exists u\in 2^k\quad
+                              u{}^\frown x\in A\}.
+\]
+Then \(j_k^*E_k\) is the union of the translates of \(A\)
+by flips among the first \(k\) positions. It contains
+\(A\), so \(E_k\) is nonnull for \(\pre_k\). On the
+other hand \(j_{k+1}^*E_k=j_1^*(j_k^*E_k)\) is a finite
+union of translates of \(j_1^*A\), hence null for
+\(\pre'\). Thus \(E_k\) is null for \(\pre_{k+1}\).
+Finally \(\bigcup_k E_k\) is \(\mu_0\)-null by countable
+additivity and is nonnull at every finite stage.
+\end{proof}
+
+Each finite stage still contains the order of the whole
+power set among its \(\mu_0\)-null events. For
+\(X\subseteq\Om\setminus\{0\}\) put
+\[
+ E_{k,X}=\{x:\exists u\in2^k\quad\col(u{}^\frown x)\in X\}.
+\]
+It is a subset of \(E_k\). To test a failed inclusion take
+a color \(b\in X\setminus Y\) on a supporting frame
+with \(C=D\). Every completion of the fresh tail by a
+word of length \(k\) has color \(b\) in this generator
+test. Indeed on each of the finitely many parts deciding
+the initial bits of \(w\), the completed board agrees with
+a fixed prefix flip of \(w\), which is a generator. Thus
+the two lifted events for \(X,Y\) test as one and zero,
+respectively. This proves \(E_{k,X}\pre_k E_{k,Y}\)
+exactly for \(X\subseteq Y\).
+\section{An obstruction to autonomous completeness on the reals}
+\label{sec:auc}
+
+We show why this model does not supply a counterexample
+inside the real-classifier construction of \cite{classifier}.
+In this section take \(S=\omega\) in Theorem~\ref{thm:main}
+and write \(T=2^\omega\). We use \(T\) also as an index
+set for a larger cube \(2^T\). Autonomous completeness for
+a probability on that cube says that a union of null
+events supported on specified pairwise disjoint sets of
+coordinates is null.
+
+Write \(e_n\) for the board with a single one at \(n\),
+and let \(\mathcal L=([\omega]^\omega)^V\), a
+well-orderable set of infinite subsequences in \(M\).
+For \(g:T\to 2\) put
+\[
+ B_g=\left\{w\in T:\exists L\in\mathcal L\
+       \forall^{\infty} n\in L\quad
+                       g(w+e_n)=g(w)\right\},
+\]
+where \(\forall^{\infty}\) means all but finitely many.
+
+\begin{lemma}\label{lem:subseq}
+In \(M\), for every \(b\in T\) and every \(g:T\to 2\)
+there is a single \(L\in\mathcal L\) witnessing the
+displayed property for \(\mu_b\)-almost every \(w\).
+In particular \(\mu_b(B_g)=1\).
+\end{lemma}
+\begin{proof}
+Work on a framed condition supporting \(g,b\), with
+a raw representative for \(b\). Use the ordinary \(b\)-probe
+at a fresh \(w\) over \(D\). Let \(u\in D[w]\) be the
+Boolean reading of \(g(w)=1\). Flipping the single bit
+\(w(n)\) fixes the base and preserves the entire probe
+coloring. By equivariance, the reading of \(g(w+e_n)=1\)
+is the corresponding flip \(\gamma_n u\). In the ground
+probability algebra
+\[
+                       m(u\sym\gamma_n u)\to0 .
+\]
+Indeed every element of \(D[w]\) can be approximated in
+measure by an element using \(D\) and finitely many fresh
+bits, which is fixed by all sufficiently late flips. Choose
+\(L\in\mathcal L\) with
+\(\sum_{n\in L}m(u\sym\gamma_n u)<\infty\).
+The Boolean value of infinitely many discrepancies is
+zero by the union bound on the tails. The ordinary test
+of the event of eventual agreement is therefore one.
+Lemma~\ref{lem:function} proves the assertion. The
+subsequence may be chosen after passing to a supporting
+condition, which suffices for the forced existential
+statement.
+\end{proof}
+
+\begin{proposition}\label{prop:noauc}
+In \(M\) there is no Fubini probability on the reals
+with autonomous completeness. Even without autonomous
+completeness there is no Fubini probability on the reals
+having any \(\mu_b\) as its countable marginal.
+\end{proposition}
+\begin{proof}
+For any Fubini probability its null ideal is closed under
+well-ordered unions. Otherwise take the shortest initial
+segment of a family of null sets with positive union.
+Its length is a limit. Give each point of its union the
+least index covering it. For a fixed rank the points of
+smaller or equal rank form a null set. By the section
+identities on the square of the union, each direction of
+comparison of the two ranks has measure zero, which is
+impossible.
+
+Suppose \(\Lambda\) is a Fubini probability on \(T\),
+and read a sample as \(g:T\to 2\). For each fixed \(w\)
+and \(L\in\mathcal L\), eventual agreement along \(L\)
+has probability zero, by the ordinary countable
+fair-coin calculation on distinct addresses. By the
+well-ordered union observation,
+\[
+                        \Lambda\{g:w\in B_g\}=0 .
+\]
+With autonomous completeness, group the bad events by
+cosets of the countable subgroup of finite changes.
+For each coset \(C\), the event
+\(\{\exists w\in C\ (w\in B_g)\}\) is null by countable
+additivity and supported on \(C\). These cosets are
+disjoint. Autonomous completeness gives \(B_g=\varnothing\)
+almost surely, contrary to Lemma~\ref{lem:subseq}.
+
+Alternatively if the countable marginal were \(\mu_b\),
+apply full Fubini with \(g\) sampled on one balanced
+block and \(w\) on countably many addresses of the
+other. It gives \(\mu_b(B_g)=0\) for almost every \(g\),
+again a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:main} therefore leaves open whether
+a nonspreadable prognostic on the countable board
+can coexist with a Fubini probability on the reals
+satisfying autonomous completeness. In the real-classifier
+model itself the countable-board result is positive
+\cite{positive}.
+
+\section{The range of well-ordered index sets}\label{sec:range}
+
+\begin{theorem}\label{thm:simultaneous}
+If \(\kappa^\omega=\kappa\) in the ground, one symmetric
+model of \(\ZF+\DC_\kappa\) gives the conclusions of
+Theorem~\ref{thm:main} simultaneously for every infinite
+well-ordered cardinal \(\theta\le\kappa\). In this model
+\(\kappa\) is the largest well-ordered cardinal admitting
+a Fubini probability. The continuum partition principle
+fails there, as does choice for families indexed
+by \(\kappa^+\).
+\end{theorem}
+\begin{proof}
+Use the same probability algebra and frames. In a condition
+on \(D\), supply a table \(c_\theta:D^\theta\to D^\theta\)
+satisfying \eqref{eq:local} for each of the indicated
+ground cardinals. Extend and amalgamate the tables
+separately, so the proofs of closure and locality are
+unchanged. The number of entries in a table does not
+affect the number of coordinates needed to support its
+domain algebra. The support and dependent-choice lemmas
+apply as before.
+
+For a fixed board size \(\theta\), perform each probe on
+that table and extend every other table by giving new
+arguments the zero color. The zero prescription on an
+auxiliary table is unchanged by pure enlargement, by
+Lemma~\ref{lem:agree} on its own tuple length. It composes
+under every successive extension by two blocks of fresh
+bits, by inheritance on agreement parts. It is invariant
+under the same changes of coordinates and the pasted
+amalgamation for equal color names in Lemma~\ref{lem:function}
+works for the auxiliary tables as well. Thus all the
+proofs apply for each \(\theta\) in this single model.
+
+There is no injection from \(\kappa^+\) into \(T=2^\omega\)
+in the model. Indeed work on a framed condition supporting
+a proposed injection. By Lemma~\ref{lem:loc}, the bits
+of the image of each ground ordinal below \(\kappa^+\)
+have readings in \(D\). Different ordinals must have
+different \(D^\omega\)-readings on the condition, which
+is impossible since \(|D^\omega|\le\kappa\) in \(V\).
+
+In ZF a Fubini probability on an infinite well-ordered
+cardinal \(\lambda\) gives an injection \(\lambda\to T\).
+Sample a board on \(\lambda\times\omega\). Each pair
+of distinct rows has probability zero of being equal.
+There are well-orderably many pairs, and the null ideal
+is closed under well-ordered unions, as proved in
+Proposition~\ref{prop:noauc}. Thus some board has
+all its rows distinct. This gives the upper bound on
+\(\lambda\) in the model.
+
+Finally take \(\kappa\) disjoint streams \(r_\alpha\)
+of the original raw bits in one frame. They give a
+supported sequence of \(\kappa\) distinct reals since
+the Boolean value of each collision is zero. Put
+\[
+        h(t)(\alpha)=\col_\omega(t+r_\alpha)(0)
+                  \quad (\alpha<\kappa),
+\]
+where \(\col_\omega\) is the coloring on the countable
+board. Then \(h:T\to 2^\kappa\) is onto in the model.
+To check this, work on a frame containing the list and
+any desired raw name \(d\) for a subset of \(\kappa\).
+Such representatives are locally available by the proof
+of Lemma~\ref{lem:raw}. Adjoin a fresh real \(w\).
+The names \(w+r_\alpha\) are pairwise distinct with
+Boolean value one and agree with no old name on a
+positive part. We may assign them colors with first bits
+\(d(\alpha)\) and fill out the table by the extension
+prescription of Lemma~\ref{lem:color}. This gives a
+strengthening forcing \(h(w)=d\). Density proves the
+claim. Since \(2^\kappa\) contains a ground injection
+of \(\kappa^+\), the range of \(h\) cannot inject into
+\(T\). This contradicts the continuum partition principle,
+which says that every surjective image of \(T\) injects
+into \(T\). Taking the nonempty fibers of \(h\)
+above the indicated ground copy of \(\kappa^+\)
+gives a family indexed by \(\kappa^+\) without a choice
+function, since a choice function would be injective.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{prog}
+\emph{Prognostic analysis}, research manuscript, December 2026,
+Bernoulli characterization for coded Borel events.
+\bibitem{Karagila}
+A. Karagila, \emph{Iterating symmetric extensions},
+\href{https://arxiv.org/abs/1606.06718}{arXiv:1606.06718},
+Theorem 2.8.
+\bibitem{positive}
+\emph{Spreadability of prognostics on the countable cube}, research manuscript, December 2026.
+\bibitem{ordered}
+\emph{Well-ordered unions of null sets and spreadability
+of prognostics}, research manuscript, December 2026.
+\bibitem{classifier}
+\emph{Fubini measures with autonomous completeness, mass
+transport, and the continuum partition principle},
+research manuscript, December 2026.
+\end{thebibliography}
+\end{document}

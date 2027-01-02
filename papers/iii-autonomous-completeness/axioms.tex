@@ -1,0 +1,291 @@
+\section{Robustness, pasting and mass transport}\label{ax:section}
+
+Autonomous completeness concerns null events on separate blocks.
+Two further questions arise even when one changes only a single
+bit of a board. Can an observer who sees the whole board force a
+null event by choosing which bit to change? Does an involution
+that changes a single bit at each input preserve the law?
+We compare the principles governing these questions. Throughout
+this section the standing assumption is only Definition~\ref{def:law}.
+
+Write $x=_{\mathrm{fin}}y$ if the boards differ on a finite set
+of positions. Write $e_t$ for the mask with its only one at $t$.
+Given a partition $(P_j)_{j\in J}$ of $T$ and specified
+$\mu_{P_j}$-preserving involutions $h_j$ of $2^{P_j}$, call
+\[
+              (Hx)\res P_j=h_j(x\res P_j)
+              \qquad (j\in J)
+\]
+an \emph{autonomous product}. The identity is allowed. For a set
+$D$, write $\#D$ for its size if finite and $+\infty$ otherwise.
+For $R\subseteq X^2$ put $R_x=\{y:xRy\}$ and $R^y=\{x:xRy\}$.
+
+\begin{definition}\label{ax:definitions}
+Consider the following assertions about $\mu$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Robustness of randomness} $(\mathrm{RR})$.
+If $N$ is null then so is its finite-change saturation
+$[N]=\{x:\exists y\in N\ (x=_{\mathrm{fin}}y)\}$.
+\item \emph{Pasting.}
+If $H$ is an autonomous product and $F:X\to X$ is a bijection
+with $F(x)=_{\mathrm{fin}}H(x)$ for every $x$, then
+$F_*\mu=\mu$. The case $F=H$ is called \emph{autonomous pasting}.
+\item \emph{Mass transport under finite changes.}
+For every autonomous product $H$ and every relation $R$ satisfying
+$xRy\Rightarrow y=_{\mathrm{fin}}H(x)$, require
+\begin{equation}\label{ax:eq}
+             \int\#R_x\,d\mu(x)=\int\#R^y\,d\mu(y).
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+The product $H$ is fixed before the draw. The finite set of
+discrepancies may depend arbitrarily on the draw and have
+unbounded size. The integrals count edges from the two ends.
+All degree thresholds are measurable, including for relations
+with infinite sections.
+
+\begin{theorem}\label{ax:chain}
+Mass transport implies both pasting and $\mathrm{RR}$.
+Pasting implies $\Auc$, and already autonomous pasting suffices.
+\end{theorem}
+\begin{proof}
+Use the graph of $F$ restricted to any event $A$ in
+\eqref{ax:eq}. Its two integrals are $\mu(A)$ and $\mu(F[A])$.
+For $\mathrm{RR}$ take $H$ to be the identity and join each
+$x$ to all $y\in N$ with $y=_{\mathrm{fin}}x$. The incoming
+integral vanishes, even if some incoming degrees are infinite,
+and the outgoing integral bounds $\mu([N])$.
+
+Now assume autonomous pasting. First every image $\{w_s:s\in T\}$
+in $X$ is null. Assign distinct sites $q(n,m,s,t)\in T$ to the
+tuples $n<m<\omega$, $s,t\in T$, by prefixes and interleaving.
+At site $q=q(n,m,s,t)$ prescribe masks $d_n,d_m$ by
+\[
+          d_n(q)=0,\qquad d_m(q)=1+w_s(q)+w_t(q).
+\]
+Set all unspecified bits to zero. The images translated by the
+$d_n$ are pairwise disjoint, since $w_s+d_n$ and $w_t+d_m$
+differ at $q$. Translation invariance proves the claim.
+
+Let $N_j$ be null events supported on disjoint $P_j$.
+Discard empty supports, whose null events are empty.
+Use a board $x$ and, at every physical site $t\in T$, two
+auxiliary boards $u_t,v_t$. These positions fit in $T$.
+There exists $r\in X$ such that
+\[
+                 B_r=\{\exists t\in T\ (v_t=r)\}
+\]
+is null. Indeed, for any fixed array the possible $r$ form a
+null set by the preceding paragraph. Integrate in both orders
+with $r$ an independent board.
+
+Fix an involution of $X^2$ exchanging $X\times\{r\}$ with its
+complement. Such an involution exists by Cantor--Bernstein,
+since the complement includes $X\times\{r+\mathbf1\}$ and
+$X^2$ embeds in $X$. Enlarge each block $P_j$ by all the
+auxiliary boards based at its sites. On this block leave the
+source bits fixed and apply the involution at every pair
+$(u_t,v_t)$ for $t\in P_j$ if $x\in N_j$. Otherwise do
+nothing. This map is an involution preserving the full block
+law, since it is the identity off a marginally null set.
+Use the identity on any remaining positions. By autonomous
+pasting the product $H$ preserves the enlarged law. If any
+$N_j$ occurs outside $B_r$, every $t\in P_j$ now has $v_t=r$.
+Thus the event of any occurrence lies in the null set
+$B_r\cup H^{-1}[B_r]$. Taking the source marginal gives
+$\Auc$. No site was selected from each block.
+\end{proof}
+
+Paper~IV gives both a model with mass transport and a model
+with $\Auc$ in which a one-bit involution interchanges a null
+event and its complement. Such an involution violates pasting
+and makes the finite-change saturation of that null event all
+of $X$.
+
+\subsection*{Orbit maps and matchings}
+
+The finite exception in pasting matters even when the comparison
+is the identity. On a fixed countably infinite sequence of bits,
+send $0w$ to $00w$, $10w$ to $01w$ and $11w$ to $1w$, leaving
+all other bits fixed. This bijection sends a cylinder of mass
+$1/2$ onto one of mass $1/4$.
+
+For a relation $R$ write $\pi_1 R,\pi_2 R$ for its projections.
+A partial matching has degree at most one on both sides.
+
+\begin{proposition}\label{ax:matching}
+Pasting and $\mathrm{RR}$ together are equivalent to the
+following assertion. For every $H,R$ as in
+Definition~\ref{ax:definitions}, if $R\cap(C\times D)$ is
+a partial matching for some conull $C,D$, then
+\[
+                  \mu(\pi_1R)=\mu(\pi_2R).
+\]
+The projections here are those of the original relation.
+\end{proposition}
+\begin{proof}
+The asserted equality gives pasting and $\mathrm{RR}$ by the
+first two relations used to prove Theorem~\ref{ax:chain}.
+In the second case discard the null target set $N$.
+
+Conversely, under pasting every injection $f:A\to X$ with
+$f(x)=_{\mathrm{fin}}x$ on $A$ preserves the mass of its
+domain. Use a second independent board with a distinguished
+tag bit. Exchange the copy of $A$ with tag zero and the copy
+of $f[A]$ with tag one by applying $f$ forward and $f^{-1}$
+back, toggling the tag. Fix the other points. This is a
+bijection on the doubled board changing only finitely many
+bits at each input. Pasting with identity comparison preserves
+its law, so $\mu(A)/2=\mu(f[A])/2$. For a partial matching
+as in the proposition, first change source variable by $H$,
+which preserves the law. The same calculation therefore gives
+equality of its projection measures.
+
+Finally the edges discarded in forming the partial matching
+have their two projections contained respectively in
+\[
+ (X\setminus C)\cup H^{-1}\bigl([X\setminus D]\bigr),\qquad
+ (X\setminus D)\cup\bigl[H[X\setminus C]\bigr].
+\]
+These are null by $\mathrm{RR}$ and preservation by $H$.
+\end{proof}
+
+\subsection*{A single-bit test for mass transport}
+
+In a simultaneous binary hat game each player $t\in T$ sees
+all of $x$ except $x(t)$ and either passes or guesses that bit.
+Write $c(x)$ and $w(x)$ for the numbers of correct and incorrect
+guesses. A second test uses a single observer who sees the
+entire board and designates a site $g(x)\in T$ to flip.
+
+\begin{theorem}\label{ax:transport}
+Assume autonomous pasting. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Mass transport under finite changes.
+\item In every simultaneous binary hat game,
+$\int c\,d\mu=\int w\,d\mu$.
+\item $\mathrm{RR}$ holds and for every $g:X\to T$,
+\begin{equation}\label{ax:observer}
+        \int\#\{t:g(x+e_t)=t\}\,d\mu(x)\le 1 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+To represent (ii), draw an edge from $x$ to $x+e_t$ whenever player
+$t$ is right at $x$. The incoming degree at each board is
+the number of wrong guesses there. Conversely, in any relation
+joining boards differing at one bit, the edges present in both
+directions have equal incoming and outgoing degrees pointwise.
+Delete them. Across a pair differing at $t$, player $t$ guesses
+the bit at the source if a directed edge remains, and passes
+otherwise. This rule uses only the visible bits. Thus (ii)
+is exactly \eqref{ax:eq} for all one-bit relations.
+
+Assertion (i) gives (ii), and gives (iii) by
+Theorem~\ref{ax:chain} and the graph of $x\mapsto x+e_{g(x)}$.
+To see that (iii) gives the one-bit identity, first take any
+partial one-bit map with domain $A$. Extend it off $A$ by a
+fixed flip. This adds $1-\mu(A)$ to the incoming integral.
+By \eqref{ax:observer} the original incoming integral is at
+most $\mu(A)$.
+
+Suppose the outgoing integral of a one-bit relation is finite.
+Delete the null set of sources of infinite degree. All targets
+affected lie in its null finite-change saturation. At each
+remaining source list the finitely many neighboring sites
+lexicographically. The edges of a given rank form the graph
+of a partial one-bit map. Summing the inequalities over ranks
+makes the incoming integral at most the outgoing one. This
+inequality is automatic if the outgoing integral is infinite.
+Apply it also to the transpose to obtain equality.
+
+It remains to pass from one-bit relations to (i). By autonomous
+pasting we can replace sources $x$ by $Hx$ and take $H$ to be
+the identity. Partition the edges by the number $n$ of
+differences. For $n=0$ there is nothing to prove. For fixed
+$n>0$ route each edge along the path that flips its $n$ sites
+in lexicographic order. At step $j$ give each directed one-bit
+edge weight equal to the number of these paths using it at
+that step. The one-bit identity holds with such weights by
+summing the identities on the relations where the weight is
+at least $m$, over $m\ge1$. Each incident edge used by $k$
+paths contributes one unit in each of the first $k$ layers.
+For infinitely many paths at a given step, either infinitely
+many incident edges occur or some edge has infinite weight.
+Both give $+\infty$. At every intermediate board the total arriving
+weight at step $j$ equals the total departing weight at step
+$j+1$. This equates the first outgoing and last incoming
+integrals. Summing over $n$ proves (i).
+\end{proof}
+
+Proposition~\ref{app:hats} below identifies $\mathrm{RR}$ alone
+with the case of the game test in which almost surely nobody
+guesses incorrectly. We next derive the observer bound from
+pasting under a uniformization hypothesis.
+
+\begin{corollary}\label{ax:uniform}
+Suppose that for each $W\subseteq X\times T$ there exists
+$u:X\to T$ with $xWu(x)$ for almost every $x\in\pi_1W$.
+Then mass transport is equivalent to pasting together with
+$\mathrm{RR}$.
+\end{corollary}
+\begin{proof}
+Assume pasting and $\mathrm{RR}$. Fix $g:X\to T$ and let
+$L_x=\{t:g(x+e_t)=t\}$. For a fixed integer $k\ge1$ select
+$\min(k,\# L_x)$ distinct elements of $L_x$ at almost every
+$x$. This needs just one application of the hypothesis, since
+finite tuples of reals have real codes. Replace invalid answers
+by the empty tuple. Each position in the tuple gives a partial
+map $x\mapsto x+e_t$. All these maps are injective and their
+images disjoint. From an image $y$ one recovers $t=g(y)$,
+then $x=y+e_t$, then the unique position of $t$ in its tuple.
+By the tagged exchange in Proposition~\ref{ax:matching}
+the sum of their domain measures is at most one. Thus
+$\int\min(k,\# L_x)\,d\mu(x)\le1$. Let $k$ increase in this
+numerical bound to obtain \eqref{ax:observer}. No sequence of
+uniformizations was required. Apply Theorem~\ref{ax:transport}.
+\end{proof}
+
+\subsection*{Simultaneous guesses of null events}
+
+For a player who sees the exterior of a block, even a guess
+consisting of many possible fillings can have probability zero.
+The guesses may depend on one another's blocks, so their success
+events need not be autonomous.
+
+\begin{theorem}\label{ax:blind}
+Assume $\Auc$ and $\mathrm{RR}$. Let $(P_j)_{j\in J}$ be
+disjoint blocks of $T$, with $J$ admitting an injection into $T$.
+For each $j$ let $E_j\subseteq X$ have $\mu_{P_j}$-null section
+at every fixed exterior of $P_j$. Then
+\[
+                  \mu\left(\left[\bigcup_{j\in J} E_j\right]\right)=0.
+\]
+\end{theorem}
+\begin{proof}
+Fix an injection $i:J\to T$. Draw independent boards $a,b,s$.
+Write $(x,z)$ for the pair obtained from $(a,b)$ by exchanging
+their two $P_j$-blocks whenever $s(i(j))=1$. For fixed $s$ this
+is a fixed permutation of positions, so $(x,z)$ has the law of
+two independent boards.
+
+Consider the event $D$ on $(a,b,s)$ that for some $j$, replacing
+$x\res P_j$ by $z\res P_j$ in $x$ produces a board in $E_j$.
+For each fixed $x$ the corresponding events in $z$ are null on
+their disjoint specified blocks. Hence $\Auc$ and integration
+give probability zero for $D$.
+If $x\in E_j$, changing the single bit $s(i(j))$ makes $D$
+hold. Indeed the replacement for $j$ then restores the former
+$x$. Robustness on the triple board makes $[D]$ null. Thus the
+law of $x$ gives $\mu(\bigcup_j E_j)=0$, and a second application
+of $\mathrm{RR}$ gives the claim.
+\end{proof}
+
+In particular, give each real a stream as its hat. Almost surely
+every player misses even if each guesses a $\tau$-null set of
+streams using all the other hats. The requirement on every
+exterior matters. Reserve a separate stream $r$ and give one
+additional bit to each $j\in T$. The event $r=j$ has null
+section at almost every exterior of that bit for each fixed $j$,
+yet their union is certain.

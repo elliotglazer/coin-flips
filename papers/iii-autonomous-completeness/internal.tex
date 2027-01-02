@@ -1,0 +1,377 @@
+\section{Coin flipping in the internal theory}\label{int:section}
+
+\subsection*{The size of a random array}
+
+So far all boards on a given set of sites have formed a set.
+We now work in the coin-flipping theory $\mathsf{CFP}$ of
+Paper~II \cite{II}. The set theory is $\ZF$ without Power Set,
+with Separation and Replacement for the expanded language.
+For $Y$ a set, a board is a subset of $Y$. The notation $2^Y$
+stands for the class of boards. In particular $T=2^\omega$
+may be a proper class. An event on $Y$ is a formula $E(x)$
+on these boards, with arbitrary set parameters. Events may
+themselves involve experiments. We use the equivalence proved
+in Paper~II between comparison $E\pre_Y F$, numerical probability
+$P_Y(E)$ and the nullity quantifier $N_Y E$.
+
+The scheme $\Auc$ says the following. Let $I$ and $Y$ be sets
+and let $(D_i)_{i\in I}$ be a family of pairwise disjoint
+subsets of $Y$. For one formula $E(i,x)$, suppose that at each
+$i\in I$ the truth value on boards $x\subseteq Y$ depends only
+on $x\cap D_i$. Then
+\[
+ (\forall i\in I)\, N_Y E(i,x)
+   \quad\Longrightarrow\quad N_Y\,(\exists i\in I)\, E(i,x).
+\]
+Here $N_Y$ binds $x$. Each application below has a single
+defining formula and specified supports.
+
+\begin{theorem}[Injective rows]\label{int:rows}
+In $\mathsf{CFP}+\Auc$, let $Y$ be any set and $Z$ any infinite
+set. Almost every $u\subseteq Y\times Z$ gives an injection
+\[
+                  y\longmapsto u_y=\{z:(y,z)\in u\}.
+\]
+In particular every set injects into $T$, in the sense that
+the range is a set of streams.
+\end{theorem}
+
+\begin{proof}
+A specified board on $Z$ has probability at most $2^{-n}$
+for each $n$, by testing $n$ distinct sites. There is no need
+to choose infinitely many sites at once. Fix a cut $a\subseteq Y$
+and consider just the rows indexed by $a$. For any fixed
+$w\subseteq Z$ they all avoid $w$ almost surely, by $\Auc$.
+Integrating in $w$ and reversing the order, almost every
+first array has null range on $Z$. Its range is a set by
+Replacement. With such a first array fixed, $\Auc$ applied
+on the other side of the cut shows that almost surely no
+remaining row belongs to this range.
+
+Thus for every fixed $a$ the event
+\[
+ \exists y\in a\ \exists y'\in Y\setminus a\quad u_y=u_{y'}
+\]
+is null. Flip independently on $Y$ to obtain $a$. At each
+$u$ with a collision, any one colliding pair witnesses the
+display with probability at least $1/4$ over the cut. Fubini
+therefore gives collision probability zero. No pair needs to
+be selected as a function of $u$. Take $Z=\omega$ for the
+last assertion.
+\end{proof}
+
+\begin{corollary}\label{int:largest}
+If the power set of any infinite set exists in
+$\mathsf{CFP}+\Auc$, then $T$ is a set. Every such power set
+is equipollent to $T$. When $T$ is a set every quotient of $T$
+injects into $T$.
+\end{corollary}
+
+\begin{proof}
+Suppose $2^Z$ exists for an infinite $Z$. An injection of $Z$
+into $T$ gives an infinite set of streams. Starting at the
+empty string, always take the first immediate successor having
+infinitely many extensions in this set. Infinitely many of the
+discarded successors have at least one extension in it. Otherwise
+at some stage all remaining streams follow just the limiting
+branch. Number the nonempty discarded pieces in order, assigning
+a default number to the limiting branch if present. This gives a
+surjection $h:Z\to\omega$. The direct images $h[b]$ for $b\in 2^Z$
+form the desired set $T$. Pullback along $h$ embeds $T$ into $2^Z$,
+and Theorem~\ref{int:rows} gives the reverse injection. Finally
+a quotient is a set by Separation and Replacement, so the same
+theorem applies to it.
+\end{proof}
+
+\subsection*{One domain of random subsets}
+
+Once $T$ exists, the new size bound lets us use just one
+random quantifier. The domain of the quantifier is the class
+of subsets of $T$, even though this class is too large to be
+a set by Cantor's theorem and Theorem~\ref{int:rows}.
+
+\begin{theorem}\label{int:one}
+Assume that $T$ exists. Then $\mathsf{CFP}+\Auc$ has an
+equivalent presentation in the set language with the sole
+additional binding operation $N_T$. Use the same expanded base,
+require that every set injects into $T$, and impose the
+following schemes on $N_T$.
+\begin{enumerate}[label=\textup{(N\arabic*)},leftmargin=3.6em]
+\item Null events form a proper ideal closed under uniformly
+definable countable unions.
+\item Translations and pullbacks along injections $T\to T$
+preserve and reflect nullity.
+\item Split $T$ into two copies of $T$. An event on the pair
+of boards is null just when its first section is null for almost
+all second boards.
+\item On a fixed copy of $\omega$ inside $T$, almost surely only
+finitely many tests in a sequence of finite cylinder tests succeed
+if the sum of their fair probabilities is finite.
+\item Split $T$ into countably many copies of $T$. Every nonnull
+event on $T$ is met by some row almost surely.
+\end{enumerate}
+Add $\Auc$ on $T$ for families indexed by $T$, allowing empty
+events. The translations in both directions work also for nested
+experiments.
+\end{theorem}
+
+\begin{proof}
+Restriction gives these schemes by Theorem~\ref{int:rows} and
+the almost-all presentation of Paper~II. For the converse
+translate $N_Y E$ by
+\[
+     \exists j:Y\hookrightarrow T\quad N_T\, E(j^{-1}[x]),
+\]
+where $x$ is the new bound variable and the matrix $E$ is first
+translated recursively. All placements give the same verdict.
+Indeed push any two placements further into the first half by
+the same self-injection. Their complements now both contain a
+copy of $T$ and so are equipollent by Cantor--Bernstein.
+A permutation matches the new placements. Apply \textup{(N2)}
+to this permutation and reflect along the self-injection.
+
+For coherence compose the placements. For translation by
+a mask extend it by zero. For sections put the two sets of sites
+in separate halves, and for repeated trials put the same
+placement into every row. The cylinder tests use the specified
+copy of $\omega$. This proves the five nullity schemes of
+Paper~II on all sites. For $\Auc$, embed the index set and the
+board sites separately in $T$. Carry the supports to their
+images, and supply the empty event with empty support at unused
+indices. Thus the full scheme follows. These translations undo
+one another by coherence in one direction and the identity
+placement in the other. Expanded Separation and Replacement
+apply to the translated formulas. No choice of an injection
+for each set is part of either language.
+\end{proof}
+
+The sets themselves now have a description using only streams
+and sets of streams. Code the pointed membership relation of
+$\operatorname{tc}(\{x\})$ by an injection into $T$. Conversely
+use a well-founded extensional relation on a subset of $T$,
+with a root from which every node is reachable by a finite
+downward path. The collapse at the root gives a set by
+well-founded recursion. Two codes give the same set exactly
+when isomorphic. Membership is isomorphism to the subcode below
+an immediate child, including that child. Relations and markers
+can all be recorded on a single tagged copy of $T$, and
+well-foundedness can be tested by quantifying over nonempty
+subsets of the nodes. This describes the universe internally
+without choosing a distinguished code for each set.
+
+\subsection*{An external realization}
+
+Return to ambient $\ZF$. The internal coding just given does
+not assert that an abstract model contains all the boards of
+a surrounding universe. There is a useful situation in which we
+can nevertheless use all ambient events.
+
+\begin{proposition}\label{int:model}
+Let a Fubini measure on $2^T$ satisfy $\Auc$, and put
+\[
+       H=\{x:\operatorname{tc}(\{x\})\text{ injects into }T\}.
+\]
+Assume Collection in $H$ for every ambient total relation from
+a member of $H$ into $H$. Then placement of sites in $T$
+expands $H$ to a model of $\mathsf{CFP}+\Auc$ containing $T$,
+with Collection even in the presence of arbitrary ambient
+predicates. The Collection hypothesis is equivalent to the
+conjunction of the following two conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every quotient of $T$ injects into $T$.
+\item For every relation $D\subseteq T\times 2^T$ with
+nonempty sections there is a function $F:T\to 2^T$ such that
+\[
+                 (\forall t\in T)(\exists s\in T)\ D(t,F(s)).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Coding by pointed relations as above makes $H$ an ambient set.
+It is transitive, contains $T$, and contains every ambient
+subset of each of its members. It is closed under pairing and
+union by the hereditary bound. For $Y\in H$ an injection
+$j:Y\to T$ exists in $H$ itself. To bound the transitive
+closure of its graph use the old transitive closures for
+$Y$ and $T$. The ordered pairs in the graph are coded by
+$j(y)$. To code their components, first inject $Y\cup T$
+into $T$ by using $j$ on $Y$ and the identity on $T\setminus Y$,
+with different initial bits. This codes any set of one or two
+elements of $Y\cup T$ by the lexicographically sorted list of
+its codes. In particular it covers $\{y\}$ and $\{y,j(y)\}$,
+even if $j$ interchanges two streams. Combine the finitely many
+injections with tags, using the first applicable tag at overlaps.
+
+For each formula in the expanded language its interpretation
+is an ambient relation by induction on the formula. At a
+random quantifier use the given law after placing the sites
+in $T$. This works since all boards on those sites are present,
+and the marginal is independent of the placement. Disjoint
+supports remain disjoint, giving $\Auc$. The Fubini and
+invariance laws give the numerical presentation of Paper~II.
+Closure under subsets gives Separation, and the assumed
+Collection gives expanded Collection and hence Replacement.
+
+For the last assertion, under Collection the quotient map for
+any equivalence relation on $T$ has its range in $H$, by
+Replacement with ambient predicates. Thus \textup{(i)} holds.
+Given $D$ as in \textup{(ii)}, collect a set in $H$ of boards
+meeting all sections. It is nonempty and injects into $T$,
+so it is the range of such an $F$. Conversely, under \textup{(i)}
+a nonempty set injects into $T$ if and only if it is a
+surjective image of $T$. Thus $H$ is exactly the hereditary
+class for the surjective images of $T$ and the empty set.
+Condition~\textup{(ii)} now gives Collection by the largest-size
+criterion in Paper~II \cite{II}. Indeed one applies it to
+codes for witnesses including their transitive closures, so
+the returned list covers those closures as well as the
+witnesses themselves.
+\end{proof}
+
+\subsection*{Substitution for definable tests}
+
+The external realization is useful for examples. It is also
+possible to prove substitution inside the theory. We return to
+$\mathsf{CFP}$ without assuming that $T$ exists. In particular
+we cannot apply Theorem~\ref{th:main} to a set of all boards
+in this universe.
+
+\begin{theorem}\label{int:substitute}
+Over $\mathsf{CFP}$ the following scheme is equivalent to
+$\Auc$. On each of two sets of sites take a family of reports
+indexed by the same set $I$, with specified disjoint supports
+within each family and the same finite answer sets. Each family
+is given by one formula. If the individual distributions agree,
+the two arrays have equal probability of passing each definable
+test with parameters. In particular fair bit reports have the
+native law on $I$.
+\end{theorem}
+
+\begin{proof}
+We give the details needed to apply the proof of
+Theorem~\ref{th:main} in this language. For a family on $Y$,
+each support $D_i\subseteq Y$ carries its report by extending
+the input by zero on $Y\setminus D_i$. Use the disjoint union
+of the $D_i$ as sites by marginal coherence. We can add any
+set-indexed list of fresh sites and take copies by products.
+Thus no embedding of the index set into the sites of a fixed
+ambient law is needed. Tests of equality of two laws are used
+one at a time. In particular, when conditionally comparing
+reports with the other inputs frozen, the test is the one
+given formula with these inputs as additional parameters.
+
+For precision, the following checks implement the reductions
+of Sections~\ref{sec:changes}--\ref{sec:finite}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Each finite group, each table of histories and all the
+addresses for independent priorities are sets, using finite
+sequences, products and unions over $\omega$. At a fixed input
+the selected elements, orbit permutations and changed words in
+Lemmas~\ref{lem:orbit} and~\ref{lem:tri} are sets by expanded
+Replacement. The proofs by two orders of integration apply
+to the given formula on the changed arrays. The addition of a
+fresh array in Lemma~\ref{lem:tri} uses a second copy of the set
+of sites. Each use of $\Auc$ has a single formula for ties
+on a specified block.
+
+\item In Theorem~\ref{th:exact}, a cylinder is recorded by a
+finite word. That a report is constant on it is tested by
+quantifying over its extensions. The array of cell probabilities
+$(p_{ilk})$ is a set of individual cuts by Replacement. All
+data at a stage of the coding are finite lists of words and
+dyadic numbers. The first suitable lists can be found by
+integer search, uniformly by the two tests in question, by
+Lemma~\ref{lem:flow} and countable additivity for the increasing
+finite-cylinder approximations. Recursion gives the consecutive
+tables without forming a set of all functions on streams.
+Stopping fails on a uniformly given autonomous family of
+null events. Thus the exact coupling and finite averaging in
+Corollary~\ref{cor:average} hold for each test.
+
+\item In Proposition~\ref{prop:buffer}, returns, reversals
+and the two bounds are determined by one formula at each
+index. Even the exceptional input on which a return fails
+after some finite permutation is tested using only the set of
+finite permutations. At a fixed input the labels, bounds and
+conditional probability vectors are sets. All rotations have
+a prescribed finite description once the external bound is
+fixed. Hence the two uses of the orbit lemma and the finite
+word comparison give the same reduction to probabilities
+bounded away from the endpoints separately in each row.
+
+\item For the shift calculation, a letter at a group element
+is read from the corresponding copy of the row. A cylinder
+function is a finite table. Its integral is the corresponding
+finite sum. Lemma~\ref{lem:mix} uses only such tables, finite
+subsets of the group of reduced words and functions of finite
+support. In Lemma~\ref{lem:middle} the algebra at stage $n$
+is an algebra of subsets of a finite list of words. A feasible
+flow is a finite tuple of cuts. For example its supremal value
+is specified by the rational lower bounds exceeded by some
+feasible tuple. This cut exists by Separation even when the
+collection of feasible tuples is a proper class. Successive
+bisection with the same extremal value and a nonempty feasible
+part gives the required tuple, since the inequalities are
+closed and the objective continuous. The same argument gives
+the least norm tables. Their uniqueness with the prescribed
+zero values gives a sequence by Replacement.
+
+The limiting $z$ of that lemma is now a formula. On the
+shift word obtained from given raw inputs, use the indicated
+limit along the specified subsequence, with default zero.
+The bounded convergence arguments take place on the raw
+inputs. They use uniform countable additivity, since every
+level test for the tables or for the failure of convergence
+is definable uniformly in the stage. The mean square argument
+only compares specified functions. In particular it requires
+no set of all square-integrable functions. The pairwise flows
+of Theorem~\ref{th:finite} use the very same construction.
+\end{enumerate}
+
+The two finite averages therefore compare the reports, on
+the given test, with the array obtained by cutting one fresh
+stream per row into intervals of the stated probabilities.
+All exceptional rows are covered by $\Auc$ as before. For
+nonenumerated finite answers, countably many copies supply
+enumerations of the positive answers simultaneously, by the
+first-appearance argument of Corollary~\ref{cor:unlabelled}.
+Comparison with the same reference array proves the scheme.
+For fair bits use the native family itself as reference.
+Conversely compare null reports with identically false reports
+on the test that some answer is true.
+\end{proof}
+
+\begin{corollary}\label{int:comparison}
+In $\mathsf{CFP}+\Auc$, take two such families on enumerated
+finite alphabets with possibly different individual laws.
+Use $H$ and $d(F)$ of Theorem~\ref{cmp:general}. For each
+definable test $E$,
+\[
+        |P(E)-Q(E)|\le \sup_{F\subseteq I\ {\rm finite}}d(F).
+\]
+Every $d(F)$ is attained by a test of the corresponding
+finite list. If $H<\infty$ and $p_i\ll q_i$ for every $i$,
+the estimates $P(E)\le C_nQ(E)+\eta_n$ of that theorem hold
+for every test, with the same constants. If $H=\infty$ and
+the divergence has a countable witness, or if some one-site
+supports are disjoint, there is a definable separating test.
+\end{corollary}
+
+\begin{proof}
+The finite subsets of $I$ form a set by taking ranges of
+finite lists. Thus the supremum on the right is an individual
+cut. In Lemma~\ref{cmp:countable} the intervals and sample
+sizes are determined by integer search. Empirical matches,
+priority comparisons and the success test on either readout
+are uniformly definable. The upper bound obtained from this
+coupling therefore holds for each formula. The separating
+test uses the lower limit of the explicitly prescribed finite
+tests. For $H<\infty$ the differing sites are a countable
+union of finite sets with a common linear order by
+Theorem~\ref{int:rows}. List them as in
+Theorem~\ref{cmp:general}, and apply
+Theorem~\ref{int:substitute} on their complement. The same
+conditioning on the finite initial lists proves the estimates.
+This formulation avoids any quantifier over tests.
+\end{proof}

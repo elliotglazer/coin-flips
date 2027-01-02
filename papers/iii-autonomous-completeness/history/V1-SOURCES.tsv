@@ -1,0 +1,4 @@
+edition	file	path_in_paper	sha256
+predecessor	applications.tex	history/preceding/applications.tex	c5be6aebe0a7666f37befb0d400922e3598b843a2400ca9b4423cdbe620b57df
+predecessor	bias.tex	bias.tex	11ca4a9e7138c51ea3f5eed470cd3d9cf1c3bc6efd370db4a5f3df0b7a5b7b58
+predecessor	main.tex	history/preceding/main.tex	1470937150d247302de4e654faa8a88273e7ae8874108e6420c9a784cb78d95a

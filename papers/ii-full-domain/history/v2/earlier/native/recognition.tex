@@ -1,0 +1,161 @@
+\subsection*{Countably many observations}
+
+The square-sum threshold also decides whether one can recognize
+a fair real from an unordered pair. We give a direct proof which
+handles arbitrary tests. It uses neither $\Auc$ nor the matching
+argument in the appendices.
+
+\begin{lemma}[Finite observations]\label{lem:observations}
+Let $P,Q$ be the laws of two sequences of observations, each
+sequence obtained from disjoint inputs, with the $i$th observation
+in the same enumerated finite alphabet on both sides. Let $P_J,Q_J$
+be the laws on a finite interval $J$ and put
+\[
+  d_J=\tfrac12\sum_u |P_J(u)-Q_J(u)|,\qquad
+  h_J=\sum_u\sqrt{P_J(u)Q_J(u)}.
+\]
+Write $d=\lim_n d_{[0,n)}$. For every definable test $E$,
+including tests with arbitrary parameters,
+\[
+                     |P(E)-Q(E)|\le d .
+\]
+This bound is sharp already as a supremum over finite tests.
+If $d=1$, a single Borel test separates the two laws almost
+surely.
+\end{lemma}
+
+\begin{proof}
+On a finite interval, summing positive differences gives the
+optimal test. Hence the prefix distances are nondecreasing.
+Writing $h_i=h_{\{i\}}$, we have
+\[
+       1-h_J\le d_J\le\sqrt{1-h_J^2},\qquad
+       h_J=\prod_{i\in J}h_i.
+\]
+Use $\min(a,b)\le\sqrt{ab}$ for the first inequality, factor the
+difference of squares of the square roots and apply
+Cauchy--Schwarz for the second, and use disjoint inputs for the
+product. If $d=1$, take successive prefix tests $E_j$ with
+$P(E_j)-Q(E_j)>1-2^{-j}$. Then $\liminf_j E_j$ separates the
+laws by summability.
+
+Suppose $d<1$. The prefix products of $h_i$ are bounded below
+by $1-d$, so all interval products sufficiently far out are
+uniformly close to one. Given $\epsilon>0$, divide $\omega$
+into consecutive finite intervals $J_0,J_1,\ldots$ so that
+$\sum_{j>0}d_{J_j}<\epsilon$. Indeed choose successive cutoffs
+so that each interval starting at or past cutoff $j\ge1$ has
+distance less than $\epsilon 2^{-j}$. Use least possible cutoffs.
+
+For each $J=J_j$ draw two lists of $m=m_j$ independent words
+from the original experiments on that interval. Use separate
+inputs throughout. Match the occurrences of each common word
+in order, then match the leftovers in order, giving a permutation
+$\pi_j$ from the first list to the second. The fraction of
+mismatches is the distance between the empirical laws. Its
+expectation is at most
+\[
+                   d_J+\frac{|\mathcal W_J|}{2\sqrt m},
+\]
+where $\mathcal W_J$ is the finite word space. Indeed each
+empirical frequency has variance at most $1/(4m)$.
+Choose $m_j$ so that the extra terms sum to less than $\epsilon$.
+
+Give each list position in each first list a fresh independent
+stream of priorities. Let $K_j$ be the position of least
+priority, breaking ties in order. Almost surely there are no ties
+in any list. Read position $K_j$ on the first side and position
+$\pi_j(K_j)$ on the second.
+
+These readouts have their original laws on \emph{every} test.
+For the first side fix the priorities. Taking the indicated
+copies is a single injection of the original sites. For the
+second side fix the lists first. The entire array of
+$\pi_j(K_j)$ has the law of the array of $K_j$, since permuting
+priority streams in each list is one permutation of sites.
+We may thus read $K_j$ on the second side as well and integrate
+in the other order. This use of Fubini avoids any extension
+argument from cylinder tests.
+
+The probability of any discrepancy is at most $d+2\epsilon$,
+by summing the expected fractions of mismatches. This bounds
+the difference on $E$. Let $\epsilon$ decrease to zero.
+\end{proof}
+
+In particular, two countable autonomous families with matching
+individual probabilities give identical laws on all tests.
+
+\begin{theorem}[Recognizing the fair real]\label{th:recognize}
+Draw a fair stream $r_0$ and, on disjoint inputs independent of
+$r_0$, let $r_1(i)$ report an autonomous event of probability
+$p_i=1/2+c_i$. There exists a rule $f$ on unordered pairs
+identifying $r_0$ almost surely if and only if
+\[
+                         \sum_i c_i^2=\infty .
+\]
+In fact let $P$ be the law of $(r_0,r_1)$ and $Q$ that of
+$(r_1,r_0)$, viewed as sequences of pairs of bits. With $d$ as
+in Lemma~\ref{lem:observations}, the best success probability is
+$(1+d)/2$, attained by a Borel rule.
+\end{theorem}
+\begin{proof}
+The two streams coincide on the first $n$ bits with probability
+$2^{-n}$, so the diagonal is null. We may make the output one
+of the two inputs by using the lexicographically smaller one
+as a default. Let $E$ be the test that the first entry is chosen.
+For success probability $s$ we have $P(E)=s$ and $Q(E)=1-s$,
+so $2s-1\le d$. Direct computation gives
+\[
+ h_i=\tfrac12+\sqrt{\tfrac14-c_i^2},\qquad
+       c_i^2\le 1-h_i=\frac{c_i^2}{h_i}\le2c_i^2 .
+\]
+Since $h_i\ge1/2$, the product vanishes exactly in the
+divergent case, equivalently $d=1$. In that case a separating
+Borel test on ordered pairs recognizes the correct order
+almost surely. Use it in both orders and break ties
+lexicographically. Alternatively, apply the disjoint-block
+statistic of Proposition~\ref{prop:bias} to each stream separately.
+
+For completeness, suppose $d<1$. Let $W=(P+Q)/2$.
+For a prefix $u$ of length $n$, write $a=P_n(u)$ and $b=Q_n(u)$,
+where the subscript denotes restriction to that prefix length.
+Put $s_n(u)=(a-b)/(a+b)$, with value zero for a zero denominator.
+These functions are antisymmetric. On each prefix of positive
+$W$-mass the average of $s_m$ for $m\ge n$ equals $s_n$
+by finite summation. Hence
+\[
+           \int(s_m-s_n)^2\,dW
+               =\int s_m^2\,dW-\int s_n^2\,dW .
+\]
+The right side tends uniformly to zero as $m\ge n\to\infty$.
+Take a subsequence with summable successive $L^1$ differences,
+using least suitable cutoffs. It converges almost surely.
+Its limit $s_\infty$, set to zero elsewhere, is Borel and
+antisymmetric, and $\int|s_\infty|\,dW=d$ since
+$\int|s_n|\,dW=d_{[0,n)}$.
+
+For every test $A$ we have
+\[
+            \tfrac12(P(A)-Q(A))=\int_A s_\infty\,dW .
+\]
+Indeed replacing $s_\infty$ by $s_n$, the error contributed
+by prefix $u$ is
+\[
+  \frac{ab}{a+b}\left(P_{\ge n}(A_u)-Q_{\ge n}(A_u)\right)
+\]
+with the same zero convention, by Fubini on the prefix and tail.
+The absolute tail difference tends uniformly to zero by
+Lemma~\ref{lem:observations} on the tail, since the tail products
+of the $h_i$ tend to one. The coefficients sum to at most $1/2$.
+Take the limit along the subsequence. Now choose the first entry
+when $s_\infty>0$, the second when $s_\infty<0$, and the
+lexicographically smaller in a tie. By symmetry of $W$ the
+integral over the first-entry event is $d/2$, as required.
+\end{proof}
+
+For example $c_i=1/(i+3)$ has divergent sum but permits no
+almost sure identification. Independence of the fair stream
+from the other inputs is essential. One could otherwise use
+$r_1(i)=r_0(i)\lor B_i$ with independent auxiliary bits of
+probabilities $2/(i+3)$. The same biases now give a strictly
+larger stream in the coordinatewise order almost surely.

@@ -1,0 +1,57 @@
+
+\subsection*{Testing a transformation on sets coded by boards}
+
+Although an event is a predicate on boards, one fixed family of
+events indexed by boards suffices to test the measure. Write
+\[
+ B_{r,i,d}=\{x\in K:\psi_i(d,x)\text{ holds at }r\}
+\]
+using the truth relation in a correct record \(C_*\).
+Here \(r\) satisfies \(\rr(b,r)\) for some well-orderable \(b\),
+\(i\) is an allowed finite list for the context of two pairs,
+and \(d\) is an assignment to the first pair. We use the
+padded code of \(x\) for the second. In particular the quantified
+data for a basic set and its membership test use only the lower
+sorts once \(C_*\) is given.
+
+\begin{corollary}[A test family for all marginals]\label{cor:testing}
+The classifier satisfies the additional \(\Pi^3_1\) assertion
+that for every correct record and every event \(E\),
+\begin{equation}\label{eq:inner}
+ v(E)=\sup\bigl(\{0\}\cup
+    \{v(B_{r,i,d}):B_{r,i,d}\subseteq E\}\bigr).
+\end{equation}
+In any model of \(\ZF+\Phi\) satisfying this assertion, let
+\(J\subseteq T\), let \(\pi_J:K\to 2^J\) be restriction and put
+\(v_J(A)=v(\pi_J^{-1}A)\).
+For an involution \(h\) on \(2^J\), preservation of \(v_J\) on
+all events is equivalent to
+\begin{equation}\label{eq:marginaltest}
+ v_J(h^{-1}\pi_J B_{r,i,d})\ \ge\
+                         v_J(\pi_J B_{r,i,d})
+              \qquad\text{for every allowed code}.
+\end{equation}
+After the record and the graph of the map are supplied, the
+latter test has only lower-sort quantifiers.
+\end{corollary}
+\begin{proof}
+In the classifier use \(R=b=T\cap V\) with its ground indexing.
+The finite-union calculation for \eqref{eq:read} gives the lower
+approximation at this one \(r\). Every eligible section contained
+in \(E\), including one at any other \(r\), has value at most
+\(v(E)\) by monotonicity. This proves \eqref{eq:inner}. The assertion
+is universal over \(C_*,E\), since membership in the indicated
+section can be substituted at every use of an event in
+\eqref{eq:final}. One can use rational strict lower bounds in
+place of the supremum.
+
+Apply \eqref{eq:inner} to \(\pi_J^{-1}A\). If a basic set \(B\)
+is contained in this preimage, then \(\pi_J B\subseteq A\) and
+\(v_J(\pi_J B)\ge v(B)\). Hence \eqref{eq:marginaltest} implies
+\(v_J(h^{-1}A)\ge v_J(A)\), and applying this inequality to
+\(h^{-1}A\) gives equality. Necessity is immediate. Projection
+of \(B\) requires only a board witness, and a partial board on
+\(J\) can be extended by zero. In particular this argument
+requires no choice of preimages or uniform choices of approximating
+events, even if a whole partition is under consideration.
+\end{proof}

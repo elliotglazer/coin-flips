@@ -1,0 +1,155 @@
+\subsection*{The exact ground obstruction}
+
+Call a probability \emph{point-null} if it vanishes on every
+singleton. All probabilities in the following result are countably
+additive on the full power set as computed in the indicated model.
+
+\begin{proposition}\label{c:ground-law}
+Let $X$ belong to a choice ground $V$. Force with a complete
+probability algebra $(B,m)$ in $V$, and take the full extension
+or a symmetric model as in Section~\ref{sec:a7}, using a group of
+probability automorphisms with a normal filter of subgroups. Then
+$X$ carries a point-null probability in the resulting model if
+and only if it does in $V$.
+\end{proposition}
+\begin{proof}
+For descent, let a positive condition $c\in B$ force that a name
+is such a probability, using the symmetric semantics when appropriate.
+For $A\subseteq X$ in $V$, read its value on $\check A$ by the
+Boolean values of the rational cuts, obtaining a bounded random
+variable $Y_A$ on $c$, zero elsewhere. Put
+\[
+             \nu(A)=m(c)^{-1}\int_c Y_A\,dm .
+\]
+The normalization and singleton values are forced on $c$.
+For a ground sequence of disjoint sets the finite sums increase
+on $c$ to the reading for their union. Integration proves countable
+additivity in $V$.
+
+Conversely, let $\nu$ be such a probability in $V$. A name
+for a subset of $\check X$ can be given by its membership tuple
+$a=(a_i)_{i\in X}\in B^X$. Write $\dot A_a$ for the name
+with coefficients $a_i$ at $\check i$. For $b\in B$ set
+\[
+          L_a(b)=\int_X m(b\wedge a_i)\,d\nu(i).
+\]
+This is a measure on $B$ by bounded convergence for increasing
+finite sums, and $0\le L_a\le m$. By Lemma~\ref{lem:bounded-density}
+there is a unique random variable $0\le Y_a\le1$ modulo null
+equality with $\int_b Y_a\,dm=L_a(b)$ for every $b$.
+
+If two tuples agree on $c\in B$, the integrals coincide on
+each $b\le c$, so the densities agree on $c$. Also
+$Y_{\pi a}=\pi Y_a$ for every probability automorphism $\pi$
+by testing on $\pi b$. Use the rational cuts to name each
+density canonically. In the symmetric case take just those tuples
+fixed pointwise in their entries by some supporting subgroup.
+Every internal subset has such a representation, by taking
+membership values of a supported name. The same subgroup fixes
+the density name, and normality makes this collection of tuples
+invariant under the group. Thus the graph listing all pairs
+$(\dot A_a,Y_a)$ with coefficient one is hereditarily symmetric.
+Local agreement proves that it is a function. In the full
+extension take all tuples.
+
+Tuples of zeros and ones for ground subsets give their original
+probabilities. For a named sequence of subsets take the tuples
+$a^n_i$ given by membership of $\check i$ in its $n$th term.
+They have a common support in the symmetric case. On any part
+$c$ forcing disjointness, the $c\wedge a^n_i$ are disjoint in
+$n$ for each $i$. The union has tuple $a_i=\bigvee_n a^n_i$
+there. Thus for every $b\le c$,
+\[
+ \int_b Y_a\,dm
+ =\int_X\sum_n m(b\wedge a^n_i)\,d\nu(i)
+ =\sum_n\int_b Y_{a^n}\,dm .
+\]
+The finite sums of the densities are bounded by $Y_a$ on $c$
+by testing on all $b\le c$. Consequently their limit equals
+$Y_a$ there. This proves countable additivity, including for
+new sequences, and completes the lift.
+\end{proof}
+
+\begin{corollary}\label{c:ground-obstruction}
+In the classifier $M$, every total countably additive probability
+on $T$ commutes with the board law $\mu$ on every subset of
+$K\times T$. All such probabilities
+are sampled from $\tau$ if and only if in $V$ there is no
+point-null probability on the ground continuum. If there is one,
+$M$ has a probability on $T$ supported on a well-orderable subset
+which commutes with $\mu$ but fails to commute with itself.
+\end{corollary}
+\begin{proof}
+Apply \cite[Theorem~21.3(2)]{PaperIII} with $T$ covered by
+its singletons. Autonomous completeness holds, and commutation
+with $\tau$ follows from Lemma~\ref{c:lem:central}. The same
+argument gives commutation with $v$ in the setting of
+Theorem~\ref{c:classifier} below, using its conclusion about
+$\tau$.
+
+In $M$, $\Theta=(\kappa^+)^V$ for
+$\kappa=(2^{\aleph_0})^V$. Every ordinal below that bound
+injects into $\kappa$ by a ground map. Thus the obstruction in
+Corollary~\ref{c:weak} is exactly a point-null probability
+on $\kappa$ in $M$, equivalently one in $V$ by
+Proposition~\ref{c:ground-law}. Push such a probability in $M$
+along an injection of $\kappa$ into $T$. Its mass is carried by
+a well-ordered union of null singletons, so it cannot commute
+with itself by Theorem~\ref{c:th:sampling}. In particular it is
+not even a pushforward of $\mu$, since the board law commutes
+with itself.
+\end{proof}
+
+One can arrange the obstruction starting with a point-null
+probability on \emph{any} ordinal $\gamma$ in a choice ground.
+First force with the fair-bit probability algebra on
+$\gamma\times\omega$. The rows give an injection of $\gamma$
+into $T$ in the full extension. Each pairwise collision has Boolean
+value zero, hence so does their join. By
+Proposition~\ref{c:ground-law} the probability on $\gamma$
+extends there, so its image gives a point-null law on the new
+continuum. Use this full extension as the choice ground of the
+classifier. The conclusion of Corollary~\ref{c:ground-obstruction}
+then gives the indicated failure of self-commutation.
+
+\begin{corollary}\label{c:ground-strength}
+The following theories are equiconsistent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\ZFC$ with a point-null probability on the power set of
+some ordinal.
+\item $\ZF$ with the external scheme of $\SCFA(F)$ for every
+fixed finite fragment $F$ of $\ZFC$, and a total countably
+additive probability on $T$ failing to commute with itself.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In the forward direction apply the preceding construction and
+Theorem~\ref{th:presentations}(b) below, with the finite-proof
+reading of Corollary~\ref{cor:equicon}. Conversely, if (i) were
+inconsistent, $\ZFC$ would prove the nonexistence of such ordinal
+probabilities. By Corollary~\ref{c:ground-obstruction} and
+Theorem~\ref{c:th:sampling} it would prove that every total
+countably additive probability on $T$ in every classifier
+commutes with itself. This is a $\Pi^3_1$ assertion. One event
+codes a candidate law, and the tests of additivity and of equality
+of the two integrals on each subset of $T^2$ use only lower
+quantifiers, as detailed in Theorem~\ref{c:classifier}.
+Theorem~\ref{th:presentations}(a) would then refute (ii) using
+a single fixed finite fragment.
+\end{proof}
+
+With $\SCFA(\ZFC)$ the same failure of self-commutation implies
+more. Every real belongs to a countable transitive model of
+$\ZFC$ in which the continuum carries a point-null probability.
+Indeed take a presentation as in Definition~\ref{def:scfa}
+with the given real among the parameters and the offending law
+coded by the event. Being such a law is first order in the three
+lower sorts with this predicate. By elementarity the classifier
+over the presenting ground $P$ has the failure too, since the
+name domains exhaust its sorts as in the proof of
+Theorem~\ref{th:presentations}. Thus $P$ has the ground
+obstruction. Proposition~\ref{c:ground-law} lifts it to the full
+extension $P[g]$, using the inclusion of the old reals into the
+new ones. This countable transitive model contains the given real
+because the elementary map fixes all natural numbers and hence
+every real in its domain.

@@ -1,0 +1,151 @@
+\subsection{Old representatives of new functions}\label{cs:representatives}
+
+Write \(\mu\) for the original frequency probability and \(\mu^+\)
+for its extension in Theorem~\ref{cs:main}.
+
+\begin{proposition}\label{cs:oldmaps}
+For every nonempty \(Y\in M\) and every function \(F:K\to Y\)
+in \(M^+\), there is a function \(F_0:K\to Y\) in \(M\) such that
+\[
+                    \mu^+\{x:F(x)\ne F_0(x)\}=0.
+\]
+In particular the inclusion of the old events induces an
+isomorphism of the old probability algebra onto the new one.
+\end{proposition}
+\begin{proof}
+Use old hereditarily symmetric names for \(Y\) and for a default
+element \(y_*\). Work on a Boolean piece forcing \(y_*\in Y\)
+and the function assertion in the enlarged model. Such pieces
+suffice since all members of \(Y\) have old names. Include the
+piece in the ordinary support data. Off it replace \(Y\) by
+\(\{\varnothing\}\), \(y_*\) by \(\varnothing\) and \(F\) by
+the constant function with this value. Thus the assertions
+hold with Boolean value one.
+
+Take \(H(D,P,L)\) supporting \(F\), with \(D,P\) supporting
+\(Y,y_*\) in the original sense. Choose a distinguished
+sample \(f\) outside \(D\cup L\), identifying a sample with
+its index when specifying supports. There is a single old
+name \(y\) such that \(\val{y=F(f)}=1\). Indeed the pieces
+where a member name in the old name for \(Y\) agrees with
+\(F(f)\) have join one. Refine to a maximal antichain and
+mix the witnessing names on it. The antichain is countable,
+so the pieces and all chosen names have a common small
+ordinary support \(J,Q\), which we enlarge to contain \(D,P\)
+and \(f\). In particular \(y\) is hereditarily symmetric for
+the old filter.
+
+Put \(D'=D\cup(J\cap L)\) and extend \(P\) to \(P'\) by
+the declared parameters of these extra ordinary samples.
+These additions are small, \(D'\) is closed, and \(f\notin D'\).
+Let \(\Delta=\Gamma\cap A(D',P')\). For every
+\(\sigma\in\Delta\) we have
+\begin{equation}\label{cs:local}
+           \val{\sigma f=f}\le\val{\sigma y=y}.
+\end{equation}
+Indeed let \(B_\sigma\) be the set of distinguished indices
+whose graphs are moved by \(\sigma\). It has size at most
+\(\kappa\), and \(B_\sigma\cap L\) misses \(J\). By
+Lemma~\ref{lem:a8} take
+\(\gamma\in\Gamma\cap A(J,Q)\) swapping the indices in
+\(B_\sigma\cap L\) with distinct distinguished indices outside
+\(J\cup L\cup B_\sigma\) and fixing all other distinguished
+graphs. Every \(\gamma^{-1}g_i\) for \(i\in L\) is now fixed
+by \(\sigma\). Thus \(\sigma'=\gamma\sigma\gamma^{-1}\) fixes
+\(D,P\) and every graph in \(L\) exactly. It fixes \(F\),
+so
+\[
+           \val{\sigma' f=f}\le\val{\sigma' y=y}
+\]
+by the function assertion. Undo \(\gamma\), which fixes both
+\(f\) and the old name \(y\), to get \eqref{cs:local}.
+No fixation by \(\sigma\) of the other raw coordinates of
+\(Q\) is required.
+
+Form the old name for the orbit of the pair \((f,y)\)
+under \(\Delta\). It is supported by \(D',P'\) and consists
+of pairs of old names. Applying the local inequality to
+\(\sigma^{-1}\tau\) for \(\sigma,\tau\in\Delta\) shows that
+the orbit is a partial function, including on every Boolean
+piece where two first coordinates agree. Complete it on \(K\)
+by \(y_*\) to obtain an old function \(F_0\) with the same
+support. Then \(\val{F_0(f)=F(f)}=1\). The disagreement
+event has support \(H(D',P',L)\) with \(f\) still fresh.
+The converse in \eqref{cs:fresh} proves its nullity.
+
+Taking \(Y=2\) gives surjectivity on probability algebras.
+The inclusion preserves Boolean operations and measure,
+and is injective modulo nullity because \(\mu^+\) extends
+\(\mu\).
+\end{proof}
+
+\begin{proposition}\label{cs:oldtests}
+Let \(A\) be a ground set, \(\eta<\delta\),
+\(Y\in M\), and
+\(G:K\times A\times T^\eta\to Y\) in \(M\).
+For every \(E\subseteq Y\) in \(M^+\) there exists an
+old \(B\subseteq Y\) such that for \(\mu^+\)-almost all \(x\)
+one has simultaneously
+\[
+  G(x,i,t)\in E\ \Longleftrightarrow\ G(x,i,t)\in B
+                         \qquad(i\in A,\ t\in T^\eta).
+\]
+\end{proposition}
+\begin{proof}
+Use the same localization, taking ordinary support \(D,P\)
+for \(Y,G\), enlarged support \(H(D,P,L)\) for \(E\),
+and \(f\) fresh. Write
+\[
+        u_{i,t}=G(f,i,t),\qquad c_{i,t}=\val{u_{i,t}\in E}
+\]
+on the ground indices and all canonical tuples of real names.
+Take old names for \(u_{i,t}\), possible individually by mixing.
+By Lemma~\ref{cs:match} and the real-table argument of
+Theorem~\ref{cs:main}, for every
+\(\gamma\in\Gamma\cap A(D\cup\{f\},P)\) we have
+\[
+                  \gamma c_{i,t}=c_{i,\gamma t}.
+\]
+Here \(P\) may include any declared raw parameters of \(f\).
+There is no requirement that \(\gamma\) preserve \(E\).
+
+Put \(\Delta=\Gamma\cap A(D,P)\). For each \(\sigma\in\Delta\),
+as in \eqref{cs:local} with \(J=D\cup\{f\}\), take such a
+\(\gamma\) making
+\(\sigma'=\gamma\sigma\gamma^{-1}\) fix all the graphs in \(L\).
+On \(\val{u_{i,t}=\sigma u_{j,s}}\) the Booleans \(c_{i,t}\)
+and \(\sigma c_{j,s}\) agree. Indeed after applying \(\gamma\)
+this is the assertion that \(c_{i,\gamma t}\) and
+\(\sigma'c_{j,\gamma s}\) agree where
+\(u_{i,\gamma t}=\sigma'u_{j,\gamma s}\), which follows since
+\(\sigma'\) preserves \(E\). This comparison allows both tuples
+to move.
+
+Take the old name for \(B\) with entries \(\sigma u_{i,t}\)
+of weight \(\sigma c_{i,t}\), over all \(\sigma\in\Delta\)
+and \(i,t\). Its support is \(D,P\) by reindexing, and
+the overlap calculation and identity summand give
+\(\val{u_{i,t}\in B}=c_{i,t}\). Thus \(f\) avoids even the
+event of an existential discrepancy, since the canonical
+tuples exhaust the real arguments and a ground index name
+can be decided piecewise. This event has support \(H(D,P,L)\).
+Conclude by \eqref{cs:fresh}.
+\end{proof}
+
+\begin{corollary}\label{cs:image}
+For any old law on an old set \(Y\) of the form \(\nu=G_*\mu\)
+with \(G:K\to Y\) old, the prescription
+\(\nu^+=G_*\mu^+\) gives an extension to all events of \(M^+\)
+independent of the old presentation \(G\).
+It preserves absolute continuity between such laws.
+In particular every old map \(K\to K\) preserving \(\mu\)
+also preserves \(\mu^+\).
+\end{corollary}
+\begin{proof}
+For old events the assertion follows from the extension of
+\(\mu\). Given two old presentations and a new event, apply
+Proposition~\ref{cs:oldtests} with two indices and \(\eta=0\).
+Both extended laws evaluate the event as their respective old
+laws evaluate the same old set \(B\). This proves both assertions.
+For the last one compare with the identity map.
+\end{proof}

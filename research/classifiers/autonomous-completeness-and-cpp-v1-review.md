@@ -1,0 +1,40 @@
+# Review of the autonomy and CPP construction
+
+11 December 2026 · [First draft](autonomous-completeness-and-cpp-v1.pdf) · [TeX](autonomous-completeness-and-cpp-v1.tex) · [Readable source](autonomous-completeness-and-cpp-v1.md)
+
+This is a construction and a self-review. It has not received an independent audit or formal verification. The [eight reports](real-index-fubini-and-cpp-dc-eight-referees.md) concern a different forcing. They supply no verification of this construction.
+
+## Statement and assumptions
+
+The upper bound uses ZFC with one strongly inaccessible cardinal. The interpretation satisfies ZF, DC, CPP on all reals, and autonomous completeness for the same full two-order Fubini probability on the real-indexed cube. The argument does not give a matching lower bound. It makes no assertion of Pasting, robustness under finite changes, or mass transport in this model.
+
+## Dependencies and tests
+
+| Conclusion | Uses | Test of the inference |
+| --- | --- | --- |
+| Canonical law, Lemmas 1–4 | Induction on memory height, product probability in the ground | A request uses a completed diagram of strictly smaller height. At a common first cut the earlier request set on the second axis is known even if its response is outside the current request rectangle. |
+| No duplicate class answers, Lemma 3 | Lemma 2 for the memory | The overlap of two incomparable request rectangles is itself a request rectangle. Copies of one argument in the overlap give a representative there. No free choice of representatives across classes occurs. |
+| Deterministic size of a response bank | Binary domain with a small deletion list | Either each countable support fits in an earlier rectangle or one real is new over all earlier rectangles. Pair the latter with every real in the history. The argument needs infinite nonempty raw cells. Finite raw differences are treated by embedding. |
+| Forgetting tags, Lemma 4 | Actual bijections onto the physical banks | The forgotten slot positions are retained as independent bits. A second forgetting uses the same positions. There is no unused reserve outside the terms. |
+| Matching, Lemma 5 | Lemmas 1 and 4, initial continuation hypothesis | At a limit the earlier nodes need not have dense union. Replay the matched order with increasing periods. The transported table on a larger history is invariant under its stabilizer and agrees on a full-width earlier node. |
+| Small experiment extension, Lemma 6 | Lemmas 1–5, deleted domains and old records | Deleted classifier classes are precisely those with an old representative. Keeping just the labels at old arguments would leave a spurious independent request when a new real joins such a class. |
+| Supply after changing raw bits, Lemma 6 | Full original type supply and restriction | A desired type on a matched set is first read on the whole algebra, then on the original closure with the old experiment included. The chosen mate has exactly that old memory. Shortening removes predecessors and does not add a cycle. |
+| Strong support, Lemma 7 | Lemma 6, closure for \(\omega_1\) steps | A single term is bounded before the limit. The final union can consume all raw parameters. The spare positions are required separately for each earlier memory, whose combined bounds are attained at a strictly earlier stage. |
+| CPP | Lemmas 1, 3, 4 and 7 | All reals of the full extension are present. Restrict the actual internal relation to the full-width node of its support and use uniqueness on restoring the other tags. |
+| Symmetric model | [Karagila, Theorem 2.8](https://arxiv.org/pdf/1606.06718) and the normal filter in §7 | The ground satisfies choice. The argument for DC uses countable antichains and small unions of supports. |
+| Probability and section identities | Lemma 8 and bounded frequencies | Finite additivity uses a common sequence. For countable additivity, the nonnegative difference has expectation zero. The diagonal versus rectangle comparison uses only the exceptional pairs sharing a row or column. |
+| Autonomous completeness | CPP, Lemmas 1, 4, 7 and 8, §9 | Move the witness into the one-sample node by strong support for a unary predicate. Delay the second sample until the first cut of occurrence. Switch on a Boolean in that history, which need not decide success. The witness name uses no second sample. |
+
+## Priority for independent review
+
+The most important test is the successive use of the change of presentation in Lemma 6. A refutation would be a type over a truncated memory whose reading changes when old values are restored, or a sequence of memory shortenings for which the comparison on the original larger memory no longer equals the lifted comparison. The next test is the verification at limits in Lemma 5, specifically its use of uniqueness under the stabilizer of the entire earlier diagram. These are mathematical checks. The document checks below do not establish them.
+
+## File checks
+
+The final PDF was generated by two MiKTeX pdfLaTeX passes and visually checked at page overview scale. It has 16 pages, 41 links and no unresolved internal link targets. The distributed PDF matches the compiled copy. The SHA-256 digests of this draft are given below.
+
+| File | SHA-256 |
+| --- | --- |
+| Markdown | 136985F30CB1EDAF7003849E7C07CB5B7800C1AFD99E86E5AD9C74D99E298927 |
+| TeX | 82B5F886782B04D09FA38C93F5667B83DFDE671D90E7B1D5F3B1FECBA1879118 |
+| PDF | BDB62FDACEEC4609E627ABE42730F3989639C79C70D129BBD80CE38A61145EB8 |

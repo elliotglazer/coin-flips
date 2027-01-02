@@ -1,0 +1,349 @@
+\subsection{Which old probabilities extend?}\label{cs:extensions}
+
+Say a probability is \emph{closed under well-ordered null unions}
+if the union of every ordinal-indexed family of null sets is null.
+In \(M\) put
+\[
+   Z=K/{\sim},\qquad p:K\to Z,\qquad \chi=p_*\mu.
+\]
+Two probabilities commute if the two iterated integrals agree on
+every subset of the product. By approximation the identity then
+holds for all bounded real functions.
+
+\begin{theorem}\label{cs:extendible}
+Let \(Y\in M\) and let \(\nu\) be a probability on all subsets
+of \(Y\) in \(M\). The following are equivalent.
+\begin{enumerate}
+\item In \(M^+\) there is a probability on all subsets of \(Y\)
+extending \(\nu\) and closed under well-ordered null unions.
+\item In \(M\), \(\nu\) is closed under well-ordered null unions
+and commutes with \(\chi\).
+\end{enumerate}
+The extension in the first assertion is unique among probabilities
+with that closure property. Its null sets are precisely the subsets
+of well-ordered unions in \(M^+\) of old \(\nu\)-null sets.
+Every new subset of \(Y\) equals an old one modulo this ideal.
+\end{theorem}
+
+We first give the support calculations used for sufficiency.
+All old names below are hereditarily symmetric for the original
+filter. All lists of indices used in the construction of names
+are in the ground. Work on a piece forcing the hypotheses,
+including it in the ordinary data. For the sufficiency proof
+off this piece use a singleton with its point mass for
+\(Y,\nu\) and empty test events.
+
+\paragraph{Moving spare labels.}
+Fix old data \(d=(D,P)\), write
+\(\Delta_d=\Gamma\cap A(D,P)\), and suppress the distinction
+between distinguished indices and tags in supports. For enlarged
+support \(H(D,P,L)\) remove \(D\) from \(L\), which does not
+change this group. For small \(J\subseteq L\) write
+\(d_J=(D\cup J,P\cup P_{D\cup J})\) and
+\(q_J=(p(g_j):j\in J)\).
+
+We use the following version of the conjugation in
+\eqref{cs:local}. Given \(\sigma\in\Delta_d\) and a small
+list of old names, we can choose
+\(\gamma\in\Delta_{d_J}\) such that
+\begin{enumerate}
+\item \(\gamma\sigma\gamma^{-1}\) fixes every graph indexed
+by \(L\setminus J\),
+\item each image under \(\gamma\) of a listed name has an
+ordinary support missing \(L\setminus J\).
+\end{enumerate}
+Indeed take a small closed diagram extending \(D\cup J\)
+and containing supports of all listed names and all indices
+in \(L\setminus J\) moved by \(\sigma\). Match it over
+\(D\cup J\), fixing the entire raw array, with a copy
+avoiding \(L\setminus J\). Send every distinguished index
+in the diagram belonging to \(L\setminus J\) to a distinct
+fresh distinguished index outside \(L\), the diagram and
+the small set of all distinguished indices moved by
+\(\sigma\). Transport all
+other additional tags to unused auxiliary tags in predecessor
+order as in Lemma~\ref{lem:a5}, using the exact supply.
+After matching this diagram, add the reverse pairs of the
+chosen distinguished tags. In the lift pair all distinguished
+tags outside both matched bases identically. In particular
+this fixes every remaining graph indexed by \(L\setminus J\).
+The reverse pairs are added after transporting the diagram,
+so its images require none of them as predecessors.
+The lift is in \(\Gamma\) and gives the two assertions.
+
+\paragraph{Old tests for fixed supports.}
+Let \(E\subseteq Y\) have support \(H(D,P,L)\), where
+\(Y\) has old support \(d\). Use Boolean localization and
+defaults as before. For each small \(J\subseteq L\) there
+is a unique, up to Boolean equality one, old subset \(B_J\)
+of \(Y\) supported by \(d_J\) such that
+\begin{equation}\label{cs:oldagree}
+   \val{u\in B_J}=\val{u\in E}
+\end{equation}
+for every old name \(u\) for a member of \(Y\) admitting
+ordinary support missing \(L\setminus J\).
+We work with \(Y\) forced nonempty throughout.
+In addition,
+\begin{equation}\label{cs:oldfix}
+   \val{\sigma q_J=q_J}=1,\quad \sigma\in\Delta_d
+      \quad\Longrightarrow\quad \val{\sigma B_J=B_J}=1.
+\end{equation}
+
+For existence write \(c_u=\val{u\in E}\) for the names in
+\eqref{cs:oldagree}. Given any such \(u,v\) and
+\(\sigma\in\Delta_{d_J}\), we have
+\[
+          c_u=\sigma c_v
+                       \quad\hbox{on }\val{u=\sigma v}.
+\]
+Indeed take \(\gamma\) from the preceding construction
+fixing the supports of \(u,v\), which miss \(L\setminus J\).
+This is done by adding these supports to the common base
+for the matching, since only distinguished tags in
+\(L\setminus J\) need be swapped.
+By the scalar case of Lemma~\ref{cs:match} and the
+real-table argument, \(c_u,c_v\) are fixed by \(\gamma\)
+even if \(E\) need not be. After applying \(\gamma\),
+the overlap assertion thus follows since
+\(\gamma\sigma\gamma^{-1}\) preserves \(E\).
+Use the old name with entries \(\sigma u\) of weight
+\(\sigma c_u\) over all those \(u\) and all
+\(\sigma\in\Delta_{d_J}\).
+The overlap identity proves \eqref{cs:oldagree} and
+reindexing gives the support.
+
+Here a set of names suffices. First mix member names of
+the fixed name for \(Y\) on maximal antichains and then
+allow all translates and unions of translates of the
+membership entries. For a given \(u\), a mixed name equal
+to it can thus be made invariant under its designated
+ordinary support without changing its value. The same
+observation permits the use of Boolean equality in place
+of literal invariance throughout.
+
+If two old tests with that support disagree anywhere, take
+a witnessing old name on a positive piece. Move it off
+\(L\setminus J\) over \(d_J\) by the first construction.
+The image witnesses disagreement on a positive piece,
+proving uniqueness. For \eqref{cs:oldfix} take any old
+\(u\) and use that same construction on \(u,\sigma u\),
+without fixing their supports. Then both \(\gamma u\)
+and \(\gamma\sigma u\) have supports avoiding
+\(L\setminus J\).
+Since \(\gamma\) fixes \(q_J\), the conjugate fixes \(q_J\)
+and all the other named cosets, hence preserves \(E\).
+Consequently
+\[
+   \gamma\sigma\val{u\in B_J}
+   =(\gamma\sigma\gamma^{-1})\val{\gamma u\in E}
+   =\val{\gamma\sigma u\in E}
+   =\gamma\val{\sigma u\in B_J}.
+\]
+This proves \eqref{cs:oldfix}.
+
+With the same support used for a whole ordinal list,
+\(E\mapsto B_J\) preserves complements and the union of
+the list, by \eqref{cs:oldagree} and uniqueness. The
+resulting list of old tests is itself old by the common
+support. If \(E\) is old and has an ordinary support
+missing \(L\setminus J\), then \(B_J=E\). Indeed the
+preceding argument for uniqueness can keep that ordinary
+support fixed too. For varying \(J\) the list of \(B_J\)'s
+in a ground well-order belongs to \(M^+\) by
+\eqref{cs:oldfix} and the common \(H(D,P,L)\) support.
+
+\paragraph{Sampling the additional cosets.}
+For small \(J\) choose distinct ground reals \(r_j\), \(j\in J\).
+Write \(\chi_J\) for the old law of
+\[
+          \big(p(G_{r_j}):j\in J\big),\qquad G\sim\mu,
+\]
+where \(G\) is read as a matrix. This is an image of \(\chi\)
+since a well-orderable change in the matrix makes only
+well-orderable changes in the rows. In particular no choice
+of representatives of a tuple of cosets is used.
+
+For any old test \(A\subseteq Z^J\) supported over data
+avoiding \(J\) we have
+\begin{equation}\label{cs:blockfreq}
+       m\big(\val{q_J\in A}\big)
+                  =\mathbb E_m\chi_J(A)
+\end{equation}
+with \(m\) the forcing probability. To see this, exchange
+each \(g_j\) with row \(r_j\) of a further fresh matrix
+sample \(G\). This is the simultaneous ground-label version
+of the exchange in Lemma~\ref{lem:b4}.
+Serve the additional ordinary tags synchronously above
+the background. At the initial service every \(r_j\)
+is already present. At each later service the assigned
+domains correspond, since pairing and projections of
+reals preserve the earlier history sets. The row tests
+are decided by the history, using equality with each of
+the fixed distinct labels. Hence the exchanges on fresh
+requests match the banks involutively. The other requests
+are transported without changing their tags. The resulting
+graph formulas and their inverses involve only this small
+family and the ground labels, so Lemma~\ref{lem:a5} lifts
+the exchange preserving the test and all other distinguished
+tags. The fresh frequency formula at \(G\) proves
+\eqref{cs:blockfreq}.
+
+\paragraph{Null error.}
+Assume that \(\nu\) commutes with \(\chi\), and include its
+ordinary support in \(d\). We claim that
+\begin{equation}\label{cs:oldnull}
+           \val{\nu(B_J\mathbin{\triangle}B_\varnothing)=0}=1
+                       \qquad(J\subseteq L\text{ small}).
+\end{equation}
+Write \(C=B_J\mathbin{\triangle}B_\varnothing\).
+By \eqref{cs:oldfix} there is an old \(d\)-supported map
+\(H:Z^J\to\mathcal P(Y)^M\) with
+\(\val{H(q_J)=C}=1\).
+Indeed use the orbit of \((q_J,C)\) over \(\Delta_d\),
+defaulting to the empty set outside its domain. To justify
+the local comparison needed for this orbit, suppose
+\(\val{\sigma q_J=q_J}\le\val{\sigma C=C}\) fails on a
+positive piece \(c\). If \(\sigma\) fixes every Boolean
+below \(c\) it acts identically on names there.
+Otherwise take nonfixed \(a\le c\) and set
+\(w=a\setminus\sigma^{-1}a\). It is positive by mass
+preservation and disjoint from \(\sigma^{-1}w\).
+Exchange \(\sigma^{-1}w,w\) by \(\sigma,\sigma^{-1}\)
+respectively, fixing the complement.
+This involution is in \(\Delta_d\). Its images in both
+directions have small supports by adding the supports of
+the pieces, and it moves only distinguished samples moved
+by \(\sigma\). It fixes \(q_J\) globally and its action
+on names agrees with \(\sigma\) on \(w\), contradicting
+\eqref{cs:oldfix}.
+
+For every \(u\in Y\) the set
+\(\{z\in Z^J:u\in H(z)\}\) has \(\chi_J\)-measure zero.
+Otherwise take an old witness on a positive piece and
+move its support off \(L\) over \(d\), preserving
+\(H,\chi_J\). At this moved \(u\), both comparisons
+\eqref{cs:oldagree} apply, so \(\val{u\in H(q_J)}=0\).
+Equation~\eqref{cs:blockfreq} on this section contradicts
+positive measure on a positive piece.
+Now commute \(\nu\) with \(\chi_J\). We get
+\(\chi_J\{z:\nu(H(z))>0\}=0\), and one more application of
+\eqref{cs:blockfreq} gives \eqref{cs:oldnull}.
+
+Every old name for an element of \(Y\) has a support
+meeting \(L\) in some small ground \(J\).
+Thus \eqref{cs:oldagree} gives, in \(M^+\),
+\begin{equation}\label{cs:cover}
+   E\mathbin{\triangle}B_\varnothing
+     \subseteq
+   \bigcup_{J\in [L]^{\le\kappa}\cap V}
+       (B_J\mathbin{\triangle}B_\varnothing).
+\end{equation}
+As checked above the family on the right is available
+as a well-ordered list in \(M^+\). Its members are old
+null sets by \eqref{cs:oldnull}.
+
+\begin{proof}[Proof of Theorem~\ref{cs:extendible}]
+For sufficiency write \(\mathcal I\) for the subsets of
+well-ordered unions of old \(\nu\)-null sets in \(M^+\).
+This is defined there from the old probability itself,
+and is closed under countable unions by countable choice.
+Every old member \(A\) of \(\mathcal I\) is \(\nu\)-null.
+In fact take any covering list, a common enlarged support
+for the list, and include ordinary supports for \(A,Y,\nu\)
+in \(d\). For each list member \(N_i\), the old test
+\(B_\varnothing(N_i)\) is null. To see this choose, for
+this index only, an old name for \(N_i\) with ordinary
+support meeting \(L\) in \(J\), possible by countable
+antichain mixing from membership in the old family of null
+sets. Then \(B_J(N_i)=N_i\) and \eqref{cs:oldnull}
+applies. The old list of these \(B_\varnothing(N_i)\)
+covers \(A\) by preservation of unions and inclusion, so
+the original closure property gives \(\nu(A)=0\).
+
+Define the extended value of an event \(E\) to be
+\(\nu(B)\) for any old \(B\) with
+\(E\mathbin{\triangle}B\in\mathcal I\).
+Such a \(B\) exists by \eqref{cs:cover}, and the preceding
+paragraph makes the prescription unambiguous. Its definition
+only uses \(\nu\) and \(\mathcal I\) in \(M^+\).
+For a countable disjoint list of events take a common
+support and the corresponding old list of tests
+\(B_\varnothing\), which preserve disjointness and union.
+This gives countable additivity. The same argument on an
+arbitrary ordinal list of extended null sets proves closure
+under well-ordered null unions. The null ideal is exactly
+\(\mathcal I\). Since every extension with this closure
+must vanish on \(\mathcal I\), the formula also gives
+uniqueness.
+
+For necessity, the closure property restricts to old
+events. If commutation fails, take in \(M\) a relation
+\(R\subseteq Y\times Z\) witnessing failure, and put
+\(a(y)=\chi\{z:yRz\}\). Using a fixed interleaving split
+a board into countably many boards. This induces maps
+\(z\mapsto z_n\) on cosets. Put
+\[
+   C_z=\left\{y:\frac1n\sum_{k<n}{\bf1}_{R}(y,z_k)
+                        \text{ does not converge to } a(y)\right\}.
+\]
+For each \(y\) the section \(\{z:y\in C_z\}\) is
+\(\chi\)-null by pairwise independence and the
+square-length frequency argument.
+Nevertheless \(A=\{z:\nu(C_z)>0\}\) has positive
+\(\chi\)-measure. If it were null, first integrating the
+averages over \(\nu\) at each good \(z\) and then over
+\(\chi\), bounded convergence twice would give equality
+of the two iterated integrals of \(R\).
+
+Take a ground list of \(\delta\) distinct distinguished
+tags \(g_{i_\alpha}\) fresh over the old data. The list
+\(N_\alpha=C_{p(g_{i_\alpha})}\) is available in \(M^+\)
+by \eqref{cs:cosets}. For cofinally many \(\alpha\)
+we have \(\nu(N_\alpha)>0\). Indeed every tail contains
+a countable ground sublist giving frequency \(\chi(A)>0\).
+On the other hand each \(y\in Y\) belongs to \(N_\alpha\)
+for at most \(\kappa\) indices, as computed in \(W\).
+Choose an old name and support for \(y\). Every sample
+outside that support avoids its null section by the old
+fresh frequency formula. This applies with Boolean
+certainty for each name and each such index.
+
+Thus in \(M^+\) the function
+\[
+               y\longmapsto
+           \sup\{\alpha+1:y\in N_\alpha\}
+\]
+is everywhere below \(\delta\), by regularity in \(W\).
+Under any extension with the stated closure property this
+function is almost surely bounded below \(\delta\).
+Indeed only countably many fibres have positive mass and
+the union of the other fibres is null. It follows that
+\(N_\alpha\) is null for all sufficiently late \(\alpha\),
+contradicting the cofinal positive old masses.
+\end{proof}
+
+\begin{corollary}\label{cs:products}
+For the probabilities of Theorem~\ref{cs:extendible},
+extension preserves images under old maps, composition with
+old families of such probability kernels, and commutation.
+It preserves and reflects absolute continuity between two
+such probabilities on the same space.
+\end{corollary}
+\begin{proof}
+An old map applied to the extension gives a probability on
+the new domain extending the old image, still closed under
+well-ordered null unions. Apply uniqueness. Likewise let
+\(\nu(dx)\) and an old family \((\rho_x(dy):x\in Y)\)
+satisfy the theorem individually. The extended kernels
+form a family in \(M^+\) by uniqueness. The law
+\(\nu^+(dx)\rho_x^+(dy)\) agrees with the old ordered
+product on old events since their section probabilities
+are old functions and dyadic approximations suffice.
+For an ordinal list of null events the union of their
+exceptional sets of \(x\)'s is \(\nu^+\)-null. At every
+remaining \(x\) the union of the sections is
+\(\rho_x^+\)-null. Thus this law is the unique extension
+with the required closure. Taking constant families in
+both orders proves preservation of commutation. The null
+ideal description gives the assertion on absolute continuity.
+\end{proof}

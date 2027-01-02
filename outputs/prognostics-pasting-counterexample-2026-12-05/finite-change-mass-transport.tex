@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\bv}[1]{[\![#1]\!]}
+\newcommand{\one}{\mathbf1}
+\title{Prognostic analysis\\[3pt]\large Mass transport under finite changes}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The total Fubini measure of the symmetric model $M$ satisfies a mass-transport identity for relations whose targets are finite modifications of an autonomous transformation of their sources. The identity implies the Pasting Axiom and Robustness of Randomness. In $\mathsf{ZF}$ their conjunction says exactly that such a relation has projections of equal measure whenever deleting null sets of vertices leaves a partial matching. Almost-everywhere uniformization for real witnesses recovers the counting identity from this conjunction. In $M$ the identity extends to finite words in disjoint block operations.
+\end{abstract}
+
+\section{The axiom and its two special cases}
+Work in $\mathsf{ZF}$, write $T=2^\omega$ and $K=2^T$, and let $\mu$ be a total Fubini measure on $K$. Write $y=_{\fin}z$ if the two configurations differ at finitely many coordinates. For a partition $(P_j)_{j\in J}$ of $T$, choose for each $j$ an involution of $2^{P_j}$ preserving its full marginal law. Their autonomous product $H$ applies each involution on its own block. For an arbitrary set $D$, let $\#D$ be its finite cardinality if finite and $+\infty$ otherwise. Equivalently, it is the supremum of the cardinalities of finite subsets of $D$.
+
+\medskip\noindent\textbf{Mass transport under finite changes.}
+For every autonomous product $H$ and every relation $R\subseteq K\times K$ satisfying $xRy\Rightarrow y=_{\fin}H(x)$, require
+\begin{equation}\label{identity}
+ \int_K\#\{y:xRy\}\,d\mu(x)
+ =\int_K\#\{x:xRy\}\,d\mu(y).
+\end{equation}
+The two extended integrals count directed edges from their respective ends. Totality of the measure makes all degree thresholds measurable. This is the counting form of the usual mass-transport identity \cite[Definition 2.1]{al}, here for arbitrary internal relations on the coin space.
+
+\begin{corollary}
+The axiom implies both Pasting and Robustness of Randomness.
+\end{corollary}
+\begin{proof}
+For Pasting, suppose $F$ is a bijection and $F(x)=_{\fin}H(x)$ for every $x$. Given $A\subseteq K$, use the graph of $F\restriction A$. Its two degree functions are $\one_A$ and $\one_{F[A]}$.
+
+For Robustness of Randomness take $H$ to be the identity. Given a null set $N$, put $xRy$ if $y\in N$ and $y=_{\fin}x$. The incoming degree vanishes off $N$ and has integral zero, even if it is infinite on $N$. The outgoing degree is at least one at every finite modification of a member of $N$. Equation~\eqref{identity} gives the desired nullity.
+\end{proof}
+
+\subsection*{An equivalent formulation of Pasting and Robustness}
+There is also a formulation using only the probabilities of events. A
+\emph{partial matching} is a relation in which each vertex on either
+side belongs to at most one edge. For a relation $R$ let $\pi_1R$ and
+$\pi_2R$ be its source and target projections.
+
+\begin{theorem}\label{essentialmatching}
+Over $\mathsf{ZF}$, for a total Fubini measure the conjunction of
+Pasting and Robustness of Randomness is equivalent to the following
+principle. Fix an autonomous product $H$. Let $R$ be any relation with
+$xRy\Rightarrow y=_{\fin}H(x)$. If some conull sets $C,D\subseteq K$
+make $R\cap(C\times D)$ a partial matching, then
+\[
+                         \mu(\pi_1 R)=\mu(\pi_2 R).
+\]
+Here the projections are taken before discarding any vertices.
+\end{theorem}
+\begin{proof}
+For Pasting, apply the principle to the graph of any restriction of the
+bijection in the axiom. For Robustness, take $H$ to be the identity and
+join $x$ to all its finite modifications in a given null set $N$.
+Deleting $N$ from the target side leaves the empty matching. The
+original projections are the finite-change saturation of $N$ and $N$.
+
+Conversely, assume Pasting and Robustness. Write $[A]_{\fin}$ for the
+finite-change saturation of $A$. Pasting gives $H_*\mu=\mu$. All sources
+and targets of edges lost upon restriction to $C\times D$ lie,
+respectively, in
+\[
+ (K\setminus C)\cup H^{-1}([K\setminus D]_{\fin}),\qquad
+ (K\setminus D)\cup[H[K\setminus C]]_{\fin}.
+\]
+Both sets are null by Robustness. The remaining edges form a partial
+matching. After changing source variable by $H$, it is the graph of a
+partial injection $f$ with $f(z)=_{\fin}z$. On a doubled field exchange
+the domain tagged by an auxiliary zero bit with the image tagged by a
+one bit, using $f$ forward and its inverse back. Fix everything else.
+This bijection changes finitely many coins at each input. Pasting for
+the identity comparison preserves its law. The exchanged sets have
+half the masses of the domain and image, respectively, by splitting
+the field. Thus the partial matching has projections of equal measure,
+and restoring the discarded edges preserves both measures.
+\end{proof}
+
+\section{Why the identity holds in the symmetric model}
+We use the original model $M$ and the frequency, event representation, autonomous pasting and finite-word lift results of \cite{uniform,pasting}. The use of fresh sampling columns below is specific to this construction.
+
+Fix a partition $(P_t)_{t\in J}$ into nonempty blocks. Let $S_t$ be an involution changing only $P_t$ and preserving its full marginal law at every fixed exterior. The action on the block may depend on the exterior. Say that $x\sim y$ if a finite word in these involutions takes $x$ to $y$. The empty word is allowed. Involutivity makes $\sim$ symmetric.
+
+\begin{lemma}\label{matches}
+In $M$, every partial injection with graph contained in $\sim$ preserves the measure of its domain and image, also after restriction to any subset of its domain.
+\end{lemma}
+\begin{proof}
+On a second independent copy of the field designate one bit as a tag. Exchange the tag-zero copy of the chosen domain with the tag-one copy of its image by the partial injection and its inverse, flipping this bit and keeping the other auxiliary bits. Fix all other points. Each exchange is a finite word in the lifted $S_t$ and the tag flip on its separate block. The finite-word orbit bijection theorem of \cite{uniform} applies on the doubled cube. Its measure is the split Fubini law, so the exchanged sets have mass one half of the two masses under comparison.
+\end{proof}
+
+\begin{lemma}\label{degree}
+For any internal $R\subseteq\,\sim$, there is in $M$ a sequence of partial injections whose graphs lie in $R$ and whose union has the same outgoing degree as $R$ at $\mu$-almost every source.
+\end{lemma}
+\begin{proof}
+In the external choice ground fix a common support for $R$ and the block family. Let $Y=F_j$ be a sampling column fresh for this support. A finite list of reals codes a word, by using the block containing each real in the list. Every word has a code since only finitely many representatives are needed. Write $W_e$ for the map specified by a code $e$, decoding an invalid code as the empty word.
+
+We recall two properties of $Y$. Each real name has the form $a(Y)$, with an internal real-valued function $a$ whose support avoids $j$. Indeed, represent its Boolean bits by countable field-query expressions, substituting an input variable for the $j$th field \cite[event representation and universal lift]{uniform}. Also, for an internally named finite word, the Boolean values $\bv{\gamma Y=W_e(Y)}$, over the local automorphisms $\gamma$ fixing all other columns, cover the unit of the forcing probability algebra \cite[finite-word orbit bijections, proof]{uniform}. The word may depend on $Y$. Each such $\gamma$ fixes every internal function supported away from $j$.
+
+Consider a condition on which $y=W_e(Y)$ is a named neighbor of $Y$ in $R$. Refine by the preceding cover so that $y=\gamma Y$. Totalize the real code off the condition. Write $e=a(Y)$ and $\gamma^{-1}e=b(Y)$ for functions supported away from $j$. Then $b(\gamma Y)=e$. Define the candidate maps
+\[
+ f(x)=W_{a(x)}(x),\qquad g(z)=W_{b(z)}^{-1}(z).
+\]
+Restrict $f$ to the domain where $xRf(x)$ and $g(f(x))=x$. This makes $f$ an internal partial injection with support avoiding $j$. On the refined condition it realizes the edge $(Y,y)$.
+
+For each integer $k\ge1$, on the Boolean value that $Y$ has at least $k$ neighbors use names for $k$ distinct neighbors and their paths. Finite intersections of the local covers give refinements on which $k$ partial injections as above realize distinct targets. These refinements cover the entire Boolean value. The complete probability algebra in the external choice ground has the countable chain condition, so countably many such refinements suffice. Taking all $k$ supplies one countable list of partial injections. Their names form a symmetric sequence. Its support consists of the original common support and the countably many additional columns used by the decoding functions. This is an allowed support avoiding $j$. Let $R'$ be the union of their graphs.
+
+For each $k$, the Boolean values of the outgoing degree thresholds at $Y$ agree for $R'$ and $R$. Their degrees consequently agree there with Boolean value one. The exceptional event is supported away from $j$. The frequency identity gives it $\mu$-measure zero. At an infinite-degree vertex this argument retains arbitrarily many distinct edges. It does not require enumerating that vertex's whole neighborhood.
+\end{proof}
+
+\begin{theorem}\label{wordbalance}
+In $M$, equation~\eqref{identity} holds for every internal subrelation of $\sim$. It holds also if $xRy$ implies $H(x)\sim y$ for a fixed autonomous product $H$. In particular $M$ satisfies mass transport under finite changes.
+\end{theorem}
+\begin{proof}
+Use $R'$ from Lemma~\ref{degree}. Remove already listed edges from each successive partial injection. The remaining graphs are disjoint, and each is still a partial injection. Counting their edges and applying Lemma~\ref{matches} term by term gives
+\[
+ \int\deg_R^+\,d\mu=\int\deg_{R'}^+\,d\mu
+ =\int\deg_{R'}^-\,d\mu\le\int\deg_R^-\,d\mu.
+\]
+The two series of nonnegative indicators may be integrated by monotone convergence. Apply the same argument to the transpose of $R$ to get equality. For the version with $H$, replace $(x,y)$ by $(H(x),y)$. The first marginal is unchanged by autonomous pasting in $M$. Finally, flipping singleton blocks gives exactly the finite-change relation.
+\end{proof}
+
+Equivalently, one can assign a nonnegative weight to each allowed edge and equate the two integrals of the sums of weights, each sum defined as the supremum of its finite subsums. Apply the counting identity to the level sets of increasing dyadic simple approximations to the weights, then use monotone convergence. The proof establishes a common strengthening in $M$. The abstract implication from Pasting alone to Robustness of Randomness remains unresolved here.
+
+\section{Recovering the identity from its two consequences}
+Say that $\mu$ admits \emph{almost-everywhere uniformization for real witnesses} if for every $W\subseteq K\times T$ there is a function $u:K\to T$ such that $xWu(x)$ at almost every $x$ in the projection of $W$. This holds in $M$. At a fresh column $Y$ mix real witness names on a maximal antichain below the Boolean value that a witness exists, and use a default elsewhere. Read the resulting real as $u(Y)$ using a function supported away from $Y$, as in Lemma~\ref{degree}. The frequency identity gives the assertion.
+
+\begin{theorem}
+In $\mathsf{ZF}$, for a total Fubini measure with almost-everywhere uniformization for real witnesses, mass transport under finite changes is equivalent to the conjunction of Pasting and Robustness of Randomness.
+\end{theorem}
+\begin{proof}
+Only the converse remains. Pasting applied to $H$ itself makes $H$ measure preserving, so replacing $x$ by $H(x)$ reduces the proof to $R\subseteq\,=_{\fin}$. Every partial injection $f:D\to K$ whose graph lies in this relation has $\mu(D)=\mu(f[D])$. Indeed on a split field $(x,z)$ exchange $(x,z)$ with $(f(x),z+e)$ when $x\in D$ and the designated bit of $z$ is zero, where $e$ flips that bit. Use the inverse on the image and fix the remaining points. Pasting for the identity comparison preserves the split law, and the exchanged pieces have masses $\mu(D)/2$ and $\mu(f[D])/2$.
+
+We prove $\int\deg_R^+\le\int\deg_R^-$. If the right side is infinite the inequality holds. Otherwise $Z=\{y:\deg_R^-(y)=\infty\}$ is null. Every source adjacent to $Z$ lies in its finite-change saturation, which is null by Robustness of Randomness. Delete the edges into $Z$. This preserves outgoing degrees almost everywhere.
+
+Fix $k\ge1$. At almost every source select $\min(k,\deg^+)$ distinct remaining edges. A finite tuple of finite displacements in $T$ has a real code, so a single application of uniformization suffices. Keep only valid selections, taking the empty selection on failure. The selected graph has finite degree at each end. Rank the displacements in lexicographic order of their canonical real codes at each source and separately at each target. Edges with the same pair of ranks form a partial injection. Summing the matching equalities for these countably many disjoint pieces gives
+\[
+  \int\min(k,\deg_R^+)\,d\mu\ \le\ \int\deg_R^-\,d\mu .
+\]
+The numerical inequality holds for every $k$. Monotone convergence and the same argument for the transpose prove equality.
+\end{proof}
+
+There is also a restriction on possible failures of Robustness of Randomness which needs only the Fubini measure axioms. Let $\tau$ be the fair real marginal obtained from a countable pool of coins.
+
+\begin{lemma}
+For $N\subseteq K$ put $B=\{x:(\exists y\in N)\ x=_{\fin}y\}$. At $\mu$-almost every $x\in B$, the members of $N\cap[x]_{\fin}$ disagree with one another at $\tau$-almost every coordinate. In particular, the subset of $B$ where $N\cap[x]_{\fin}$ is countable is null.
+\end{lemma}
+\begin{proof}
+At the coordinates $t$ where all witnesses in $N\cap[x]_{\fin}$ agree, write $c(x,t)$ for their common bit. For fixed $x\in B$ the set of such $t$ with $c(x,t)\ne x(t)$ is finite, because it is contained in the disagreement with any one witness. Its $\tau$-measure is zero. For fixed $t$, flipping the $t$-coin preserves $B$, the witness set and its common bit, and interchanges agreement and disagreement with $x(t)$. Thus the $\mu$-measure of the mismatch section is half the measure of the section where the common bit exists. Integrate in both orders. The common-bit relation has product measure zero. For a countable nonempty witness set, the coordinates where two witnesses disagree form a countable union of finite sets with their lexicographic ordering, hence a $\tau$-null set. Such an $x$ belongs to the exceptional null set just found.
+\end{proof}
+
+\section{Families of comparison maps}
+Call a relation balanced if~\eqref{identity} holds for every one of its subrelations. The following closure rules also apply when the component relations arise from different partitions.
+
+\begin{lemma}
+For a total self-Fubini field law, any well-ordered union of balanced relations is balanced. For a family $(E_r)_{r\in T}$ of balanced relations and a real probability law $\nu$ sampled from the field, the relation
+\[
+       \{(x,y):\nu\{r:(x,y)\in E_r\}>0\}
+\]
+is balanced, provided independent countable repetitions of the parameter and mixed Fubini with the field are available.
+\end{lemma}
+\begin{proof}
+In the first case assign each edge of a given subrelation to its least covering index. The disjoint pieces have common outgoing and incoming integrals $c_\alpha$. If the finite subsums of the $c_\alpha$ are unbounded, both total integrals are infinite. Otherwise only countably many $c_\alpha$ are positive: each threshold $1/n$ is reached only finitely often and these finite sets have their ordinal order. All other pieces have null source and target projections. Well-ordered unions of null sets are null under full self-Fubini \cite{pasting}, so only the countable sum contributes.
+
+In the second case draw a sequence of independent parameters. At any fixed source with at least $k$ distinct targets in the test subrelation, take any $k$ of them. Each edge is captured by the sequence with probability one, since each draw has positive chance of capturing it. Thus the countable subfamily captures the outgoing degree at this source almost surely, in the sense of every finite threshold. Do the same at each fixed target. Mixed Fubini gives one parameter sequence for which the two degrees agree almost everywhere with those of the test relation after restriction to the resulting countable union. Apply the first assertion.
+\end{proof}
+
+There is a different closure rule when the comparisons move overlapping sets of coins. Let $(D_i)_{i\in I}$ be coordinate sets, with $I\subseteq T$. Let $h_i$ be an involution changing only $D_i$ whose section at every fixed exterior preserves the full marginal on $D_i$. Put $I_t=\{i:t\in D_i\}$.
+
+\begin{theorem}\label{overlap}
+In $M$, if every $I_t$ is finite, the relation
+\[
+               (\exists i\in I)\quad y=_{\fin}h_i(x)
+\]
+is balanced. There is no uniform bound on $|I_t|$. More generally the conclusion holds if a specified family of functions $p_t:2^{I_t}\to2$ changes value whenever a single input bit is flipped. The same conclusions hold after a fixed autonomous transformation of the source.
+\end{theorem}
+\begin{proof}
+First record a consequence of the readout argument used in Lemma~\ref{degree}. For a relation with real witnesses one can select one witness at almost every source where one exists. In the external choice ground mix witness names on a maximal antichain below the existence value at $Y$. Totalize the result, read the real as a function of $Y$ with support avoiding $j$, and apply the frequency identity. The same construction for each $k$ applies when a real codes $k$ distinct outputs and their witnesses. The countably many resulting functions have a common support avoiding $j$. Retain listed edges with valid witnesses, discarding repetitions after their first occurrence. This gives a subrelation with the original outgoing degree almost everywhere and a specified witness for each edge. For the relation in the theorem the witness consists of $i$ and a finite displacement, both real-codable. For its transpose the witness specifies a finite displacement followed by $h_i$.
+
+Keep the original coins $b(t)$ and provide a private coin $s(t,i)$ for every incidence $t\in D_i$ on a second field, leaving unused coins idle. This fits because $T^2$ has a fixed encoding in $T$. Decode the configuration
+\[
+              x(t)=b(t)+p_t\bigl((s(t,i))_{i\in I_t}\bigr).
+\]
+For finite $I_t$ use its ordinary parity, including zero for the empty set. Conditional on the private coins, this is a fixed translation of $b$. Thus $x$ has its original law and is independent of the private field by full Fubini.
+
+Implement $h_i$ on the private block $\{(t,i):t\in D_i\}$ alone. At every coordinate where $h_i(x)$ differs from $x$, flip its $i$th private bit. Every decoded bit then has exactly the new value prescribed by $h_i$. At fixed exterior of the private block, the map from its private bits to $x\restriction D_i$ is a fixed translation after identifying the coordinates. Hence the block involution is conjugate there to the marginal-preserving section of $h_i$. The original and copied marginals agree by swapping these matched coordinates on the doubled field. The private blocks are disjoint. Use singleton flips on the base field as further blocks of this same partition.
+
+Lift each edge in the selected subrelation by the specified $h_i$, followed by its finite correction on base coins. For a fixed edge $(x,y)$ the resulting map between the private configurations over $x$ and those over $y$ is a translation toggling exactly the $i$-incidences at the coordinates of $x+h_i(x)$. It is a bijection of these two fibers. Thus the lifted relation has exactly the outgoing and incoming degrees of the selected subrelation over every decoded point. It lies in the finite-word relation of the disjoint block involutions just constructed. Theorem~\ref{wordbalance} and the law of the decoding equate its degree integrals. This proves the outgoing integral of the original subrelation is at most its incoming integral. For the transpose apply the same argument with the specified base flips first and the chosen involution second. The private translation for each edge is again fixed. The reverse inequality follows. An autonomous change of the source preserves its marginal as before.
+\end{proof}
+
+There is an explicit boundary for unrestricted real-indexed comparisons. In the greedy counterexample \cite{greedy}, the full map sends its conull good set into a null set, and every edge is exactly a translation on a fixed countable pool. Its graph restricted to that good set has outgoing integral one and incoming integral zero. Thus even exact translation comparisons indexed by reals fail in general when they may all use the same pool.
+
+\begin{thebibliography}{9}
+\bibitem{al} D. Aldous and R. Lyons, \emph{Processes on unimodular random networks}, Electronic Journal of Probability 12 (2007), 1454--1508. \href{https://doi.org/10.1214/EJP.v12-463}{doi:10.1214/EJP.v12-463}.
+\bibitem{uniform} \emph{Prognostic analysis: Uniform coherent pasting: partial results}, event representation, finite-word orbit bijections, and null saturation by finite block operations. \href{../prognostics-uniform-pasting-2026-12-04/uniform-pasting.pdf}{Research manuscript}.
+\bibitem{pasting} \emph{Prognostic analysis: The Pasting Axiom}, autonomous pasting and the tagged partial-injection argument. \href{pasting-modulo-finite-changes.pdf}{Research manuscript}.
+\bibitem{greedy} \emph{A counterexample to uniform coherent pasting}. \href{greedy-counterexample.pdf}{Research manuscript}.
+\end{thebibliography}
+\end{document}

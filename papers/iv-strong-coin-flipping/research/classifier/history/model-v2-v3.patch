@@ -1,0 +1,246 @@
+--- model-v2.tex
++++ model-v3.tex
+@@ -5,7 +5,9 @@
+ of a map \(T\to T\). The label for a class need not belong to that class.
+ 
+ An event on \(K\) is supported on \(P\subseteq T\) if membership
+-depends only on the restriction to \(P\). An autonomous product
++depends only on the restriction to \(P\). Autonomous completeness
++means that a union of null events with specified pairwise disjoint
++supports is null. An autonomous product
+ \(H:K\to K\) applies simultaneously on the blocks of a partition
+ of \(T\) a given family of involutions, each preserving the
+ corresponding full marginal. Write \(x=_{\mathrm{fin}}y\) if the
+@@ -13,8 +15,9 @@
+ section of a relation as \(+\infty\).
+ 
+ \begin{theorem}[The real-classifier model]\label{thm:consistency}
+-Over every ground \(V\models\mathsf{ZFC}\) there is a probability
+-algebra \(B\) and a symmetric system on it with the following properties.
++Over every ground \(V\models\mathsf{ZFC}\) a real-classifier
++system exists. For any such system as specified in
++Definition~\ref{def:m-system}, let \(B\) be its probability algebra.
+ In the full extension \(W=V[G]\), the symmetric model \(M\)
+ has all the reals of \(W\) and is closed under sequences in \(W\)
+ of length below \(\delta=(\kappa^+)^V\), where
+@@ -135,8 +138,7 @@
+ calculation of Boolean values, with the usual generic notation
+ for the interpretation.
+ 
+-Fix a set \(A\) of \(\lambda\) raw bit positions. A probability algebra has a strictly
+-positive countably additive probability. All isomorphisms and embeddings of such
++Fix a set \(A\) of \(\lambda\) raw bit positions. By a probability algebra we mean a complete Boolean algebra with a strictly positive countably additive probability. All isomorphisms and embeddings of such
+ algebras preserve probability. We identify real names with sequences of Boolean
+ values, write \(T_B\) for the named set of reals of a complete subalgebra \(B\), and
+ use Boolean truth values throughout. In particular, any assertion about the
+@@ -158,7 +160,7 @@
+ \(F_{R_i}(A)\), are as follows.
+ 
+ \textbf{Binary part.} Give a small list of real names with range \(K_i\), possibly
+-empty. The tag supplies a fair bit \(c_i(x)\) for each \(x\notin K_i\).
++empty. The tag supplies a fresh fair bit \(c_i(x)\) for each \(x\notin K_i\).
+ 
+ \textbf{Label part.} Give a subset \(L_i\) of the named reals and an equivalence
+ \(E_i\) on it. The tag supplies one independent fair real \(\ell_i\) per class,
+@@ -169,7 +171,9 @@
+ pointwise. Include in \(P_i\) the raw positions in terms for the listed names. The
+ list only specifies its range for the purpose of matching tags. The binary part
+ guarantees a predictable size for the fresh random experiment even when the number of
+-classes is random. Ordinary sample tags have empty memory, empty \(K_i\) and empty
++classes is random. Here independence is conditional at the time of a fresh request,
++as specified below. Later arguments may use the answers.
++Ordinary sample tags have empty memory, empty \(K_i\) and empty
+ \(L_i\).
+ 
+ Here and below terms are countable well-founded expressions built from raw bits,
+@@ -226,7 +230,8 @@
+ subarray determines it.
+ \end{lemma}
+ \begin{proof}
+-All raw permutations fixing the parameters act on terms. For arguments in a raw subset
++Work on a full-width experiment, renaming inputs over \(P\)
++when necessary. All raw permutations fixing the parameters act on terms. For arguments in a raw subset
+ \(U\), the value of a predicate is fixed by the permutations fixing \(U\) pointwise.
+ If there is room outside \(U\), move the countably many external positions in a term
+ for that value to a disjoint set outside \(U\). Relative independence shows that the
+@@ -375,8 +380,9 @@
+ 
+ \textbf{Size of a bank.} All histories use entire independent bit tapes of ground
+ cardinalities. Suppose the request rectangle contains \(\nu\) bit positions. Its
+-continuum is forced to be \(\nu^{\aleph_0}\) computed in the ground. The upper bound
+-counts countably supported Baire codes. For the lower bound, split \(\nu\) into
++continuum is forced to be \(\nu^{\aleph_0}\) computed in the ground. For the upper bound, each digit of a real name uses a
++Cauchy sequence of finite cylinder combinations, so a real name is
++specified by countably many slots and countable additional data. For the lower bound, split \(\nu\) into
+ \(\nu\) streams of bits. These give distinct reals, and all ground sequences of stream
+ indices inject into the reals by interleaving. Cardinalities are preserved by ccc.
+ 
+@@ -401,7 +407,12 @@
+ diffuse stream of distinct independent bits and interleave the streams. All nonempty
+ cells are infinite, by the requirement on raw releases and induction for response
+ banks. Each earlier comparable rectangle misses at least one of these streams, so the
+-interleaving is outside every such named real set. Every list entry was available in
++interleaving is outside every such named real set.
++Indeed agreement with any fixed real name from a rectangle
++missing a stream has probability at most \(2^{-n}\) for every
++\(n\), by testing the first \(n\) missing digits. Take the Boolean
++join of the resulting zero values over the corresponding ground
++lists of names and then over the earlier rectangles. Every list entry was available in
+ the first rectangle, below all the later ones. Pairing the interleaving with every
+ current real therefore gives continuum many new arguments outside the deletion list.
+ In either dimension the number of new bits, including the label part, is
+@@ -821,7 +832,9 @@
+ Restriction of the identical full readings shows that their new types over \(W\) are
+ exactly the prescribed one.
+ 
+-We only assert this supply on memories containing \(J\). The next step arranges for the eventual matched bases to contain \(J\) on both sides.
++This supply assertion concerns semantic types over memories
++containing \(J\). It imposes no requirement that the witnesses
++to admissibility in the two presentations use the same positions. The next step arranges for the eventual matched bases to contain \(J\) on both sides.
+ 
+ \textbf{Continuing on the protected functions.} On the raw product \(A'\) act by
+ \(\tau\) on \(H\) and the identity elsewhere. Match the remaining \(D\)-functions to
+@@ -946,6 +959,40 @@
+ calendars allowed by the free law do not affect the law on terms.
+ A renumbering transports the data. More generally the arguments
+ below work in every system with these specifications.
++
++The required construction data are sets. To be explicit, use a
++ground well-order of the indices respecting the memories, and
++include the declarations, the distinguished indices and their
++multiplicities. Record also a run of the preceding construction.
++One may use the displayed standard schedule throughout. For
++each small closed diagram record its full-width algebra, terms
++and tables, and include the run for the entire diagram. In
++checking a memory at a service, the initial array is already
++of full width. After forgetting, use a supplied bijection of
++its raw array onto \(A\) fixing the declared parameters, and
++the corresponding term identification with the earlier
++memory experiment. It supplies exactly the tables for checking
++the new requests. In each history one can use Cauchy sequences
++of cylinders for elements, sequences of these elements for
++real names, and the Boolean entries of the slot assignments
++for the enumeration. Check on the names that a slot is
++assigned exactly on the fresh part of a request, that equality
++of slots there is equality of bit requests, and that each slot
++is assigned with value one. Then the tables of answers are
++computed by taking the corresponding Boolean pieces of their
++slots. All comparisons of types can be checked on tables in
++the corresponding memory algebra.
++
++Admissibility quantifies over the automorphisms of this set
++algebra. The supply condition quantifies over the small closed
++subsets, supports, lists, terms and eligible tables. Finally
++check the group and its filter by their displayed definitions.
++These are first-order conditions on set data in the ground.
++The use of one run per diagram is justified by the independence
++of the enumerations and schedules proved above. An isomorphic
++copy may carry the recorded run by its isomorphism. No clause
++of the specification requires that any particular sentence
++hold in the symmetric extension.
+ 
+ \paragraph{Symmetric names.}
+ A name is symmetric if a supporting subgroup fixes it, and
+@@ -1775,8 +1822,14 @@
+ The invariant at every endpoint consists of the map and its inverse,
+ the earlier complete endpoints they preserve, the named domain
+ already served for each tag, and the graph equations on it.
+-At limits the domains are named unions, not all reals of the
+-completed algebra. A class is old precisely when it meets such a domain.
++At limits the domains are the named unions of the earlier
++domains. They may omit reals of the completed algebra. Also, a
++new name \(x\) in the completion may lie in that union without
++belonging to any fixed earlier algebra as a name. Its membership
++is the join of the agreement pieces \(\|x=y\|\) for old
++representative names \(y\). The same agreement pieces, carried by
++the map, give the graph identities on the entire old domain by
++locality. The inverse gives equality of the transported domains. A class is old precisely when it meets such a domain.
+ 
+ For each \(\ell<\delta\) apply Lemma~\ref{lem:b2} on the whole \(C_\delta(Z)\) with
+ all other ordinary layers in the background, obtaining \(S_\ell\). Each \(S_\ell\)
+@@ -1905,7 +1958,12 @@
+ \(C\)-argument succeeds on a positive part below \(c\). This proves the join
+ assertion. It applies in particular to codes for finite lists of displacements.
+ 
+-\textbf{Realizing a displacement.} For \(u\) a \(C\)-real, the pieces in \(C\) on which a group element \(\gamma\) satisfies
++\textbf{Realizing a displacement.} Code a finite set of addresses
++by its lexicographically increasing list of reals, giving the
++length in unary followed by a delimiter and interleaving the
++listed reals. Use a zero tail for length zero. Code a fixed
++finite tuple of these codes by interleaving again. All valid
++lists have distinct entries. For \(u\) a \(C\)-real, the pieces in \(C\) on which a group element \(\gamma\) satisfies
+ \[
+                            \gamma Y=Y+\mathbf1_{\{u\}}
+ \]
+@@ -1983,8 +2041,13 @@
+ infinite degree by all finite thresholds.
+ 
+ Delete edges already listed from each successive partial injection. The resulting
+-graphs are disjoint, so summing the partial-injection identity by monotone convergence
+-gives
++graphs are disjoint. To integrate their degrees count one
++unit for every attained positive integer threshold. For an
++increasing sequence of partial sums, the event at each threshold
++is the increasing union of the finite-stage events. Countable
++additivity and taking suprema over the two finite cutoffs thus
++give monotone convergence here. Summing the partial-injection
++identity yields
+ \[
+        \int\deg^+_R\,d\mu
+        =\int\deg^+_{R_0}\,d\mu
+@@ -2079,7 +2142,13 @@
+ 
+ \textbf{Coding.} The class \(H\) is a set in \(M\). A subset of \(T\) can code a
+ domain \(U\subseteq T\), a well-founded extensional relation on \(U\), and one marked
+-point. Use interleaving and disjoint prefix codes. Collapse the relation in \(M\) and
++point. Use interleaving and disjoint prefix codes. Collapse the relation by the recursion
++\(u\mapsto c(u)=\{c(v):v\text{ precedes }u\}\).
++The image is transitive, and no two distinct nodes have
++equal images. Indeed, by induction on the rank of an image,
++nodes with that image have the same predecessors by the
++inductive injectivity at smaller ranks, and extensionality
++identifies the nodes. Perform this recursion in \(M\) and
+ read the marked point. Every such result belongs to \(H\), and every member of \(H\)
+ is obtained in this way by transferring membership on its transitive closure. Thus
+ Separation and Replacement on the set of codes in \(M\) suffice to form \(H\).
+@@ -2153,7 +2222,7 @@
+ 
+ In the presentation forgotten to \(D\), write such a real as \(a(z)\), a term on
+ \(D,S\) and one stream \(z\) of distinct raw positions outside \(S\). Pad the stream
+-if necessary. By locality,
++if necessary. By the restriction of individual coefficients following Lemma~\ref{lem:a1},
+ \[
+                  c(z)=d\wedge\|a(z)\in E\setminus T_C\|
+ \]
+@@ -2395,7 +2464,10 @@
+ Lemmas~\ref{lem:a1} and~\ref{lem:a4} therefore identify it there with the lift of the
+ canonical reading. The row decomposition and the bijection for \(B_i\) are natural in
+ these same histories. An old class is recognized by having some representative in an
+-earlier domain. The current history map extends the preceding service maps, so this
++earlier domain. For the row at \(z\), equality of first coordinates
++ensures that an old representative must already be in that row,
++and every row with first coordinate different from \(z\) belongs
++to the complementary label domain. The current history map extends the preceding service maps, so this
+ test is preserved too. Hence the fresh requests, including the bits of every label
+ stream, match bijectively. Conditional reindexing of independent bits realizes the
+ next step. At limits of physical time take the completed history and its compatible
+@@ -2432,8 +2504,7 @@
+ 
+ List in \(V\) all countable real terms \(f(t)\) on \(D,P\) and a variable real \(t\).
+ Let \(I\) index this list. There are at most \(\kappa\) terms. They are interpreted in
+-\(M\) by recursion, yielding functions of \(t\) supported by \(D,P\). On any array
+-extending \(P\), a real name given by a term on \(D\) and raw positions can be written
++\(M\) by recursion, yielding functions of \(t\) supported by \(D,P\). On any array with infinitely many positions beyond \(P\), a real name given by a term on \(D\) and raw positions can be written
+ as \(f(w)\) for a term from this list and a stream \(w\) of distinct positions outside
+ \(P\). Enumerate the positions used outside \(P\), repeat variables in the term when a
+ bit recurs, and pad with unused positions to make the stream infinite.
+@@ -2655,8 +2726,7 @@
+ and is zero elsewhere. The ultralimit of \(d^t\) is zero. If \(x,x+d^s+d^t\) both
+ belong to \(A_y\), their common ultralimit forces them to agree through the first
+ \(a_y(m)\) bits on a member of \(\mathcal U\). For \(s\ne t\) the inserted blocks
+-differ there for \(\mathcal U\)-almost all \(m\), a contradiction. Thus the translates
+-of \(A_y\) are pairwise disjoint and its mass is zero. But for every pair \(x,y\)
++differ there for \(\mathcal U\)-almost all \(m\), a contradiction. Taking countably many distinct \(t\) therefore gives disjoint translates of \(A_y\) of equal mass, so its mass is zero. But for every pair \(x,y\)
+ either \(x\in A_y\) or \(y\in A_x\). The two-order formula makes both events null,
+ which is impossible.
+ 

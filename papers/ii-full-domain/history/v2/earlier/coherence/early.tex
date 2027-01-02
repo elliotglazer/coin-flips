@@ -1,0 +1,279 @@
+\section{Coherent laws and hereditary size}\label{coh:section}
+
+We return to ambient $\ZF$. A set of sites may belong to a small
+universe even though its board space does not. To interpret a
+coin-flipping quantifier we need a law on those boards, and to
+interpret Replacement we must also control the size of sets
+defined using that law. We separate the two requirements.
+
+Let $\mathcal S$ be a cohereditary family containing $\N$ and
+closed under finite products. Here and below one may work with
+classes defined with set parameters. All systems below can be
+specified using sets of laws, as Lemma~\ref{coh:small} will show. Call the members of
+$\mathcal S$ small. Subsets of small sets are small, by using a
+default value when the subset is nonempty. Finite sums are small
+as well, since for nonempty $X,Y$ the sum $X\sqcup Y$ embeds in
+$2\times X\times Y$.
+
+\begin{definition}\label{coh:system}
+A \emph{coherent Fubini system} on $\mathcal S$ assigns to each
+small $Y$ a translation-invariant total probability $\mu_Y$ on
+$2^Y$. For each injection $j:X\to Y$ between small sets the
+map $z\mapsto z\circ j$ sends $\mu_Y$ to $\mu_X$. For small $X,Y$
+the law $\mu_{X\sqcup Y}$ satisfies both section identities with
+factors $\mu_X,\mu_Y$ on every event in $2^X\times2^Y$.
+\end{definition}
+
+At the empty set this gives unit mass to the empty board. At
+each finite set translation invariance forces the uniform law.
+The following test reduces the entire system to laws of the
+kind in Definition~\ref{def:fubini}.
+
+\begin{proposition}\label{coh:pad}
+It suffices to supply a family of nonempty small sets $D$ with
+$D\cong D\times\N$, each equipped with a Fubini measure, such that
+every small set injects into some $D$ and the supplied measures
+commute pairwise. There is then a unique coherent Fubini system
+extending the given measures. Conversely, the measures on all
+such $D$ in any coherent system have these properties.
+\end{proposition}
+
+\begin{proof}
+For $Y$ small use any injection into a supplied $D$ and take
+the marginal. It is translation invariant by extending a mask
+by zero. Two such marginals $\rho,\sigma$ commute, by pulling
+tests back to the two experiments. When both come from the same
+experiment use self-commutation, which follows from
+\eqref{eq:fub}. Hence for every $A\subseteq 2^Y$,
+\[
+ \rho(A)=\int\!\!\int\1_A(x+y)\dd\rho(x)\dd\sigma(y)
+        =\int\!\!\int\1_A(x+y)\dd\sigma(y)\dd\rho(x)=\sigma(A).
+\]
+This proves independence of placement and uniqueness. Coherence
+under injections follows by composition. To check the two section
+identities take one $D$ admitting $X\sqcup Y$, and place $X,Y$
+in separate halves of $D$. Pull the event back to those halves
+and use \eqref{eq:fub}. Conversely a coherent system supplies
+the required measures and their commutation by taking disjoint
+sums. Each $Y$ embeds into $(Y\sqcup 1)\times\N$.
+\end{proof}
+
+In particular, a law on one such $D$ suffices if all small sets
+embed into $D$. A surjection $D\to Y$ gives an injection of
+board spaces in the opposite direction. It codes $Y$-boards by
+$D$-boards constant on the fibers, so it does not by itself give
+a marginal law on $2^Y$.
+
+\subsection*{The universe carried by a system}
+
+Let $t(x)$ denote the least transitive set containing $x$ as an
+element, and put
+\[
+             H_{\mathcal S}=\{x:t(x)\in\mathcal S\}.
+\]
+Write $H=H_{\mathcal S}$. It is transitive, contains $\N$, and
+is closed under pairs, unions and all ambient subsets of its
+members. Indeed $t(b)\subseteq\{b\}\cup t(a)$ for $b\subseteq a$.
+For $a,b\in H$ every ambient relation on $a\times b$ belongs to
+$H$. The ordered pairs and their components are covered by
+finitely many copies of $a\times b$ together with $t(a)$ and
+$t(b)$.
+
+\begin{lemma}\label{coh:small}
+If $\mathcal S$ carries a coherent Fubini system, $H$ is a set
+and every small set is equipotent to a member of $H$.
+\end{lemma}
+\begin{proof}
+By Corollary~\ref{siz:coherent}, each small $Y$ injects into
+$\Pow(T)$. If $T\in\mathcal S$, the range $a$ is small and
+$t(a)\subseteq\{a\}\cup a\cup T\cup V_\omega$, so $a\in H$.
+Here $V_\omega$ is countable by coding finite sets recursively
+as sums of distinct powers of two. If $T\notin\mathcal S$, the
+same corollary gives an injection into $T$ itself. Its range $a$
+has $t(a)\subseteq\{a\}\cup a\cup V_\omega$.
+
+Every $x\in H$ can now be obtained by collapsing a pointed
+well-founded extensional relation on a subset of $\Pow(T)$.
+Indeed transport membership on $t(x)$ by an injection and mark
+the image of $x$. All such codes form a set in the ambient
+universe. Replacement at the marked point followed by Separation
+gives $H$.
+\end{proof}
+
+Thus the family of laws in Proposition~\ref{coh:pad} may be
+supplied on a set of domains. For example take
+$(a\sqcup 1)\times\N$ for small $a\subseteq\Pow(T)$ once the size
+bound is available.
+
+For a set $H$ we can ask for a single expansion satisfying
+$\mathsf{CFP}$ even when predicates for \emph{all} ambient
+relations of finite arity on $H$ are admitted simultaneously.
+We include those predicates in every scheme. This formulation
+allows all subsets of each board space as tests, whether or
+not they are definable with parameters in the ordinary language.
+
+\begin{theorem}[Ambient predicates]\label{coh:external}
+The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a coherent Fubini system on $\mathcal S$, and
+\begin{equation}\label{coh:replacement}
+             H=\{b\subseteq H:b\in\mathcal S\}.
+\end{equation}
+\item $H$ is a set, every small set is equipotent to a member of
+$H$, and $H$ has an expansion satisfying $\mathsf{CFP}$ with all
+ambient predicates.
+\end{enumerate}
+For Collection with all these predicates, add the following
+condition to \textup{(i)}. For each small $I$ and each family
+$(A_i)_{i\in I}$ of nonempty subsets of $H$, some small subset
+of $H$ meets all the $A_i$.
+\end{theorem}
+\begin{proof}
+Assume \textup{(i)}. Apply Lemma~\ref{coh:small}. For $Y\in H$,
+every ambient board on $Y$ belongs to $H$. Evaluate a probability
+in the numerical presentation of $\mathsf{CFP}$ by taking
+$\mu_Y$ of the set of boards satisfying the matrix in $H$.
+This is ordinary recursion on formulas in the ambient universe,
+including for nested binders. Each individual real cut belongs to
+$H$ and the rational tests computing integrals agree. Thus the
+coherent system verifies the probability axioms. Separation uses
+closure under subsets. The range of any function from $a\in H$
+into $H$ is small since $a$ is small, so \eqref{coh:replacement}
+gives Replacement. The remaining base axioms follow from the
+closure properties and transitivity of $H$.
+
+Conversely, take the numerical presentation of the expansion in
+\textup{(ii)}. For $Y\in H$ read the value on each ambient event
+$E\subseteq 2^Y$ using its predicate. Extensionality identifies
+this value with the value given by any formula for $E$. A
+sequence of events has one predicate on $\N\times H$, so the
+resulting law is countably additive on all events.
+The section identities hold in the ambient universe by the same
+reading of sections and their dyadic comparisons. Every injection
+between two site sets in $H$ belongs to $H$. Thus the laws on
+members of $H$ are coherent. Transport to an arbitrary small set
+using a bijection with a member of $H$. Two choices agree by
+coherence on the change of presentation, and injection and
+section identities transport by the same argument. No family of
+bijections has to be chosen.
+
+For a small $b\subseteq H$ take a bijection from a member of $H$
+onto $b$. Its graph is an allowed predicate. Replacement gives
+$b\in H$, proving \eqref{coh:replacement} since the other
+inclusion always holds.
+
+For Collection, present the small index set by a member of $H$.
+The family of possible witnesses is a binary predicate. A
+collecting set meets every fiber and is small. Conversely a
+small set meeting every fiber belongs to $H$ by
+\eqref{coh:replacement}, and Separation removes any unused
+elements.
+\end{proof}
+
+For ordinary $\mathsf{CFP}$ and a given coherent system, exactly
+the range condition for functions definable in the induced
+expansion, with parameters and domain a member of $H$, is
+needed. For such a function $f$ on $a$, it reads
+\[
+                  \bigcup_{i\in a}t(f(i))\in\mathcal S.
+\]
+Indeed adjoining the one point $f[a]$ gives $t(f[a])$.
+A sufficient condition for \eqref{coh:replacement} is that every
+small-indexed sum of small sets is small. Apply it to
+$(t(x))_{x\in b}$ for $b\subseteq H$ small. In the opposite
+direction, internal probabilities on definable tests need not
+have been specified on all ambient events. The converse in
+Theorem~\ref{coh:external} uses the extra predicates here and for
+arbitrary ranges.
+
+\begin{remark}\label{coh:transitive}
+The hereditary description is forced on transitive models with
+all ambient subsets. In fact let $M$ be a transitive set satisfying
+$\ZF$ without Power Set and containing all ambient subsets of its
+members. Let $\mathcal S$ consist of the sets equipotent to members
+of $M$. This family is cohereditary. The kernel relation of a
+surjection on a member of $M$ belongs to $M$ by subset closure,
+and the quotient belongs to $M$ by Replacement. Clearly
+$M\subseteq H_{\mathcal S}$ by transitive closure. Conversely,
+code membership on $t(x)$ by a relation on a member of $M$.
+For $x\in H_{\mathcal S}$ such a code exists and belongs to $M$.
+It remains well-founded there. The recursion assigning each node
+the set of values of its predecessors uses only Replacement and
+Separation. Uniqueness of the recursion in the ambient universe
+shows that its value at the distinguished node is $x$. Thus
+$M=H_{\mathcal S}$.
+\end{remark}
+
+\subsection*{A largest size under surjections}
+
+For a set $P$ with $P\cong P^2\cong P\times\N$, $P\ne\varnothing$,
+let $\mathcal S_P$ consist of the empty set and all surjective
+images of $P$. Assume $P\in H_{\mathcal S_P}$. The cases of
+interest are $P=\N$ and $P=T$. In this setting the closure
+hypothesis for all ambient relations has a useful form.
+
+\begin{corollary}\label{coh:largest}
+In this setting $H_{\mathcal S_P}$ admits $\mathsf{CFP}$ with
+Collection and all ambient predicates if and only if both of
+the following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is a pairwise commuting family of Fubini measures
+on the sites $(P/E)\times\N$, one for each equivalence relation
+$E$ on $P$.
+\item For every $R\subseteq P\times 2^P$ with nonempty sections,
+there is a map $F:P\to 2^P$ such that
+\begin{equation}\label{coh:supply}
+                 (\forall s\in P)(\exists u\in P)\ R(s,F(u)).
+\end{equation}
+\end{enumerate}
+If every quotient of $P$ injects into $P$, condition \textup{(a)}
+reduces to existence of a single Fubini measure on $P$.
+\end{corollary}
+\begin{proof}
+Each quotient $P/E$ belongs to $H=H_{\mathcal S_P}$. Its
+classes are subsets of $P$, and the collection of classes is
+covered by $P$. This gives representatives for all small sizes.
+The sites in \textup{(a)} therefore meet the coverage requirement
+of Proposition~\ref{coh:pad}. When every quotient embeds into $P$,
+one can take just $P$ there.
+
+Every $x\in H$ has a code in $2^P$. Take a surjection from $P$
+onto $t(x)$ and record equality and membership of its values and
+one index for $x$. These data fit in one board by fixing in advance a coding of two copies of $P^2$ and
+one copy of $P$ in $P$. The quotient by equality collapses to $t(x)$.
+Thus $H$ is a set, and decoding a valid code $b$ gives both its
+value $x_b$ and a surjection $p_b:P\to t(x_b)$. For validity require equality to be an equivalence relation,
+membership to respect it, the marker to pick one point,
+the quotient relation to be well-founded and extensional and all nodes to be reachable from
+the root by following membership downwards.
+
+Since each board on $P$ belongs to $H$, ambient Collection applied
+to $R$ gives a set of boards in $H$ meeting every section. A
+surjection from $P$ onto this set gives $F$. Conversely suppose
+\textup{(b)}. Let a total relation from a nonempty $a\in H$ into
+$H$ be given. Present $a$ by a surjection $q:P\to a$. Apply
+\textup{(b)} with $R(s,b)$ meaning that $b$ is a valid code for
+a witness at $q(s)$. Take the set $B$ of values of the valid codes
+among the $F(u)$. It meets every required section. Moreover the
+maps $p_{F(u)}$ on the valid rows together cover
+$\bigcup_{x\in B}t(x)$ from a subset of $P^2$. Thus $B\in H$.
+This gives Collection for all ambient relations, and for
+functional relations gives Replacement by Separation. Apply
+Theorem~\ref{coh:external}.
+\end{proof}
+
+For $P=\N$, \eqref{coh:supply} is equivalent to countable choice
+for sets of reals. One direction chooses the witnesses directly,
+and for the other take the first successful index in the supplied
+sequence. Thus Proposition~\ref{prop:lm} gives this expansion on the
+hereditarily countable sets assuming universal Lebesgue
+measurability and countable choice for sets of reals. The choice hypothesis here concerns Collection
+with ambient predicates.
+
+Write $\mathsf{Cov}$ for the assertion that $T=2^\N$ exists as a
+set and every nonempty set is a surjective image of $T$. For $P=T$
+the structure in Corollary~\ref{coh:largest} satisfies
+$\mathsf{Cov}$. Indeed the graph of each witnessing surjection
+belongs to the structure by the closure under ambient relations
+between its members. If all quotients embed into $T$, this is
+precisely the universe of hereditarily at most real-sized sets.

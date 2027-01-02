@@ -1,0 +1,76 @@
+\subsection{Simultaneous integration over a class of boards}
+\label{rig:threshold-section}
+
+There is a sharp limit on enlarging the index family in
+Theorem~\ref{rig:integrate}. A definable surjection of board
+classes means a single formula with set parameters giving such a
+function. We compare schemes for particular formulas.
+
+\begin{theorem}\label{rig:threshold}
+Assume $\mathsf{CFP}$ and existence of $T$. Put
+$A^+=A\sqcup A\sqcup\omega$. If there is no definable surjection
+from $2^{A^+}$ onto $2^T$, Lemma~\ref{rig:orth} and
+Theorem~\ref{rig:integrate} both extend to every uniformly
+definable family indexed by $x\subseteq A$. Conversely a
+definable surjection from $2^A$ onto $2^T$ refutes each extension.
+Thus when $A^+$ injects into $A$ the criterion is exact.
+\end{theorem}
+\begin{proof}
+Suppose simultaneous orthogonality fails. Divide each $h_x$ by
+the least positive integer bounding its absolute value. For some
+integer $k\ge1$ the probability
+\[
+             v\{b:\exists x\subseteq A\quad
+                    |\langle\sigma_b,h_x\rangle|>1/k\}
+\]
+is positive, by countable additivity. As in Lemma~\ref{rig:orth},
+for each fixed $w$ translating by a sign in $D_w$ gives the
+same positive lower bound for the probability in $b$ of
+\[
+         \exists x\subseteq A\ \exists f\in D_w\quad
+                    |\langle\sigma_b h_x,f\rangle|>1/k.
+\]
+Fubini supplies one $b$ for which a positive class $D$ of $w$
+satisfies this display. At this $b$ let $F_x$ be the set of $w$
+witnessed by $x$. Each $F_x$ has at most $k^2$ members, by the
+finite Bessel argument. The family itself may be a proper class.
+
+Take a longest finite list of disjoint translates $r_j+D$.
+Its length is bounded by $1/v(D)$. Every $w+D$ meets one
+of them, so for some $x,x'\subseteq A$,
+\[
+                   w\in\bigcup_j(r_j+F_x+F_{x'}).
+\]
+In this finite set one can distinguish $w$ by prescribing its
+bits at finitely many streams, choosing one differing position
+per rival. A finite list of streams and bit values is coded by
+one stream. Thus $x,x'$ and one stream suffice to specify $w$,
+using the empty board as default on invalid or ambiguous inputs.
+This gives the forbidden surjection. The exchange of two arrays
+now proves the integration assertion exactly as before, with
+one universal quantifier over $x\subseteq A$. A good section
+is common to all $x$, so the proof needs no set of all the integrals.
+
+Conversely if $F:2^A\to 2^T$ is definable and onto, take
+$h_x=\sigma_{F(x)}$. Every sign then has inner product one with
+some $h_x$. For integration take $Y=\{\ast\}$ and
+$\phi_x(t,u)=\1_{\{u(\ast)=F(x)(t)\}}$. Each array has a column
+coded by some $x$, giving one on the left and $1/2$ on the right.
+Finally an injection $A^+\to A$ gives a surjection of board
+classes in the opposite direction by restriction.
+\end{proof}
+
+\begin{corollary}\label{rig:threshold-application}
+In Theorem~\ref{rig:main}, disagreement on an interpreted event
+on $Y$ implies an $M$-definable surjection $2^{Y^+}\to 2^T$.
+\end{corollary}
+\begin{proof}
+Otherwise neither structure has such a definition, since one in
+$N$ would translate to one in $M$ by the membership isomorphism.
+Use Theorem~\ref{rig:threshold} in both structures for the family
+of all translates of the event. The double integral in the proof
+of Corollary~\ref{rig:smallpower} again gives equality.
+\end{proof}
+
+A surjection alone does not imply disagreement. In particular
+restriction gives one whenever $T$ injects into $Y$.

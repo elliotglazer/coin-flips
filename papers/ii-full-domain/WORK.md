@@ -1,6 +1,45 @@
-# Development of the full-domain paper
+# Source history for Part II
 
-[Part II](main.tex) · [Findings](FINDINGS.md) · [Mathematical inventory](INVENTORY.md) · [Review calculations](review/WORK.md) · [Applications](research/laws/WORK.md)
+Part II · 2 January 2027 · 75 pages · Public version 2.0.0
+
+[Manuscript](main.pdf) · [TeX](main.tex) · [Scope](PROJECT.md) · [Verification](INVENTORY.md) · [Findings](FINDINGS.md) · [Research](RESEARCH.md) · [Source history](WORK.md) · [Release](RELEASE.md)
+
+## Public edition
+
+For provenance and any link edits see the [shared inventory](../../research/series/ORIGINS.tsv). Earlier papers, sections and working names are identified as at the time of review. Where a source has since changed, use the recorded source map rather than its current basename.
+
+The random model, games, size bound, three internal presentations, coherent systems and simulation theorems make this a new edition. The application chapters and appendices follow them.
+
+## Source sets
+
+- [Earlier editions](history/V1-SOURCES.tsv) lists the filenames, locations and hashes needed to recover the preceding manuscripts. In Part II the working predecessor was [the public v1.4.0](https://github.com/elliotglazer/coin-flips/tree/0d37fb0d28f9173a7ef0271d851462b01563cf40/papers/ii-full-domain). The table also maps D10, with the original link edit recorded in [EDITIONS.tsv](history/EDITIONS.tsv). The earlier published tags are unchanged.
+- [Working assemblies](history/V2-SOURCES.tsv) records each file in five snapshots. A gives the first collection of the new sections. B and C retain later integration work. D incorporates the last mathematical changes. E fixes the notation of the series. For any snapshot place the bytes at the indicated path under the name in the file column in an empty directory.
+- [Earlier fragments](history/v2/earlier/) predate or supplement these snapshots. The drafts are not necessarily standalone TeX documents.
+- [Review inputs](review/INPUTS.tsv) records all 64 pairs of a new review and a cited 64-digit source digest. The last field is relative to the repository root at the release tag. [The checker](history/revisions.py) verifies the bytes, accounts for the cited digests, follows the TeX inputs, and compares the final sources with the release. The individual reviews retain their original numbering and file labels.
+- [Earlier development](https://github.com/elliotglazer/coin-flips/blob/0d37fb0d28f9173a7ef0271d851462b01563cf40/papers/ii-full-domain/WORK.md) is reproduced in the historical section below. Earlier verdicts cover their inputs only.
+
+## Additional mathematical readings
+
+- [Independent check of the three CFP presentations](review/v2/cfp-independent.md)
+- [Coin flipping as part of the language](review/v2/cfp.md)
+- [Paper II. Cardinal bounds and coherent systems](review/v2/coherence-size-check.md)
+- [Paper II. Coherent systems and hereditary size](review/v2/coherence.md)
+- [Independent check of the box games and internal cardinal bounds](review/v2/games-size-check.md)
+- [Box games in Paper II](review/v2/games.md)
+- [Paper II. Random forcing over the constructible universe](review/v2/random-extension.md)
+- [Independent mathematical check of the random extension example](review/v2/random-independent.md)
+- [Independent audit of the classification of sites in the small random extension](review/v2/random-sites-independent.md)
+- [Independent audit of quasi-categoricity and simultaneous integration](review/v2/rigidity-independent.md)
+- [Quasi-categoricity under simulation](review/v2/rigidity.md)
+- [Chain ideals and the cardinal bound in Paper II](review/v2/size.md)
+
+See [findings](FINDINGS.md) for the changes made after the reviews and [the verification inventory](INVENTORY.md) for their effect on downstream statements.
+
+## Previous record
+
+The following is the [public 1.4.0 record](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/WORK.md), including its earlier history. Numeric references and verdicts apply to those inputs. Links to superseded components refer to the saved sources or to the immutable earlier release.
+
+[Part II](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/main.tex) · [Findings](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/FINDINGS.md) · [Mathematical inventory](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/INVENTORY.md) · [Review calculations](review/WORK.md) · [Applications](research/laws/WORK.md)
 
 These are mathematical working notes for the first release of Part II. The [antecedents](research/antecedents/README.md) and [provenance table](research/antecedents/ORIGINS.tsv) identify source versions and selected passages. No assertion is made that every intermediate text from that project survives. The arguments available here include the actual working texts, earlier manuscript versions and a separate mathematical review.
 
@@ -36,7 +75,7 @@ Suppose an event is trial-null but not qualitatively null. Almost every section 
 \[
  H_i\not\preccurlyeq \bigcup_{j\ne i} H_j.
 \]
-A successful coordinate must be selected on its own batch. In proving that its section is not dominated, first freeze the tested value and bound the union of all other batches. Only then substitute the random successful value. See [the first development](review/WORK.md), [the final check](review/ASSEMBLED.md) and [§4](reflection.tex).
+A successful coordinate must be selected on its own batch. In proving that its section is not dominated, first freeze the tested value and bound the union of all other batches. Only then substitute the random successful value. See [the first development](review/WORK.md), [the final check](review/ASSEMBLED.md) and [§4](history/preceding/reflection.tex).
 
 A useful contrast is the [well-ordered family of total extensions](research/antecedents/spreadability.tex). The winning row can depend on the extension. Their common countable union simultaneously dominates all of them. The parameter order uses only trial-null sections and their trial-null unions. It never presumes closure of the original null ideal under arbitrary countable unions.
 
@@ -65,6 +104,6 @@ One significant improvement supersedes the lifting requirement in the longer app
 
 ## 6. Source sequence and remaining work
 
-The complete standalone drafts [D0](history/D0/main.tex), [D1](history/D1/main.tex) and [D2](history/D2/main.tex) include their actual section files. The [findings ledger](FINDINGS.md) records revised claims and the earlier verdicts. The [review inventory](review/INVENTORY.md) gives the source bindings for the mathematical reviews and the [history](review/HISTORY.md) preserves their successive versions. The original earlier drafts are linked rather than duplicated. None of those older texts is an unverified input to a claim of this paper.
+The complete standalone drafts [D0](history/D0/main.tex), [D1](history/D1/main.tex) and [D2](history/D2/main.tex) include their actual section files. The [findings ledger](https://github.com/elliotglazer/coin-flips/blob/prognostics-ii-v1.4.0/papers/ii-full-domain/FINDINGS.md) records revised claims and the earlier verdicts. The [review inventory](review/INVENTORY.md) gives the source bindings for the mathematical reviews and the [history](review/HISTORY.md) preserves their successive versions. The original earlier drafts are linked rather than duplicated. None of those older texts is an unverified input to a claim of this paper.
 
 For a further attack on trichotomy, the unresolved general-board step is pinpointed in Theorem 1.5. At an endpoint one needs simultaneous agreement of all coordinates with the specified constant. At an interior bias a sufficient goal is a fair law producing the trial law and passing the column test. It would also suffice for the mixing argument to transfer the particular pair and product samplers in Proposition 6.4. A statement only about individual columns, or even about arbitrary finite lists of column laws, does not yet do this. The result on countable observations and the sharp estimate for paired tests address different restrictions on what is observed. Neither proves the required array identities.

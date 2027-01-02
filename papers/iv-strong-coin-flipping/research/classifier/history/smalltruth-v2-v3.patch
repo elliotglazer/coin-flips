@@ -1,0 +1,36 @@
+--- smalltruth-v2.tex
++++ smalltruth-v3.tex
+@@ -42,7 +42,9 @@
+ 
+ These ordinals have cardinality \(\kappa\) and cofinality
+ \(\operatorname{cf}(\kappa)>\omega\).
+-The size follows by induction on the exponent, since the powers
++For each \(\alpha<\delta\), the sequence of ordinals through
++\(t_\alpha\), or any of its initial segments, lies in \(\HH\).
++The size bound follows by induction on the exponent, since the powers
+ of \(\omega\) used here have size at most \(\kappa\) and ordinal
+ products use Cartesian products of carriers. The last factor
+ \(\kappa\) gives the cofinality. To see the strict inequality,
+@@ -172,7 +174,11 @@
+ a support changes no request on any permitted array because
+ the full tables agree, and hence restrict equally there.
+ In particular one can describe an existing tag with more raw
+-parameters than its original declaration used.
++parameters than its original declaration used. Extension
++requires literal preservation of the old descriptions after
++the specified renaming of indices. It does not allow a change of
++memory at an old index or a new interpretation of a coordinate
++of the tuple.
+ 
+ An extension naming an additional variable adds the last
+ entry in the context. The elements of \(C_s\) can be taken
+@@ -224,8 +230,7 @@
+ applications without any probability tests. This matters
+ here since the general elimination of such tests can introduce
+ a pair quantifier. Apply that theorem and the preceding
+-reduction first to
+-the comparison data over each memory and then to the tuple
++reduction first to the comparison data over each memory and then to the tuple
+ entries over their common support. We may pad the parameter
+ lists in this application by \(\kappa\) additional positions
+ each, and finally add \(\kappa\) spares beyond all declared

@@ -1,0 +1,149 @@
+\subsection{Recovering the model from the boards}\label{sec:gen}
+
+We record two consequences for the whole symmetric model. In the
+notation \(M=V(K)\) we mean that \(M\) is the least transitive
+model of \(\ZF\) containing the ground and \(K\), among inner
+models of \(M\). Ground parameters in a definition are individual
+sets from \(V\). There is no predicate for \(V\).
+
+\begin{theorem}\label{th:gen}
+In the classifier over any choice ground,
+\[
+                              M=V(K).
+\]
+Every element of \(M\) is definable there from a ground parameter
+and one board. Those definable from ground parameters alone
+are precisely the interpretations of invariant hereditarily
+symmetric names. In particular over the constructible ground
+\(M=L(K)\), and the invariant names give exactly the
+ordinal-definable sets.
+\end{theorem}
+\begin{proof}
+Take distinct ground reals \(s_i\) for \(i<\kappa\). One board
+\(z\) codes a pair \((p,g)\) by
+\[
+   p(i)=z(0^\frown s_i),\qquad
+   g_i(t)=z(1^\frown\langle s_i,t\rangle),
+\]
+where pairing interleaves the digits. Every pair has a code by
+assigning zero elsewhere. Consequently any inner model \(U\)
+as in the assertion has exactly the same pairs as \(M\), as
+well as the same reals and boards. It agrees on all pure formulas
+with ground codes, by induction. We use here the elimination
+after Lemma~\ref{lem:tau}.
+
+Fix a hereditarily symmetric name \(Y_0\). In the ground choose
+a list \((Y_i:i<\gamma)\) beginning with this name and containing
+all its recursive subnames. Give \(Y_i\) a support coded by a
+pair \(d_i\). The graph names defined by
+\[
+                   F_i(\pi d_i)=\pi Y_i\qquad(\pi\in\Gamma)
+\]
+list the indicated ordered pairs with coefficient one. They are
+invariant by reindexing, hereditarily symmetric, and functional
+by Lemma~\ref{lem:descent} applied to the relative automorphism
+of two entries. Their combined range in \(M\) is transitive.
+A member of the interpretation of \(\pi Y_i\) comes from the
+translate by \(\pi\) of an immediate subname, itself on the list.
+
+Consider the predicates
+\[
+ d\in\operatorname{dom}(F_i),\qquad
+ F_i(d)=F_j(e),\qquad F_i(d)\in F_j(e),
+\]
+taking the last two to be false for undefined arguments.
+Their Boolean tables are invariant and local. In the ground
+choose pure formulas for all of them by
+Theorem~\ref{th:invariant} and elimination. In \(U\) evaluate
+the formulas to obtain the domain of indices and arguments,
+the equivalence relation of equality of values, and membership
+between equivalence classes. This quotient is the same as in
+\(M\), where it is isomorphic to the transitive combined range.
+It is therefore well founded and extensional also in \(U\).
+Replacing each class by the set of replacements of its
+predecessors gives the same transitive set in both models,
+by uniqueness of the recursion. The interpretation of \(Y_0\)
+belongs to this set, hence to \(U\).
+
+The lists of formulas and ground coding data together with
+a board coding the interpretation of \(d_0\) pick out our
+element by index zero and that argument. If \(Y_0\) is invariant
+all values at zero coincide, so no such board is needed.
+Conversely suppose the interpretation is uniquely defined by a
+formula with ground parameters. Take a condition \(c\in G\)
+forcing this definition of \(Y_0\) in the symmetric interpretation.
+For each pair \((u,b)\) of subname and coefficient in \(Y_0\)
+include all \((\pi u,\pi(b\wedge c))\), for \(\pi\in\Gamma\),
+in a new name. It is invariant and hereditarily symmetric. On
+\(c\) each active translate names the same set by uniqueness,
+and the identity contributes the whole set. This proves the
+converse. Over \(L\) the ground sets are definable from ordinal
+parameters by their indices in the constructible well-order.
+The levels used for that order are absolute, as recalled in
+Corollary~\ref{cor:equicon}.
+\end{proof}
+
+There is a different conclusion for \emph{hereditary} definability.
+For \(z\in M\), write \(\mathcal D_z\) for the sets \(x\) such
+that every member of \(\operatorname{tc}(\{x\})\) is definable in
+\(M\) from \(z\) and ground parameters. Different members may
+use different formulas and parameters. Omitting \(z\) gives
+\(\mathcal D_{\varnothing}\). These descriptions can be read
+externally, with definability for each fixed formula. Equivalently
+one may use unique definition over some rank with its height
+as an additional ordinal parameter, by finite reflection.
+
+\begin{proposition}\label{prop:hod}
+We have \(\mathcal D_{\varnothing}=V\). Suppose \(z\) has a
+name supported by \(D,P\), using the spares of
+Section~\ref{sec:free}, and put \(C=F_D(P)\). Then
+\[
+                    \mathcal D_z\subseteq V[G\cap C],
+\]
+with equality if \(z\) codes the support pair itself. In particular
+over \(L\) we have \(\operatorname{HOD}^M=L\), and for such a
+support board \(z\),
+\(\operatorname{HOD}^M_z=L[G\cap C]\). Here the subscript permits
+\(z\) as a single parameter, without separately adjoining its
+members as parameters.
+\end{proposition}
+\begin{proof}
+The fixed algebra of \(\Gamma_{D,P}\) is precisely \(C\).
+Indeed its elements are fixed by \(A(D,P)\) by
+Lemma~\ref{lem:a7} applied to scalars, so belong to \(C\) by
+the restriction of values in Section~\ref{sec:free}. Conversely
+the group fixes every term over \(D,P\) by induction on terms.
+For the whole group the fixed algebra is trivial. Strong support
+with both lists empty gives invariance under all probability
+automorphisms. Moving a countable set of physical slots supporting
+the Boolean to disjoint slots shows that its mass equals its
+square.
+
+In either case write \(C\) for the fixed algebra. Every \(C\)-name
+is hereditarily symmetric and is fixed by the indicated subgroup,
+by induction. In particular \(V[G\cap C]\subseteq M\).
+Suppose \(x\) is uniquely defined by \(\varphi\) with the permitted
+parameters and by induction on rank that its members belong to
+\(V[G\cap C]\). In \(V\) take a set of \(C\)-names covering all
+possible members at this rank. One may start with the empty
+domain, take all coefficient maps on the preceding domain at
+successors, and take unions at limits. Indeed for a named set
+of lower-rank elements the membership coefficients on their
+domain give such a representative whenever the rank bound holds.
+
+For each such name \(u\) use as coefficient the symmetric
+Boolean value that there is a unique solution of \(\varphi\)
+and \(u\) belongs to it. The parameters and \(u\) are fixed by
+the subgroup, so this value belongs to \(C\). The resulting
+\(C\)-name evaluates to \(x\). With no extra parameter the reverse
+inclusion is immediate, since the ground is transitive.
+
+For a board coding the support pair, recover \(G\cap C\) from
+that board and a ground list giving one term per element of \(C\).
+Evaluate these well-founded terms using the recorded raw bits,
+definedness tests and graph readings. This evaluation agrees
+with membership in \(G\) by induction, since a ground join lies
+in \(G\) exactly when one summand does. Thus the interpretation
+of each \(C\)-name is definable from the board and ground
+parameters. Transitivity gives the hereditary conclusion.
+\end{proof}

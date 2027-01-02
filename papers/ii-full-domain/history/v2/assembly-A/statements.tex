@@ -1,0 +1,267 @@
+\section{Comparing an event with a copy}\label{sec:results}
+
+Does a prediction about an infinite sequence of coin tosses have the
+same likelihood when made about the even tosses alone? On Borel events
+the answer follows from a qualitative characterization of Bernoulli
+probability \cite{I}. There the six comparison axioms below already
+determine the entire order from a single bias. Here we allow any set of
+outcomes as an event. We can still calculate the likelihood of the
+prediction about the even tosses. The issue is whether the order
+compares the original event with its copy in the same way.
+
+Fix a nonempty set $S$ of positions with a bijection
+$S\cong\N\times S$, where $\N=\{0,1,\ldots\}$. Write $\Om=2^S$.
+An element of $\Om$ is a \emph{board}, and any subset of $\Om$ is an
+event. The countable board space is $T=2^{\N}$. A second case of
+interest is $S=T$, so that a board is itself a set of reals. Throughout,
+the ambient theory is $\ZF$. We identify the reals with $T$ as sets when only
+cardinalities are at issue. In fact binary expansions give an injection
+of $[0,1)$ into $T$ and the map $x\mapsto\sum_{n\ge0}2x(n)3^{-n-2}$
+gives one in the other direction.
+
+For an injection $j:S\to S$ put $j^*E=\{x:x\circ j\in E\}$.
+Call $j$ \emph{balanced} if $S\setminus j[S]\cong S$.
+Fix two such injections partitioning $S$ into their ranges. Denote the
+associated interleaving by $x\oplus y$ and write
+\[
+ D_y=\{x:x\oplus y\in D\},\qquad D^x=\{y:x\oplus y\in D\}.
+\]
+For $S=\N$ take the even and odd positions. An event is supported on
+a set of positions if agreement there determines membership.
+Write $x+y$ for addition modulo two, coordinate by coordinate.
+
+\begin{definition}\label{def:prognostic}
+A \emph{prognostic} is a reflexive transitive relation $\pre$ on
+$\Pow(\Om)$ satisfying the following axioms. Write $E\eqv F$ for
+comparison in both directions, and $\I=\{E:E\eqv\varnothing\}$ for
+the family of null events.
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=3.3em]
+\item \emph{Nontriviality.} $\Om\not\eqv\varnothing$.
+\item \emph{Positivity.} $\varnothing\pre E$ for every $E$.
+\item \emph{Cancellation.} If $D\cap(E\cup F)=\varnothing$, then
+$E\pre F$ if and only if $D\cup E\pre D\cup F$.
+\item \emph{Permutation invariance.} $E\eqv j^*E$ for every permutation
+$j$ of $S$.
+\item \emph{Weak independence.} If $E,F$ are supported on the first
+and second blocks respectively and $E\cap F\in\I$, then $E\in\I$ or
+$F\in\I$.
+\item \emph{Conglomerability.} If $E_y\pre F_y$ for every $y\in\Om$,
+then $E\pre F$.
+\end{enumerate}
+We call the order \emph{spreadable} if $E\eqv j^*E$ for every
+injection $j$, and \emph{translation invariant} if $E+a\eqv E$ for
+every $a\in\Om$. We say that \emph{trichotomy} holds if every pair
+is comparable, so that exactly one of the two strict comparisons
+or equivalence holds.
+\end{definition}
+
+The comparison of sections in (P6) uses the original preorder. Both
+(P5) and (P6) apply to every splitting into two copies of $S$ by
+(P4). The axioms do not posit totality, countable additivity or
+numerical independence.
+
+\begin{definition}\label{def:fubini}
+A \emph{board law} on $S$ is a countably additive probability $\nu$ on
+$\Pow(\Om)$, invariant under permutations of positions, with
+\begin{equation}\label{eq:fub}
+ \nu(D)=\int\!\nu(D_y)\dd\nu(y)=\int\!\nu(D^x)\dd\nu(x)
+ \qquad(D\subseteq\Om).
+\end{equation}
+Its \emph{bias} is the common one-bit probability of 1. A
+\emph{Fubini measure}, also called a \emph{fair Fubini law}, is a
+board law invariant under every translation. Its bias is $1/2$.
+For any probability $\nu$ write $\Null_\nu$ for its null ideal and
+$E\pre_\nu F$ for $\nu(E)\le\nu(F)$.
+\end{definition}
+
+All functions integrated in \eqref{eq:fub} are measurable because
+the domain carries its full power set. The marginal identity gives
+invariance under every balanced injection. If $k$ is balanced and
+$j$ is any injection, then $k\circ j$ is balanced by the
+Cantor--Bernstein theorem. Applying the marginal identity twice gives
+$\nu(j^*E)=\nu(k^*j^*E)=\nu(E)$. Thus board laws are spreadable.
+
+\begin{theorem}[Balanced comparisons]\label{thm:balanced}
+Every prognostic has a unique board law $\nu$ such that
+\begin{equation}\label{eq:balanced}
+ k^*E\pre k^*F\quad\Longleftrightarrow\quad\nu(E)\le\nu(F)
+ \qquad\text{for every balanced } k.
+\end{equation}
+The original comparisons imply the weak inequalities of $\nu$.
+The assignment $\nu\mapsto\pre_\nu$ is a bijection from board laws
+onto spreadable prognostics, restricting to a bijection from Fubini
+measures onto translation-invariant spreadable prognostics.
+Distinct board laws on the same positions are mutually singular,
+so board laws with nested null ideals coincide.
+The comparison order of each board law determines that law
+even among probabilities without the section identities.
+\end{theorem}
+
+The law in Theorem~\ref{thm:balanced} will be called the \emph{trial
+law}. Take countably many copies of an event $E$ on disjoint rows.
+The limiting frequency of rows in $E$ specifies $\nu(E)$.
+An important step is to prove that these frequencies exhaust unit
+mass along every countable partition. The proof constructs a
+compression directly from any deficiency of the sum.
+
+Write $\beta_p$ for ordinary Bernoulli probability of bias $p$ on
+the coded Borel subsets of $T$, and $\beta=\beta_{1/2}$.
+A \emph{stream} is an element of $T$. From a Fubini measure $\tau$
+on $S$ use $S\cong S\times\N$ to take a stream $u_s$ at every
+position. For $0<p<1$ define $\nu_{\tau,p}$ as the full law of
+\begin{equation}\label{eq:threshold}
+             s\longmapsto
+ \1_{\{\sum_{n\ge0}u_s(n)2^{-n-1}<p\}} .
+\end{equation}
+We specify the strict inequality even at binary endpoints. There
+is no presumption that arbitrary unions of null sets are null.
+At $p=0,1$ use the point mass on the corresponding constant board.
+
+\begin{theorem}[Changing the bias]\label{thm:bias}
+For every $0<p<1$, the map $\tau\mapsto\nu_{\tau,p}$ is a
+bijection from Fubini measures on $\N$ onto board laws on $\N$
+of bias $p$. For $p=1/2$ it is the identity. On $\N$ the point-mass
+orders are the only prognostics of biases $0$ and $1$.
+\end{theorem}
+
+For a coded Borel map $f:T\to T$, let $f^S$ apply $f$ separately
+to the $S$ streams of a $\tau$-board. Say that $\tau$ passes the
+\emph{column test} if, whenever $f_*\beta=g_*\beta$ on the Borel
+sets, $f^S$ and $g^S$ have identical laws on \emph{all} subsets of
+$T^S$. Coding outputs by streams permits any given Borel subspace of
+$T$ with a specified decoding map. The test concerns identical
+experiments at every position. Even in the countable case, equality
+on all events is a stronger demand than the elementary calculation
+of the probabilities of cylinders.
+
+\begin{theorem}[Trichotomy and the column test]\label{thm:criterion}
+For a prognostic with trial law $\nu$, consider the assertions
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the prognostic is spreadable,
+\item $\pre$ is exactly $\pre_\nu$,
+\item trichotomy holds,
+\item among the $\nu$-null events there is no sequence of pairwise
+incomparable events,
+\item every $\nu$-null event is prognostically null.
+\end{enumerate}
+Always
+$\textup{(i)}\Leftrightarrow\textup{(ii)}\Leftrightarrow
+\textup{(iii)}\Rightarrow\textup{(iv)}\Leftrightarrow\textup{(v)}$.
+All five are equivalent on the countable board and also on any
+$S$ if the prognostic is translation invariant.
+
+In general, if \textup{(v)} holds but \textup{(i)} fails, the following
+obstruction is necessary. At bias $p=0$ or $1$ the set of boards
+differing somewhere from the constant $p$ has positive $\nu$-mass.
+At an interior bias $p$ every Fubini measure $\tau$ on $S$ either
+fails the column test or satisfies $\nu_{\tau,p}\ne\nu$.
+\end{theorem}
+
+In particular, total comparability forces the numerical order at
+\emph{every} bias and on \emph{every} board under consideration.
+To prove this we compare the sections of an event with their
+probabilities. The errors are centered functions. In
+Appendix~\ref{sec:totality} a random series of signs bounds these
+errors in the qualitative order by two centered functions on one
+block. Balanced comparison then makes both bounds equivalent to zero
+on the joint board.
+
+In the countable case the question about the even tosses is
+equivalent to comparability of the null events of the trial law.
+A failure of (v) even embeds the inclusion order of $\Pow(\N)$
+inside the events below one trial-null set, by
+Proposition~\ref{prop:antichain}. In general the implication
+from (v) to (i) involves an additional
+problem. Equal numerical probabilities must be converted to
+equivalence by the qualitative axioms. We do this by constructing
+a finite matching relative to invariant sets
+(Section~\ref{sec:matching}). For translation-invariant prognostics
+we use linear changes of variables to arrange the required invariant
+averages (Section~\ref{sec:reflection}). At an arbitrary bias we
+instead use random permutations. Across many columns, a small error in
+one column can give a large error for the full event. An exact coupling
+with several independent outputs deals with this problem
+(Appendix~\ref{sec:columns}).
+
+Two examples follow. Under universal Lebesgue measurability the
+usual binary law works on all events, even without countable
+choice for sets of reals (Section~\ref{sec:lm}). For an arbitrary
+infinite cardinal $\kappa$ of $L$, the second example uses a
+fresh block of random bits to measure events in the inner model
+generated by the subsets of $\kappa$ (Section~\ref{re:example}).
+
+\subsection*{How many coins can one flip?}
+The null ideal of a Fubini measure is closed under unions of
+inclusion chains (Lemma~\ref{law:ordinal}). This rules out even
+a well-ordered cover of the reals by well-orderable sets.
+With finitely many rounds of inspection, a player who leaves one
+bit hidden cannot improve on even odds for that bit. Yet on the
+Hartogs number of the reals or on the set of all sets of reals,
+three players can arrange that at least two succeed on every
+board. This bounds the possible sets of sites. In
+Section~\ref{law:size} a random cut of an array gives the
+injection needed for a strict bound below $\beth_2$.
+
+These results suggest taking coin flipping as part of the
+language and dispensing with Power Set. We let formulas compare
+the probabilities of two other formulas under a random choice of
+a subset of a set. The formulas may themselves involve random
+choices. We study the resulting theory $\mathsf{CFP}$, give
+criteria for a hereditary size class to carry it, and ask when
+a simulation of the random choices in one model by those in
+another determines an isomorphism. A surjection from the reals
+onto a set of sites lets us code its boards. Whether the code
+also simulates the law requires a separate argument.
+
+\subsection*{Applications}
+The remaining sections treat consequences for Fubini measures.
+They include observations of countably many large rows in a
+well-founded order and sharp noise estimates on an arbitrary
+board. Sections~\ref{law:tests}--\ref{sec:ranges} study when a null-set
+test determines the two orders of integration, how a random board
+extends independent families, and when random ranges have full outer measure. A single fair stream can supply a real-indexed
+family of independent fair streams on all countable Borel tests if
+there is a Fubini measure on the real positions. No density of
+cylinder functions in the full probability space is assumed.
+Under a cardinal hypothesis, Theorem~\ref{law:sections} allows
+a single random subset of the square to integrate a prescribed
+real-indexed family of tests on whole horizontal sections.
+In particular every finite bit pattern on distinct vertical
+lines occurs in the correct proportion, simultaneously on
+all Lebesgue measurable sets of heights.
+
+Section~\ref{sec:volume} derives restrictions on weak choice and
+uses a single countable Fubini law to construct invariant Euclidean
+volume and prove that well-orderable sets of reals are meager. Section~\ref{sec:subsets} treats random subsets of the
+reals, of regular uncountable cardinals and of models of arithmetic.
+We prove simultaneous bisection for length, stationary splitting and
+definability of the standard cut by initial segment coding. We also show that
+almost every set of reals and its complement are both nonmeager
+in every nonempty open interval.
+
+Section~\ref{sec:patterns} asks when a real-indexed array of
+random bits has pairwise distinct rows almost surely. Assume
+the quotient hypothesis of Corollary~\ref{law:quotients} for
+the reals and simultaneous injections into the reals of all
+ordinals below their Hartogs number. We find a row length at which almost surely every choice
+of finitely many distinct rows, each taken directly or complemented,
+has stationary intersection.
+The proof bounds the number of translations that can spoil a
+given tuple of rows, then finds a fixed translation good almost surely for every
+tuple in a given list of disjoint cylinders.
+
+\subsection*{Probability conventions}
+A probability on a full power set will be called a \emph{total}
+probability. Two such laws commute if the two orders of integration
+agree on every subset of their product. Equation~\eqref{eq:fub}
+implies commutation for arbitrary pushforwards of the same board law
+by taking inverse images in separate blocks. The formula extends to
+nonnegative functions by increasing dyadic simple approximation.
+Countable additivity on a supplied sequence gives continuity from
+below by disjoint differences. For increasing functions one can
+first compare the limit with a simple minorant multiplied by
+$1-\epsilon$ on the increasing sets where that bound holds.
+This proves monotone convergence, and applying it to tail infima
+and suprema gives bounded convergence. We use these arguments also
+for sequences of coded Borel functions with supplied codes.
+For reindexing the laws on arrays we give a precise convention next.
